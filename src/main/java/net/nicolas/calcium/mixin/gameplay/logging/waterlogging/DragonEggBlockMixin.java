@@ -48,7 +48,7 @@ public abstract class DragonEggBlockMixin extends FallingBlock implements Simple
     @Redirect(method = "teleport", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z"))
     private boolean calcium$waterlogTeleportDestination(Level level, BlockPos pos, BlockState state, int flags) {
         FluidState fluidState = level.getFluidState(pos);
-        return level.setBlock(pos, state.setValue(BlockStateProperties.WATERLOGGED, fluidState.is(Fluids.WATER)), flags);
+        return level.setBlock(pos, state.setValue(BlockStateProperties.WATERLOGGED, fluidState.isSourceOfType(Fluids.WATER)), flags);
     }
 
     @Override protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction directionToNeighbour, BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {

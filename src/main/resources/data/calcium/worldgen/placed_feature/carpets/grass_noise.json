@@ -1,0 +1,34 @@
+{
+  "feature": {
+    "type": "minecraft:simple_block",
+    "to_place": {
+      "id": "minecraft:short_grass"
+    }
+  },
+  "placement": [
+    {
+      "type": "calcium:every_column"
+    },
+    {
+      "type": "calcium:noise_chance",
+      "noise_factor": 32,
+      "seed": 1000,
+      "min_chance": 0.20,
+      "max_chance": 0.60
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "MOTION_BLOCKING"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:matching_blocks",
+        "blocks": "minecraft:air"
+      }
+    }
+  ]
+}

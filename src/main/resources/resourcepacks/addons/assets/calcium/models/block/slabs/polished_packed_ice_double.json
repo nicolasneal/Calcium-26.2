@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "calcium:block/polished_packed_ice",
+    "side": "calcium:block/slabs/polished_packed_ice"
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "type": "calcium:river",
+  "input": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:min",
+      "left": {
+        "type": "minecraft:squeeze",
+        "input": {
+          "type": "minecraft:upscale",
+          "input": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:blend_density",
+              "input": {
+                "type": "minecraft:lerp",
+                "alpha": {
+                  "type": "minecraft:gradient",
+                  "axis": "y",
+                  "from_coordinate": -64,
+                  "from_value": 0.0,
+                  "to_coordinate": -40,
+                  "to_value": 1.0
+                },
+                "first": 0.1171875,
+                "second": {
+                  "type": "minecraft:lerp",
+                  "alpha": {
+                    "type": "minecraft:gradient",
+                    "axis": "y",
+                    "from_coordinate": 240,
+                    "from_value": 1.0,
+                    "to_coordinate": 256,
+                    "to_value": 0.0
+                  },
+                  "first": -0.078125,
+                  "second": {
+                    "type": "minecraft:range_choice",
+                    "input": "minecraft:overworld/continents",
+                    "min_inclusive": -1000000.0,
+                    "max_exclusive": -0.625,
+                    "when_in_range": "minecraft:overworld/sloped_cheese",
+                    "when_out_of_range": {
+                      "type": "minecraft:range_choice",
+                      "input": "minecraft:overworld/sloped_cheese",
+                      "max_exclusive": 1.5625,
+                      "min_inclusive": -1000000.0,
+                      "when_in_range": {
+                        "type": "minecraft:min",
+                        "left": "minecraft:overworld/sloped_cheese",
+                        "right": {
+                          "type": "minecraft:mul",
+                          "left": {
+                            "type": "minecraft:range_choice",
+                            "input": {
+                              "type": "minecraft:gradient",
+                              "axis": "y",
+                              "from_coordinate": 65.0,
+                              "from_value": 0.0,
+                              "to_coordinate": 66.0,
+                              "to_value": 1.0
+                            },
+                            "min_inclusive": 0.5,
+                            "max_exclusive": 2.0,
+                            "when_in_range": {
+                              "type": "minecraft:range_choice",
+                              "input": "minecraft:overworld/continents",
+                              "min_inclusive": -0.37,
+                              "max_exclusive": -0.095,
+                              "when_in_range": 1.0,
+                              "when_out_of_range": {
+                                "type": "minecraft:add",
+                                "left": {
+                                  "type": "minecraft:noise",
+                                  "noise": "minecraft:cave_entrance",
+                                  "xz_scale": 0.75,
+                                  "y_scale": 0.5
+                                },
+                                "right": 0.37
+                              }
+                            },
+                            "when_out_of_range": 1.0
+                          },
+                          "right": 5.0
+                        }
+                      },
+                      "when_out_of_range": {
+                        "type": "minecraft:max",
+                        "left": {
+                          "type": "minecraft:min",
+                          "left": {
+                            "type": "minecraft:min",
+                            "left": {
+                              "type": "minecraft:add",
+                              "left": {
+                                "type": "minecraft:mul",
+                                "left": {
+                                  "type": "minecraft:square",
+                                  "input": {
+                                    "type": "minecraft:noise",
+                                    "noise": "minecraft:cave_layer",
+                                    "xz_scale": 1.0,
+                                    "y_scale": 8.0
+                                  }
+                                },
+                                "right": 4.0
+                              },
+                              "right": {
+                                "type": "minecraft:add",
+                                "left": {
+                                  "type": "minecraft:clamp",
+                                  "input": {
+                                    "type": "minecraft:add",
+                                    "left": {
+                                      "type": "minecraft:noise",
+                                      "noise": "minecraft:cave_cheese",
+                                      "xz_scale": 1.0,
+                                      "y_scale": 0.6666666666666666
+                                    },
+                                    "right": 0.27
+                                  },
+                                  "max": 1.0,
+                                  "min": -1.0
+                                },
+                                "right": {
+                                  "type": "minecraft:clamp",
+                                  "input": {
+                                    "type": "minecraft:add",
+                                    "left": {
+                                      "type": "minecraft:mul",
+                                      "left": "minecraft:overworld/sloped_cheese",
+                                      "right": -0.64
+                                    },
+                                    "right": 1.5
+                                  },
+                                  "max": 0.5,
+                                  "min": 0.0
+                                }
+                              }
+                            },
+                            "right": {
+                              "type": "minecraft:min",
+                              "left": {
+                                "type": "minecraft:add",
+                                "left": {
+                                  "type": "minecraft:add",
+                                  "left": {
+                                    "type": "minecraft:noise",
+                                    "noise": "minecraft:cave_entrance",
+                                    "xz_scale": 0.75,
+                                    "y_scale": 0.5
+                                  },
+                                  "right": 0.37
+                                },
+                                "right": {
+                                  "type": "minecraft:gradient",
+                                  "axis": "y",
+                                  "from_coordinate": -10,
+                                  "from_value": 0.3,
+                                  "to_coordinate": 30,
+                                  "to_value": 0.0
+                                }
+                              },
+                              "right": {
+                                "type": "minecraft:add",
+                                "left": "minecraft:overworld/caves/entrances",
+                                "right": {
+                                  "type": "minecraft:cache",
+                                  "input": {
+                                    "type": "minecraft:clamp",
+                                    "input": {
+                                      "type": "minecraft:add",
+                                      "left": {
+                                        "type": "minecraft:mul",
+                                        "left": "minecraft:overworld/sloped_cheese",
+                                        "right": -0.075
+                                      },
+                                      "right": 0.2625
+                                    },
+                                    "max": 0.15,
+                                    "min": 0.0
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "right": {
+                            "type": "minecraft:add",
+                            "left": {
+                              "type": "minecraft:add",
+                              "left": "minecraft:overworld/caves/spaghetti_2d",
+                              "right": "minecraft:overworld/caves/spaghetti_roughness_function"
+                            },
+                            "right": {
+                              "type": "minecraft:cache",
+                              "input": {
+                                "type": "minecraft:clamp",
+                                "input": {
+                                  "type": "minecraft:add",
+                                  "left": {
+                                    "type": "minecraft:mul",
+                                    "left": "minecraft:overworld/sloped_cheese",
+                                    "right": -0.075
+                                  },
+                                  "right": 0.2625
+                                },
+                                "max": 0.15,
+                                "min": 0.0
+                              }
+                            }
+                          }
+                        },
+                        "right": {
+                          "type": "minecraft:range_choice",
+                          "input": "minecraft:overworld/caves/pillars",
+                          "max_exclusive": 0.03,
+                          "min_inclusive": -1000000.0,
+                          "when_in_range": -1000000.0,
+                          "when_out_of_range": "minecraft:overworld/caves/pillars"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "right": 0.64
+          },
+          "x": {
+            "cell_size": 4,
+            "mode": "interpolate_linear"
+          },
+          "y": {
+            "cell_size": 8,
+            "mode": "interpolate_linear"
+          },
+          "z": {
+            "cell_size": 4,
+            "mode": "interpolate_linear"
+          }
+        }
+      },
+      "right": {
+        "type": "minecraft:range_choice",
+        "input": "minecraft:overworld/continents",
+        "min_inclusive": -1000000.0,
+        "max_exclusive": -0.625,
+        "when_in_range": 1000000.0,
+        "when_out_of_range": {
+          "type": "minecraft:range_choice",
+          "input": "minecraft:overworld/depth",
+          "min_inclusive": -1000000.0,
+          "max_exclusive": 0.18,
+          "when_in_range": 1000000.0,
+          "when_out_of_range": {
+            "type": "minecraft:add",
+            "left": "minecraft:overworld/caves/noodle",
+            "right": {
+              "type": "minecraft:clamp",
+              "input": {
+                "type": "minecraft:add",
+                "left": {
+                  "type": "minecraft:mul",
+                  "left": "minecraft:overworld/depth",
+                  "right": -0.75
+                },
+                "right": 0.24
+              },
+              "max": 0.1,
+              "min": 0.0
+            }
+          }
+        }
+      }
+    },
+    "right": {
+      "type": "minecraft:beardifier"
+    }
+  },
+  "continents": "minecraft:overworld/continents",
+  "height": {
+    "type": "minecraft:add",
+    "left": "minecraft:overworld/offset",
+    "right": "calcium:archipelago_mask"
+  },
+  "rainfall": "minecraft:overworld/vegetation",
+  "shape": {
+    "min_width": 5.0,
+    "max_width": 34.0,
+    "source_flow": 20.0,
+    "great_flow": 350.0,
+    "meander": 34.5,
+    "lake_chance": 0.26,
+    "max_ground": 71.5
+  }
+}

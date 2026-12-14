@@ -13,12 +13,20 @@
       },
       "right": {
         "type": "minecraft:mul",
-        "left": 100.0,
+        "left": 186.0,
         "right": {
           "type": "minecraft:noise",
           "noise": "calcium:temperature_warp",
-          "xz_scale": 1.0,
-          "y_scale": 0.0
+          "xz_scale": 1.7,
+          "y_scale": 0.0,
+          "shift_z": {
+            "type": "minecraft:gradient",
+            "axis": "z",
+            "from_coordinate": -16000,
+            "from_value": 20400,
+            "to_coordinate": 16000,
+            "to_value": -20400
+          }
         }
       }
     },

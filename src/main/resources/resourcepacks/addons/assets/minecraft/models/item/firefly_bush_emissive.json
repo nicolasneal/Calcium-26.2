@@ -1,0 +1,18 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "emissive": "minecraft:item/firefly_bush_emissive",
+    "particle": "#emissive"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 7.499],
+      "to": [16, 16, 8.501],
+      "light_emission": 15,
+      "faces": {
+        "north": {"uv": [16, 0, 0, 16], "texture": "#emissive"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#emissive"}
+      }
+    }
+  ]
+}

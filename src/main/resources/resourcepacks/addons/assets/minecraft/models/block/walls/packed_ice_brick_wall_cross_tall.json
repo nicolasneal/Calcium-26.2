@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/walls/wall_cross_tall",
+  "textures": {
+    "wall": "minecraft:block/walls/packed_ice_bricks",
+    "particle": "minecraft:block/packed_ice_bricks"
+  }
+}

@@ -1,5 +1,4 @@
 {
-  "credit": "Created by Stridey",
   "parent": "block/block",
   "textures": {
     "0": "block/mangrove_leaves_bush2",

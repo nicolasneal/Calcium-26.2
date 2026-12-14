@@ -1,0 +1,7 @@
+{
+  "break_sound": "calcium:block.cake_roll.place",
+  "step_sound": "calcium:block.cake_roll.step",
+  "place_sound": "calcium:block.cake_roll.place",
+  "hit_sound": "calcium:block.cake_roll.step",
+  "fall_sound": "calcium:block.cake_roll.step"
+}

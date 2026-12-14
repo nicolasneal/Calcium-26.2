@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 @Mixin(CreativeModeInventoryScreen.ItemPickerMenu.class)
 public class ItemPickerMenuMixin {
 
-    @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen$CustomCreativeSlot;-><init>(Lnet/minecraft/world/Container;III)V"), index = 2
+    @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen$CustomCreativeSlot;<init>(Lnet/minecraft/world/Container;III)V"), index = 2
     )
     private int calcium$shiftItemSlotX(int x) {
         return x - 1;

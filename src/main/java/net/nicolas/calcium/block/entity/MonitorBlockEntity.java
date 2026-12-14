@@ -52,6 +52,10 @@ public class MonitorBlockEntity extends ItemDisplayBlockEntity {
             MonitorStaticSoundHandler.tick(monitor);
         }
         else {
+            GlobalPos linked = monitor.getLinkedPos();
+            if (linked != null && linked.dimension() == level.dimension() && !level.isLoaded(linked.pos())) {
+                return;
+            }
             boolean connected = monitor.getLinkedViewfinder() != null;
             if (connected != state.getValue(MonitorBlock.CONNECTED)) {
                 level.setBlock(pos, state.setValue(MonitorBlock.CONNECTED, connected), Block.UPDATE_CLIENTS);

@@ -1,0 +1,43 @@
+{
+  "type": "calcium:mossy_boulder",
+  "min_size": [2, 2, 2],
+  "max_size": [5, 2, 5],
+  "base_state": {
+    "id": "minecraft:cobblestone"
+  },
+  "underwater_state": {
+    "type": "minecraft:weighted",
+    "entries": [
+      {
+        "weight": 1,
+        "data": {
+          "id": "minecraft:cobblestone"
+        }
+      },
+      {
+        "weight": 3,
+        "data": {
+          "id": "minecraft:mossy_cobblestone"
+        }
+      }
+    ]
+  },
+  "ground_replace_chance": 0.8,
+  "ground_state": {
+    "type": "minecraft:weighted",
+    "entries": [
+      {
+        "weight": 1,
+        "data": {
+          "id": "minecraft:cobblestone"
+        }
+      },
+      {
+        "weight": 3,
+        "data": {
+          "id": "minecraft:mossy_cobblestone"
+        }
+      }
+    ]
+  }
+}

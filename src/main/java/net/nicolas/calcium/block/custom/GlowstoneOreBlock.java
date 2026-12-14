@@ -5,6 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -21,7 +22,7 @@ public class GlowstoneOreBlock extends RedStoneOreBlock {
     private static final DustParticleOptions GLOW_DUST = new DustParticleOptions(0xFFDB72, 1.0F);
 
     public GlowstoneOreBlock(Properties settings) {
-        super(settings);
+        super(UniformInt.of(1, 5), settings);
     }
 
     @Override public void attack(BlockState state, Level world, BlockPos pos, Player player) {

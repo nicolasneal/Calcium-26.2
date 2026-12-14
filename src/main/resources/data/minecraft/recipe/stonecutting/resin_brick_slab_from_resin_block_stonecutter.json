@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:resin_block",
+  "result": {
+    "id": "minecraft:resin_brick_slab",
+    "count": 2
+  }
+}

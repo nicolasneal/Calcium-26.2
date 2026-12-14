@@ -1,0 +1,32 @@
+{
+  "values": [
+    "calcium:frigid_shoal",
+    "calcium:bitter_shoal",
+    "calcium:cold_shoal",
+    "calcium:seagrass_meadow",
+    "calcium:sea_stacks",
+    "calcium:shoal",
+    "calcium:coral_reef",
+    "calcium:frigid_kelp_forest",
+    "calcium:frigid_marine_lawn",
+    "calcium:frigid_rocky_flats",
+    "calcium:bitter_kelp_forest",
+    "calcium:bitter_marine_lawn",
+    "calcium:bitter_rocky_flats",
+    "calcium:cold_kelp_forest",
+    "calcium:cold_marine_lawn",
+    "calcium:cold_rocky_flats",
+    "calcium:kelp_forest",
+    "calcium:marine_lawn",
+    "calcium:rocky_flats",
+    "calcium:frigid_abyssal_garden",
+    "calcium:frigid_hadal_basin",
+    "calcium:frigid_deepwater_rubble",
+    "calcium:bitter_abyssal_garden",
+    "calcium:bitter_hadal_basin",
+    "calcium:bitter_deepwater_rubble",
+    "calcium:abyssal_garden",
+    "calcium:hadal_basin",
+    "calcium:deepwater_rubble"
+  ]
+}

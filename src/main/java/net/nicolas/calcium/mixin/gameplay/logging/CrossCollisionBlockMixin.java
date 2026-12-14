@@ -20,7 +20,7 @@ public abstract class CrossCollisionBlockMixin extends Block {
 
     @ModifyReturnValue(method = "getFluidState", at = @At("RETURN"))
     private FluidState calcium$loggedFluidState(FluidState original, BlockState state) {
-        return (Object) this == Blocks.IRON_BARS ? LoggingHelper.fluidState(state, original, false) : original;
+        return (Object) this == Blocks.IRON_BARS ? LoggingHelper.fluidState(state, original) : original;
     }
 
 }

@@ -1,6 +1,7 @@
 package net.nicolas.calcium.entity.custom;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.BubbleColumnUpParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -81,11 +82,9 @@ public class GiantClam extends Mob {
         if (this.level().getBlockState(below).is(ModTags.GIANT_CLAM_ANCHOR)) {
             if (!this.isAnchored()) {
                 this.setAnchored(true);
-                this.anchoringAnimationState.start(this.tickCount);
             }
         } else {
             this.setAnchored(false);
-            this.anchoringAnimationState.stop();
         }
 
         if (this.isAnchored() && this.isInWater() && this.isAlive() && this.level() instanceof ServerLevel serverLevel) {
@@ -101,7 +100,7 @@ public class GiantClam extends Mob {
             }
 
             if (this.getOpenTicks() > 18 && this.getOpenTicks() < 110 && this.random.nextFloat() < 0.5F) {
-                serverLevel.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, this.getRandomX(0.5), this.getY() + 0.5, this.getRandomZ(0.5), 1, 0.0, 0.0, 0.0, 0.0);
+                serverLevel.sendParticles(new BubbleColumnUpParticleOptions(0.0F), this.getRandomX(0.5), this.getY() + 0.5, this.getRandomZ(0.5), 1, 0.0, 0.0, 0.0, 0.0);
             }
         }
 
@@ -142,6 +141,17 @@ public class GiantClam extends Mob {
         builder.define(DATA_VARIANT, 0);
         builder.define(ANCHORED, false);
         builder.define(OPEN_TICKS, 0);
+    }
+
+    @Override public void onSyncedDataUpdated(EntityDataAccessor<?> accessor) {
+        super.onSyncedDataUpdated(accessor);
+        if (ANCHORED.equals(accessor) && this.level().isClientSide()) {
+            if (this.isAnchored() && this.tickCount > 0) {
+                this.anchoringAnimationState.start(this.tickCount);
+            } else {
+                this.anchoringAnimationState.stop();
+            }
+        }
     }
 
     @Override protected void addAdditionalSaveData(ValueOutput output) {

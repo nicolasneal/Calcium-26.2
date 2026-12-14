@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "calcium:short_icy_iris",
+    "calcium:tall_icy_iris",
+    "calcium:busy_lizzie",
+    "calcium:barley",
+    "calcium:sea_oats",
+    "calcium:pampas",
+    "calcium:wild_wheat",
+    "calcium:wild_carrot",
+    "calcium:wild_potato",
+    "calcium:wild_beetroot",
+    "calcium:pontederia",
+    "calcium:hibiscus",
+    "calcium:poker",
+    "calcium:guzmania",
+    "calcium:manedrop",
+    "calcium:black_stinkhorn",
+    "calcium:white_stinkhorn",
+    "calcium:ember_sprouts",
+    "calcium:end_growth",
+    "calcium:wisp_sprouts",
+    "calcium:wisp",
+    "calcium:flowering_wisp",
+    "calcium:black_stinkhorn_cap",
+    "calcium:white_stinkhorn_cap"
+  ]
+}

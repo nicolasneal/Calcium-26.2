@@ -32,7 +32,7 @@ public class OvenRecipeBookComponent extends RecipeBookComponent<OvenScreenHandl
     private static final Component ONLY_CRAFTABLES_TOOLTIP = Component.translatable("gui.recipebook.toggleRecipes.craftable");
 
     private static final List<TabInfo> TABS = List.of(
-        new TabInfo(new ItemStack(Items.COMPASS), Optional.empty(), OvenSearchCategory.ALL),
+        new TabInfo(new ItemStack(Items.COMPASS), Optional.empty(), OvenSearchCategory.ALL, Component.translatable("gui.recipebook.tab.all")),
         new TabInfo(Items.COOKED_BEEF, ModRecipes.COOKING_SIMPLE),
         new TabInfo(Items.CAKE, ModRecipes.COOKING_COMPLEX),
         new TabInfo(Items.SUSPICIOUS_STEW, ModRecipes.COOKING_SUSPICIOUS_STEW)

@@ -33,7 +33,7 @@ public class EnchantingRecipeBookComponent extends RecipeBookComponent<CustomEnc
     private static final Component ONLY_CRAFTABLES_TOOLTIP = Component.translatable("gui.recipebook.toggleRecipes.craftable");
 
     private static final List<TabInfo> TABS = List.of(
-        new TabInfo(new ItemStack(Items.COMPASS), Optional.empty(), EnchantingSearchCategory.ALL),
+        new TabInfo(new ItemStack(Items.COMPASS), Optional.empty(), EnchantingSearchCategory.ALL, Component.translatable("gui.recipebook.tab.all")),
         new TabInfo(Items.IRON_PICKAXE, ModRecipes.ENCHANTING_COMMON),
         new TabInfo(Items.DIAMOND_PICKAXE, ModRecipes.ENCHANTING_SUPERIOR),
         new TabInfo(Items.NETHERITE_PICKAXE, ModRecipes.ENCHANTING_PARAGON)

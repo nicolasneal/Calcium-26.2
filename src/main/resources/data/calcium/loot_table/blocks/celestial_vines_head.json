@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": "minecraft:tool/can_shear",
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "calcium:celestial_vines_head"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "calcium:blocks/celestial_vines_head"
+}

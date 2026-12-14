@@ -3,10 +3,7 @@
     "type": "minecraft:model",
     "model": "minecraft:item/lingering_potion",
     "tints": [
-      {
-        "type": "minecraft:potion",
-        "default": -11757343
-      }
+      { "type": "minecraft:potion", "default": -11757343 }
     ]
   }
 }

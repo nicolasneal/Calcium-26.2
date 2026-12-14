@@ -1,0 +1,8 @@
+{
+  "volume": 0.8,
+  "break_sound": "minecraft:block.blackstone.break",
+  "step_sound": "minecraft:block.blackstone.step",
+  "place_sound": "minecraft:block.blackstone.break",
+  "hit_sound": "minecraft:block.blackstone.step",
+  "fall_sound": "minecraft:block.blackstone.step"
+}

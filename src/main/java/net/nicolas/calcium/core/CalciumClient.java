@@ -6,10 +6,15 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.core.WritableRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorResolverRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
@@ -39,6 +44,7 @@ import net.nicolas.calcium.block.entity.MonitorBlockEntity;
 import net.nicolas.calcium.block.entity.ViewfinderBlockEntity;
 import net.nicolas.calcium.core.client.color.BiomeItemTintSource;
 import net.nicolas.calcium.core.client.color.ModBlockTintSources;
+import net.nicolas.calcium.core.client.model.TopVariantModel;
 import net.nicolas.calcium.core.client.environment.UnderwaterDepth;
 import net.nicolas.calcium.core.client.giantclam.GiantClamModel;
 import net.nicolas.calcium.core.client.giantclam.GiantClamRenderer;
@@ -53,7 +59,7 @@ import net.minecraft.client.particle.SplashParticle;
 import net.nicolas.calcium.core.client.sniffer.SnifferChestModel;
 import net.nicolas.calcium.core.client.sniffer.SnifferSaddleLayer;
 import net.nicolas.calcium.entity.ModEntities;
-import net.nicolas.calcium.mixin.accessors.ItemTintSourcesAccessor;
+
 import net.nicolas.calcium.core.client.viewfinder.ViewfinderBlockEntityRenderer;
 import net.nicolas.calcium.core.client.viewfinder.ViewfinderController;
 import net.nicolas.calcium.core.client.viewfinder.ViewfinderModel;
@@ -105,11 +111,11 @@ public class CalciumClient implements ClientModInitializer {
             }
         });
 
-        MenuScreens.register(Calcium.CUSTOM_BEACON_SCREEN_HANDLER, CustomBeaconScreen::new);
-        MenuScreens.register(Calcium.CUSTOM_ENCHANTING_SCREEN_HANDLER, CustomEnchantingScreen::new);
-        MenuScreens.register(Calcium.OVEN_MENU, OvenScreen::new);
-        MenuScreens.register(Calcium.SNIFFER_INVENTORY_MENU, SnifferInventoryScreen::new);
-        MenuScreens.register(Calcium.SNIFFER_INVENTORY_MENU_CHESTED, SnifferInventoryScreen::new);
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, Calcium.CUSTOM_BEACON_SCREEN_HANDLER, CustomBeaconScreen::new);
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, Calcium.CUSTOM_ENCHANTING_SCREEN_HANDLER, CustomEnchantingScreen::new);
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, Calcium.OVEN_MENU, OvenScreen::new);
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, Calcium.SNIFFER_INVENTORY_MENU, SnifferInventoryScreen::new);
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, Calcium.SNIFFER_INVENTORY_MENU_CHESTED, SnifferInventoryScreen::new);
 
         ClientPlayNetworking.registerGlobalReceiver(OpenSnifferInventoryPayload.TYPE, (payload, context) -> {
             if (context.player().containerMenu instanceof SnifferInventoryScreenHandler menu && menu.containerId == payload.containerId() && context.player().level().getEntity(payload.entityId()) instanceof Sniffer sniffer) {
@@ -117,35 +123,35 @@ public class CalciumClient implements ClientModInitializer {
             }
         });
 
-        FluidRenderingRegistry.register(ModBlocks.ECTOPLASM_STILL, ModBlocks.ECTOPLASM_FLOWING, new FluidModel.Unbaked(new Material(Identifier.fromNamespaceAndPath("calcium", "block/ectoplasm_still")), new Material(Identifier.fromNamespaceAndPath("calcium", "block/ectoplasm_flow")), null, null));
+        FluidRenderingRegistry.register(ModBlocks.ECTOPLASM_FLUID, new FluidModel.Unbaked(new Material(Identifier.fromNamespaceAndPath("calcium", "block/ectoplasm_still")), new Material(Identifier.fromNamespaceAndPath("calcium", "block/ectoplasm_flow")), null, null));
 
         ModelLayerRegistry.registerModelLayer(ViewfinderBlockEntityRenderer.LAYER, ViewfinderModel::createLayer);
-        BlockEntityRendererRegistry.register(ModBlocks.VIEWFINDER_BLOCK_ENTITY, ViewfinderBlockEntityRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlocks.VIEWFINDER_BLOCK_ENTITY, ViewfinderBlockEntityRenderer::new);
 
         ModelLayerRegistry.registerModelLayer(SnifferSaddleLayer.LAYER, SnifferModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(SnifferChestModel.LAYER, SnifferChestModel::createChestLayer);
 
         ModelLayerRegistry.registerModelLayer(GiantClamRenderer.LAYER, GiantClamModel::createBodyLayer);
-        EntityRendererRegistry.register(ModEntities.GIANT_CLAM, GiantClamRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.GIANT_CLAM, GiantClamRenderer::new);
 
         ModelLayerRegistry.registerModelLayer(SeaCowRenderer.LAYER, SeaCowModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(SeaCowRenderer.BABY_LAYER, SeaCowModel::createBabyBodyLayer);
-        EntityRendererRegistry.register(ModEntities.SEA_COW, SeaCowRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.SEA_COW, SeaCowRenderer::new);
 
         ModelLayerRegistry.registerModelLayer(SunfishRenderer.LAYER, SunfishModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(SunfishRenderer.BABY_LAYER, SunfishModel::createBabyBodyLayer);
         ModelLayerRegistry.registerModelLayer(SunfishRenderer.NEWBORN_LAYER, SunfishModel::createNewbornBodyLayer);
-        EntityRendererRegistry.register(ModEntities.SUNFISH, SunfishRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.SUNFISH, SunfishRenderer::new);
 
         ModelLayerRegistry.registerModelLayer(WILLOW_BOAT_LAYER, BoatModel::createBoatModel);
         ModelLayerRegistry.registerModelLayer(WILLOW_CHEST_BOAT_LAYER, BoatModel::createChestBoatModel);
-        EntityRendererRegistry.register(ModEntities.WILLOW_BOAT, context -> new BoatRenderer(context, WILLOW_BOAT_LAYER));
-        EntityRendererRegistry.register(ModEntities.WILLOW_CHEST_BOAT, context -> new BoatRenderer(context, WILLOW_CHEST_BOAT_LAYER));
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.WILLOW_BOAT, context -> new BoatRenderer(context, WILLOW_BOAT_LAYER));
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.WILLOW_CHEST_BOAT, context -> new BoatRenderer(context, WILLOW_CHEST_BOAT_LAYER));
 
         ModelLayerRegistry.registerModelLayer(CHORUS_BOAT_LAYER, BoatModel::createBoatModel);
         ModelLayerRegistry.registerModelLayer(CHORUS_CHEST_BOAT_LAYER, BoatModel::createChestBoatModel);
-        EntityRendererRegistry.register(ModEntities.CHORUS_BOAT, context -> new BoatRenderer(context, CHORUS_BOAT_LAYER));
-        EntityRendererRegistry.register(ModEntities.CHORUS_CHEST_BOAT, context -> new BoatRenderer(context, CHORUS_CHEST_BOAT_LAYER));
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.CHORUS_BOAT, context -> new BoatRenderer(context, CHORUS_BOAT_LAYER));
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.CHORUS_CHEST_BOAT, context -> new BoatRenderer(context, CHORUS_CHEST_BOAT_LAYER));
 
         ParticleProviderRegistry.getInstance().register(ModParticleTypes.ECTOPLASM_RAYS, EctoplasmRayParticle.Provider::new);
         ParticleProviderRegistry.getInstance().register(ModParticleTypes.ECTOPLASM_SPLASH, SplashParticle.Provider::new);
@@ -190,7 +196,8 @@ public class CalciumClient implements ClientModInitializer {
         });
 
         ColorResolverRegistry.register(ModBlockTintSources.DIRT_RESOLVER);
-        ItemTintSourcesAccessor.calcium$getIdMapper().put(Identifier.fromNamespaceAndPath("calcium", "biome"), BiomeItemTintSource.MAP_CODEC);
+        Registry.register(BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, Identifier.fromNamespaceAndPath("calcium", "biome"), BiomeItemTintSource.MAP_CODEC);
+        CustomUnbakedBlockStateModel.register(Identifier.fromNamespaceAndPath("calcium", "top_variant"), TopVariantModel.Unbaked.CODEC);
 
         BlockColorRegistry.register(
             List.of(BlockTintSources.grass()),
@@ -237,6 +244,11 @@ public class CalciumClient implements ClientModInitializer {
             ModBlocks.WILLOW_LEAVES,
             Blocks.VINE,
             Blocks.LILY_PAD
+        );
+
+        BlockColorRegistry.register(
+            List.of(BlockTintSources.constant(-1)),
+            Blocks.SUGAR_CANE
         );
 
     }

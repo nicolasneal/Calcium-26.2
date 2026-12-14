@@ -47,7 +47,7 @@ public class LargeSeaPickleBlock extends VegetationBlock implements Bonemealable
         BlockPos pos = context.getClickedPos();
         Level level = context.getLevel();
         BlockState state = level.getBlockState(pos);
-        boolean isWater = level.getFluidState(pos).is(Fluids.WATER);
+        boolean isWater = level.getFluidState(pos).isSourceOfType(Fluids.WATER);
         if (state.is(this) && state.getValue(TYPE) == LargeSeaPickleType.SINGLE) {
             BlockState aboveState = level.getBlockState(pos.above());
             return state.setValue(TYPE, aboveState.is(this) ? LargeSeaPickleType.BOTTOM : LargeSeaPickleType.DOUBLE)
@@ -66,7 +66,7 @@ public class LargeSeaPickleBlock extends VegetationBlock implements Bonemealable
     }
 
     private static boolean shouldTipBeTrue(BlockState aboveState) {
-        return aboveState.getFluidState().is(Fluids.WATER) && !aboveState.is(Blocks.SEA_PICKLE);
+        return aboveState.getFluidState().isSourceOfType(Fluids.WATER) && !aboveState.is(Blocks.SEA_PICKLE);
     }
 
     @Override protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
@@ -115,6 +115,10 @@ public class LargeSeaPickleBlock extends VegetationBlock implements Bonemealable
     }
 
     @Override public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
+        if (state.getValue(TYPE) == LargeSeaPickleType.DOUBLE) {
+            BlockState above = level.getBlockState(pos.above());
+            return above.isAir() || above.is(Blocks.WATER);
+        }
         return true;
     }
 
@@ -133,7 +137,7 @@ public class LargeSeaPickleBlock extends VegetationBlock implements Bonemealable
                 .setValue(WATERLOGGED, isWaterlogged);
             level.setBlock(pos, newState, 2);
         } else if (state.getValue(TYPE) == LargeSeaPickleType.DOUBLE) {
-            boolean isWaterlogged = level.getFluidState(pos.above()).is(Fluids.WATER);
+            boolean isWaterlogged = level.getFluidState(pos.above()).isSourceOfType(Fluids.WATER);
             BlockState newState = state.setValue(TYPE, LargeSeaPickleType.SINGLE)
                 .setValue(TIP, shouldTipBeTrue(isWaterlogged, true, level, pos))
                 .setValue(WATERLOGGED, isWaterlogged);

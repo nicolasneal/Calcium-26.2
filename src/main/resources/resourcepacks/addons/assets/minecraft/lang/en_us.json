@@ -79,7 +79,6 @@
   "container.upgrade": "",
   "block.minecraft.beacon.primary": "",
   "block.minecraft.beacon.secondary": "",
-  "block.minecraft.beacon.secondary": "",
   "entity.minecraft.oak_chest_boat": "Chest",
   "entity.minecraft.spruce_chest_boat": "Chest",
   "entity.minecraft.birch_chest_boat": "Chest",
@@ -199,11 +198,11 @@
   "block.minecraft.soul_soil": "Soul Sand",
   "block.minecraft.glowstone": "Glowstone",
   "block.minecraft.brown_mushroom": "Portobello",
-  "block.minecraft.brown_mushroom_block": "Portobello Block",
+  "block.minecraft.brown_mushroom_block": "Portobello Cap",
   "block.minecraft.potted_brown_mushroom": "Potted Portobello",
   "block.minecraft.potted_red_mushroom": "Potted Toadstool",
   "block.minecraft.red_mushroom": "Toadstool",
-  "block.minecraft.red_mushroom_block": "Toadstool Block",
+  "block.minecraft.red_mushroom_block": "Toadstool Cap",
 
   // ITEM NAMES
 
@@ -243,7 +242,6 @@
   // FEATURE RENAMINGS
 
   "advancements.nether.get_wither_skull.description": "Obtain a Withered's skull",
-  "block.minecraft.wither_skeleton_skull": "Withered Skull",
   "block.minecraft.wither_skeleton_wall_skull": "Withered Wall Skull",
   "entity.minecraft.wither_skeleton": "Withered",
   "item.minecraft.wither_skeleton_spawn_egg": "Withered Spawn Egg",
@@ -444,7 +442,8 @@
   "item.minecraft.music_disc_precipice": "§fMusic Disc \uE97C 4:59",
   "item.minecraft.music_disc_tears": "§fMusic Disc \uE97C 2:55",
   "item.minecraft.music_disc_lava_chicken": "§fMusic Disc \uE97C 2:15",
-  "item.minecraft.music_disc_bounce": "§fMusic Disc \uE97C 3:54",
+  "item.minecraft.music_disc_bounce": "§fMusic Disc \uE97C 2:35",
+  "item.minecraft.music_disc_flurry": "§fMusic Disc \uE97C 3:54",
 
   // OTHER
 

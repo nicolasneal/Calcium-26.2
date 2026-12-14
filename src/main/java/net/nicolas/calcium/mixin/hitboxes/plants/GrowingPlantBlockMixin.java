@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(GrowingPlantBlock.class)
 public abstract class GrowingPlantBlockMixin {
 
-    @Unique private static final VoxelShape KELP_HEAD_SHAPE = Block.column(14.0, 0.0, 9.0);
+    @Unique private static final VoxelShape KELP_HEAD_SHAPE = Block.column(14.0, 0.0, 10.0);
     @Unique private static final VoxelShape KELP_BODY_SHAPE = Block.column(14.0, 0.0, 16.0);
 
     @Inject(method = "getShape", at = @At("RETURN"), cancellable = true)

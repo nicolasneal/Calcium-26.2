@@ -100,6 +100,19 @@
       "rolls": 1.0
     },
     {
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.3
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:music_disc_flurry"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
       "rolls": 1.0,
       "entries": [
         {

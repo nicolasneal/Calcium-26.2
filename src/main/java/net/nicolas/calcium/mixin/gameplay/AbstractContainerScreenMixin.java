@@ -3,6 +3,7 @@ package net.nicolas.calcium.mixin.gameplay;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -27,13 +28,11 @@ public abstract class AbstractContainerScreenMixin {
 
     @Shadow @Final protected AbstractContainerMenu menu;
 
-    @Shadow protected abstract void slotClicked(Slot slot, int slotId, int buttonNum, ContainerInput containerInput);
+    @Shadow protected abstract void slotClicked(SlotWidget slotWidget, int slotId, int buttonNum, ContainerInput containerInput);
 
-    @Shadow private Slot getHoveredSlot(double x, double y) {
-        throw new UnsupportedOperationException();
-    }
+    @Shadow protected abstract SlotWidget getHoveredSlot();
 
-    @Shadow @Final protected Set<Slot> quickCraftSlots;
+    @Shadow @Final protected Set<SlotWidget> quickCraftSlots;
 
     @Unique private final Set<Slot> calcium$dragSlots = new HashSet<>();
 
@@ -45,30 +44,31 @@ public abstract class AbstractContainerScreenMixin {
     @Inject(method = "mouseDragged", at = @At("HEAD"))
     private void calcium$dragInteract(MouseButtonEvent event, double dx, double dy, CallbackInfoReturnable<Boolean> cir) {
         ItemStack carried = this.menu.getCarried();
-        Slot slot = this.getHoveredSlot(event.x(), event.y());
-        if (slot == null || carried.isEmpty()) {
+        SlotWidget slotWidget = this.getHoveredSlot();
+        if (slotWidget == null || carried.isEmpty()) {
             return;
         }
+        Slot slot = slotWidget.slot();
         boolean isBundle = carried.getItem() instanceof BundleItem;
         if (event.button() == 0 && isBundle && slot.hasItem()
             && !ItemStack.isSameItemSameComponents(slot.getItem(), carried) && this.calcium$dragSlots.add(slot)) {
-            this.slotClicked(slot, slot.index, 0, ContainerInput.PICKUP);
+            this.slotClicked(slotWidget, slot.index, 0, ContainerInput.PICKUP);
         } else if (event.button() == 1 && !slot.hasItem() && !isBundle && this.calcium$dragSlots.add(slot)) {
             Player player = Minecraft.getInstance().player;
             if (player != null && slot.container == ((ExtraSlotsAccess) player).calcium$getExtraSlots()) {
-                this.slotClicked(slot, slot.index, 1, ContainerInput.PICKUP);
+                this.slotClicked(slotWidget, slot.index, 1, ContainerInput.PICKUP);
             }
         }
     }
 
-    @Inject(method = "mouseDragged", at = @At("TAIL"))
+    @Inject(method = "mouseDragged", at = @At("RETURN"))
     private void calcium$suppressBundleQuickCraft(MouseButtonEvent event, double dx, double dy, CallbackInfoReturnable<Boolean> cir) {
         if (event.button() == 0 && this.menu.getCarried().getItem() instanceof BundleItem) {
             this.quickCraftSlots.clear();
         }
     }
 
-    @ModifyExpressionValue(method = "mouseReleased", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;isEmpty()Z", ordinal = 1))
+    @ModifyExpressionValue(method = "mouseReleased", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;isEmpty()Z", ordinal = 0))
     private boolean calcium$keepBundleGrabbedAfterDrag(boolean isEmpty) {
         if (!isEmpty && this.menu.getCarried().getItem() instanceof BundleItem && !this.calcium$dragSlots.isEmpty()) {
             this.calcium$dragSlots.clear();

@@ -1,13 +1,13 @@
 package net.nicolas.calcium.item;
 
 import net.minecraft.core.Direction;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
@@ -15,7 +15,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.component.DebugStickState;
-import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.material.Fluids;
 import net.nicolas.calcium.block.ModBlocks;
 import net.nicolas.calcium.entity.ModEntities;
@@ -34,19 +33,20 @@ public class ModItems {
 
     public static final String MOD_ID = "calcium";
 
-    // BLOCKS (4)
+    // BLOCKS (5)
 
     public static final Item WILLOW_SIGN = register("willow_sign", settings -> new StandingAndWallBlockItem(ModBlocks.WILLOW_SIGN, ModBlocks.WILLOW_WALL_SIGN, Direction.DOWN, settings), new Item.Properties().useBlockDescriptionPrefix().stacksTo(64).signText());
     public static final Item WILLOW_HANGING_SIGN = register("willow_hanging_sign", settings -> new HangingSignItem(ModBlocks.WILLOW_HANGING_SIGN, ModBlocks.WILLOW_WALL_HANGING_SIGN, settings), new Item.Properties().useBlockDescriptionPrefix().stacksTo(64).signText());
     public static final Item CHORUS_SIGN = register("chorus_sign", settings -> new StandingAndWallBlockItem(ModBlocks.CHORUS_SIGN, ModBlocks.CHORUS_WALL_SIGN, Direction.DOWN, settings), new Item.Properties().useBlockDescriptionPrefix().stacksTo(64).signText());
     public static final Item CHORUS_HANGING_SIGN = register("chorus_hanging_sign", settings -> new HangingSignItem(ModBlocks.CHORUS_HANGING_SIGN, ModBlocks.CHORUS_WALL_HANGING_SIGN, settings), new Item.Properties().useBlockDescriptionPrefix().stacksTo(64).signText());
+    public static final Item DUCKWEED = register("duckweed", settings -> new PlaceOnFluidBlockItem(ModBlocks.DUCKWEED, settings), new Item.Properties().useBlockDescriptionPrefix().stacksTo(64));
 
     // TRANSPORTATION (4)
 
-    public static final Item WILLOW_BOAT = register("willow_boat", settings -> new BoatItem(ModEntities.WILLOW_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item WILLOW_CHEST_BOAT = register("willow_chest_boat", settings -> new BoatItem(ModEntities.WILLOW_CHEST_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item CHORUS_BOAT = register("chorus_boat", settings -> new BoatItem(ModEntities.CHORUS_BOAT, settings), new Item.Properties().stacksTo(1));
-    public static final Item CHORUS_CHEST_BOAT = register("chorus_chest_boat", settings -> new BoatItem(ModEntities.CHORUS_CHEST_BOAT, settings), new Item.Properties().stacksTo(1));
+    public static final Item WILLOW_BOAT = register("willow_boat", settings -> new BoatItem(settings), new Item.Properties().stacksTo(1).spawns(ModEntities.WILLOW_BOAT));
+    public static final Item WILLOW_CHEST_BOAT = register("willow_chest_boat", settings -> new BoatItem(settings), new Item.Properties().stacksTo(1).spawns(ModEntities.WILLOW_CHEST_BOAT));
+    public static final Item CHORUS_BOAT = register("chorus_boat", settings -> new BoatItem(settings), new Item.Properties().stacksTo(1).spawns(ModEntities.CHORUS_BOAT));
+    public static final Item CHORUS_CHEST_BOAT = register("chorus_chest_boat", settings -> new BoatItem(settings), new Item.Properties().stacksTo(1).spawns(ModEntities.CHORUS_CHEST_BOAT));
 
     // INGREDIENTS (19)
 
@@ -109,7 +109,7 @@ public class ModItems {
     public static final Item IRON_COIN = register("iron_coin", Item::new, new Item.Properties().stacksTo(64));
     public static final Item GOLD_COIN = register("gold_coin", Item::new, new Item.Properties().stacksTo(64));
     public static final Item NETHERITE_COIN = register("netherite_coin", Item::new, new Item.Properties().stacksTo(64));
-    public static final Item ECTOPLASM_BUCKET = register("ectoplasm_bucket", settings -> new EctoplasmBucketItem(ModBlocks.ECTOPLASM_STILL, settings), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(64));
+    public static final Item ECTOPLASM_BUCKET = register("ectoplasm_bucket", settings -> new EctoplasmBucketItem(ModBlocks.ECTOPLASM_FLUID, settings), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(64));
     public static final Item BABY_SUNFISH_BUCKET = register("baby_sunfish_bucket", settings -> new MobBucketItem(ModEntities.SUNFISH, Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, settings), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(64));
     public static final Item MUSIC_DISC_EPILOGUE = register("music_disc_epilogue", Item::new, new Item.Properties().jukeboxPlayable(ModSoundGroups.EPILOGUE).stacksTo(64));
     public static final Item MUSIC_DISC_BLISS = register("music_disc_bliss", Item::new, new Item.Properties().jukeboxPlayable(ModSoundGroups.BLISS).stacksTo(64));
@@ -120,9 +120,9 @@ public class ModItems {
 
     // SPAWN EGGS (3)
 
-    public static final Item SEA_COW_SPAWN_EGG = register("sea_cow_spawn_egg", SpawnEggItem::new, new Item.Properties().component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.SEA_COW, new CompoundTag())).stacksTo(64));
-    public static final Item GIANT_CLAM_SPAWN_EGG = register("giant_clam_spawn_egg", SpawnEggItem::new, new Item.Properties().component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.GIANT_CLAM, new CompoundTag())).stacksTo(64));
-    public static final Item SUNFISH_SPAWN_EGG = register("sunfish_spawn_egg", SpawnEggItem::new, new Item.Properties().component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.SUNFISH, new CompoundTag())).stacksTo(64));
+    public static final Item SEA_COW_SPAWN_EGG = register("sea_cow_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(ModEntities.SEA_COW).dispensed(DispenseBehaviorIds.SPAWN_EGG).stacksTo(64));
+    public static final Item GIANT_CLAM_SPAWN_EGG = register("giant_clam_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(ModEntities.GIANT_CLAM).dispensed(DispenseBehaviorIds.SPAWN_EGG).stacksTo(64));
+    public static final Item SUNFISH_SPAWN_EGG = register("sunfish_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(ModEntities.SUNFISH).dispensed(DispenseBehaviorIds.SPAWN_EGG).stacksTo(64));
 
     public static void initialize() {}
 

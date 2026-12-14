@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "calcium:white_stinkhorn_cap"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "calcium:blocks/white_stinkhorn_cap"
+}

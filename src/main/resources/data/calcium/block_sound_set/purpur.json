@@ -1,0 +1,7 @@
+{
+  "break_sound": "minecraft:block.purpur.break",
+  "step_sound": "minecraft:block.purpur.step",
+  "place_sound": "minecraft:block.purpur.break",
+  "hit_sound": "minecraft:block.purpur.step",
+  "fall_sound": "minecraft:block.purpur.step"
+}

@@ -28,7 +28,7 @@ public abstract class PlayerScreenHandlerMixin extends AbstractContainerMenu {
         Container extraSlots = ((ExtraSlotsAccess) owner).calcium$getExtraSlots();
         int x = calcium$extraSlotX();
         for (int i = 0; i < 3; i++) {
-            this.addSlot(new Slot(extraSlots, i, x, calcium$extraSlotY(i)));
+            this.addSlot(new Slot(extraSlots, i, x, calcium$extraSlotY(i), Slot.Section.EQUIPMENT));
         }
     }
 
@@ -47,12 +47,12 @@ public abstract class PlayerScreenHandlerMixin extends AbstractContainerMenu {
         return 8;
     }
 
-    @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/ArmorSlot;-><init>(Lnet/minecraft/world/Container;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;IIILnet/minecraft/resources/Identifier;)V"), index = 4)
+    @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/ArmorSlot;<init>(Lnet/minecraft/world/Container;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;IIILnet/minecraft/resources/Identifier;)V"), index = 4)
     private int calcium$modifyArmorSlotsX(int x) {
         return calcium$armorSlotX();
     }
 
-    @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/ArmorSlot;-><init>(Lnet/minecraft/world/Container;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;IIILnet/minecraft/resources/Identifier;)V"), index = 5)
+    @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/ArmorSlot;<init>(Lnet/minecraft/world/Container;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;IIILnet/minecraft/resources/Identifier;)V"), index = 5)
     private int calcium$modifyArmorSlotsY(int y) {
         return y;
     }
@@ -67,12 +67,12 @@ public abstract class PlayerScreenHandlerMixin extends AbstractContainerMenu {
         return 62;
     }
 
-    @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/InventoryMenu$1;-><init>(Lnet/minecraft/world/inventory/InventoryMenu;Lnet/minecraft/world/Container;IIILnet/minecraft/world/entity/player/Player;)V"), index = 3)
+    @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/InventoryMenu$1;<init>(Lnet/minecraft/world/inventory/InventoryMenu;Lnet/minecraft/world/Container;IIILnet/minecraft/world/inventory/Slot$Section;Lnet/minecraft/world/entity/player/Player;)V"), index = 3)
     private int calcium$modifyOffhandSlotX(int x) {
         return calcium$offhandSlotX();
     }
 
-    @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/InventoryMenu$1;-><init>(Lnet/minecraft/world/inventory/InventoryMenu;Lnet/minecraft/world/Container;IIILnet/minecraft/world/entity/player/Player;)V"), index = 4)
+    @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/InventoryMenu$1;<init>(Lnet/minecraft/world/inventory/InventoryMenu;Lnet/minecraft/world/Container;IIILnet/minecraft/world/inventory/Slot$Section;Lnet/minecraft/world/entity/player/Player;)V"), index = 4)
     private int calcium$modifyOffhandSlotY(int y) {
         return calcium$offhandSlotY();
     }

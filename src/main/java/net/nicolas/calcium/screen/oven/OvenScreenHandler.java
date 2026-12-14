@@ -4,7 +4,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.recipebook.ServerPlaceRecipe;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -61,10 +60,10 @@ public class OvenScreenHandler extends RecipeBookMenu {
 
         container.startOpen(inventory.player);
 
-        this.addSlot(new Slot(container, SLOT_INGREDIENT_0, 21, 16));
-        this.addSlot(new Slot(container, SLOT_INGREDIENT_1, 39, 16));
-        this.addSlot(new Slot(container, SLOT_INGREDIENT_2, 57, 16));
-        this.addSlot(new Slot(container, SLOT_INGREDIENT_3, 75, 16));
+        this.addSlot(new Slot(container, SLOT_INGREDIENT_0, 21, 16, Slot.Section.INPUT));
+        this.addSlot(new Slot(container, SLOT_INGREDIENT_1, 39, 16, Slot.Section.INPUT));
+        this.addSlot(new Slot(container, SLOT_INGREDIENT_2, 57, 16, Slot.Section.INPUT));
+        this.addSlot(new Slot(container, SLOT_INGREDIENT_3, 75, 16, Slot.Section.INPUT));
         this.addSlot(new OvenFuelSlot(this, container, SLOT_FUEL, 48, 54));
         this.addSlot(new OvenResultSlot(inventory.player, container, SLOT_RESULT, 136, 35));
 
@@ -153,7 +152,7 @@ public class OvenScreenHandler extends RecipeBookMenu {
     public float getBurnProgress() {
         int current = this.data.get(OvenBlockEntity.DATA_COOKING_PROGRESS);
         int total = this.data.get(OvenBlockEntity.DATA_COOKING_TOTAL_TIME);
-        return total != 0 && current != 0 ? Mth.clamp((float) current / total, 0.0F, 1.0F) : 0.0F;
+        return total != 0 && current != 0 ? Math.clamp((float) current / total, 0.0F, 1.0F) : 0.0F;
     }
 
     public float getLitProgress() {
@@ -161,7 +160,7 @@ public class OvenScreenHandler extends RecipeBookMenu {
         if (litDuration == 0) {
             litDuration = 200;
         }
-        return Mth.clamp((float) this.data.get(OvenBlockEntity.DATA_LIT_TIME) / litDuration, 0.0F, 1.0F);
+        return Math.clamp((float) this.data.get(OvenBlockEntity.DATA_LIT_TIME) / litDuration, 0.0F, 1.0F);
     }
 
     public boolean isLit() {
@@ -211,7 +210,7 @@ public class OvenScreenHandler extends RecipeBookMenu {
         private final OvenScreenHandler menu;
 
         public OvenFuelSlot(OvenScreenHandler menu, Container container, int slot, int x, int y) {
-            super(container, slot, x, y);
+            super(container, slot, x, y, Slot.Section.FUEL);
             this.menu = menu;
         }
 
@@ -231,7 +230,7 @@ public class OvenScreenHandler extends RecipeBookMenu {
         private int removeCount;
 
         public OvenResultSlot(Player player, Container container, int slot, int x, int y) {
-            super(container, slot, x, y);
+            super(container, slot, x, y, Slot.Section.RESULT);
             this.player = player;
         }
 

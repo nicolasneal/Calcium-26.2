@@ -60,7 +60,7 @@ public class SeaCowModel extends EntityModel<SeaCowRenderState> {
             this.tail.xRot = Mth.cos(animationProgress * 0.2F * speed + 1.0F) * tailDegree * 0.35F;
             this.flukes.xRot = Mth.cos(animationProgress * 0.2F * speed - 1.0F) * tailDegree * 0.35F;
         } else {
-            limbDistance = Mth.clamp(limbDistance, -0.25F, 0.25F);
+            limbDistance = Math.clamp(limbDistance, -0.25F, 0.25F);
             float degree = 3.0F;
             this.body.xRot = 0.0F;
             this.body.yRot = 0.0F;

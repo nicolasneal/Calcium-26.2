@@ -23,7 +23,7 @@ public abstract class FlowerPotBlockMixin {
     @Inject(method = "useItemOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;consume(ILnet/minecraft/world/entity/LivingEntity;)V", shift = At.Shift.AFTER))
     private void calcium$playPottingSound(ItemStack itemStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
         Block plantedBlock = ((BlockItem) itemStack.getItem()).getBlock();
-        level.playSound(player, pos, plantedBlock.defaultBlockState().getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+        plantedBlock.defaultBlockState().getSounds(level).placeSound().ifPresent(sound -> level.playSound(player, pos, sound.value(), SoundSource.BLOCKS, 1.0F, 1.0F));
     }
 
 }

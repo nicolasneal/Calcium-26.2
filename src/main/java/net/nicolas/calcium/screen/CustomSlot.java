@@ -7,7 +7,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-public class CustomSlot extends Slot {
+public class CustomSlot extends Slot implements TooltipSlot {
 
     private final SlotConfig.ItemMode itemMode;
     private final SlotConfig.StackMode stackMode;
@@ -16,8 +16,8 @@ public class CustomSlot extends Slot {
     private final Component tooltip;
     private final boolean showGhostQuantity;
 
-    private CustomSlot(Container inventory, int index, int x, int y, SlotConfig.ItemMode itemMode, SlotConfig.StackMode stackMode, Item fixedItem, TagKey<Item> allowedTag, Component tooltip, boolean showGhostQuantity) {
-        super(inventory, index, x, y);
+    private CustomSlot(Container inventory, int index, int x, int y, Slot.Section section, SlotConfig.ItemMode itemMode, SlotConfig.StackMode stackMode, Item fixedItem, TagKey<Item> allowedTag, Component tooltip, boolean showGhostQuantity) {
+        super(inventory, index, x, y, section);
         this.itemMode = itemMode;
         this.stackMode = stackMode;
         this.fixedItem = fixedItem;
@@ -38,7 +38,7 @@ public class CustomSlot extends Slot {
         return (stackMode == SlotConfig.StackMode.SINGLE) ? 1 : super.getMaxStackSize(stack);
     }
 
-    public Component getTooltip() {
+    @Override public Component getTooltip() {
         return tooltip;
     }
 
@@ -52,6 +52,7 @@ public class CustomSlot extends Slot {
         private final int index;
         private final int x;
         private final int y;
+        private final Slot.Section section;
 
         private SlotConfig.ItemMode itemMode = SlotConfig.ItemMode.ALL;
         private SlotConfig.StackMode stackMode = SlotConfig.StackMode.STACK;
@@ -60,11 +61,12 @@ public class CustomSlot extends Slot {
         private Component tooltip = null;
         private boolean showGhostQuantity = false;
 
-        public Builder(Container inventory, int index, int x, int y) {
+        public Builder(Container inventory, int index, int x, int y, Slot.Section section) {
             this.inventory = inventory;
             this.index = index;
             this.x = x;
             this.y = y;
+            this.section = section;
         }
 
         public Builder itemMode(SlotConfig.ItemMode itemMode) {
@@ -98,7 +100,7 @@ public class CustomSlot extends Slot {
         }
 
         public CustomSlot build() {
-            return new CustomSlot(inventory, index, x, y, itemMode, stackMode, fixedItem, allowedTag, tooltip, showGhostQuantity);
+            return new CustomSlot(inventory, index, x, y, section, itemMode, stackMode, fixedItem, allowedTag, tooltip, showGhostQuantity);
         }
 
     }

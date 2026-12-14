@@ -1,7 +1,7 @@
 package net.nicolas.calcium.mixin.gameplay;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import net.minecraft.tags.TagKey;
+import net.minecraft.core.Holder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -15,6 +15,8 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import java.util.List;
 
 @Mixin(LivingEntity.class)
 public abstract class AnchoringEnchantmentMixin extends Entity {
@@ -92,7 +94,7 @@ public abstract class AnchoringEnchantmentMixin extends Entity {
     }
 
     @Inject(method = "jumpInLiquid", at = @At("HEAD"), cancellable = true)
-    private void calcium$preventLiquidJump(TagKey<Fluid> type, CallbackInfo ci) {
+    private void calcium$preventLiquidJump(List<Holder<Fluid>> fluidTypes, CallbackInfo ci) {
         if (this.calcium$hasAnchoring()) {
             ci.cancel();
         }

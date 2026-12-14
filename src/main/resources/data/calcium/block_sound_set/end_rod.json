@@ -1,0 +1,7 @@
+{
+  "break_sound": "minecraft:block.end_rod.place",
+  "step_sound": "minecraft:block.end_rod.place",
+  "place_sound": "minecraft:block.end_rod.place",
+  "hit_sound": "minecraft:block.end_rod.place",
+  "fall_sound": "minecraft:block.end_rod.place"
+}

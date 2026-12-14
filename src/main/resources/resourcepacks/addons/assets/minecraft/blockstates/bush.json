@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": [
+      { "model": "minecraft:block/bush1", "weight": 1 },
+      { "model": "minecraft:block/bush2", "weight": 1 },
+      { "model": "minecraft:block/bush3", "weight": 1 },
+      { "model": "minecraft:block/bush4", "weight": 1 }
+    ]
+  }
+}

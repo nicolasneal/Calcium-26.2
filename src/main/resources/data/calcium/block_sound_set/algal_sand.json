@@ -1,0 +1,7 @@
+{
+  "break_sound": "calcium:block.algal_sand.break",
+  "step_sound": "calcium:block.algal_sand.place",
+  "place_sound": "calcium:block.algal_sand.place",
+  "hit_sound": "calcium:block.algal_sand.break",
+  "fall_sound": "calcium:block.algal_sand.break"
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "block/big_dripleaf_stem",
+    "stem": "block/big_dripleaf_stem"
+  },
+  "elements": [
+    {
+      "from": [4, 0, 13],
+      "to": [12, 16, 13],
+      "shade_direction_override": "up",
+      "rotation": {"angle": 45, "axis": "y", "origin": [7, 8, 13], "rescale": true},
+      "faces": {
+        "north": {"uv": [3, 0, 14, 16], "texture": "#stem"},
+        "south": {"uv": [3, 0, 14, 16], "texture": "#stem"}
+      }
+    },
+    {
+      "from": [4, 0, 11],
+      "to": [12, 16, 11],
+      "shade_direction_override": "up",
+      "rotation": {"angle": -45, "axis": "y", "origin": [7, 8, 11], "rescale": true},
+      "faces": {
+        "north": {"uv": [3, 0, 14, 16], "texture": "#stem"},
+        "south": {"uv": [3, 0, 14, 16], "texture": "#stem"}
+      }
+    }
+  ]
+}

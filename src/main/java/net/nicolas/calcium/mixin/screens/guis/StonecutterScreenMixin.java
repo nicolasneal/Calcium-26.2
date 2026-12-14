@@ -6,9 +6,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.StonecutterMenu;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.Constant;
-import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.ModifyArgs;
+import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
 @Mixin(StonecutterScreen.class)
 public abstract class StonecutterScreenMixin extends AbstractContainerScreen<StonecutterMenu> {
@@ -17,51 +18,15 @@ public abstract class StonecutterScreenMixin extends AbstractContainerScreen<Sto
         super(handler, inventory, title);
     }
 
-    @Unique private int scrollBarY = 16;
-
-    @ModifyConstant(method = {"extractBackground", "extractTooltip", "mouseClicked"}, constant = @Constant(intValue = 52))
-    private int calcium$modifyRecipeGridX(int constant) {
-        return 48;
+    @ModifyArgs(method = {"createScrollableLayout", "repositionElements"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/ScrollableLayout;setPosition(II)V"))
+    private void calcium$modifyRecipeGridPosition(Args args) {
+        args.set(0, this.leftPos + 48);
+        args.set(1, this.topPos + 16);
     }
 
-    @ModifyConstant(method = {"extractBackground", "extractTooltip", "mouseClicked"}, constant = @Constant(intValue = 14))
-    private int calcium$modifyRecipeGridY(int constant) {
-        return 15;
-    }
-
-    @ModifyConstant(method = {"extractBackground", "mouseClicked"}, constant = @Constant(intValue = 119))
-    private int calcium$modifyScrollbarX(int constant) {
-        return 116;
-    }
-
-    @ModifyConstant(method = "extractBackground", constant = @Constant(intValue = 15, ordinal = 0))
-    private int calcium$modifyScrollbarVisualY(int constant) {
-        return scrollBarY;
-    }
-
-    @ModifyConstant(method = "mouseClicked", constant = @Constant(intValue = 9))
-    private int calcium$modifyScrollbarClickY(int constant) {
-        return scrollBarY - 6;
-    }
-
-    @ModifyConstant(method = "mouseDragged", constant = @Constant(intValue = 14))
-    private int calcium$modifyScrollbarDragY(int constant) {
-        return scrollBarY - 1;
-    }
-
-    @ModifyConstant(method = "extractBackground", constant = @Constant(floatValue = 41.0F))
-    private float calcium$modifyScrollTravelFloat(float constant) {
-        return 39.0F;
-    }
-
-    @ModifyConstant(method = "mouseClicked", constant = @Constant(intValue = 54))
-    private int calcium$modifyClickAreaHeight(int constant) {
-        return 52;
-    }
-
-    @ModifyConstant(method = "mouseDragged", constant = @Constant(intValue = 54))
-    private int calcium$modifyDragAreaHeight(int constant) {
-        return 52;
+    @ModifyArg(method = "createScrollableLayout", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/ScrollableLayout;<init>(Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/gui/layouts/Layout;ILnet/minecraft/client/gui/components/AbstractScrollArea$ScrollbarSettings;ILnet/minecraft/client/gui/components/ScrollableLayout$ReserveStrategy;Lnet/minecraft/client/gui/narration/GroupNarration;)V"), index = 4)
+    private int calcium$modifyScrollbarSpacing(int spacing) {
+        return 4;
     }
 
 }

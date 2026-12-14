@@ -1,5 +1,9 @@
 {
   "values": [
-    "calcium:bog"
+    "calcium:willow_swamp",
+    "calcium:bog",
+    "calcium:fen",
+    "calcium:marsh",
+    "calcium:mangrove_swamp"
   ]
 }

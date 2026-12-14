@@ -1,0 +1,7 @@
+{
+  "break_sound": "calcium:block.end_stone_shadoline_ore.break",
+  "step_sound": "calcium:block.end_stone_shadoline_ore.step",
+  "place_sound": "calcium:block.end_stone_shadoline_ore.break",
+  "hit_sound": "calcium:block.end_stone_shadoline_ore.step",
+  "fall_sound": "calcium:block.end_stone_shadoline_ore.step"
+}

@@ -1,5 +1,7 @@
 package net.nicolas.calcium.mixin.gameplay;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -27,6 +29,10 @@ public abstract class FarmlandBlockMixin {
 
     @Invoker("shouldMaintainFarmland") private static boolean invokeHasCrop(BlockGetter world, BlockPos pos) {
         throw new AssertionError();
+    }
+
+    @WrapOperation(method = "fallOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/FarmlandBlock;turnToBaseBlock(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)V"))
+    private void calcium$preventTrampling(FarmlandBlock instance, Entity entity, BlockState state, Level level, BlockPos pos, Operation<Void> original) {
     }
 
     @Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)

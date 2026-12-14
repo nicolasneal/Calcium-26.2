@@ -19,7 +19,6 @@ import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.nicolas.calcium.core.util.LoggingHelper;
 import org.jspecify.annotations.Nullable;
@@ -60,11 +59,11 @@ public abstract class ChainBlockMixin extends Block implements LiquidBlockContai
 
     @ModifyReturnValue(method = "getFluidState", at = @At("RETURN"))
     private FluidState calcium$loggedFluidState(FluidState original, BlockState state) {
-        return LoggingHelper.fluidState(state, original, false);
+        return LoggingHelper.fluidState(state, original);
     }
 
-    @Override public boolean canPlaceLiquid(@Nullable LivingEntity user, BlockGetter level, BlockPos pos, BlockState state, Fluid type) {
-        return LoggingHelper.canPlaceLiquid(state, type);
+    @Override public boolean canPlaceLiquid(@Nullable LivingEntity user, BlockGetter level, BlockPos pos, BlockState state, FluidState fluid) {
+        return LoggingHelper.canPlaceLiquid(state, fluid);
     }
 
     @Override public boolean placeLiquid(LevelAccessor level, BlockPos pos, BlockState state, FluidState fluidState) {

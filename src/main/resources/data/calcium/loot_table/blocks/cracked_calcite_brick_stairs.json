@@ -9,7 +9,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "calcium:calcite_brick_stairs"
+          "name": "minecraft:polished_calcite_brick_stairs"
         }
       ]
     }

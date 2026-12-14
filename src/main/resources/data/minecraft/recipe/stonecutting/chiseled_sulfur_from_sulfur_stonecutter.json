@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:sulfur",
+  "result": {
+    "id": "minecraft:chiseled_sulfur",
+    "count": 1
+  }
+}

@@ -1,8 +1,13 @@
 package net.nicolas.calcium.sound;
 
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.nicolas.calcium.mixin.accessors.AbstractBlockAccessor;
+
+import java.util.Optional;
 
     // This class stores overrides for Vanilla sound group assignments.
 
@@ -10,149 +15,154 @@ public class ModSounds {
 
     public static void initialize() {
 
-        ((AbstractBlockAccessor) Blocks.BRICKS).setSoundGroup(SoundType.NETHER_BRICKS);
-        ((AbstractBlockAccessor) Blocks.BRICK_STAIRS).setSoundGroup(SoundType.NETHER_BRICKS);
-        ((AbstractBlockAccessor) Blocks.BRICK_SLAB).setSoundGroup(SoundType.NETHER_BRICKS);
-        ((AbstractBlockAccessor) Blocks.BRICK_WALL).setSoundGroup(SoundType.NETHER_BRICKS);
+        setSoundGroup(Blocks.BRICKS, BlockSoundSets.NETHER_BRICKS);
+        setSoundGroup(Blocks.BRICK_STAIRS, BlockSoundSets.NETHER_BRICKS);
+        setSoundGroup(Blocks.BRICK_SLAB, BlockSoundSets.NETHER_BRICKS);
+        setSoundGroup(Blocks.BRICK_WALL, BlockSoundSets.NETHER_BRICKS);
 
-        ((AbstractBlockAccessor) Blocks.END_STONE).setSoundGroup(ModSoundGroups.END_STONE);
-        ((AbstractBlockAccessor) Blocks.END_STONE_BRICKS).setSoundGroup(ModSoundGroups.END_STONE);
-        ((AbstractBlockAccessor) Blocks.END_STONE_BRICK_STAIRS).setSoundGroup(ModSoundGroups.END_STONE);
-        ((AbstractBlockAccessor) Blocks.END_STONE_BRICK_SLAB).setSoundGroup(ModSoundGroups.END_STONE);
-        ((AbstractBlockAccessor) Blocks.END_STONE_BRICK_WALL).setSoundGroup(ModSoundGroups.END_STONE);
+        setSoundGroup(Blocks.END_STONE, ModSoundGroups.END_STONE);
+        setSoundGroup(Blocks.END_STONE_BRICKS, ModSoundGroups.END_STONE);
+        setSoundGroup(Blocks.END_STONE_BRICK_STAIRS, ModSoundGroups.END_STONE);
+        setSoundGroup(Blocks.END_STONE_BRICK_SLAB, ModSoundGroups.END_STONE);
+        setSoundGroup(Blocks.END_STONE_BRICK_WALL, ModSoundGroups.END_STONE);
 
-        ((AbstractBlockAccessor) Blocks.PURPUR_BLOCK).setSoundGroup(ModSoundGroups.PURPUR);
-        ((AbstractBlockAccessor) Blocks.PURPUR_STAIRS).setSoundGroup(ModSoundGroups.PURPUR);
-        ((AbstractBlockAccessor) Blocks.PURPUR_SLAB).setSoundGroup(ModSoundGroups.PURPUR);
-        ((AbstractBlockAccessor) Blocks.PURPUR_PILLAR).setSoundGroup(ModSoundGroups.PURPUR);
+        setSoundGroup(Blocks.PURPUR_BLOCK, ModSoundGroups.PURPUR);
+        setSoundGroup(Blocks.PURPUR_STAIRS, ModSoundGroups.PURPUR);
+        setSoundGroup(Blocks.PURPUR_SLAB, ModSoundGroups.PURPUR);
+        setSoundGroup(Blocks.PURPUR_PILLAR, ModSoundGroups.PURPUR);
 
-        ((AbstractBlockAccessor) Blocks.DIRT).setSoundGroup(SoundType.ROOTED_DIRT);
-        ((AbstractBlockAccessor) Blocks.COARSE_DIRT).setSoundGroup(SoundType.ROOTED_DIRT);
-        ((AbstractBlockAccessor) Blocks.PODZOL).setSoundGroup(SoundType.ROOTED_DIRT);
-        ((AbstractBlockAccessor) Blocks.FARMLAND).setSoundGroup(SoundType.ROOTED_DIRT);
-        ((AbstractBlockAccessor) Blocks.DIRT_PATH).setSoundGroup(SoundType.ROOTED_DIRT);
-        ((AbstractBlockAccessor) Blocks.CLAY).setSoundGroup(SoundType.ROOTED_DIRT);
+        setSoundGroup(Blocks.DIRT, BlockSoundSets.ROOTED_DIRT);
+        setSoundGroup(Blocks.COARSE_DIRT, BlockSoundSets.ROOTED_DIRT);
+        setSoundGroup(Blocks.PODZOL, BlockSoundSets.ROOTED_DIRT);
+        setSoundGroup(Blocks.FARMLAND, BlockSoundSets.ROOTED_DIRT);
+        setSoundGroup(Blocks.DIRT_PATH, BlockSoundSets.ROOTED_DIRT);
+        setSoundGroup(Blocks.CLAY, BlockSoundSets.ROOTED_DIRT);
 
-        ((AbstractBlockAccessor) Blocks.OAK_LEAVES).setSoundGroup(SoundType.CHERRY_LEAVES);
-        ((AbstractBlockAccessor) Blocks.SPRUCE_LEAVES).setSoundGroup(SoundType.CHERRY_LEAVES);
-        ((AbstractBlockAccessor) Blocks.BIRCH_LEAVES).setSoundGroup(SoundType.CHERRY_LEAVES);
-        ((AbstractBlockAccessor) Blocks.JUNGLE_LEAVES).setSoundGroup(SoundType.CHERRY_LEAVES);
-        ((AbstractBlockAccessor) Blocks.ACACIA_LEAVES).setSoundGroup(SoundType.CHERRY_LEAVES);
-        ((AbstractBlockAccessor) Blocks.DARK_OAK_LEAVES).setSoundGroup(SoundType.CHERRY_LEAVES);
-        ((AbstractBlockAccessor) Blocks.MANGROVE_LEAVES).setSoundGroup(SoundType.CHERRY_LEAVES);
-        ((AbstractBlockAccessor) Blocks.PALE_OAK_LEAVES).setSoundGroup(SoundType.CHERRY_LEAVES);
+        setSoundGroup(Blocks.OAK_LEAVES, BlockSoundSets.CHERRY_LEAVES);
+        setSoundGroup(Blocks.SPRUCE_LEAVES, BlockSoundSets.CHERRY_LEAVES);
+        setSoundGroup(Blocks.BIRCH_LEAVES, BlockSoundSets.CHERRY_LEAVES);
+        setSoundGroup(Blocks.JUNGLE_LEAVES, BlockSoundSets.CHERRY_LEAVES);
+        setSoundGroup(Blocks.ACACIA_LEAVES, BlockSoundSets.CHERRY_LEAVES);
+        setSoundGroup(Blocks.DARK_OAK_LEAVES, BlockSoundSets.CHERRY_LEAVES);
+        setSoundGroup(Blocks.MANGROVE_LEAVES, BlockSoundSets.CHERRY_LEAVES);
+        setSoundGroup(Blocks.PALE_OAK_LEAVES, BlockSoundSets.CHERRY_LEAVES);
 
-        ((AbstractBlockAccessor) Blocks.OAK_SAPLING).setSoundGroup(SoundType.CHERRY_SAPLING);
-        ((AbstractBlockAccessor) Blocks.SPRUCE_SAPLING).setSoundGroup(SoundType.CHERRY_SAPLING);
-        ((AbstractBlockAccessor) Blocks.BIRCH_SAPLING).setSoundGroup(SoundType.CHERRY_SAPLING);
-        ((AbstractBlockAccessor) Blocks.JUNGLE_SAPLING).setSoundGroup(SoundType.CHERRY_SAPLING);
-        ((AbstractBlockAccessor) Blocks.ACACIA_SAPLING).setSoundGroup(SoundType.CHERRY_SAPLING);
-        ((AbstractBlockAccessor) Blocks.DARK_OAK_SAPLING).setSoundGroup(SoundType.CHERRY_SAPLING);
-        ((AbstractBlockAccessor) Blocks.MANGROVE_PROPAGULE).setSoundGroup(SoundType.CHERRY_SAPLING);
-        ((AbstractBlockAccessor) Blocks.PALE_OAK_SAPLING).setSoundGroup(SoundType.CHERRY_SAPLING);
+        setSoundGroup(Blocks.OAK_SAPLING, BlockSoundSets.CHERRY_SAPLING);
+        setSoundGroup(Blocks.SPRUCE_SAPLING, BlockSoundSets.CHERRY_SAPLING);
+        setSoundGroup(Blocks.BIRCH_SAPLING, BlockSoundSets.CHERRY_SAPLING);
+        setSoundGroup(Blocks.JUNGLE_SAPLING, BlockSoundSets.CHERRY_SAPLING);
+        setSoundGroup(Blocks.ACACIA_SAPLING, BlockSoundSets.CHERRY_SAPLING);
+        setSoundGroup(Blocks.DARK_OAK_SAPLING, BlockSoundSets.CHERRY_SAPLING);
+        setSoundGroup(Blocks.MANGROVE_PROPAGULE, BlockSoundSets.CHERRY_SAPLING);
+        setSoundGroup(Blocks.PALE_OAK_SAPLING, BlockSoundSets.CHERRY_SAPLING);
 
-        ((AbstractBlockAccessor) Blocks.RED_MUSHROOM_BLOCK).setSoundGroup(SoundType.WART_BLOCK);
-        ((AbstractBlockAccessor) Blocks.BROWN_MUSHROOM_BLOCK).setSoundGroup(SoundType.WART_BLOCK);
-        ((AbstractBlockAccessor) Blocks.MUSHROOM_STEM).setSoundGroup(SoundType.WART_BLOCK);
+        setSoundGroup(Blocks.RED_MUSHROOM_BLOCK, BlockSoundSets.WART_BLOCK);
+        setSoundGroup(Blocks.BROWN_MUSHROOM_BLOCK, BlockSoundSets.WART_BLOCK);
+        setSoundGroup(Blocks.MUSHROOM_STEM, BlockSoundSets.WART_BLOCK);
 
-        ((AbstractBlockAccessor) Blocks.RAW_COPPER_BLOCK).setSoundGroup(SoundType.STONE);
+        setSoundGroup(Blocks.RAW_COPPER_BLOCK, BlockSoundSets.STONE);
 
-        ((AbstractBlockAccessor) Blocks.SHORT_GRASS).setSoundGroup(SoundType.PINK_PETALS);
-        ((AbstractBlockAccessor) Blocks.TALL_GRASS).setSoundGroup(SoundType.PINK_PETALS);
-        ((AbstractBlockAccessor) Blocks.SHORT_DRY_GRASS).setSoundGroup(SoundType.PINK_PETALS);
-        ((AbstractBlockAccessor) Blocks.TALL_DRY_GRASS).setSoundGroup(SoundType.PINK_PETALS);
-        ((AbstractBlockAccessor) Blocks.FERN).setSoundGroup(SoundType.PINK_PETALS);
-        ((AbstractBlockAccessor) Blocks.LARGE_FERN).setSoundGroup(SoundType.PINK_PETALS);
-        ((AbstractBlockAccessor) Blocks.BUSH).setSoundGroup(SoundType.PINK_PETALS);
-        ((AbstractBlockAccessor) Blocks.DEAD_BUSH).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.DANDELION).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.POPPY).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.BLUE_ORCHID).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.ALLIUM).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.AZURE_BLUET).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.RED_TULIP).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.ORANGE_TULIP).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.WHITE_TULIP).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.PINK_TULIP).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.OXEYE_DAISY).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.CORNFLOWER).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.LILY_OF_THE_VALLEY).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.TORCHFLOWER).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.CLOSED_EYEBLOSSOM).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.OPEN_EYEBLOSSOM).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.WITHER_ROSE).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.SUGAR_CANE).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.SUNFLOWER).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.LILAC).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.ROSE_BUSH).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.PEONY).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.GOLDEN_DANDELION).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.PUMPKIN_STEM).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.MELON_STEM).setSoundGroup(SoundType.AZALEA);
-        ((AbstractBlockAccessor) Blocks.CACTUS).setSoundGroup(SoundType.SWEET_BERRY_BUSH);
-        ((AbstractBlockAccessor) Blocks.GLOW_LICHEN).setSoundGroup(SoundType.VINE);
-        ((AbstractBlockAccessor) Blocks.RED_MUSHROOM).setSoundGroup(SoundType.FUNGUS);
-        ((AbstractBlockAccessor) Blocks.BROWN_MUSHROOM).setSoundGroup(SoundType.FUNGUS);
+        setSoundGroup(Blocks.SHORT_GRASS, BlockSoundSets.PINK_PETALS);
+        setSoundGroup(Blocks.TALL_GRASS, BlockSoundSets.PINK_PETALS);
+        setSoundGroup(Blocks.SHORT_DRY_GRASS, BlockSoundSets.PINK_PETALS);
+        setSoundGroup(Blocks.TALL_DRY_GRASS, BlockSoundSets.PINK_PETALS);
+        setSoundGroup(Blocks.FERN, BlockSoundSets.PINK_PETALS);
+        setSoundGroup(Blocks.LARGE_FERN, BlockSoundSets.PINK_PETALS);
+        setSoundGroup(Blocks.BUSH, BlockSoundSets.PINK_PETALS);
+        setSoundGroup(Blocks.DEAD_BUSH, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.DANDELION, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.POPPY, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.BLUE_ORCHID, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.ALLIUM, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.AZURE_BLUET, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.RED_TULIP, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.ORANGE_TULIP, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.WHITE_TULIP, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.PINK_TULIP, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.OXEYE_DAISY, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.CORNFLOWER, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.LILY_OF_THE_VALLEY, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.TORCHFLOWER, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.CLOSED_EYEBLOSSOM, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.OPEN_EYEBLOSSOM, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.WITHER_ROSE, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.SUGAR_CANE, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.SUNFLOWER, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.LILAC, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.ROSE_BUSH, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.PEONY, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.GOLDEN_DANDELION, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.PUMPKIN_STEM, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.MELON_STEM, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.CACTUS, BlockSoundSets.SWEET_BERRY_BUSH);
+        setSoundGroup(Blocks.GLOW_LICHEN, BlockSoundSets.VINE);
+        setSoundGroup(Blocks.RED_MUSHROOM, BlockSoundSets.FUNGUS);
+        setSoundGroup(Blocks.BROWN_MUSHROOM, BlockSoundSets.FUNGUS);
 
-        ((AbstractBlockAccessor) Blocks.CHEST).setSoundGroup(SoundType.SHELF);
-        ((AbstractBlockAccessor) Blocks.TRAPPED_CHEST).setSoundGroup(SoundType.SHELF);
-        ((AbstractBlockAccessor) Blocks.BARREL).setSoundGroup(SoundType.SHELF);
-        ((AbstractBlockAccessor) Blocks.CRAFTING_TABLE).setSoundGroup(SoundType.SHELF);
-        ((AbstractBlockAccessor) Blocks.CARTOGRAPHY_TABLE).setSoundGroup(SoundType.SHELF);
-        ((AbstractBlockAccessor) Blocks.FLETCHING_TABLE).setSoundGroup(SoundType.SHELF);
-        ((AbstractBlockAccessor) Blocks.SMITHING_TABLE).setSoundGroup(SoundType.SHELF);
-        ((AbstractBlockAccessor) Blocks.LOOM).setSoundGroup(SoundType.SHELF);
-        ((AbstractBlockAccessor) Blocks.LECTERN).setSoundGroup(SoundType.SHELF);
-        ((AbstractBlockAccessor) Blocks.COMPOSTER).setSoundGroup(SoundType.SHELF);
-        ((AbstractBlockAccessor) Blocks.BEE_NEST).setSoundGroup(SoundType.SHELF);
-        ((AbstractBlockAccessor) Blocks.BEEHIVE).setSoundGroup(SoundType.SHELF);
-        ((AbstractBlockAccessor) Blocks.BOOKSHELF).setSoundGroup(SoundType.SHELF);
-        ((AbstractBlockAccessor) Blocks.NOTE_BLOCK).setSoundGroup(SoundType.SHELF);
-        ((AbstractBlockAccessor) Blocks.JUKEBOX).setSoundGroup(SoundType.SHELF);
-        Blocks.BED.forEach(bed -> ((AbstractBlockAccessor) bed).setSoundGroup(SoundType.SHELF));
+        setSoundGroup(Blocks.CHEST, BlockSoundSets.SHELF);
+        setSoundGroup(Blocks.TRAPPED_CHEST, BlockSoundSets.SHELF);
+        setSoundGroup(Blocks.BARREL, BlockSoundSets.SHELF);
+        setSoundGroup(Blocks.CRAFTING_TABLE, BlockSoundSets.SHELF);
+        setSoundGroup(Blocks.CARTOGRAPHY_TABLE, BlockSoundSets.SHELF);
+        setSoundGroup(Blocks.FLETCHING_TABLE, BlockSoundSets.SHELF);
+        setSoundGroup(Blocks.SMITHING_TABLE, BlockSoundSets.SHELF);
+        setSoundGroup(Blocks.LOOM, BlockSoundSets.SHELF);
+        setSoundGroup(Blocks.LECTERN, BlockSoundSets.SHELF);
+        setSoundGroup(Blocks.COMPOSTER, BlockSoundSets.SHELF);
+        setSoundGroup(Blocks.BEE_NEST, BlockSoundSets.SHELF);
+        setSoundGroup(Blocks.BEEHIVE, BlockSoundSets.SHELF);
+        setSoundGroup(Blocks.BOOKSHELF, BlockSoundSets.SHELF);
+        setSoundGroup(Blocks.NOTE_BLOCK, BlockSoundSets.SHELF);
+        setSoundGroup(Blocks.JUKEBOX, BlockSoundSets.SHELF);
+        Blocks.BED.forEach(bed -> setSoundGroup(bed, BlockSoundSets.SHELF));
 
-        ((AbstractBlockAccessor) Blocks.CAULDRON).setSoundGroup(SoundType.METAL);
-        ((AbstractBlockAccessor) Blocks.COAL_BLOCK).setSoundGroup(SoundType.METAL);
-        ((AbstractBlockAccessor) Blocks.LAPIS_BLOCK).setSoundGroup(SoundType.METAL);
+        setSoundGroup(Blocks.CAULDRON, BlockSoundSets.METAL);
+        setSoundGroup(Blocks.COAL_BLOCK, BlockSoundSets.METAL);
+        setSoundGroup(Blocks.LAPIS_BLOCK, BlockSoundSets.METAL);
 
-        ((AbstractBlockAccessor) Blocks.CHORUS_FLOWER).setSoundGroup(ModSoundGroups.CHORUS_FLOWER);
-        ((AbstractBlockAccessor) Blocks.CHORUS_PLANT).setSoundGroup(ModSoundGroups.CHORUS_STALK);
+        setSoundGroup(Blocks.CHORUS_FLOWER, ModSoundGroups.CHORUS_FLOWER);
+        setSoundGroup(Blocks.CHORUS_PLANT, ModSoundGroups.CHORUS_STALK);
 
-        ((AbstractBlockAccessor) Blocks.END_PORTAL).setSoundGroup(ModSoundGroups.END_GATEWAY);
-        ((AbstractBlockAccessor) Blocks.END_GATEWAY).setSoundGroup(ModSoundGroups.END_GATEWAY);
-        ((AbstractBlockAccessor) Blocks.END_ROD).setSoundGroup(ModSoundGroups.END_ROD);
+        setSoundGroup(Blocks.END_PORTAL, ModSoundGroups.END_GATEWAY);
+        setSoundGroup(Blocks.END_GATEWAY, ModSoundGroups.END_GATEWAY);
+        setSoundGroup(Blocks.END_ROD, ModSoundGroups.END_ROD);
 
-        ((AbstractBlockAccessor) Blocks.BLACKSTONE).setSoundGroup(ModSoundGroups.BLACKSTONE);
-        ((AbstractBlockAccessor) Blocks.BLACKSTONE_STAIRS).setSoundGroup(ModSoundGroups.BLACKSTONE);
-        ((AbstractBlockAccessor) Blocks.BLACKSTONE_SLAB).setSoundGroup(ModSoundGroups.BLACKSTONE);
-        ((AbstractBlockAccessor) Blocks.BLACKSTONE_WALL).setSoundGroup(ModSoundGroups.BLACKSTONE);
-        ((AbstractBlockAccessor) Blocks.CHISELED_POLISHED_BLACKSTONE).setSoundGroup(ModSoundGroups.BLACKSTONE);
-        ((AbstractBlockAccessor) Blocks.POLISHED_BLACKSTONE).setSoundGroup(ModSoundGroups.BLACKSTONE);
-        ((AbstractBlockAccessor) Blocks.POLISHED_BLACKSTONE_STAIRS).setSoundGroup(ModSoundGroups.BLACKSTONE);
-        ((AbstractBlockAccessor) Blocks.POLISHED_BLACKSTONE_SLAB).setSoundGroup(ModSoundGroups.BLACKSTONE);
-        ((AbstractBlockAccessor) Blocks.POLISHED_BLACKSTONE_WALL).setSoundGroup(ModSoundGroups.BLACKSTONE);
-        ((AbstractBlockAccessor) Blocks.POLISHED_BLACKSTONE_BRICKS).setSoundGroup(ModSoundGroups.BLACKSTONE);
-        ((AbstractBlockAccessor) Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS).setSoundGroup(ModSoundGroups.BLACKSTONE);
-        ((AbstractBlockAccessor) Blocks.POLISHED_BLACKSTONE_BRICK_SLAB).setSoundGroup(ModSoundGroups.BLACKSTONE);
-        ((AbstractBlockAccessor) Blocks.POLISHED_BLACKSTONE_BRICK_WALL).setSoundGroup(ModSoundGroups.BLACKSTONE);
-        ((AbstractBlockAccessor) Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS).setSoundGroup(ModSoundGroups.BLACKSTONE);
-        ((AbstractBlockAccessor) Blocks.QUARTZ_BLOCK).setSoundGroup(ModSoundGroups.QUARTZ);
-        ((AbstractBlockAccessor) Blocks.SMOOTH_QUARTZ).setSoundGroup(ModSoundGroups.QUARTZ);
-        ((AbstractBlockAccessor) Blocks.SMOOTH_QUARTZ_STAIRS).setSoundGroup(ModSoundGroups.QUARTZ);
-        ((AbstractBlockAccessor) Blocks.SMOOTH_QUARTZ_SLAB).setSoundGroup(ModSoundGroups.QUARTZ);
-        ((AbstractBlockAccessor) Blocks.QUARTZ_BRICKS).setSoundGroup(ModSoundGroups.QUARTZ);
-        ((AbstractBlockAccessor) Blocks.CHISELED_QUARTZ_BLOCK).setSoundGroup(ModSoundGroups.QUARTZ);
-        ((AbstractBlockAccessor) Blocks.QUARTZ_PILLAR).setSoundGroup(ModSoundGroups.QUARTZ);
+        setSoundGroup(Blocks.BLACKSTONE, ModSoundGroups.BLACKSTONE);
+        setSoundGroup(Blocks.BLACKSTONE_STAIRS, ModSoundGroups.BLACKSTONE);
+        setSoundGroup(Blocks.BLACKSTONE_SLAB, ModSoundGroups.BLACKSTONE);
+        setSoundGroup(Blocks.BLACKSTONE_WALL, ModSoundGroups.BLACKSTONE);
+        setSoundGroup(Blocks.CHISELED_POLISHED_BLACKSTONE, ModSoundGroups.BLACKSTONE);
+        setSoundGroup(Blocks.POLISHED_BLACKSTONE, ModSoundGroups.BLACKSTONE);
+        setSoundGroup(Blocks.POLISHED_BLACKSTONE_STAIRS, ModSoundGroups.BLACKSTONE);
+        setSoundGroup(Blocks.POLISHED_BLACKSTONE_SLAB, ModSoundGroups.BLACKSTONE);
+        setSoundGroup(Blocks.POLISHED_BLACKSTONE_WALL, ModSoundGroups.BLACKSTONE);
+        setSoundGroup(Blocks.POLISHED_BLACKSTONE_BRICKS, ModSoundGroups.BLACKSTONE);
+        setSoundGroup(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, ModSoundGroups.BLACKSTONE);
+        setSoundGroup(Blocks.POLISHED_BLACKSTONE_BRICK_SLAB, ModSoundGroups.BLACKSTONE);
+        setSoundGroup(Blocks.POLISHED_BLACKSTONE_BRICK_WALL, ModSoundGroups.BLACKSTONE);
+        setSoundGroup(Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS, ModSoundGroups.BLACKSTONE);
+        setSoundGroup(Blocks.QUARTZ_BLOCK, ModSoundGroups.QUARTZ);
+        setSoundGroup(Blocks.SMOOTH_QUARTZ, ModSoundGroups.QUARTZ);
+        setSoundGroup(Blocks.SMOOTH_QUARTZ_STAIRS, ModSoundGroups.QUARTZ);
+        setSoundGroup(Blocks.SMOOTH_QUARTZ_SLAB, ModSoundGroups.QUARTZ);
+        setSoundGroup(Blocks.QUARTZ_BRICKS, ModSoundGroups.QUARTZ);
+        setSoundGroup(Blocks.CHISELED_QUARTZ_BLOCK, ModSoundGroups.QUARTZ);
+        setSoundGroup(Blocks.QUARTZ_PILLAR, ModSoundGroups.QUARTZ);
 
-        ((AbstractBlockAccessor) Blocks.OBSIDIAN).setSoundGroup(ModSoundGroups.OBSIDIAN);
-        ((AbstractBlockAccessor) Blocks.CRYING_OBSIDIAN).setSoundGroup(ModSoundGroups.OBSIDIAN);
-        ((AbstractBlockAccessor) Blocks.MAGMA_BLOCK).setSoundGroup(ModSoundGroups.MAGMA);
-        ((AbstractBlockAccessor) Blocks.GLOWSTONE).setSoundGroup(ModSoundGroups.GLOWSTONE);
+        setSoundGroup(Blocks.OBSIDIAN, ModSoundGroups.OBSIDIAN);
+        setSoundGroup(Blocks.CRYING_OBSIDIAN, ModSoundGroups.OBSIDIAN);
+        setSoundGroup(Blocks.MAGMA_BLOCK, ModSoundGroups.MAGMA);
+        setSoundGroup(Blocks.GLOWSTONE, ModSoundGroups.GLOWSTONE);
 
-        ((AbstractBlockAccessor) Blocks.TNT).setSoundGroup(ModSoundGroups.TNT);
-        ((AbstractBlockAccessor) Blocks.TRIPWIRE).setSoundGroup(SoundType.WOOL);
-        ((AbstractBlockAccessor) Blocks.END_PORTAL_FRAME).setSoundGroup(ModSoundGroups.END_STONE);
+        setSoundGroup(Blocks.TNT, ModSoundGroups.TNT);
+        setSoundGroup(Blocks.TRIPWIRE, BlockSoundSets.WOOL);
+        setSoundGroup(Blocks.END_PORTAL_FRAME, ModSoundGroups.END_STONE);
 
-        ((AbstractBlockAccessor) Blocks.REDSTONE_LAMP).setSoundGroup(ModSoundGroups.LAMP);
+        setSoundGroup(Blocks.REDSTONE_LAMP, ModSoundGroups.LAMP);
     }
+
+    private static void setSoundGroup(Block block, ResourceKey<BlockSoundSet> sounds) {
+        ((AbstractBlockAccessor) block).setBlockSoundSet(Optional.of(sounds));
+    }
+
 }

@@ -52,11 +52,7 @@
           {
             "type": "minecraft:matching_blocks",
             "blocks": "minecraft:grass_block",
-            "offset": [
-              0,
-              -1,
-              0
-            ]
+            "offset": [0, -1, 0]
           }
         ]
       }

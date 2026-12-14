@@ -1,5 +1,48 @@
 {
+  "temperature": 2.0,
   "downfall": 0.0,
+  "has_precipitation": false,
+  "carvers": "minecraft:nether_cave",
+  "effects": {
+    "water_color": "#3F76E4",
+    "grass_color": "#B28E88",
+    "dirt_color": "#8C6454",
+    "foliage_color": "#AEA42A",
+    "dry_foliage_color": "#A38046"
+  },
+  "features": [
+    [],
+    [],
+    [
+      "minecraft:basalt_pillar"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:spring_open",
+      "minecraft:patch_fire",
+      "minecraft:patch_soul_fire",
+      "minecraft:glowstone_extra",
+      "minecraft:glowstone",
+      "minecraft:ore_magma",
+      "minecraft:spring_closed",
+      "minecraft:ore_soul_sand",
+      "minecraft:ore_gold_nether",
+      "minecraft:ore_quartz_nether",
+      "minecraft:ore_ancient_debris_large",
+      "minecraft:ore_debris_small",
+      "calcium:ores/netherrack_glowstone_ore",
+      "calcium:liquids/ectoplasm_lake",
+      "calcium:liquids/ectoplasm_spring",
+      "calcium:patches/wither_rose"
+    ],
+    [],
+    [
+      "minecraft:spring_lava"
+    ]
+  ],
   "attributes": {
     "minecraft:audio/ambient_sounds": {
       "additions": {
@@ -21,6 +64,18 @@
         "sound": "minecraft:music.nether.soul_sand_valley"
       }
     },
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:ash"
+          },
+          "probability": 0.00625
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#1B4745",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
         "spawn_costs": {
@@ -73,61 +128,6 @@
         }
       },
       "modifier": "overlay"
-    },
-    "minecraft:visual/ambient_particles": {
-      "argument": [
-        {
-          "particle": {
-            "type": "minecraft:ash"
-          },
-          "probability": 0.00625
-        }
-      ],
-      "modifier": "append"
-    },
-    "minecraft:visual/fog_color": "#1B4745"
-  },
-  "carvers": "minecraft:nether_cave",
-  "effects": {
-    "water_color": "#3F76E4",
-    "grass_color": "#B28E88",
-    "dirt_color": "#8C6454",
-    "foliage_color": "#AEA42A",
-    "dry_foliage_color": "#A38046"
-  },
-  "features": [
-    [],
-    [],
-    [
-      "minecraft:basalt_pillar"
-    ],
-    [],
-    [],
-    [],
-    [],
-    [
-      "minecraft:spring_open",
-      "minecraft:patch_fire",
-      "minecraft:patch_soul_fire",
-      "minecraft:glowstone_extra",
-      "minecraft:glowstone",
-      "minecraft:ore_magma",
-      "minecraft:spring_closed",
-      "minecraft:ore_soul_sand",
-      "minecraft:ore_gold_nether",
-      "minecraft:ore_quartz_nether",
-      "minecraft:ore_ancient_debris_large",
-      "minecraft:ore_debris_small",
-      "calcium:ores/netherrack_glowstone_ore",
-      "calcium:liquids/ectoplasm_lake",
-      "calcium:liquids/ectoplasm_spring",
-      "calcium:patches/wither_rose"
-    ],
-    [],
-    [
-      "minecraft:spring_lava"
-    ]
-  ],
-  "has_precipitation": false,
-  "temperature": 2.0
+    }
+  }
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "calcium:block/cracked_packed_ice_bricks",
+    "particle": "calcium:block/cracked_packed_ice_bricks"
+  },
+  "render_type": "solid"
+}

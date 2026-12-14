@@ -43,7 +43,7 @@ public class CropWaxing {
             BlockState state = world.getBlockState(pos);
             ItemStack itemStack = player.getItemInHand(hand);
 
-            if (!(state.getBlock() instanceof Waxable)) {
+            if (!(state.getBlock() instanceof Waxable) || player.isSpectator() || !player.mayBuild()) {
                 return InteractionResult.PASS;
             }
 

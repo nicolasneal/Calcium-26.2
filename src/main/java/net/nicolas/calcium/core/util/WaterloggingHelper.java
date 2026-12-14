@@ -13,7 +13,7 @@ public final class WaterloggingHelper {
     private WaterloggingHelper() {}
 
     public static BlockState withWaterlogged(BlockState state, LevelReader level, BlockPos pos) {
-        return state.setValue(BlockStateProperties.WATERLOGGED, level.getFluidState(pos).is(Fluids.WATER));
+        return state.setValue(BlockStateProperties.WATERLOGGED, level.getFluidState(pos).isSourceOfType(Fluids.WATER));
     }
 
     public static void scheduleWaterTick(ScheduledTickAccess ticks, LevelReader level, BlockPos pos, BlockState state) {
@@ -23,7 +23,7 @@ public final class WaterloggingHelper {
     }
 
     public static FluidState fluidState(BlockState state, FluidState fallback) {
-        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource(false) : fallback;
+        return state.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource() : fallback;
     }
 
 }

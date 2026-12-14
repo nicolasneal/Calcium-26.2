@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/walls/wall_side3",
+  "textures": {
+    "wall": "minecraft:block/walls/polished_calcite_bricks",
+    "particle": "minecraft:block/polished_calcite_bricks"
+  }
+}

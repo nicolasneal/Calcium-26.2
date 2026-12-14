@@ -1,0 +1,23 @@
+{
+  "type": "calcium:biome_weirdness",
+  "input": "minecraft:overworld/ridges",
+  "selector": "minecraft:overworld/continents",
+  "ocean_below": -0.183,
+  "islands": "calcium:archipelago_mask",
+  "land": {
+    "cell_size": 192.0,
+    "jitter": 0.9,
+    "reach": 1.3,
+    "edge_warp_scale": 48.0,
+    "edge_warp_strength": 12.0,
+    "shares": [0.6, 0.2, 0.2]
+  },
+  "ocean": {
+    "cell_size": 384.0,
+    "jitter": 0.9,
+    "reach": 1.3,
+    "edge_warp_scale": 96.0,
+    "edge_warp_strength": 24.0,
+    "shares": [1.0, 1.0, 1.0]
+  }
+}

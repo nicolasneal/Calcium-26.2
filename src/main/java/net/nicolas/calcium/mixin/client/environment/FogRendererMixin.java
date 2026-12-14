@@ -26,7 +26,7 @@ public abstract class FogRendererMixin {
 
     @Inject(method = "computeFogColor", at = @At("TAIL"))
     private void calcium$darkenFogColorByDepth(Camera camera, float partialTicks, ClientLevel level, int renderDistance, float darkenWorldAmount, Vector4f dest, CallbackInfo ci) {
-        if (camera.getFluidInCamera() != FogType.WATER) {
+        if (camera.getFogType() != FogType.WATER) {
             return;
         }
         float depthFactor = UnderwaterDepth.computeFactor(camera, level);

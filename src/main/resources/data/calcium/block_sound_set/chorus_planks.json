@@ -1,0 +1,7 @@
+{
+  "break_sound": "calcium:block.chorus_planks.break",
+  "step_sound": "calcium:block.chorus_planks.step",
+  "place_sound": "calcium:block.chorus_planks.break",
+  "hit_sound": "calcium:block.chorus_planks.step",
+  "fall_sound": "calcium:block.chorus_planks.step"
+}

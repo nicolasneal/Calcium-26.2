@@ -1,0 +1,7 @@
+{
+  "break_sound": "calcium:block.end_growth.break",
+  "step_sound": "calcium:block.end_growth.break",
+  "place_sound": "calcium:block.end_growth.break",
+  "hit_sound": "calcium:block.end_growth.break",
+  "fall_sound": "calcium:block.end_growth.break"
+}

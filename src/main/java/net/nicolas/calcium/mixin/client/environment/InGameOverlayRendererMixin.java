@@ -36,7 +36,7 @@ public abstract class InGameOverlayRendererMixin {
         BlockPos pos = minecraft.gameRenderer.mainCamera().blockPosition();
         FluidState fluidState = minecraft.player.level().getFluidState(pos);
 
-        if (fluidState.getType() == ModBlocks.ECTOPLASM_STILL || fluidState.getType() == ModBlocks.ECTOPLASM_FLOWING) {
+        if (fluidState.getType() == ModBlocks.ECTOPLASM_FLUID) {
             PoseStack matrices = new PoseStack();
             calcium$submitOverlay(minecraft, matrices, submitNodeCollector, pos);
         }

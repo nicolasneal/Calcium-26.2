@@ -1,0 +1,7 @@
+{
+  "break_sound": "calcium:block.flowering_wisp.break",
+  "step_sound": "calcium:block.flowering_wisp.break",
+  "place_sound": "calcium:block.flowering_wisp.break",
+  "hit_sound": "calcium:block.flowering_wisp.break",
+  "fall_sound": "calcium:block.flowering_wisp.break"
+}

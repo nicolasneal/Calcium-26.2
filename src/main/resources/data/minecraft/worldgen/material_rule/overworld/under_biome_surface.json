@@ -5,7 +5,10 @@
       "type": "minecraft:condition",
       "if_true": {
         "type": "minecraft:biome",
-        "biome_is": "minecraft:frozen_peaks"
+        "biome_is": [
+          "minecraft:frozen_peaks",
+          "calcium:frigid_peaks"
+        ]
       },
       "then_run": "minecraft:overworld/under_biome_surface/frozen_peaks"
     },
@@ -13,7 +16,10 @@
       "type": "minecraft:condition",
       "if_true": {
         "type": "minecraft:biome",
-        "biome_is": "minecraft:snowy_slopes"
+        "biome_is": [
+          "minecraft:snowy_slopes",
+          "calcium:snowy_peaks"
+        ]
       },
       "then_run": "minecraft:overworld/under_biome_surface/snowy_slopes"
     },
@@ -40,7 +46,12 @@
           "type": "minecraft:condition",
           "if_true": {
             "type": "minecraft:biome",
-            "biome_is": "minecraft:stony_peaks"
+            "biome_is": [
+              "minecraft:stony_peaks",
+              "calcium:rocky_peaks",
+              "calcium:desert_peaks",
+              "calcium:torrid_peaks"
+            ]
           },
           "then_run": "minecraft:overworld/biome_surface/stony_peaks"
         },
@@ -56,7 +67,10 @@
           "type": "minecraft:condition",
           "if_true": {
             "type": "minecraft:biome",
-            "biome_is": "minecraft:windswept_hills"
+            "biome_is": [
+              "minecraft:windswept_hills",
+              "calcium:hills"
+            ]
           },
           "then_run": "minecraft:overworld/biome_surface/windswept_hills"
         },
@@ -66,8 +80,9 @@
             "type": "minecraft:biome",
             "biome_is": [
               "minecraft:warm_ocean",
-              "minecraft:beach",
-              "minecraft:snowy_beach"
+              "calcium:beach",
+              "minecraft:snowy_beach",
+              "calcium:coral_reef"
             ]
           },
           "then_run": "minecraft:overworld/sand_or_sandstone_if_ceiling"
@@ -78,8 +93,12 @@
             "type": "minecraft:biome",
             "biome_is": [
               "minecraft:desert",
+              "calcium:desert",
+              "calcium:veld",
+              "calcium:dry_forest",
               "calcium:dunes",
-              "calcium:oasis"
+              "calcium:oasis",
+              "calcium:hamada"
             ]
           },
           "then_run": {
@@ -102,8 +121,12 @@
             "type": "minecraft:biome",
             "biome_is": [
               "minecraft:desert",
+              "calcium:desert",
+              "calcium:veld",
+              "calcium:dry_forest",
               "calcium:dunes",
-              "calcium:oasis"
+              "calcium:oasis",
+              "calcium:hamada"
             ]
           },
           "then_run": "minecraft:overworld/sand_or_sandstone_if_ceiling"
@@ -128,7 +151,18 @@
           "type": "minecraft:condition",
           "if_true": {
             "type": "minecraft:biome",
-            "biome_is": "minecraft:mangrove_swamp"
+            "biome_is": "minecraft:ice_caves"
+          },
+          "then_run": "minecraft:overworld/biome_surface/ice_caves"
+        },
+        {
+          "type": "minecraft:condition",
+          "if_true": {
+            "type": "minecraft:biome",
+            "biome_is": [
+              "minecraft:mangrove_swamp",
+              "calcium:mangrove_swamp"
+            ]
           },
           "then_run": "minecraft:overworld/biome_surface/mangrove_swamp"
         }

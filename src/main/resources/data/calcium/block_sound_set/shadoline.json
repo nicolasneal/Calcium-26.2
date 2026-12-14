@@ -1,0 +1,7 @@
+{
+  "break_sound": "calcium:block.shadoline.break",
+  "step_sound": "calcium:block.shadoline.step",
+  "place_sound": "calcium:block.shadoline.place",
+  "hit_sound": "calcium:block.shadoline.step",
+  "fall_sound": "calcium:block.shadoline.step"
+}

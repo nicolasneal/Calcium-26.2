@@ -301,21 +301,15 @@ public class Sunfish extends PathfinderMob implements Bucketable {
     public void growUpIfNeeded() {
         int currentCategory = this.getSunfishAge();
         if (currentCategory != this.lastAgeCategory) {
+            boolean firstUpdate = this.lastAgeCategory == Integer.MIN_VALUE;
             this.lastAgeCategory = currentCategory;
-            switch (currentCategory) {
-                case -2 -> {
-                    Objects.requireNonNull(this.getAttribute(Attributes.MAX_HEALTH)).setBaseValue(1.0);
-                    this.setHealth(1.0F);
-                }
-                case -1 -> {
-                    Objects.requireNonNull(this.getAttribute(Attributes.MAX_HEALTH)).setBaseValue(4.0);
-                    this.setHealth(4.0F);
-                }
-                default -> {
-                    Objects.requireNonNull(this.getAttribute(Attributes.MAX_HEALTH)).setBaseValue(20.0);
-                    this.setHealth(20.0F);
-                }
-            }
+            float maxHealth = switch (currentCategory) {
+                case -2 -> 1.0F;
+                case -1 -> 4.0F;
+                default -> 20.0F;
+            };
+            Objects.requireNonNull(this.getAttribute(Attributes.MAX_HEALTH)).setBaseValue(maxHealth);
+            this.setHealth(firstUpdate ? Math.min(this.getHealth(), maxHealth) : maxHealth);
             this.refreshDimensions();
         }
     }
@@ -386,7 +380,6 @@ public class Sunfish extends PathfinderMob implements Bucketable {
     @Override protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
         output.putBoolean("FromBucket", this.fromBucket());
-        output.putBoolean("IsBasking", this.isBasking());
         output.putInt("Age", this.getAge());
         output.putInt("BaskingCooldown", this.getBaskingCooldown());
         output.putBoolean("AgeLocked", this.isAgeLocked());
@@ -400,7 +393,6 @@ public class Sunfish extends PathfinderMob implements Bucketable {
     @Override protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
         this.setFromBucket(input.getBooleanOr("FromBucket", false));
-        this.setBasking(input.getBooleanOr("IsBasking", false));
         this.setBaskingCooldown(input.getIntOr("BaskingCooldown", 200));
         this.setAgeLocked(input.getBooleanOr("AgeLocked", false));
         this.setAge(input.getIntOr("Age", 0));
@@ -437,6 +429,7 @@ public class Sunfish extends PathfinderMob implements Bucketable {
         CustomData.update(DataComponents.BUCKET_ENTITY_DATA, itemStack, tag -> {
             tag.putInt("Age", this.getAge());
             tag.putInt("BaskingCooldown", this.getBaskingCooldown());
+            tag.putBoolean("AgeLocked", this.isAgeLocked());
             Bucketable.saveDefaultDataToBucketTag(this, itemStack);
             tag.putString("Variant", this.getVariant().variantName());
         });
@@ -445,6 +438,7 @@ public class Sunfish extends PathfinderMob implements Bucketable {
     @Override public void loadFromBucketTag(CompoundTag tag) {
         this.setAge(tag.getInt("Age").orElse(-24000));
         this.setBaskingCooldown(tag.getInt("BaskingCooldown").orElse(this.random.nextInt(200) + 200));
+        this.setAgeLocked(tag.getBooleanOr("AgeLocked", false));
         this.setVariant(SunfishVariant.byName(tag.getString("Variant").orElse(SunfishVariant.EARL.variantName())));
         Bucketable.loadDefaultDataFromBucketTag(this, tag);
     }
@@ -511,6 +505,8 @@ public class Sunfish extends PathfinderMob implements Bucketable {
         this.growUpIfNeeded();
         if (age < 0 && !this.isAgeLocked()) {
             this.setAge(age + 1);
+        } else if (age > 0) {
+            this.setAge(age - 1);
         }
         this.handleAirSupply(air);
     }

@@ -1,0 +1,7 @@
+{
+  "break_sound": "calcium:block.pallid_magnia.break",
+  "step_sound": "calcium:block.pallid_magnia.step",
+  "place_sound": "calcium:block.pallid_magnia.place",
+  "hit_sound": "calcium:block.pallid_magnia.step",
+  "fall_sound": "calcium:block.pallid_magnia.step"
+}

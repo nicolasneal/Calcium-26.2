@@ -1,5 +1,86 @@
 {
+  "temperature": 0.7,
   "downfall": 0.8,
+  "has_precipitation": true,
+  "effects": {
+    "water_color": "#4B95BC",
+    "grass_color": "#79C05B",
+    "dirt_color": "#BE885E",
+    "foliage_color": "#63AD41",
+    "dry_foliage_color": "#A36D46"
+  },
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
+  "features": [
+    [],
+    [
+      "minecraft:lake_lava_underground",
+      "minecraft:lake_lava_surface"
+    ],
+    [
+      "minecraft:amethyst_geode"
+    ],
+    [
+      "minecraft:monster_room",
+      "minecraft:monster_room_deep"
+    ],
+    [],
+    [],
+    [
+      "minecraft:ore_gravel",
+      "minecraft:ore_granite_lower",
+      "minecraft:ore_diorite_lower",
+      "minecraft:ore_andesite_lower",
+      "minecraft:ore_tuff",
+      "minecraft:ore_coal_lower",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_iron_small",
+      "minecraft:ore_gold",
+      "minecraft:ore_gold_lower",
+      "minecraft:ore_redstone",
+      "minecraft:ore_redstone_lower",
+      "minecraft:ore_diamond",
+      "minecraft:ore_diamond_medium",
+      "minecraft:ore_diamond_large",
+      "minecraft:ore_diamond_buried",
+      "minecraft:ore_lapis",
+      "minecraft:ore_lapis_buried",
+      "minecraft:ore_copper",
+      "minecraft:underwater_magma",
+      "calcium:disks/silt",
+      "minecraft:disk_clay",
+      "minecraft:disk_gravel"
+    ],
+    [],
+    [
+      "minecraft:spring_water",
+      "minecraft:spring_lava"
+    ],
+    [
+      "calcium:carpets/grass_dense",
+      "calcium:patches/barley",
+      "calcium:patches/clovers",
+      "calcium:patches/bush_sparse",
+      "calcium:patches/toadstool_sparse",
+      "calcium:patches/portobello_sparse",
+      "calcium:patches/wild_wheat",
+      "calcium:patches/wild_carrot",
+      "calcium:patches/wild_potato",
+      "calcium:patches/wild_beetroot",
+      "minecraft:glow_lichen",
+      "minecraft:forest_flowers",
+      "minecraft:trees_birch_and_oak_leaf_litter",
+      "minecraft:patch_firefly_bush_near_water",
+      "calcium:patches/pumpkin_scarce",
+      "minecraft:seagrass_river"
+    ],
+    [
+      "minecraft:freeze_top_layer"
+    ]
+  ],
   "attributes": {
     "minecraft:audio/background_music": {
       "default": {
@@ -8,6 +89,9 @@
         "sound": "minecraft:music.overworld.forest"
       }
     },
+    "minecraft:visual/fog_color": "#A1C3EF",
+    "minecraft:visual/sky_color": "#6BA0E5",
+    "minecraft:visual/water_fog_color": "#296181",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
         "spawn_costs": {},
@@ -112,90 +196,6 @@
         }
       },
       "modifier": "overlay"
-    },
-    "minecraft:visual/fog_color": "#A1C3EF",
-    "minecraft:visual/sky_color": "#6BA0E5",
-    "minecraft:visual/water_fog_color": "#296181"
-  },
-  "effects": {
-    "water_color": "#5B99AD",
-    "grass_color": "#9DBE57",
-    "dirt_color": "#C39065",
-    "foliage_color": "#7CAC42",
-    "dry_foliage_color": "#A37546"
-  },
-  "carvers": [
-    "minecraft:cave",
-    "minecraft:cave_extra_underground",
-    "minecraft:canyon"
-  ],
-  "features": [
-    [],
-    [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
-    ],
-    [
-      "minecraft:amethyst_geode"
-    ],
-    [
-      "minecraft:monster_room",
-      "minecraft:monster_room_deep"
-    ],
-    [],
-    [],
-    [
-      "minecraft:ore_gravel",
-      "minecraft:ore_granite_lower",
-      "minecraft:ore_diorite_lower",
-      "minecraft:ore_andesite_lower",
-      "minecraft:ore_tuff",
-      "minecraft:ore_coal_lower",
-      "minecraft:ore_iron_middle",
-      "minecraft:ore_iron_small",
-      "minecraft:ore_gold",
-      "minecraft:ore_gold_lower",
-      "minecraft:ore_redstone",
-      "minecraft:ore_redstone_lower",
-      "minecraft:ore_diamond",
-      "minecraft:ore_diamond_medium",
-      "minecraft:ore_diamond_large",
-      "minecraft:ore_diamond_buried",
-      "minecraft:ore_lapis",
-      "minecraft:ore_lapis_buried",
-      "minecraft:ore_copper",
-      "minecraft:underwater_magma",
-      "calcium:disks/silt",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
-    ],
-    [],
-    [
-      "minecraft:spring_water",
-      "minecraft:spring_lava"
-    ],
-    [
-      "calcium:carpets/grass_dense",
-      "calcium:patches/barley",
-      "calcium:patches/clovers",
-      "calcium:patches/bush_sparse",
-      "calcium:patches/toadstool_sparse",
-      "calcium:patches/portobello_sparse",
-      "calcium:patches/wild_wheat",
-      "calcium:patches/wild_carrot",
-      "calcium:patches/wild_potato",
-      "calcium:patches/wild_beetroot",
-      "minecraft:glow_lichen",
-      "minecraft:forest_flowers",
-      "minecraft:trees_birch_and_oak_leaf_litter",
-      "minecraft:patch_firefly_bush_near_water",
-      "calcium:patches/pumpkin_scarce",
-      "minecraft:seagrass_river"
-    ],
-    [
-      "minecraft:freeze_top_layer"
-    ]
-  ],
-  "has_precipitation": true,
-  "temperature": 0.7
+    }
+  }
 }

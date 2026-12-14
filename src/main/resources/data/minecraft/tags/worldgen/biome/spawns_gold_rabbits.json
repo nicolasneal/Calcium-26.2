@@ -1,6 +1,10 @@
 {
   "values": [
+    "calcium:desert",
+    "calcium:veld",
+    "calcium:dry_forest",
+    "calcium:dunes",
     "calcium:oasis",
-    "calcium:dunes"
+    "calcium:hamada"
   ]
 }

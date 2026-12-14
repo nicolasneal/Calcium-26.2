@@ -1,0 +1,7 @@
+{
+  "break_sound": "calcium:block.gold_chain.break",
+  "step_sound": "calcium:block.gold_chain.step",
+  "place_sound": "calcium:block.gold_chain.break",
+  "hit_sound": "calcium:block.gold_chain.step",
+  "fall_sound": "calcium:block.gold_chain.step"
+}

@@ -1,0 +1,7 @@
+{
+  "break_sound": "minecraft:block.quartz.break",
+  "step_sound": "minecraft:block.quartz.break",
+  "place_sound": "minecraft:block.quartz.break",
+  "hit_sound": "minecraft:block.quartz.break",
+  "fall_sound": "minecraft:block.quartz.break"
+}

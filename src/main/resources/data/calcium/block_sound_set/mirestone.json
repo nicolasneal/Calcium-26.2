@@ -1,0 +1,7 @@
+{
+  "break_sound": "calcium:block.mirestone.break",
+  "step_sound": "calcium:block.mirestone.step",
+  "place_sound": "calcium:block.mirestone.place",
+  "hit_sound": "calcium:block.mirestone.step",
+  "fall_sound": "calcium:block.mirestone.step"
+}

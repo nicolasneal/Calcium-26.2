@@ -1,6 +1,10 @@
 {
   "variants": {
-    "lit=false": { "model": "calcium:block/purple_candle_chocolate_cake" },
-    "lit=true": { "model": "calcium:block/purple_candle_chocolate_cake_lit" }
+    "lit=false": {
+      "model": "calcium:block/purple_candle_chocolate_cake"
+    },
+    "lit=true": {
+      "model": "calcium:block/purple_candle_chocolate_cake_lit"
+    }
   }
 }

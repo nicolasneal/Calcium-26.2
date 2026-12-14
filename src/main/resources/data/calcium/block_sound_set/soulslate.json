@@ -1,0 +1,7 @@
+{
+  "break_sound": "calcium:block.soulslate.break",
+  "step_sound": "calcium:block.soulslate.step",
+  "place_sound": "calcium:block.soulslate.place",
+  "hit_sound": "calcium:block.soulslate.step",
+  "fall_sound": "calcium:block.soulslate.step"
+}

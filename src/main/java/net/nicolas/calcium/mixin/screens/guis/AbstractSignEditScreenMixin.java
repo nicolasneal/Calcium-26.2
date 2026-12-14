@@ -1,11 +1,12 @@
 package net.nicolas.calcium.mixin.screens.guis;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
+import net.minecraft.client.gui.layouts.LayoutElement;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
 import net.minecraft.client.gui.screens.inventory.HangingSignEditScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,8 +22,8 @@ public abstract class AbstractSignEditScreenMixin extends Screen {
         super(title);
     }
 
-    @Inject(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractSignEditScreen;extractSign(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"))
-    private void calcium$drawBackgroundTexture(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    @Inject(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", shift = At.Shift.AFTER))
+    private void calcium$drawBackgroundTexture(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 
         int bgWidth;
         int bgHeight;
@@ -42,30 +43,18 @@ public abstract class AbstractSignEditScreenMixin extends Screen {
         int x = (this.width - bgWidth) / 2;
         int y = (this.height - bgHeight) / 2;
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, backgroundTexture, x, y, 0.0F, 0.0F, bgWidth, bgHeight, 128, 128);
+        graphics.blit(GuiPipeline.TEXTURED, backgroundTexture, x, y, 0.0F, 0.0F, bgWidth, bgHeight, 128, 128);
 
     }
 
-    @Redirect(method = "extractSign", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractSignEditScreen;getSignYOffset()F"))
-    private float calcium$modifySignYPosition(AbstractSignEditScreen instance) {
-        if (instance instanceof HangingSignEditScreen) {
-            return 235.0F;
-        }
-        else {
-            return 242.0F;
-        }
+    @Redirect(method = "repositionElements", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractSignEditScreen;getSignTextYOffset()I"))
+    private int calcium$modifySignTextPosition(AbstractSignEditScreen instance) {
+        return instance instanceof HangingSignEditScreen ? 1 : 2;
     }
 
-    @Inject(method = "extractSign", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractSignEditScreen;extractSignText(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lorg/joml/Vector2f;)V"))
-    private void calcium$offsetSignText(GuiGraphicsExtractor graphics, CallbackInfo ci) {
-        if ((Object) this instanceof HangingSignEditScreen) {
-            graphics.pose().translate(0.0F, 5.0F);
-        }
-    }
-
-    @Redirect(method = "init", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractSignEditScreen;addRenderableWidget(Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/components/events/GuiEventListener;"))
-    private GuiEventListener calcium$preventDoneButton(AbstractSignEditScreen instance, GuiEventListener element) {
-        return null;
+    @Redirect(method = "init", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/layouts/HeaderAndFooterLayout;addToFooter(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;"))
+    private LayoutElement calcium$preventDoneButton(HeaderAndFooterLayout layout, LayoutElement element) {
+        return element;
     }
 
 }

@@ -1,0 +1,7 @@
+{
+  "break_sound": "minecraft:block.obsidian.break",
+  "step_sound": "minecraft:block.obsidian.step",
+  "place_sound": "minecraft:block.obsidian.place",
+  "hit_sound": "minecraft:block.obsidian.step",
+  "fall_sound": "minecraft:block.obsidian.step"
+}

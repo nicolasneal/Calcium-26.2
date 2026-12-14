@@ -44,14 +44,14 @@ public class SnifferInventoryScreenHandler extends AbstractContainerMenu {
             Container saddleContainer = sniffer.createEquipmentSlotContainer(EquipmentSlot.SADDLE);
             this.addSlot(new ArmorSlot(saddleContainer, sniffer, EquipmentSlot.SADDLE, SLOT_SADDLE, 8, 17, SADDLE_SLOT_SPRITE));
         } else {
-            this.addSlot(new Slot(new SimpleContainer(1), SLOT_SADDLE, 8, 17));
+            this.addSlot(new Slot(new SimpleContainer(1), SLOT_SADDLE, 8, 17, Slot.Section.EQUIPMENT));
         }
 
         if (hasChest) {
             Container chestContainer = sniffer != null ? ((SnifferChestAccess) sniffer).calcium$getInventory() : new SimpleContainer(CHEST_COLUMNS * CHEST_ROWS);
             for (int row = 0; row < CHEST_ROWS; row++) {
                 for (int col = 0; col < CHEST_COLUMNS; col++) {
-                    this.addSlot(new Slot(chestContainer, col + row * CHEST_COLUMNS, 80 + col * 18, 17 + row * 18));
+                    this.addSlot(new Slot(chestContainer, col + row * CHEST_COLUMNS, 80 + col * 18, 17 + row * 18, Slot.Section.CONTAINER));
                 }
             }
         }

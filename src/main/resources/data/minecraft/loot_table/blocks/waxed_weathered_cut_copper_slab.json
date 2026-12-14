@@ -11,7 +11,7 @@
               "add": false,
               "condition": {
                 "type": "minecraft:match_block",
-                "blocks": "minecraft:weathered_cut_copper_slab",
+                "blocks": "minecraft:waxed_weathered_cut_copper_slab",
                 "state": {
                   "type": "double"
                 }

@@ -101,7 +101,10 @@
               "biomes": [
                 "minecraft:jungle",
                 "minecraft:sparse_jungle",
-                "minecraft:bamboo_jungle"
+                "minecraft:bamboo_jungle",
+                "calcium:jungle",
+                "calcium:thicket",
+                "calcium:bamboo_jungle"
               ]
             }
           },

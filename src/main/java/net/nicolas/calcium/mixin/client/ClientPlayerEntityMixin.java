@@ -33,7 +33,7 @@ public abstract class ClientPlayerEntityMixin {
         LocalPlayer player = (LocalPlayer) (Object) this;
         boolean wasSubmerged = this.submergedInEctoplasm;
         FluidState state = player.level().getFluidState(BlockPos.containing(player.getEyePosition()));
-        boolean isSubmerged = state.is(ModBlocks.ECTOPLASM_STILL) || state.is(ModBlocks.ECTOPLASM_FLOWING);
+        boolean isSubmerged = state.is(ModBlocks.ECTOPLASM_FLUID);
         this.submergedInEctoplasm = isSubmerged;
 
         if (!wasSubmerged && isSubmerged) {

@@ -47,8 +47,8 @@ public abstract class BucketItemMixin {
 
         BlockState blockState = level.getBlockState(pos);
         if (blockState.getBlock() instanceof LiquidBlockContainer container
-            && container.canPlaceLiquid(user, level, pos, blockState, this.content)
-            && container.placeLiquid(level, pos, blockState, flowingFluid.getSource(false))) {
+            && container.canPlaceLiquid(user, level, pos, blockState, flowingFluid.getSource())
+            && container.placeLiquid(level, pos, blockState, flowingFluid.getSource())) {
             this.calcium$playEmptySound(user, level, pos);
             cir.setReturnValue(true);
         }
@@ -58,7 +58,7 @@ public abstract class BucketItemMixin {
     @Inject(method = "emptyContents", at = @At("HEAD"), cancellable = true)
     private void calcium$evaporateEctoplasm(LivingEntity user, Level world, BlockPos pos, BlockHitResult hitResult, CallbackInfoReturnable<Boolean> cir) {
 
-        if (this.content == ModBlocks.ECTOPLASM_STILL) {
+        if (this.content == ModBlocks.ECTOPLASM_FLUID) {
 
             boolean isOverworld = world.dimension() == Level.OVERWORLD;
             boolean isTheEnd = world.dimension() == Level.END;

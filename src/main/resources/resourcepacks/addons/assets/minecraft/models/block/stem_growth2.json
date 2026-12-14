@@ -1,0 +1,53 @@
+{
+  "ambientocclusion": false,
+  "texture_size": [32, 32],
+  "elements": [
+    {
+      "name": "stem",
+      "from": [5, -1, 8],
+      "to": [10, 6, 8],
+      "shade": false,
+      "shade_direction_override": "up",
+      "faces": {
+        "north": {"uv": [4, 6.5, 1.5, 10], "texture": "#stem"},
+        "south": {"uv": [1.5, 6.5, 4, 10], "texture": "#stem"}
+      }
+    },
+    {
+      "name": "stem_cross",
+      "from": [8, -1, 6],
+      "to": [8, 3, 10],
+      "shade": false,
+      "shade_direction_override": "up",
+      "rotation": {"angle": 0, "axis": "y", "origin": [8, 10.5, 8]},
+      "faces": {
+        "east": {"uv": [4, 8, 2, 10], "texture": "#stem"},
+        "west": {"uv": [2, 8, 4, 10], "texture": "#stem"}
+      }
+    },
+    {
+      "name": "leaf_top",
+      "from": [8, 3, 5],
+      "to": [10, 3, 7],
+      "shade": false,
+      "shade_direction_override": "up",
+      "rotation": {"angle": -22.5, "axis": "z", "origin": [8, 3, 6]},
+      "faces": {
+        "up": {"uv": [0.5, 5.5, 1.5, 6.5], "texture": "#stem"},
+        "down": {"uv": [0.5, 6.5, 1.5, 5.5], "texture": "#stem"}
+      }
+    },
+    {
+      "name": "leaf_bottom",
+      "from": [8, 2, 8],
+      "to": [11, 2, 11],
+      "shade": false,
+      "shade_direction_override": "up",
+      "rotation": {"angle": 0, "axis": "z", "origin": [8, 2, 9]},
+      "faces": {
+        "up": {"uv": [0, 7, 1.5, 5.5], "texture": "#stem"},
+        "down": {"uv": [0, 5.5, 1.5, 7], "texture": "#stem"}
+      }
+    }
+  ]
+}

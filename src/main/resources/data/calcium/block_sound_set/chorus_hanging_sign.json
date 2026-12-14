@@ -1,0 +1,7 @@
+{
+  "break_sound": "calcium:block.chorus_hanging_sign.break",
+  "step_sound": "calcium:block.chorus_hanging_sign.step",
+  "place_sound": "calcium:block.chorus_hanging_sign.break",
+  "hit_sound": "calcium:block.chorus_hanging_sign.step",
+  "fall_sound": "calcium:block.chorus_hanging_sign.step"
+}

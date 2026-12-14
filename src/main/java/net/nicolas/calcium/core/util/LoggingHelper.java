@@ -38,7 +38,7 @@ public final class LoggingHelper {
 
     public static BlockState withLogged(BlockState state, LevelReader level, BlockPos pos) {
         FluidState fluidState = level.getFluidState(pos);
-        return state.setValue(LAVALOGGED, fluidState.is(Fluids.LAVA)).setValue(ECTOLOGGED, fluidState.is(ModFluids.ECTOPLASM_STILL));
+        return state.setValue(LAVALOGGED, fluidState.isSourceOfType(Fluids.LAVA)).setValue(ECTOLOGGED, fluidState.isSourceOfType(ModFluids.ECTOPLASM));
     }
 
     public static void scheduleTick(ScheduledTickAccess ticks, LevelReader level, BlockPos pos, BlockState state) {
@@ -46,25 +46,25 @@ public final class LoggingHelper {
             ticks.scheduleTick(pos, Fluids.LAVA, Fluids.LAVA.getTickDelay(level));
         }
         else if (state.getValue(ECTOLOGGED)) {
-            ticks.scheduleTick(pos, ModFluids.ECTOPLASM_STILL, ModFluids.ECTOPLASM_STILL.getTickDelay(level));
+            ticks.scheduleTick(pos, ModFluids.ECTOPLASM, ModFluids.ECTOPLASM.getTickDelay(level));
         }
     }
 
-    public static FluidState fluidState(BlockState state, FluidState fallback, boolean falling) {
+    public static FluidState fluidState(BlockState state, FluidState fallback) {
         if (state.getValue(LAVALOGGED)) {
-            return Fluids.LAVA.getSource(falling);
+            return Fluids.LAVA.getSource();
         }
         if (state.getValue(ECTOLOGGED)) {
-            return ModFluids.ECTOPLASM_STILL.getSource(falling);
+            return ModFluids.ECTOPLASM.getSource();
         }
         return fallback;
     }
 
-    public static boolean canPlaceLiquid(BlockState state, Fluid type) {
+    public static boolean canPlaceLiquid(BlockState state, FluidState fluidState) {
         if (isLogged(state)) {
             return false;
         }
-        return type == Fluids.WATER || type == Fluids.LAVA || type == ModFluids.ECTOPLASM_STILL;
+        return propertyFor(fluidState) != null;
     }
 
     public static boolean placeLiquid(LevelAccessor level, BlockPos pos, BlockState state, FluidState fluidState) {
@@ -98,7 +98,7 @@ public final class LoggingHelper {
         }
 
         if (state.getValue(ECTOLOGGED)) {
-            return drain(user, level, pos, state, ECTOLOGGED, ModFluids.ECTOPLASM_STILL, ModItems.ECTOPLASM_BUCKET);
+            return drain(user, level, pos, state, ECTOLOGGED, ModFluids.ECTOPLASM, ModItems.ECTOPLASM_BUCKET);
         }
 
         return ItemStack.EMPTY;
@@ -110,13 +110,13 @@ public final class LoggingHelper {
     }
 
     private static @Nullable BooleanProperty propertyFor(FluidState fluidState) {
-        if (fluidState.is(Fluids.LAVA)) {
+        if (fluidState.isSourceOfType(Fluids.LAVA)) {
             return LAVALOGGED;
         }
-        if (fluidState.is(Fluids.WATER)) {
+        if (fluidState.isSourceOfType(Fluids.WATER)) {
             return BlockStateProperties.WATERLOGGED;
         }
-        return fluidState.is(ModFluids.ECTOPLASM_STILL) ? ECTOLOGGED : null;
+        return fluidState.isSourceOfType(ModFluids.ECTOPLASM) ? ECTOLOGGED : null;
     }
 
     private static ItemStack drain(@Nullable LivingEntity user, LevelAccessor level, BlockPos pos, BlockState state, BooleanProperty property, Fluid fluid, Item bucket) {

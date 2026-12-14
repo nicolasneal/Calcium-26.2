@@ -22,7 +22,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.nicolas.calcium.core.util.LoggingHelper;
@@ -73,16 +72,16 @@ public abstract class IronBarsBlockMixin extends Block implements LiquidBlockCon
         }
     }
 
-    @Override public boolean canPlaceLiquid(@Nullable LivingEntity user, BlockGetter level, BlockPos pos, BlockState state, Fluid type) {
+    @Override public boolean canPlaceLiquid(@Nullable LivingEntity user, BlockGetter level, BlockPos pos, BlockState state, FluidState fluid) {
         if (!this.calcium$isIronBars()) {
-            return type == Fluids.WATER;
+            return fluid.isSourceOfType(Fluids.WATER);
         }
-        return LoggingHelper.canPlaceLiquid(state, type);
+        return LoggingHelper.canPlaceLiquid(state, fluid);
     }
 
     @Override public boolean placeLiquid(LevelAccessor level, BlockPos pos, BlockState state, FluidState fluidState) {
         if (!this.calcium$isIronBars()) {
-            if (state.getValue(BlockStateProperties.WATERLOGGED) || !fluidState.is(Fluids.WATER)) {
+            if (state.getValue(BlockStateProperties.WATERLOGGED) || !fluidState.isSourceOfType(Fluids.WATER)) {
                 return false;
             }
             if (!level.isClientSide()) {

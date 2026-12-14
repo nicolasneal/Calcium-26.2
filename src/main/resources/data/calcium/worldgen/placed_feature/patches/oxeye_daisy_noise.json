@@ -1,0 +1,46 @@
+{
+  "feature": "calcium:patches/oxeye_daisy",
+  "placement": [
+    {
+      "type": "calcium:every_column"
+    },
+    {
+      "type": "calcium:noise_chance",
+      "noise_factor": 48,
+      "seed": 2003,
+      "noise_low": 0.6,
+      "noise_high": 1.0,
+      "min_chance": 0.0,
+      "max_chance": 0.40,
+      "empty_below": true,
+      "exponent": 2.0
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "MOTION_BLOCKING"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:all_of",
+        "predicates": [
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:air",
+              "minecraft:short_grass"
+            ]
+          },
+          {
+            "type": "minecraft:matching_blocks",
+            "offset": [0, -1, 0],
+            "blocks": "minecraft:grass_block"
+          }
+        ]
+      }
+    }
+  ]
+}

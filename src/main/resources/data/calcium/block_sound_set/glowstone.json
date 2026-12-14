@@ -1,0 +1,7 @@
+{
+  "break_sound": "minecraft:block.glowstone.break",
+  "step_sound": "minecraft:block.glowstone.place",
+  "place_sound": "minecraft:block.glowstone.place",
+  "hit_sound": "minecraft:block.glowstone.place",
+  "fall_sound": "minecraft:block.glowstone.place"
+}

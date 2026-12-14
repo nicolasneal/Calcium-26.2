@@ -40,7 +40,7 @@ public abstract class IceBlockMixin {
     @Unique
     private static boolean calcium$emitsEctoplasmLight(ServerLevel level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
-        return state.is(ModBlocks.ECTOPLASM) || state.is(ModBlocks.ECTOPLASM_CAULDRON) || level.getFluidState(pos).getType().isSame(ModBlocks.ECTOPLASM_STILL);
+        return state.is(ModBlocks.ECTOPLASM) || state.is(ModBlocks.ECTOPLASM_CAULDRON) || level.getFluidState(pos).getType() == ModBlocks.ECTOPLASM_FLUID;
     }
 
 }

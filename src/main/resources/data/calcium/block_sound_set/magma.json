@@ -1,0 +1,7 @@
+{
+  "break_sound": "minecraft:block.magma.break",
+  "step_sound": "minecraft:block.magma.step",
+  "place_sound": "minecraft:block.magma.break",
+  "hit_sound": "minecraft:block.magma.step",
+  "fall_sound": "minecraft:block.magma.step"
+}

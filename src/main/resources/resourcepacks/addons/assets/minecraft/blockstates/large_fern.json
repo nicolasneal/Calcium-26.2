@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "half=lower": [
+      { "model": "minecraft:block/large_fern_bottom1", "weight": 1 },
+      { "model": "minecraft:block/large_fern_bottom2", "weight": 1 },
+      { "model": "minecraft:block/large_fern_bottom3", "weight": 1 },
+      { "model": "minecraft:block/large_fern_bottom4", "weight": 1 }
+    ],
+    "half=upper": [
+      { "model": "minecraft:block/large_fern_top1", "weight": 1 },
+      { "model": "minecraft:block/large_fern_top2", "weight": 1 },
+      { "model": "minecraft:block/large_fern_top3", "weight": 1 },
+      { "model": "minecraft:block/large_fern_top4", "weight": 1 }
+    ]
+  }
+}

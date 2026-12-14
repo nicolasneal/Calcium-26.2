@@ -1,6 +1,5 @@
 package net.nicolas.calcium.core.util;
 
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.synth.Noise;
@@ -44,7 +43,7 @@ public final class CalciumOctaveNoise {
             scale *= 2.0;
         }
 
-        return Mth.clamp((float) (sum / this.extreme), -1.0F, 1.0F);
+        return Math.clamp((float) (sum / this.extreme), -1.0F, 1.0F);
     }
 
 }

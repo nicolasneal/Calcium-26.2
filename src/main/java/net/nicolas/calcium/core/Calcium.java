@@ -58,6 +58,9 @@ import net.nicolas.calcium.screen.oven.OvenScreenHandler;
 import net.nicolas.calcium.screen.sniffer.SnifferInventoryScreenHandler;
 import net.nicolas.calcium.sound.ModSoundGroups;
 import net.nicolas.calcium.sound.ModSounds;
+import net.nicolas.calcium.worldgen.ModDensityFunctions;
+import net.nicolas.calcium.worldgen.ModFeatures;
+import net.nicolas.calcium.worldgen.ModPlacements;
 import net.nicolas.calcium.worldgen.ModFoliagePlacers;
 
 import java.util.Map;
@@ -102,6 +105,9 @@ public class Calcium implements ModInitializer {
 
         // World Generation Foliage Placer Types
 
+        ModDensityFunctions.initialize();
+        ModFeatures.initialize();
+        ModPlacements.initialize();
         ModFoliagePlacers.initialize();
 
         // Resource Pack Initialization
@@ -115,7 +121,7 @@ public class Calcium implements ModInitializer {
         });
 
         FabricLoader.getInstance().getModContainer("calcium").ifPresent(container -> {
-            ResourceManagerHelper.registerBuiltinResourcePack(Identifier.fromNamespaceAndPath("calcium", "overlays"), container, net.minecraft.network.chat.Component.nullToEmpty("§lBlock Overlays §r§7[1.0.1]"), ResourcePackActivationType.DEFAULT_ENABLED);
+            ResourceManagerHelper.registerBuiltinResourcePack(Identifier.fromNamespaceAndPath("calcium", "overlays"), container, net.minecraft.network.chat.Component.nullToEmpty("§lBlock Overlays §r§7[2.1.1]"), ResourcePackActivationType.DEFAULT_ENABLED);
         });
 
         FabricLoader.getInstance().getModContainer("calcium").ifPresent(container -> {
@@ -129,7 +135,7 @@ public class Calcium implements ModInitializer {
 
         // Villager POI Overwrites
 
-        Holder<PoiType> butcherPoiType = BuiltInRegistries.POINT_OF_INTEREST_TYPE.getOrThrow(PoiTypes.BUTCHER);
+        Holder<PoiType> butcherPoiType = PoiTypes.BUTCHER;
         Map<BlockState, Holder<PoiType>> poiTypeByState = PoiTypesAccessor.calcium$getTypeByState();
         Blocks.SMOKER.getStateDefinition().getPossibleStates().forEach(poiTypeByState::remove);
         ModBlocks.OVEN.getStateDefinition().getPossibleStates().forEach(state -> poiTypeByState.put(state, butcherPoiType));
@@ -138,11 +144,11 @@ public class Calcium implements ModInitializer {
 
         BlockBehaviour.OffsetFunction xzOffset = (state, pos) -> {
             long seed = Mth.getSeed(pos.getX(), 0, pos.getZ());
-            double x = Mth.clamp(((float) (seed & 15L) / 15.0F - 0.5) * 0.5, -0.25, 0.25);
-            double z = Mth.clamp(((float) (seed >> 8 & 15L) / 15.0F - 0.5) * 0.5, -0.25, 0.25);
+            double x = Math.clamp(((float) (seed & 15L) / 15.0F - 0.5) * 0.5, -0.25, 0.25);
+            double z = Math.clamp(((float) (seed >> 8 & 15L) / 15.0F - 0.5) * 0.5, -0.25, 0.25);
             return new Vec3(x, 0.0, z);
         };
-        for (Block block : new Block[]{Blocks.KELP, Blocks.KELP_PLANT, Blocks.SEAGRASS, Blocks.FERN}) {
+        for (Block block : new Block[]{Blocks.KELP, Blocks.KELP_PLANT, Blocks.FERN, Blocks.BUSH, Blocks.DEAD_BUSH, Blocks.RED_SHRUB, Blocks.FIREFLY_BUSH, Blocks.SWEET_BERRY_BUSH}) {
             for (BlockState state : block.getStateDefinition().getPossibleStates()) {
                 ((BlockStateBaseAccessor) state).setOffsetFunction(xzOffset);
             }
@@ -151,12 +157,14 @@ public class Calcium implements ModInitializer {
         BlockBehaviour.OffsetFunction xyzOffset = (state, pos) -> {
             long seed = Mth.getSeed(pos.getX(), 0, pos.getZ());
             double y = ((float) (seed >> 4 & 15L) / 15.0F - 1.0) * 0.2;
-            double x = Mth.clamp(((float) (seed & 15L) / 15.0F - 0.5) * 0.5, -0.25, 0.25);
-            double z = Mth.clamp(((float) (seed >> 8 & 15L) / 15.0F - 0.5) * 0.5, -0.25, 0.25);
+            double x = Math.clamp(((float) (seed & 15L) / 15.0F - 0.5) * 0.5, -0.25, 0.25);
+            double z = Math.clamp(((float) (seed >> 8 & 15L) / 15.0F - 0.5) * 0.5, -0.25, 0.25);
             return new Vec3(x, y, z);
         };
-        for (BlockState state : Blocks.SHORT_GRASS.getStateDefinition().getPossibleStates()) {
-            ((BlockStateBaseAccessor) state).setOffsetFunction(xyzOffset);
+        for (Block block : new Block[]{Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.SUNFLOWER, Blocks.SEAGRASS}) {
+            for (BlockState state : block.getStateDefinition().getPossibleStates()) {
+                ((BlockStateBaseAccessor) state).setOffsetFunction(xyzOffset);
+            }
         }
 
         // Packed Mud Set Map Color

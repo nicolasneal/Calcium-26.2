@@ -4,9 +4,10 @@
   "requires_block_below": false,
   "rock_count": 4,
   "state": {
-    "id": "calcium:ectoplasm_still",
+    "id": "calcium:ectoplasm",
     "properties": {
-      "falling": "true"
+      "level": "8",
+      "source": "true"
     }
   },
   "valid_blocks": [

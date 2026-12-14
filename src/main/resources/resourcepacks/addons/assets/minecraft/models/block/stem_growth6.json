@@ -1,0 +1,94 @@
+{
+  "ambientocclusion": false,
+  "texture_size": [32, 32],
+  "elements": [
+    {
+      "name": "stem",
+      "from": [3, -1, 8],
+      "to": [11, 15, 8],
+      "shade_direction_override": "up",
+      "faces": {
+        "north": {"uv": [12, 8, 8, 16], "texture": "#stem"},
+        "east": {"uv": [0, 0, 0, 0], "texture": "#stem"},
+        "south": {"uv": [8, 8, 12, 16], "texture": "#stem"},
+        "west": {"uv": [0, 0, 0, 0], "texture": "#stem"},
+        "up": {"uv": [0, 0, 0, 0], "texture": "#stem"},
+        "down": {"uv": [0, 0, 0, 0], "texture": "#stem"}
+      }
+    },
+    {
+      "name": "stem_cross",
+      "from": [8, -1, 5],
+      "to": [8, 10, 11],
+      "shade_direction_override": "up",
+      "rotation": {"angle": 0, "axis": "y", "origin": [8, 10.5, 8]},
+      "faces": {
+        "north": {"uv": [0, 0, 0, 0], "texture": "#stem"},
+        "east": {"uv": [12, 10.5, 9, 16], "texture": "#stem"},
+        "south": {"uv": [0, 0, 0, 0], "texture": "#stem"},
+        "west": {"uv": [9, 10.5, 12, 16], "texture": "#stem"},
+        "up": {"uv": [0, 0, 0, 0], "texture": "#stem"},
+        "down": {"uv": [0, 0, 0, 0], "texture": "#stem"}
+      }
+    },
+    {
+      "name": "leaf_top",
+      "from": [7, 10, 1],
+      "to": [13, 10, 7],
+      "shade_direction_override": "up",
+      "rotation": {"angle": -22.5, "axis": "z", "origin": [8, 10, 6]},
+      "faces": {
+        "north": {"uv": [0, 0, 0, 0], "texture": "#stem"},
+        "east": {"uv": [0, 0, 0, 0], "texture": "#stem"},
+        "south": {"uv": [0, 0, 0, 0], "texture": "#stem"},
+        "west": {"uv": [0, 0, 0, 0], "texture": "#stem"},
+        "up": {"uv": [0, 0, 3, 3], "texture": "#stem"},
+        "down": {"uv": [0, 3, 3, 0], "texture": "#stem"}
+      }
+    },
+    {
+      "name": "leaf_mid",
+      "from": [2, 6, 7],
+      "to": [8, 6, 13],
+      "shade_direction_override": "up",
+      "rotation": {"angle": 22.5, "axis": "x", "origin": [7, 6, 8], "rescale": true},
+      "faces": {
+        "north": {"uv": [0, 0, 0, 0], "texture": "#stem"},
+        "east": {"uv": [0, 0, 0, 0], "texture": "#stem"},
+        "south": {"uv": [0, 0, 0, 0], "texture": "#stem"},
+        "west": {"uv": [0, 0, 0, 0], "texture": "#stem"},
+        "up": {"uv": [0, 3, 3, 0], "rotation": 90, "texture": "#stem"},
+        "down": {"uv": [3, 3, 0, 0], "rotation": 90, "texture": "#stem"}
+      }
+    },
+    {
+      "name": "leaf_bottom",
+      "from": [7, 2, 8],
+      "to": [14, 2, 15],
+      "shade_direction_override": "up",
+      "rotation": {"angle": 0, "axis": "z", "origin": [8, 2, 9]},
+      "faces": {
+        "north": {"uv": [0, 0, 0, 0], "texture": "#stem"},
+        "east": {"uv": [0, 0, 0, 0], "texture": "#stem"},
+        "south": {"uv": [0, 0, 0, 0], "texture": "#stem"},
+        "west": {"uv": [0, 0, 0, 0], "texture": "#stem"},
+        "up": {"uv": [9, 7.5, 12.5, 4], "texture": "#stem"},
+        "down": {"uv": [9, 4, 12.5, 7.5], "texture": "#stem"}
+      }
+    },
+    {
+      "name": "fruit",
+      "from": [2.1, 8, 6.5],
+      "to": [5.1, 11, 9.5],
+      "rotation": {"angle": 0, "axis": "y", "origin": [3.1, 9, 7.5]},
+      "faces": {
+        "north": {"uv": [12.5, 14, 14, 15.5], "texture": "#stem"},
+        "east": {"uv": [12, 14, 13.5, 15.5], "texture": "#stem"},
+        "south": {"uv": [12.5, 14, 14, 15.5], "texture": "#stem"},
+        "west": {"uv": [12, 14, 13.5, 15.5], "texture": "#stem"},
+        "up": {"uv": [12, 10.5, 13.5, 12], "rotation": 270, "texture": "#stem"},
+        "down": {"uv": [12, 9, 13.5, 10.5], "rotation": 90, "texture": "#stem"}
+      }
+    }
+  ]
+}

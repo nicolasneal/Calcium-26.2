@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:polished_blackstone",
+  "result": {
+    "id": "minecraft:chiseled_polished_blackstone",
+    "count": 1
+  }
+}

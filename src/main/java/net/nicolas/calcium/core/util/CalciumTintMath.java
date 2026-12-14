@@ -59,6 +59,27 @@ public final class CalciumTintMath {
             | Math.round((nb + offset) * 255.0F);
     }
 
+    public static int shiftSaturation(int color, float amount) {
+
+        int r = color >> 16 & 0xFF;
+        int g = color >> 8 & 0xFF;
+        int b = color & 0xFF;
+        int max = Math.max(r, Math.max(g, b));
+        int min = Math.min(r, Math.min(g, b));
+
+        if (max == min) {
+            return color;
+        }
+
+        float saturation = (float) (max - min) / max;
+        float scale = Math.clamp(saturation + amount, 0.0F, 1.0F) / saturation;
+
+        return (color & 0xFF000000)
+            | Math.round(max - (max - r) * scale) << 16
+            | Math.round(max - (max - g) * scale) << 8
+            | Math.round(max - (max - b) * scale);
+    }
+
     private static int channel(int value, double exponent) {
         return (int) Math.round(Math.pow((value & 0xFF) / 255.0, exponent) * 255.0);
     }

@@ -1,13 +1,6 @@
 {
-  "base_amplitude": 1.0195774506119872,
+  "base_amplitude": 1.02,
   "base_octave": -10,
   "octave_count": 6,
-  "amplitude_modifiers": [
-    2.0,
-    2.0,
-    1.5,
-    1.5,
-    1.0,
-    1.0
-  ]
+  "amplitude_modifiers": [2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
 }

@@ -19,7 +19,7 @@ public abstract class WalkNodeEvaluatorMixin {
     private static void calcium$avoidEctoplasmLikeLava(BlockGetter level, BlockPos pos, CallbackInfoReturnable<PathType> cir) {
         BlockState blockState = level.getBlockState(pos);
         FluidState fluidState = blockState.getFluidState();
-        if (fluidState.getType() == ModBlocks.ECTOPLASM_STILL || fluidState.getType() == ModBlocks.ECTOPLASM_FLOWING) {
+        if (fluidState.getType() == ModBlocks.ECTOPLASM_FLUID) {
             cir.setReturnValue(PathType.LAVA);
         }
     }

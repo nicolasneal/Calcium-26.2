@@ -29,6 +29,10 @@ public class ModNetworking {
 
     private static void setViewfinderOrientation(ServerPlayer player, SetViewfinderOrientationPayload payload) {
 
+        if (!Float.isFinite(payload.yaw()) || !Float.isFinite(payload.pitch()) || !Float.isFinite(payload.zoom())) {
+            return;
+        }
+
         BlockPos referencePos = payload.controllerPos().orElse(payload.pos());
         if (player.position().distanceToSqr(Vec3.atCenterOf(referencePos)) > MAX_VIEWFINDER_ORIENTATION_DISTANCE_SQ) {
             return;
@@ -46,7 +50,7 @@ public class ModNetworking {
         }
 
         if (player.level().getBlockEntity(payload.pos()) instanceof ViewfinderBlockEntity viewfinder) {
-            viewfinder.setAim(payload.yaw(), payload.pitch(), payload.zoom());
+            viewfinder.setAim(payload.yaw(), Math.clamp(payload.pitch(), -90.0F, 90.0F), Math.clamp(payload.zoom(), 1.0F, 10.0F));
         }
 
     }

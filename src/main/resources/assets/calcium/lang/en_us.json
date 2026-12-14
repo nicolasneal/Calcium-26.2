@@ -1,8 +1,12 @@
 {
-
   "key.calcium.rotate_extra_slots": "Rotate Offhand Slots",
   "key.calcium.toggle_recipe_book": "Toggle Recipe Book",
-
+  "recipe_book_category.calcium.enchanting_common": "Common",
+  "recipe_book_category.calcium.enchanting_superior": "Superior",
+  "recipe_book_category.calcium.enchanting_paragon": "Paragon",
+  "recipe_book_category.calcium.cooking_simple": "Simple",
+  "recipe_book_category.calcium.cooking_complex": "Complex",
+  "recipe_book_category.calcium.cooking_suspicious_stew": "Suspicious Stew",
   "tooltip.calcium.fuel": "Add Fuel",
   "tooltip.calcium.specific_fuel": "Add %s",
   "tooltip.calcium.enchanting_table_item": "Add Enchantable Item",
@@ -12,9 +16,7 @@
   "tooltip.calcium.loom_banner": "Add Banner",
   "tooltip.calcium.loom_dye": "Add Dye",
   "tooltip.calcium.loom_pattern": "Add Banner Pattern",
-
   "enchantment.calcium.anchoring": "Anchoring",
-
   "entity.calcium.giant_clam": "Giant Clam",
   "entity.calcium.giant_clam.color.cyan": "Cyan",
   "entity.calcium.giant_clam.color.green": "Green",
@@ -25,17 +27,14 @@
   "entity.calcium.giant_clam.pattern.dotted": "Dotted",
   "entity.calcium.giant_clam.pattern.tiled": "Tiled",
   "entity.calcium.giant_clam.pattern.ridged": "Ridged",
-
   "entity.calcium.sea_cow": "Sea Cow",
   "entity.calcium.sunfish": "Sunfish",
   "entity.calcium.willow_boat": "Willow Boat",
-  "entity.calcium.willow_chest_boat": "Willow Boat with Chest",
+  "entity.calcium.willow_chest_boat": "Chest",
   "entity.calcium.chorus_boat": "Chorus Boat",
-  "entity.calcium.chorus_chest_boat": "Chorus Boat with Chest",
-
+  "entity.calcium.chorus_chest_boat": "Chest",
   "block.calcium.ectoplasm": "Ectoplasm",
   "block.calcium.ectoplasm_cauldron": "Ectoplasm Cauldron",
-
   "block.calcium.algal_sand": "Algal Sand",
   "block.calcium.silt": "Silt",
   "block.calcium.soulslate": "Soulslate",
@@ -48,7 +47,6 @@
   "block.calcium.end_stone_shadoline_ore": "End Stone Shadoline Ore",
   "block.calcium.mirestone_shadoline_ore": "Mirestone Shadoline Ore",
   "block.calcium.raw_shadoline_block": "Raw Shadoline Block",
-
   "block.calcium.wild_wheat": "Wild Wheat",
   "block.calcium.wild_carrot": "Wild Carrot",
   "block.calcium.wild_potato": "Wild Potato",
@@ -68,13 +66,14 @@
   "block.calcium.black_stinkhorn": "Black Stinkhorn",
   "block.calcium.white_stinkhorn": "White Stinkhorn",
   "block.calcium.busy_lizzie": "Busy Lizzie",
-  "block.calcium.goldenrod": "Goldenrod",
   "block.calcium.barley": "Barley",
   "block.calcium.sea_oats": "Sea Oats",
   "block.calcium.pampas": "Pampas",
   "block.calcium.short_icy_iris": "Icy Iris",
+  "block.calcium.tall_icy_iris": "Icy Iris",
   "block.calcium.clovers": "Clovers",
   "block.calcium.large_sea_pickle": "Large Sea Pickle",
+  "block.calcium.duckweed": "Duckweed",
   "block.calcium.ember_sprouts": "Ember Sprouts",
   "block.calcium.end_growth": "End Growth",
   "block.calcium.wisp_sprouts": "Wisp Sprouts",
@@ -86,7 +85,6 @@
   "block.calcium.celestial_vines_body": "Celestial Vines",
   "block.calcium.pallid_magnia_sprout": "Pallid Magnia Sprout",
   "block.calcium.umbral_magnia_sprout": "Umbral Magnia Sprout",
-
   "block.calcium.potted_bush": "Potted Bush",
   "block.calcium.potted_firefly_bush": "Potted Firefly Bush",
   "block.calcium.potted_busy_lizzie": "Potted Busy Lizzie",
@@ -98,7 +96,6 @@
   "block.calcium.potted_pallid_magnia_sprout": "Potted Pallid Magnia Sprout",
   "block.calcium.potted_umbral_magnia_sprout": "Potted Umbral Magnia Sprout",
   "block.calcium.potted_willow_sapling": "Potted Willow Sapling",
-
   "block.calcium.polished_stone": "Polished Stone",
   "block.calcium.polished_stone_stairs": "Polished Stone Stairs",
   "block.calcium.polished_stone_slab": "Polished Stone Slab",
@@ -161,14 +158,6 @@
   "block.calcium.cracked_dripstone_brick_slab": "Cracked Dripstone Brick Slab",
   "block.calcium.cracked_dripstone_brick_wall": "Cracked Dripstone Brick Wall",
   "block.calcium.chiseled_dripstone": "Chiseled Dripstone",
-  "block.calcium.polished_calcite": "Polished Calcite",
-  "block.calcium.polished_calcite_stairs": "Polished Calcite Stairs",
-  "block.calcium.polished_calcite_slab": "Polished Calcite Slab",
-  "block.calcium.polished_calcite_wall": "Polished Calcite Wall",
-  "block.calcium.calcite_bricks": "Calcite Bricks",
-  "block.calcium.calcite_brick_stairs": "Calcite Brick Stairs",
-  "block.calcium.calcite_brick_slab": "Calcite Brick Slab",
-  "block.calcium.calcite_brick_wall": "Calcite Brick Wall",
   "block.calcium.cracked_calcite_bricks": "Cracked Calcite Bricks",
   "block.calcium.cracked_calcite_brick_stairs": "Cracked Calcite Brick Stairs",
   "block.calcium.cracked_calcite_brick_slab": "Cracked Calcite Brick Slab",
@@ -182,7 +171,14 @@
   "block.calcium.cracked_sulfur_brick_stairs": "Cracked Sulfur Brick Stairs",
   "block.calcium.cracked_sulfur_brick_slab": "Cracked Sulfur Brick Slab",
   "block.calcium.cracked_sulfur_brick_wall": "Cracked Sulfur Brick Wall",
-
+  "block.calcium.polished_packed_ice": "Polished Packed Ice",
+  "block.calcium.polished_packed_ice_stairs": "Polished Packed Ice Stairs",
+  "block.calcium.polished_packed_ice_slab": "Polished Packed Ice Slab",
+  "block.calcium.polished_packed_ice_wall": "Polished Packed Ice Wall",
+  "block.calcium.cracked_packed_ice_bricks": "Cracked Packed Ice Bricks",
+  "block.calcium.cracked_packed_ice_brick_stairs": "Cracked Packed Ice Brick Stairs",
+  "block.calcium.cracked_packed_ice_brick_slab": "Cracked Packed Ice Brick Slab",
+  "block.calcium.cracked_packed_ice_brick_wall": "Cracked Packed Ice Brick Wall",
   "block.calcium.polished_packed_mud": "Polished Packed Mud",
   "block.calcium.polished_packed_mud_stairs": "Polished Packed Mud Stairs",
   "block.calcium.polished_packed_mud_slab": "Polished Packed Mud Slab",
@@ -208,7 +204,6 @@
   "block.calcium.cracked_red_sandstone_brick_wall": "Cracked Red Sandstone Brick Wall",
   "block.calcium.prismarine_brick_wall": "Prismarine Brick Wall",
   "block.calcium.dark_prismarine_wall": "Dark Prismarine Wall",
-
   "block.calcium.cracked_bricks": "Cracked Bricks",
   "block.calcium.cracked_brick_stairs": "Cracked Brick Stairs",
   "block.calcium.cracked_brick_slab": "Cracked Brick Slab",
@@ -218,7 +213,6 @@
   "block.calcium.cracked_resin_brick_stairs": "Cracked Resin Brick Stairs",
   "block.calcium.cracked_resin_brick_slab": "Cracked Resin Brick Slab",
   "block.calcium.cracked_resin_brick_wall": "Cracked Resin Brick Wall",
-
   "block.calcium.cracked_blackstone_brick_stairs": "Cracked Blackstone Brick Stairs",
   "block.calcium.cracked_blackstone_brick_slab": "Cracked Blackstone Brick Slab",
   "block.calcium.cracked_blackstone_brick_wall": "Cracked Blackstone Brick Wall",
@@ -235,7 +229,6 @@
   "block.calcium.cracked_basalt_brick_slab": "Cracked Basalt Brick Slab",
   "block.calcium.cracked_basalt_brick_wall": "Cracked Basalt Brick Wall",
   "block.calcium.chiseled_basalt": "Chiseled Basalt",
-
   "block.calcium.polished_quartz_wall": "Polished Quartz Wall",
   "block.calcium.quartz_brick_stairs": "Quartz Brick Stairs",
   "block.calcium.quartz_brick_slab": "Quartz Brick Slab",
@@ -244,7 +237,6 @@
   "block.calcium.cracked_quartz_brick_stairs": "Cracked Quartz Brick Stairs",
   "block.calcium.cracked_quartz_brick_slab": "Cracked Quartz Brick Slab",
   "block.calcium.cracked_quartz_brick_wall": "Cracked Quartz Brick Wall",
-
   "block.calcium.cracked_nether_brick_stairs": "Cracked Nether Brick Stairs",
   "block.calcium.cracked_nether_brick_slab": "Cracked Nether Brick Slab",
   "block.calcium.cracked_nether_brick_wall": "Cracked Nether Brick Wall",
@@ -253,7 +245,6 @@
   "block.calcium.cracked_red_nether_brick_slab": "Cracked Red Nether Brick Slab",
   "block.calcium.cracked_red_nether_brick_wall": "Cracked Red Nether Brick Wall",
   "block.calcium.chiseled_red_nether_bricks": "Chiseled Red Nether Bricks",
-
   "block.calcium.polished_end_stone": "Polished End Stone",
   "block.calcium.polished_end_stone_stairs": "Polished End Stone Stairs",
   "block.calcium.polished_end_stone_slab": "Polished End Stone Slab",
@@ -329,21 +320,18 @@
   "block.calcium.cracked_bloodstone_brick_slab": "Cracked Bloodstone Brick Slab",
   "block.calcium.cracked_bloodstone_brick_wall": "Cracked Bloodstone Brick Wall",
   "block.calcium.chiseled_bloodstone": "Chiseled Bloodstone",
-
   "block.calcium.purpur_wall": "Purpur Wall",
   "block.calcium.cracked_purpur": "Cracked Purpur",
   "block.calcium.cracked_purpur_stairs": "Cracked Purpur Stairs",
   "block.calcium.cracked_purpur_slab": "Cracked Purpur Slab",
   "block.calcium.cracked_purpur_wall": "Cracked Purpur Wall",
   "block.calcium.chiseled_purpur": "Chiseled Purpur",
-
   "block.calcium.cut_iron": "Cut Iron",
   "block.calcium.cut_iron_stairs": "Cut Iron Stairs",
   "block.calcium.cut_iron_slab": "Cut Iron Slab",
   "block.calcium.chiseled_iron": "Chiseled Iron",
   "block.calcium.iron_grate": "Iron Grate",
   "block.calcium.iron_bulb": "Iron Bulb",
-
   "block.calcium.cut_gold": "Cut Gold",
   "block.calcium.cut_gold_stairs": "Cut Gold Stairs",
   "block.calcium.cut_gold_slab": "Cut Gold Slab",
@@ -355,7 +343,6 @@
   "block.calcium.gold_bars": "Gold Bars",
   "block.calcium.gold_chain": "Gold Chain",
   "block.calcium.gold_lantern": "Gold Lantern",
-
   "block.calcium.shadoline_block": "Shadoline Block",
   "block.calcium.cut_shadoline": "Cut Shadoline",
   "block.calcium.cut_shadoline_stairs": "Cut Shadoline Stairs",
@@ -368,7 +355,6 @@
   "block.calcium.shadoline_bars": "Shadoline Bars",
   "block.calcium.shadoline_chain": "Shadoline Chain",
   "block.calcium.shadoline_lantern": "Shadoline Lantern",
-
   "block.calcium.willow_planks": "Willow Planks",
   "block.calcium.willow_stairs": "Willow Stairs",
   "block.calcium.willow_slab": "Willow Slab",
@@ -378,6 +364,8 @@
   "block.calcium.willow_trapdoor": "Willow Trapdoor",
   "block.calcium.willow_sapling": "Willow Sapling",
   "block.calcium.willow_leaves": "Willow Leaves",
+  "block.calcium.black_stinkhorn_cap": "Black Stinkhorn Cap",
+  "block.calcium.white_stinkhorn_cap": "White Stinkhorn Cap",
   "block.calcium.willow_log": "Willow Log",
   "block.calcium.willow_wood": "Willow Wood",
   "block.calcium.stripped_willow_log": "Stripped Willow Log",
@@ -401,10 +389,8 @@
   "block.calcium.chorus_wall_sign": "Chorus Wall Sign",
   "block.calcium.chorus_hanging_sign": "Chorus Hanging Sign",
   "block.calcium.chorus_wall_hanging_sign": "Chorus Wall Hanging Sign",
-
   "block.calcium.stacked_bones": "Stacked Bones",
   "block.calcium.soul_glass": "Soul Glass",
-
   "block.calcium.oven": "Oven",
   "block.calcium.chocolate_cake": "Chocolate Cake",
   "block.calcium.candle_chocolate_cake": "Chocolate Cake with Candle",
@@ -426,7 +412,6 @@
   "block.calcium.black_candle_chocolate_cake": "Chocolate Cake with Black Candle",
   "block.calcium.monitor": "Monitor",
   "block.calcium.viewfinder": "Viewfinder",
-
   "item.calcium.flour": "Flour",
   "item.calcium.dough": "Dough",
   "item.calcium.batter": "Batter",
@@ -449,7 +434,6 @@
   "item.calcium.pearl": "Pearl",
   "item.calcium.ghast_tentacle": "Ghast Tentacle",
   "item.calcium.warden_heart": "Warden Heart",
-
   "item.calcium.cheval": "Cheval",
   "item.calcium.cooked_cheval": "Cooked Cheval",
   "item.calcium.bear": "Bear",
@@ -469,7 +453,6 @@
   "block.calcium.pumpkin_cake_roll": "Pumpkin Cake Roll",
   "block.calcium.chorus_cake_roll": "Chorus Cake Roll",
   "item.calcium.water_bowl": "Water Bowl",
-
   "item.calcium.copper_coin": "Copper Coin",
   "item.calcium.iron_coin": "Iron Coin",
   "item.calcium.gold_coin": "Gold Coin",
@@ -485,7 +468,6 @@
   "item.calcium.music_disc_decay.description": "vye - decay",
   "item.calcium.music_disc_glare": "Music Disc",
   "item.calcium.music_disc_glare.description": "lunarbunten - glare",
-
   "block.calcium.banner.crescent.white": "White Crescent",
   "block.calcium.banner.crescent.orange": "Orange Crescent",
   "block.calcium.banner.crescent.magenta": "Magenta Crescent",
@@ -502,10 +484,8 @@
   "block.calcium.banner.crescent.green": "Green Crescent",
   "block.calcium.banner.crescent.red": "Red Crescent",
   "block.calcium.banner.crescent.black": "Black Crescent",
-
   "item.calcium.giant_clam_spawn_egg": "Giant Clam Spawn Egg",
   "item.calcium.sea_cow_spawn_egg": "Sea Cow Spawn Egg",
   "item.calcium.sunfish_spawn_egg": "Sunfish Spawn Egg",
   "item.calcium.baby_sunfish_bucket": "Baby Sunfish Bucket"
-
 }

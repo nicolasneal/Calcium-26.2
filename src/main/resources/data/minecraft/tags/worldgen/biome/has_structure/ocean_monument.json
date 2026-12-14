@@ -1,0 +1,14 @@
+{
+  "replace": true,
+  "values": [
+    "calcium:frigid_abyssal_garden",
+    "calcium:frigid_hadal_basin",
+    "calcium:frigid_deepwater_rubble",
+    "calcium:bitter_abyssal_garden",
+    "calcium:bitter_hadal_basin",
+    "calcium:bitter_deepwater_rubble",
+    "calcium:abyssal_garden",
+    "calcium:hadal_basin",
+    "calcium:deepwater_rubble"
+  ]
+}

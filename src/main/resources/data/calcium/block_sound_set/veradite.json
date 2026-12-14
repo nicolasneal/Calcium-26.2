@@ -1,0 +1,8 @@
+{
+  "volume": 0.6,
+  "break_sound": "calcium:block.veradite.break",
+  "step_sound": "calcium:block.veradite.step",
+  "place_sound": "calcium:block.veradite.break",
+  "hit_sound": "calcium:block.veradite.step",
+  "fall_sound": "calcium:block.veradite.step"
+}

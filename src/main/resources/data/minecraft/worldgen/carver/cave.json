@@ -15,7 +15,7 @@
     "max_exclusive": 1.4,
     "min_inclusive": 0.7
   },
-  "probability": 0.1,
+  "probability": 0.05,
   "room_vertical_radius_multiplier": {
     "type": "minecraft:uniform",
     "max_exclusive": 0.9,

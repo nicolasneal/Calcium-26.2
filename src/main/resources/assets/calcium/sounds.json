@@ -1,5 +1,4 @@
 {
-
   "block.silt.break": {
     "sounds": [
       "calcium:block/silt/break1",
@@ -468,7 +467,6 @@
       "calcium:block/monitor/static"
     ]
   },
-
   "item.signal_card.insert": {
     "sounds": [
       "calcium:item/signal_card/insert"
@@ -489,7 +487,6 @@
       "calcium:item/wrench/use"
     ]
   },
-
   "entity.sea_cow.ambient": {
     "sounds": [
       "calcium:entity/sea_cow/idle1",
@@ -624,7 +621,6 @@
       "calcium:entity/clam/big/bubbles3"
     ]
   },
-
   "music.jukebox.bliss": {
     "sounds": [
       {
@@ -657,5 +653,4 @@
       }
     ]
   }
-
 }

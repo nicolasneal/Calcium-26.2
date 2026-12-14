@@ -31,13 +31,13 @@ public abstract class AbstractRecipeBookScreenMixin<T extends RecipeBookMenu> ex
         return widget;
     }
 
-    @Inject(method = "keyPressed", at = @At("TAIL"), cancellable = true)
+    @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
     private void calcium$toggleRecipeBookWithR(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
-        if (cir.getReturnValue()) return;
         if (!CalciumClient.TOGGLE_RECIPE_BOOK_KEY.matches(event)) return;
+        if (this.recipeBookComponent.isVisible() && this.isInputCaptured()) return;
 
         this.recipeBookComponent.toggleVisibility();
-        this.leftPos = this.recipeBookComponent.updateScreenPosition(this.width, this.imageWidth);
+        this.updateScreenPositions();
         this.onRecipeBookButtonClick();
         cir.setReturnValue(true);
     }

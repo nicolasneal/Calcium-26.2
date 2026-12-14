@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:glass",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "id": "minecraft:tinted_glass",
+    "count": 1
+  }
+}

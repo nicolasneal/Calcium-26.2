@@ -72,7 +72,7 @@ public class WrenchItem extends Item {
 
     public static void registerEvents() {
         AttackBlockCallback.EVENT.register((player, world, hand, pos, direction) -> {
-            if (!world.isClientSide() && player instanceof ServerPlayer serverPlayer && serverPlayer.getMainHandItem().getItem() instanceof WrenchItem wrench) {
+            if (!world.isClientSide() && player instanceof ServerPlayer serverPlayer && !serverPlayer.isSpectator() && serverPlayer.getMainHandItem().getItem() instanceof WrenchItem wrench) {
                 if (serverPlayer.isWithinBlockInteractionRange(pos, 1.0)) {
                     wrench.selectProperty(serverPlayer, pos, serverPlayer.getMainHandItem(), InteractionHand.MAIN_HAND);
                 }

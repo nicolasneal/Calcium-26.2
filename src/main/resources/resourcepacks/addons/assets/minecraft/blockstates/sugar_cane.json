@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "": {
+      "fabric:type": "calcium:top_variant",
+      "body": {
+        "model": "minecraft:block/sugar_cane"
+      },
+      "top": {
+        "model": "minecraft:block/sugar_cane_top"
+      }
+    }
+  }
+}

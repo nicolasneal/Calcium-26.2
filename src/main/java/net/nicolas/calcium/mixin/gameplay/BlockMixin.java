@@ -27,7 +27,7 @@ public abstract class BlockMixin {
     @Inject(method = "animateTick", at = @At("HEAD"))
     private void calcium$chorusFlowerIdleSound(BlockState state, Level level, BlockPos pos, RandomSource random, CallbackInfo ci) {
         if ((Object) this instanceof ChorusFlowerBlock && random.nextInt(20) == 0) {
-            level.playSound(null, pos, ModSoundGroups.CHORUS_FLOWER_IDLE, SoundSource.BLOCKS, 1.0F, 0.9F + random.nextFloat() * 0.15F);
+            level.playLocalSound(pos, ModSoundGroups.CHORUS_FLOWER_IDLE, SoundSource.BLOCKS, 1.0F, 0.9F + random.nextFloat() * 0.15F, false);
         }
     }
 

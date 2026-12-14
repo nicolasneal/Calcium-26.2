@@ -1,6 +1,5 @@
 package net.nicolas.calcium.core.client.environment;
 
-import net.minecraft.util.Mth;
 
 public final class HighAltitude {
 
@@ -11,7 +10,7 @@ public final class HighAltitude {
     }
 
     public static float computeFactor(double y) {
-        return Mth.clamp((float) ((y - FADE_START_Y) / (FADE_END_Y - FADE_START_Y)), 0.0F, 1.0F);
+        return Math.clamp((float) ((y - FADE_START_Y) / (FADE_END_Y - FADE_START_Y)), 0.0F, 1.0F);
     }
 
 }

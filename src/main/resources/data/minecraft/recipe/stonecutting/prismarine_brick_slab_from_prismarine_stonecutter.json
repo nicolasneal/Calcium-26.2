@@ -1,6 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:prismarine_bricks",
+  "ingredient": "minecraft:prismarine",
   "result": {
     "id": "minecraft:prismarine_brick_slab",
     "count": 2

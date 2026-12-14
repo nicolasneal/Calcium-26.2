@@ -1,8 +1,5 @@
 {
   "variants": {
-
-
-
     "facing=north,half=bottom,shape=straight": {
       "model": "calcium:block/stairs/polished_basalt_straight_bottom_ns",
       "uvlock": true,
@@ -44,9 +41,6 @@
       "x": 180,
       "y": 180
     },
-
-
-
     "facing=north,half=bottom,shape=inner_left": {
       "model": "calcium:block/stairs/polished_basalt_inner_bottom_nw",
       "uvlock": true,
@@ -130,9 +124,6 @@
       "x": 180,
       "y": 270
     },
-
-
-
     "facing=north,half=bottom,shape=outer_left": {
       "model": "calcium:block/stairs/polished_basalt_outer_bottom_nw",
       "uvlock": true,
@@ -215,6 +206,5 @@
       "x": 180,
       "y": 270
     }
-
   }
 }

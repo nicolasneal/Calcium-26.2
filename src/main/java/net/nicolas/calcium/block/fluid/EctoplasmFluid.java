@@ -2,6 +2,9 @@ package net.nicolas.calcium.block.fluid;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -11,7 +14,6 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.InsideBlockEffectType;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
@@ -21,35 +23,28 @@ import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.nicolas.calcium.block.ModBlocks;
-import net.nicolas.calcium.block.ModFluids;
 import net.nicolas.calcium.core.particle.ModParticleTypes;
-import net.nicolas.calcium.item.ModItems;
 import net.nicolas.calcium.sound.ModSoundGroups;
 
 import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 
-public abstract class EctoplasmFluid extends FlowingFluid {
+public class EctoplasmFluid extends FlowingFluid {
 
     private static final Direction[] SOLIDIFIED_DIRECTIONS = {Direction.DOWN, Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST};
 
-    @Override public Fluid getSource() {
-        return ModFluids.ECTOPLASM_STILL;
-    }
-
-    @Override public Fluid getFlowing() {
-        return ModFluids.ECTOPLASM_FLOWING;
-    }
-
-    @Override public Item getBucket() {
-        return ModItems.ECTOPLASM_BUCKET;
+    public EctoplasmFluid() {
+        super(Fluid.Properties.of()
+            .bucketItem(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("calcium", "ectoplasm_bucket")))
+            .explosionResistance(100.0F)
+            .drag(0.5F)
+            .fallDistanceMultiplier(0.5F));
     }
 
     @Override protected BlockState createLegacyBlock(FluidState state) {
@@ -65,15 +60,11 @@ public abstract class EctoplasmFluid extends FlowingFluid {
         return 2;
     }
 
-    @Override public boolean isSame(Fluid fluid) {
-        return fluid == getSource() || fluid == getFlowing();
-    }
-
     @Override public int getTickDelay(LevelReader world) {
         return 15;
     }
 
-    @Override protected boolean canBeReplacedWith(FluidState state, BlockGetter world, BlockPos pos, Fluid fluid, Direction direction) {
+    @Override protected boolean canBeReplacedWith(FluidState state, BlockGetter world, BlockPos pos, FluidState other, Direction direction) {
         return false;
     }
 
@@ -116,58 +107,17 @@ public abstract class EctoplasmFluid extends FlowingFluid {
         world.levelEvent(LevelEvent.LAVA_FIZZ, pos, 0);
     }
 
-    @Override protected float getExplosionResistance() {
-        return 100.0F;
-    }
-
     @Override protected void entityInside(Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier) {
         effectApplier.apply(InsideBlockEffectType.FREEZE);
         effectApplier.apply(InsideBlockEffectType.EXTINGUISH);
     }
 
-    public static class Flowing extends EctoplasmFluid {
-
-        @Override protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> builder) {
-            super.createFluidStateDefinition(builder);
-            builder.add(LEVEL);
-        }
-
-        @Override protected boolean canConvertToSource(ServerLevel world) {
-            return false;
-        }
-
-        @Override protected int getSlopeFindDistance(LevelReader world) {
-            return 0;
-        }
-
-        @Override public int getAmount(FluidState state) {
-            return state.getValue(LEVEL);
-        }
-
-        @Override public boolean isSource(FluidState state) {
-            return false;
-        }
-
+    @Override protected boolean canConvertToSource(ServerLevel world) {
+        return false;
     }
 
-    public static class Still extends EctoplasmFluid {
-
-        @Override protected boolean canConvertToSource(ServerLevel world) {
-            return false;
-        }
-
-        @Override protected int getSlopeFindDistance(LevelReader world) {
-            return 0;
-        }
-
-        @Override public int getAmount(FluidState state) {
-            return 8;
-        }
-
-        @Override public boolean isSource(FluidState state) {
-            return true;
-        }
-
+    @Override protected int getSlopeFindDistance(LevelReader world) {
+        return 0;
     }
 
     @Override public Optional<SoundEvent> getPickupSound() {
@@ -177,7 +127,7 @@ public abstract class EctoplasmFluid extends FlowingFluid {
     @Override public void animateTick(Level world, BlockPos pos, FluidState state, RandomSource random) {
 
         if (random.nextInt(600) == 0) {
-            world.playSound(null, pos, ModSoundGroups.ECTOPLASM_AMBIENT, SoundSource.BLOCKS, 0.3F, 1.0F);
+            world.playLocalSound(pos, ModSoundGroups.ECTOPLASM_AMBIENT, SoundSource.BLOCKS, 0.3F, 1.0F, false);
         }
 
         BlockPos abovePos = pos.above();

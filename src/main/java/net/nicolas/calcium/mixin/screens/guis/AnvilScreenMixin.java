@@ -29,7 +29,7 @@ public abstract class AnvilScreenMixin extends AbstractContainerScreen<AnvilMenu
         return this.topPos + 21;
     }
 
-    @ModifyArg(method = "extractErrorIcon", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"), index = 2)
+    @ModifyArg(method = "extractErrorIcon", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V"), index = 2)
     private int calcium$modifyErrorTextureX(int x) {
         return this.leftPos + 94;
     }

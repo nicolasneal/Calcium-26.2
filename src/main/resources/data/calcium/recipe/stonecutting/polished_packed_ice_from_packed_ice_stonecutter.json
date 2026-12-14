@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:packed_ice",
+  "result": {
+    "id": "calcium:polished_packed_ice",
+    "count": 1
+  }
+}

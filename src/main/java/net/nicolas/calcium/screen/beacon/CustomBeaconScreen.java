@@ -8,7 +8,7 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.CommonComponents;
@@ -77,7 +77,7 @@ public class CustomBeaconScreen extends AbstractContainerScreen<CustomBeaconScre
 
         Holder<MobEffect> dummy = BeaconBlockEntity.BEACON_EFFECTS.get(0).getFirst();
         UpgradeButtonWidget upgradeBtn = new UpgradeButtonWidget(0, 0, dummy);
-        upgradeBtn.visible = false;
+        upgradeBtn.setVisible(false);
         setWidgetPosition(upgradeBtn, index);
         this.addRenderableWidget(upgradeBtn);
         this.buttons.add(upgradeBtn);
@@ -100,11 +100,14 @@ public class CustomBeaconScreen extends AbstractContainerScreen<CustomBeaconScre
             widget.setX(this.leftPos + 54);
             widget.setY(this.topPos + 68);
         } else if (i == 5) {
-            widget.setX(this.leftPos + 107);
-            widget.setY(this.topPos + 42);
-        } else if (i == 6) {
             widget.setX(this.leftPos + 133);
             widget.setY(this.topPos + 42);
+        } else if (i == 6) {
+            widget.setX(this.leftPos + 107);
+            widget.setY(this.topPos + 42);
+        } else if (i == 7) {
+            widget.setX(this.leftPos + 120);
+            widget.setY(this.topPos + 68);
         }
     }
 
@@ -116,10 +119,11 @@ public class CustomBeaconScreen extends AbstractContainerScreen<CustomBeaconScre
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         int i = (this.width - this.imageWidth) / 2;
         int j = (this.height - this.imageHeight) / 2;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, i, j, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, i, j, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
     }
 
     @Environment(EnvType.CLIENT)
@@ -139,7 +143,7 @@ public class CustomBeaconScreen extends AbstractContainerScreen<CustomBeaconScre
             super(x, y, 22, 22, message);
         }
 
-        @Override protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+        @Override protected void extractContents(GuiGraphicsExtractor graphics) {
             Identifier identifier;
             if (!this.active) {
                 identifier = BUTTON_DISABLED_TEXTURE;
@@ -153,7 +157,7 @@ public class CustomBeaconScreen extends AbstractContainerScreen<CustomBeaconScre
             else {
                 identifier = BUTTON_TEXTURE;
             }
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, identifier, this.getX(), this.getY(), this.width, this.height);
+            graphics.blitSprite(GuiPipeline.TEXTURED, identifier, this.getX(), this.getY(), this.width, this.height);
             this.extractExtra(graphics);
         }
 
@@ -204,7 +208,7 @@ public class CustomBeaconScreen extends AbstractContainerScreen<CustomBeaconScre
         }
 
         @Override protected void extractExtra(GuiGraphicsExtractor graphics) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.sprite, this.getX() + 2, this.getY() + 2, 18, 18);
+            graphics.blitSprite(GuiPipeline.TEXTURED, this.sprite, this.getX() + 2, this.getY() + 2, 18, 18);
         }
 
         @Override public void tick(int level) {

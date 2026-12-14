@@ -1,0 +1,8 @@
+{
+  "volume": 0.5,
+  "break_sound": "calcium:block.shadoline_chain.break",
+  "step_sound": "calcium:block.shadoline_chain.step",
+  "place_sound": "calcium:block.shadoline_chain.break",
+  "hit_sound": "calcium:block.shadoline_chain.step",
+  "fall_sound": "calcium:block.shadoline_chain.step"
+}

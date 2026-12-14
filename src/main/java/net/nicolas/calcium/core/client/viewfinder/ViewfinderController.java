@@ -74,13 +74,13 @@ public class ViewfinderController {
     public static void addMouseDelta(double xo, double yo) {
         float xDelta = (float) yo * 0.15F;
         float yDelta = (float) xo * 0.15F;
-        panPitch = Mth.clamp(panPitch + xDelta, -90.0F, 90.0F);
+        panPitch = Math.clamp(panPitch + xDelta, -90.0F, 90.0F);
         panYaw += yDelta;
     }
 
     public static void addZoom(double delta) {
         float factor = (float) Math.pow(ZOOM_STEP_FACTOR, Math.signum(delta));
-        zoom = Mth.clamp(zoom * factor, MIN_ZOOM, MAX_ZOOM);
+        zoom = Math.clamp(zoom * factor, MIN_ZOOM, MAX_ZOOM);
     }
 
     public static float getPanYaw() {

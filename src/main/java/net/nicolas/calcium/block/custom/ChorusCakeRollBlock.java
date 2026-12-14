@@ -5,7 +5,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -26,7 +25,7 @@ public class ChorusCakeRollBlock extends CakeRollBlock {
         }
         for (int attempt = 0; attempt < 16; attempt++) {
             double xx = player.getX() + (player.getRandom().nextDouble() - 0.5) * TELEPORT_DIAMETER;
-            double yy = Mth.clamp(player.getY() + (player.getRandom().nextDouble() - 0.5) * TELEPORT_DIAMETER, serverLevel.getMinY(), serverLevel.getMinY() + serverLevel.getLogicalHeight() - 1);
+            double yy = Math.clamp(player.getY() + (player.getRandom().nextDouble() - 0.5) * TELEPORT_DIAMETER, serverLevel.getMinY(), serverLevel.getMinY() + serverLevel.getLogicalHeight() - 1);
             double zz = player.getZ() + (player.getRandom().nextDouble() - 0.5) * TELEPORT_DIAMETER;
             if (player.isPassenger()) {
                 player.stopRiding();

@@ -1,0 +1,7 @@
+{
+  "break_sound": "calcium:block.umbral_magnia.break",
+  "step_sound": "calcium:block.umbral_magnia.step",
+  "place_sound": "calcium:block.umbral_magnia.place",
+  "hit_sound": "calcium:block.umbral_magnia.step",
+  "fall_sound": "calcium:block.umbral_magnia.step"
+}

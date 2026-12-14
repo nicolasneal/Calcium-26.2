@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "calcium:block/calcite_bricks",
-    "side": "calcium:block/calcite_bricks",
-    "top": "calcium:block/calcite_bricks"
-  }
-}

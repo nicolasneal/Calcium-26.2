@@ -1,8 +1,0 @@
-{
-  "parent": "block/cube_all",
-  "textures": {
-    "all": "calcium:block/calcite_bricks",
-    "particle": "calcium:block/calcite_bricks"
-  },
-  "render_type": "solid"
-}

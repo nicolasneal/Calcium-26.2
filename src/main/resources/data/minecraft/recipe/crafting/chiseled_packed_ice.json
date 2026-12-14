@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "calcium:polished_packed_ice"
+  },
+  "pattern": [
+    "#"
+  ],
+  "result": {
+    "id": "minecraft:chiseled_packed_ice",
+    "count": 1
+  }
+}

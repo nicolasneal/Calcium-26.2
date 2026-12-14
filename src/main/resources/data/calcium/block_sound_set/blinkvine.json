@@ -1,0 +1,7 @@
+{
+  "break_sound": "calcium:block.blinkvine.place",
+  "step_sound": "calcium:block.blinkvine.place",
+  "place_sound": "calcium:block.blinkvine.place",
+  "hit_sound": "calcium:block.blinkvine.place",
+  "fall_sound": "calcium:block.blinkvine.place"
+}

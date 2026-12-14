@@ -1,15 +1,11 @@
 {
   "providers": [
-
     { "type": "bitmap", "height": 9, "ascent": 8, "chars": ["\uE97C"], "file": "gui/time.png" },
-
     { "type": "bitmap", "ascent": 12, "height": 16, "chars": ["\uE971"], "file": "gui/shift.png" },
     { "type": "bitmap", "ascent": 12, "height": 16, "chars": ["\uE973"], "file": "gui/ctrl.png" },
     { "type": "bitmap", "ascent": 12, "height": 16, "chars": ["\uE974"], "file": "gui/alt.png" },
-
     { "type": "bitmap", "ascent": 8, "height": 16, "chars": ["\uEff3"], "file": "gui/hunger/full.png" },
     { "type": "bitmap", "ascent": 8, "height": 16, "chars": ["\uEff4"], "file": "gui/hunger/half.png" },
-
     { "type": "bitmap", "ascent": 8, "height": 10, "chars": ["\uE851"], "file": "gui/enchant/sharpness.png" },
     { "type": "bitmap", "ascent": 8, "height": 10, "chars": ["\uE852"], "file": "gui/enchant/smite.png" },
     { "type": "bitmap", "ascent": 8, "height": 10, "chars": ["\uE853"], "file": "gui/enchant/bane_of_arthropods.png" },
@@ -54,6 +50,5 @@
     { "type": "bitmap", "ascent": 8, "height": 10, "chars": ["\uE892"], "file": "gui/enchant/wind_burst.png" },
     { "type": "bitmap", "ascent": 8, "height": 10, "chars": ["\uE893"], "file": "gui/enchant/lunge.png" },
     { "type": "bitmap", "ascent": 8, "height": 10, "chars": ["\uE894"], "file": "gui/enchant/anchoring.png" }
-
   ]
 }

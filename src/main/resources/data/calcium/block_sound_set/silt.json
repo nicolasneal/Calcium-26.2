@@ -1,0 +1,7 @@
+{
+  "break_sound": "calcium:block.silt.break",
+  "step_sound": "calcium:block.silt.step",
+  "place_sound": "calcium:block.silt.break",
+  "hit_sound": "calcium:block.silt.step",
+  "fall_sound": "calcium:block.silt.step"
+}

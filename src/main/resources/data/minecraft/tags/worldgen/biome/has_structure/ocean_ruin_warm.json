@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "calcium:kelp_forest",
+    "calcium:marine_lawn",
+    "calcium:rocky_flats"
+  ]
+}

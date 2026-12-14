@@ -8,13 +8,16 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.entity.vehicle.boat.ChestBoat;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.nicolas.calcium.entity.custom.GiantClam;
 import net.nicolas.calcium.entity.custom.SeaCow;
 import net.nicolas.calcium.entity.custom.Sunfish;
 import net.nicolas.calcium.item.ModItems;
+import net.nicolas.calcium.mixin.accessors.SpawnPlacementsInvoker;
 
 import java.util.function.Supplier;
 
@@ -39,6 +42,8 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(GIANT_CLAM, GiantClam.createAttributes());
         FabricDefaultAttributeRegistry.register(SEA_COW, SeaCow.createAttributes());
         FabricDefaultAttributeRegistry.register(SUNFISH, Sunfish.createAttributes());
+
+        SpawnPlacementsInvoker.calcium$register(SEA_COW, SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, SeaCow::checkSpawnRules);
 
     }
 

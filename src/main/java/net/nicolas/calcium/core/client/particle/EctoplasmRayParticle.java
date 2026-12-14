@@ -13,7 +13,7 @@ import net.minecraft.util.RandomSource;
 
 public class EctoplasmRayParticle extends SingleQuadParticle {
 
-    private static final SingleQuadParticle.Layer ADDITIVE = new SingleQuadParticle.Layer(true, TextureAtlas.LOCATION_PARTICLES, ModRenderPipelines.ADDITIVE_PARTICLE);
+    private static final SingleQuadParticle.Layer ADDITIVE = new SingleQuadParticle.Layer(true, TextureAtlas.LOCATION_PARTICLES, ModRenderPipelines::additiveParticle);
 
     protected EctoplasmRayParticle(ClientLevel level, double x, double y, double z, TextureAtlasSprite sprite) {
         super(level, x, y, z, sprite);

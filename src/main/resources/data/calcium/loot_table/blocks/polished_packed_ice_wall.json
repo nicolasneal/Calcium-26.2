@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "calcium:polished_packed_ice_wall"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "calcium:blocks/polished_packed_ice_wall"
+}

@@ -3,7 +3,6 @@ package net.nicolas.calcium.core.client.environment;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
 
 public final class UnderwaterDepth {
 
@@ -31,7 +30,7 @@ public final class UnderwaterDepth {
 
         float continuousDepth = (float) (cachedSurfaceY - camera.position().y);
         float progress = (continuousDepth - DARKENING_START_DEPTH) / (float) (MAX_SCAN_DEPTH - DARKENING_START_DEPTH);
-        return Mth.clamp(progress, 0.0F, 1.0F);
+        return Math.clamp(progress, 0.0F, 1.0F);
     }
 
     public static void reset() {

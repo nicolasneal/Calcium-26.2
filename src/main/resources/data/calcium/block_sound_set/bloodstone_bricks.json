@@ -1,0 +1,8 @@
+{
+  "volume": 0.6,
+  "break_sound": "calcium:block.bloodstone_bricks.break",
+  "step_sound": "calcium:block.bloodstone_bricks.break",
+  "place_sound": "calcium:block.bloodstone_bricks.break",
+  "hit_sound": "calcium:block.bloodstone_bricks.break",
+  "fall_sound": "calcium:block.bloodstone_bricks.break"
+}

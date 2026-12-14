@@ -27,7 +27,7 @@ public class MinecraftClientMixin {
     @Shadow @Final public Options options;
     @Redirect(method = "renderFrame", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/FramerateLimitTracker;getFramerateLimit()I"))
     private int unlockTitleFps(FramerateLimitTracker instance) {
-        return this.options.framerateLimit().get();
+        return instance.getThrottleReason() == FramerateLimitTracker.FramerateThrottleReason.OUT_OF_LEVEL_MENU ? this.options.framerateLimit().get() : instance.getFramerateLimit();
     }
 
     // Remove Buttons and Chat While Sleeping

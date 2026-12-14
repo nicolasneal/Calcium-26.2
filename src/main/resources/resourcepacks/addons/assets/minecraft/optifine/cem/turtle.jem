@@ -1,110 +1,109 @@
 {
-	"credit": "Made with Blockbench",
-	"textureSize": [128, 128],
-	"texture": "textures/entity/turtle/turtle.png",
-	"models": [
-		{
-			"part": "head",
-			"id": "head",
-			"invertAxis": "xy",
-			"translate": [0, -5, 10],
-			"boxes": [
-				{"coordinates": [-3, 1, -13, 6, 5, 6], "textureOffset": [0, 0]}
-			]
-		},
-		{
-			"part": "body",
-			"id": "body",
-			"invertAxis": "xy",
-			"translate": [0, -13, 10],
-			"submodels": [
-				{
-					"id": "body_rotation",
-					"invertAxis": "xy",
-					"translate": [0, 13, -10],
-					"rotate": [-90, 0, 0],
-					"boxes": [
-						{"coordinates": [-9.5, -23, -10, 19, 20, 6], "textureOffset": [24, 0]},
-						{"coordinates": [-5.5, -21, -13, 11, 18, 3], "textureOffset": [24, 26]}
-					]
-				}
-			],
-			"animations": [
-				{
-					"body_rotation.rx": 0
-				}
-			]
-		},
-		{
-			"part": "body2",
-			"id": "body2",
-			"invertAxis": "xy",
-			"translate": [0, -13, 10],
-			"submodels": [
-				{
-					"id": "body2_rotation",
-					"invertAxis": "xy",
-					"translate": [0, 13, -10],
-					"rotate": [-90, 0, 0]
-				}
-			],
-			"animations": [
-				{
-					"body2_rotation.rx": 0
-				}
-			]
-		},
-		{
-			"part": "leg1",
-			"id": "leg1",
-			"invertAxis": "xy",
-			"translate": [-3.5, -2, -11],
-			"boxes": [
-				{"coordinates": [1.5, 1, 11, 4, 1, 10], "textureOffset": [74, 11]}
-			]
-		},
-		{
-			"part": "leg2",
-			"id": "leg2",
-			"invertAxis": "xy",
-			"translate": [3.5, -2, -11],
-			"boxes": [
-				{"coordinates": [-5.5, 1, 11, 4, 1, 10], "textureOffset": [74, 0]}
-			]
-		},
-		{
-			"part": "leg3",
-			"id": "leg3",
-			"invertAxis": "xy",
-			"translate": [-5, -3, 4],
-			"submodels": [
-				{
-					"id": "rotation1",
-					"invertAxis": "xy",
-					"translate": [5, 3, -4],
-					"rotate": [0, 0, -10],
-					"boxes": [
-						{"coordinates": [0, -1, -2, 13, 1, 5], "textureOffset": [74, 22]}
-					]
-				}
-			]
-		},
-		{
-			"part": "leg4",
-			"id": "leg4",
-			"invertAxis": "xy",
-			"translate": [5, -3, 4],
-			"submodels": [
-				{
-					"id": "rotation2",
-					"invertAxis": "xy",
-					"translate": [-5, 3, -4],
-					"rotate": [0, 0, 10],
-					"boxes": [
-						{"coordinates": [-13, -1, -2, 13, 1, 5], "textureOffset": [74, 28]}
-					]
-				}
-			]
-		}
-	]
+  "textureSize": [128, 128],
+  "texture": "textures/entity/turtle/turtle.png",
+  "models": [
+    {
+      "part": "head",
+      "id": "head",
+      "invertAxis": "xy",
+      "translate": [0, -5, 10],
+      "boxes": [
+        {"coordinates": [-3, 1, -13, 6, 5, 6], "textureOffset": [0, 0]}
+      ]
+    },
+    {
+      "part": "body",
+      "id": "body",
+      "invertAxis": "xy",
+      "translate": [0, -13, 10],
+      "submodels": [
+        {
+          "id": "body_rotation",
+          "invertAxis": "xy",
+          "translate": [0, 13, -10],
+          "rotate": [-90, 0, 0],
+          "boxes": [
+            {"coordinates": [-9.5, -23, -10, 19, 20, 6], "textureOffset": [24, 0]},
+            {"coordinates": [-5.5, -21, -13, 11, 18, 3], "textureOffset": [24, 26]}
+          ]
+        }
+      ],
+      "animations": [
+        {
+          "body_rotation.rx": 0
+        }
+      ]
+    },
+    {
+      "part": "body2",
+      "id": "body2",
+      "invertAxis": "xy",
+      "translate": [0, -13, 10],
+      "submodels": [
+        {
+          "id": "body2_rotation",
+          "invertAxis": "xy",
+          "translate": [0, 13, -10],
+          "rotate": [-90, 0, 0]
+        }
+      ],
+      "animations": [
+        {
+          "body2_rotation.rx": 0
+        }
+      ]
+    },
+    {
+      "part": "leg1",
+      "id": "leg1",
+      "invertAxis": "xy",
+      "translate": [-3.5, -2, -11],
+      "boxes": [
+        {"coordinates": [1.5, 1, 11, 4, 1, 10], "textureOffset": [74, 11]}
+      ]
+    },
+    {
+      "part": "leg2",
+      "id": "leg2",
+      "invertAxis": "xy",
+      "translate": [3.5, -2, -11],
+      "boxes": [
+        {"coordinates": [-5.5, 1, 11, 4, 1, 10], "textureOffset": [74, 0]}
+      ]
+    },
+    {
+      "part": "leg3",
+      "id": "leg3",
+      "invertAxis": "xy",
+      "translate": [-5, -3, 4],
+      "submodels": [
+        {
+          "id": "rotation1",
+          "invertAxis": "xy",
+          "translate": [5, 3, -4],
+          "rotate": [0, 0, -10],
+          "boxes": [
+            {"coordinates": [0, -1, -2, 13, 1, 5], "textureOffset": [74, 22]}
+          ]
+        }
+      ]
+    },
+    {
+      "part": "leg4",
+      "id": "leg4",
+      "invertAxis": "xy",
+      "translate": [5, -3, 4],
+      "submodels": [
+        {
+          "id": "rotation2",
+          "invertAxis": "xy",
+          "translate": [-5, 3, -4],
+          "rotate": [0, 0, 10],
+          "boxes": [
+            {"coordinates": [-13, -1, -2, 13, 1, 5], "textureOffset": [74, 28]}
+          ]
+        }
+      ]
+    }
+  ]
 }

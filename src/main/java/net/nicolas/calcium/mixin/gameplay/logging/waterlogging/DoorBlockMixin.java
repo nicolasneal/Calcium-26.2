@@ -59,7 +59,7 @@ public abstract class DoorBlockMixin extends Block implements SimpleWaterloggedB
     @Redirect(method = "setPlacedBy", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;setBlockAndUpdate(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Z"))
     private boolean calcium$waterlogUpperHalf(Level level, BlockPos pos, BlockState state) {
         FluidState fluidState = level.getFluidState(pos);
-        return level.setBlockAndUpdate(pos, state.setValue(BlockStateProperties.WATERLOGGED, fluidState.is(Fluids.WATER)));
+        return level.setBlockAndUpdate(pos, state.setValue(BlockStateProperties.WATERLOGGED, fluidState.isSourceOfType(Fluids.WATER)));
     }
 
     @Inject(method = "isPathfindable", at = @At("HEAD"), cancellable = true)

@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
-      "model": "calcium:block/algal_sand"
-    }
+    "": [
+      { "model": "calcium:block/algal_sand", "x": 0, "y": 0 },
+      { "model": "calcium:block/algal_sand", "x": 0, "y": 90 },
+      { "model": "calcium:block/algal_sand", "x": 0, "y": 180 },
+      { "model": "calcium:block/algal_sand", "x": 0, "y": 270 }
+    ]
   }
 }

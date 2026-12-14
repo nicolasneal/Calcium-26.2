@@ -30,13 +30,13 @@ public abstract class CameraMixin {
 
     @Shadow protected abstract void setRotation(float yRot, float xRot);
 
-    @ModifyExpressionValue(method = "modifyFovBasedOnDeathOrFluid", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;getFluidInCamera()Lnet/minecraft/world/level/material/FogType;"))
+    @ModifyExpressionValue(method = "modifyFovBasedOnDeathOrFluid", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;getFogType()Lnet/minecraft/world/level/material/FogType;"))
     private FogType calcium$ectoplasmFov(FogType original) {
 
         if (original != FogType.NONE) return original;
 
         FluidState fluidState = this.level.getFluidState(this.blockPosition);
-        if ((fluidState.getType() == ModBlocks.ECTOPLASM_STILL || fluidState.getType() == ModBlocks.ECTOPLASM_FLOWING)
+        if (fluidState.getType() == ModBlocks.ECTOPLASM_FLUID
             && this.position.y < this.blockPosition.getY() + fluidState.getHeight(this.level, this.blockPosition)) {
             return FogType.WATER;
         }

@@ -3,7 +3,7 @@ package net.nicolas.calcium.mixin.screens.guis;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
 import net.minecraft.client.gui.screens.inventory.SignEditScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.entity.SignTextSlot;
@@ -26,9 +26,9 @@ public abstract class SignEditScreenMixin extends AbstractSignEditScreen {
     @Inject(method = "extractSignBackground", at = @At("HEAD"), cancellable = true)
     private void renderSignBackgroundReplacement(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         graphics.pose().pushMatrix();
-        graphics.pose().translate(-48.0f, -26.0f);
+        graphics.pose().translate(-48.0f, -24.0f);
         graphics.pose().scale(6.0f, 6.0f);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, 0, 0, 0.0f, 0.0f, 16, 8, 16, 8);
+        graphics.blit(GuiPipeline.TEXTURED, this.texture, 0, 0, 0.0f, 0.0f, 16, 8, 16, 8);
         graphics.pose().popMatrix();
         ci.cancel();
     }

@@ -1,22 +1,22 @@
 {
-  "variants":  {
-    "age=0,waxed=false":  {
-      "model":  "minecraft:block/torchflower_crop_stage0"
+  "variants": {
+    "age=0,waxed=false": {
+      "model": "minecraft:block/torchflower_crop_stage0"
     },
-    "age=0,waxed=true":  {
-      "model":  "minecraft:block/torchflower_crop_stage0"
+    "age=0,waxed=true": {
+      "model": "minecraft:block/torchflower_crop_stage0"
     },
-    "age=1,waxed=false":  {
-      "model":  "minecraft:block/torchflower_crop_stage1"
+    "age=1,waxed=false": {
+      "model": "minecraft:block/torchflower_crop_stage1"
     },
-    "age=1,waxed=true":  {
-      "model":  "minecraft:block/torchflower_crop_stage1"
+    "age=1,waxed=true": {
+      "model": "minecraft:block/torchflower_crop_stage1"
     },
-    "age=2,waxed=false":  {
-      "model":  "calcium:block/torchflower_crop_stage2"
+    "age=2,waxed=false": {
+      "model": "calcium:block/torchflower_crop_stage2"
     },
-    "age=2,waxed=true":  {
-      "model":  "calcium:block/torchflower_crop_stage2"
+    "age=2,waxed=true": {
+      "model": "calcium:block/torchflower_crop_stage2"
     }
   }
 }

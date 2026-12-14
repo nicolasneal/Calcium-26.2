@@ -7,20 +7,18 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.levelgen.NoiseRouterData;
+import net.nicolas.calcium.worldgen.density.BiomeWeirdnessFunction;
+import net.nicolas.calcium.worldgen.density.ShoreDistanceFunction;
 
 import java.util.List;
 import java.util.function.Consumer;
 
 public final class CalciumOverworldBiomeBuilder {
 
-   public static final float HIGH_START = 0.4F;
-   public static final float PEAK_START = 0.5667F;
-   public static final float NEAR_INLAND_START = -0.11F;
-   public static final float MID_INLAND_START = 0.03F;
-   public static final float FAR_INLAND_START = 0.3F;
-   public static final float EROSION_INDEX_1_START = -0.78F;
-   public static final float EROSION_INDEX_2_START = -0.375F;
+   public static final ThreadLocal<Boolean> VANILLA_BOOTSTRAP = ThreadLocal.withInitial(() -> false);
+
    private final Climate.Parameter FULL_RANGE = Climate.Parameter.span(-1.0F, 1.0F);
+   private final Climate.Parameter FULL_WEIRDNESS = Climate.Parameter.span(-1.0F, BiomeWeirdnessFunction.ISLAND_OFFSET + 1.0F);
 
    private static final int FRIGID = 0;
    private static final int BITTER = 1;
@@ -44,11 +42,14 @@ public final class CalciumOverworldBiomeBuilder {
       Climate.Parameter.point(1.0F)
    };
    private final Climate.Parameter[] humidities = new Climate.Parameter[]{
-      Climate.Parameter.span(-1.0F, -0.35F),
-      Climate.Parameter.span(-0.35F, -0.1F),
-      Climate.Parameter.span(-0.1F, 0.1F),
-      Climate.Parameter.span(0.1F, 0.3F),
-      Climate.Parameter.span(0.3F, 1.0F)
+      Climate.Parameter.span(-1.0F, -0.28F),
+      Climate.Parameter.span(-0.28F, 0.03F),
+      Climate.Parameter.span(0.03F, 0.25F),
+      Climate.Parameter.span(0.25F, 1.0F)
+   };
+   private final Climate.Parameter[] islandHumidities = new Climate.Parameter[]{
+      Climate.Parameter.span(-1.0F, 0.0F),
+      Climate.Parameter.span(0.0F, 1.0F)
    };
    private final Climate.Parameter[] erosions = new Climate.Parameter[]{
       Climate.Parameter.span(-1.0F, -0.78F),
@@ -60,79 +61,151 @@ public final class CalciumOverworldBiomeBuilder {
       Climate.Parameter.span(0.55F, 1.0F)
    };
 
-   private final Climate.Parameter deepOceanContinentalness = Climate.Parameter.span(-1.2F, -0.455F);
-   private final Climate.Parameter oceanContinentalness = Climate.Parameter.span(-0.455F, -0.19F);
-   private final Climate.Parameter coastContinentalness = Climate.Parameter.span(-0.19F, -0.11F);
+   private final Climate.Parameter depthsContinentalness = Climate.Parameter.span(-1.2F, ShoreDistanceFunction.DEPTHS_EDGE);
+   private final Climate.Parameter shelfContinentalness = Climate.Parameter.span(ShoreDistanceFunction.DEPTHS_EDGE, ShoreDistanceFunction.SHELF_EDGE);
+   private final Climate.Parameter shallowsContinentalness = Climate.Parameter.span(ShoreDistanceFunction.SHELF_EDGE, ShoreDistanceFunction.SHORE_EDGE);
+   private final Climate.Parameter coastContinentalness = Climate.Parameter.span(ShoreDistanceFunction.SHORE_EDGE, ShoreDistanceFunction.COAST_EDGE);
    private final Climate.Parameter inlandContinentalness = Climate.Parameter.span(-0.11F, 0.55F);
-   private final Climate.Parameter nearInlandContinentalness = Climate.Parameter.span(-0.11F, 0.03F);
+   private final Climate.Parameter nearInlandContinentalness = Climate.Parameter.span(ShoreDistanceFunction.COAST_EDGE, 0.03F);
    private final Climate.Parameter midInlandContinentalness = Climate.Parameter.span(0.03F, 0.3F);
    private final Climate.Parameter farInlandContinentalness = Climate.Parameter.span(0.3F, 1.0F);
 
-   private final Climate.Parameter[] oceanTemperatures = new Climate.Parameter[]{
-      Climate.Parameter.span(this.temperatures[FRIGID], this.temperatures[BITTER]),
-      Climate.Parameter.span(this.temperatures[COLD], this.temperatures[COOL]), this.temperatures[CLEMENT],
-      Climate.Parameter.span(this.temperatures[WARM], this.temperatures[HOT]),
-      Climate.Parameter.span(this.temperatures[ARID], this.temperatures[TORRID])
+   private final ResourceKey<Biome>[][] LOWLANDS_BIOMES = new ResourceKey[][]{
+      {ModBiomes.TUNDRA, ModBiomes.TUNDRA, ModBiomes.TUNDRA, ModBiomes.TUNDRA},
+      {ModBiomes.GLACIER, ModBiomes.SNOWFIELD, ModBiomes.BOREAL_FOREST, ModBiomes.PLACEHOLDER},
+      {ModBiomes.STEPPE, ModBiomes.MOORLAND, ModBiomes.TAIGA, ModBiomes.REDWOODS},
+      {ModBiomes.KARST, ModBiomes.GRASSLAND, ModBiomes.POPLAR_FOREST, ModBiomes.PINE_FOREST},
+      {ModBiomes.MEADOW, ModBiomes.PLAINS, ModBiomes.OAK_FOREST, ModBiomes.ROOFED_FOREST},
+      {ModBiomes.HEATH, ModBiomes.PRAIRIE, ModBiomes.WOODLAND, ModBiomes.RAINFOREST},
+      {ModBiomes.BRUSHLAND, ModBiomes.SAVANNA, ModBiomes.THICKET, ModBiomes.JUNGLE},
+      {ModBiomes.BADLANDS, ModBiomes.DESERT, ModBiomes.VELD, ModBiomes.DRY_FOREST},
+      {ModBiomes.DUNES, ModBiomes.DUNES, ModBiomes.DUNES, ModBiomes.DUNES}
    };
-   
-   private final ResourceKey<Biome>[][] OCEANS = new ResourceKey[][]{
-      {Biomes.DEEP_FROZEN_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.DEEP_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.WARM_OCEAN},
-      {Biomes.FROZEN_OCEAN, Biomes.COLD_OCEAN, Biomes.OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.WARM_OCEAN}
+   private final ResourceKey<Biome>[][] LOWLANDS_BIOMES_VARIANT_1 = new ResourceKey[][]{
+      {null, null, null, null},
+      {null, null, null, null},
+      {null, null, ModBiomes.WINDSWEPT_FOREST, null},
+      {null, null, null, null},
+      {null, ModBiomes.SUNFLOWER_FIELDS, ModBiomes.BIRCH_FOREST, null},
+      {null, null, null, null},
+      {null, null, null, null},
+      {null, null, null, null},
+      {null, null, null, null}
    };
-   private final ResourceKey<Biome>[][] MIDDLE_BIOMES = new ResourceKey[][]{
-      {ModBiomes.TUNDRA, ModBiomes.TUNDRA, ModBiomes.TUNDRA, ModBiomes.TUNDRA, ModBiomes.TUNDRA},
-      {Biomes.SNOWY_PLAINS, Biomes.SNOWY_PLAINS, Biomes.SNOWY_PLAINS, Biomes.SNOWY_TAIGA, Biomes.SNOWY_TAIGA},
-      {Biomes.TAIGA, Biomes.TAIGA, Biomes.TAIGA, Biomes.TAIGA, Biomes.TAIGA},
-      {Biomes.PLAINS, Biomes.PLAINS, Biomes.WINDSWEPT_FOREST, Biomes.TAIGA, Biomes.TAIGA},
-      {Biomes.BIRCH_FOREST, Biomes.PLAINS, Biomes.PLAINS, Biomes.FOREST, Biomes.DARK_FOREST},
-      {ModBiomes.PRAIRIE, ModBiomes.PRAIRIE, ModBiomes.WOODLAND, ModBiomes.WOODLAND, ModBiomes.WOODLAND},
-      {Biomes.SAVANNA, Biomes.SAVANNA, Biomes.SAVANNA, Biomes.SPARSE_JUNGLE, Biomes.JUNGLE},
-      {Biomes.DESERT, Biomes.DESERT, Biomes.DESERT, ModBiomes.OASIS, ModBiomes.OASIS},
-      {ModBiomes.DUNES, ModBiomes.DUNES, ModBiomes.DUNES, ModBiomes.DUNES, ModBiomes.DUNES}
+   private final ResourceKey<Biome>[][] LOWLANDS_BIOMES_VARIANT_2 = new ResourceKey[][]{
+      {ModBiomes.ICE_SPIKES, ModBiomes.ICE_SPIKES, ModBiomes.ICE_SPIKES, ModBiomes.ICE_SPIKES},
+      {null, null, null, null},
+      {null, null, ModBiomes.WINDSWEPT_FOREST, null},
+      {null, null, null, null},
+      {null, ModBiomes.LAVENDER_FIELDS, ModBiomes.BIRCH_FOREST, ModBiomes.PALE_GARDEN},
+      {null, null, null, null},
+      {null, null, null, ModBiomes.BAMBOO_JUNGLE},
+      {null, ModBiomes.OASIS, null, null},
+      {ModBiomes.HAMADA, ModBiomes.HAMADA, ModBiomes.HAMADA, ModBiomes.HAMADA}
    };
-   private final ResourceKey<Biome>[][] MIDDLE_BIOMES_VARIANT = new ResourceKey[][]{
-      {null, null, null, null, null},
-      {null, null, null, null, null},
-      {null, null, null, null, null},
-      {null, null, null, Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA},
-      {Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.SUNFLOWER_PLAINS, null, null, Biomes.PALE_GARDEN},
-      {null, null, null, null, null},
-      {null, null, null, null, Biomes.BAMBOO_JUNGLE},
-      {null, null, null, null, null},
-      {null, null, null, null, null}
+   private final ResourceKey<Biome>[] MIDLANDS_BIOMES = new ResourceKey[]{
+      ModBiomes.TUNDRA,
+      ModBiomes.PLACEHOLDER,
+      ModBiomes.HILLS,
+      ModBiomes.PLACEHOLDER,
+      ModBiomes.CHERRY_GROVE,
+      ModBiomes.PLACEHOLDER,
+      ModBiomes.MESA,
+      ModBiomes.PLACEHOLDER,
+      ModBiomes.DUNES
    };
-   private final ResourceKey<Biome>[][] PLATEAU_BIOMES = new ResourceKey[][]{
-      {ModBiomes.TUNDRA, ModBiomes.TUNDRA, ModBiomes.TUNDRA, ModBiomes.TUNDRA, ModBiomes.TUNDRA},
-      {Biomes.SNOWY_PLAINS, Biomes.SNOWY_PLAINS, Biomes.SNOWY_PLAINS, Biomes.SNOWY_TAIGA, Biomes.SNOWY_TAIGA},
-      {Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_HILLS},
-      {Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_HILLS},
-      {Biomes.MEADOW, Biomes.MEADOW, Biomes.MEADOW, Biomes.MEADOW, Biomes.MEADOW},
-      {ModBiomes.PRAIRIE, ModBiomes.PRAIRIE, ModBiomes.WOODLAND, ModBiomes.WOODLAND, ModBiomes.WOODLAND},
-      {Biomes.WINDSWEPT_SAVANNA, Biomes.WINDSWEPT_SAVANNA, Biomes.WINDSWEPT_SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.SAVANNA_PLATEAU},
-      {ModBiomes.MESA, ModBiomes.MESA, Biomes.BADLANDS, Biomes.BADLANDS, Biomes.WOODED_BADLANDS},
-      {ModBiomes.DUNES, ModBiomes.DUNES, ModBiomes.DUNES, ModBiomes.DUNES, ModBiomes.DUNES}
+   private final ResourceKey<Biome>[] HIGHLANDS_BIOMES = new ResourceKey[]{
+      ModBiomes.FRIGID_PEAKS,
+      ModBiomes.SNOWY_PEAKS,
+      ModBiomes.SNOWY_PEAKS,
+      ModBiomes.ROCKY_PEAKS,
+      ModBiomes.ROCKY_PEAKS,
+      ModBiomes.ROCKY_PEAKS,
+      ModBiomes.DESERT_PEAKS,
+      ModBiomes.DESERT_PEAKS,
+      ModBiomes.TORRID_PEAKS
    };
-   private final ResourceKey<Biome>[][] PLATEAU_BIOMES_VARIANT = new ResourceKey[][]{
-      {null, null, null, null, null},
-      {Biomes.ICE_SPIKES, null, null, null, null},
-      {Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.GROVE, Biomes.GROVE, Biomes.GROVE},
-      {null, null, null, Biomes.GROVE, Biomes.GROVE},
-      {Biomes.CHERRY_GROVE, Biomes.CHERRY_GROVE, Biomes.CHERRY_GROVE, Biomes.CHERRY_GROVE, Biomes.CHERRY_GROVE},
-      {null, null, null, null, null},
-      {null, null, null, null, null},
-      {null, null, Biomes.ERODED_BADLANDS, Biomes.ERODED_BADLANDS, Biomes.ERODED_BADLANDS},
-      {null, null, null, null, null}
+
+   private final ResourceKey<Biome>[] COAST_BIOMES = new ResourceKey[]{
+      ModBiomes.FRIGID_SHORE,
+      ModBiomes.BITTER_SHORE,
+      ModBiomes.COLD_SHORE,
+      ModBiomes.BEACH,
+      ModBiomes.BEACH,
+      ModBiomes.BEACH,
+      ModBiomes.BEACH,
+      ModBiomes.BEACH,
+      ModBiomes.BEACH
    };
-   private final ResourceKey<Biome>[] PEAK_BIOMES = new ResourceKey[]{
-      Biomes.FROZEN_PEAKS,
-      Biomes.FROZEN_PEAKS,
-      Biomes.SNOWY_SLOPES,
-      Biomes.GROVE,
-      Biomes.STONY_PEAKS,
-      Biomes.STONY_PEAKS,
-      Biomes.STONY_PEAKS,
-      Biomes.STONY_PEAKS,
-      Biomes.STONY_PEAKS
+
+   private final ResourceKey<Biome>[] MARSH_BIOMES = new ResourceKey[]{
+      null,
+      null,
+      ModBiomes.BOG,
+      ModBiomes.FEN,
+      ModBiomes.MARSH,
+      ModBiomes.WILLOW_SWAMP,
+      ModBiomes.MANGROVE_SWAMP,
+      null,
+      null
+   };
+
+   private final ResourceKey<Biome>[][] ISLAND_COAST_BIOMES = new ResourceKey[][]{
+      {ModBiomes.FRIGID_SHORE, ModBiomes.FRIGID_SHORE},
+      {ModBiomes.BITTER_SHORE, ModBiomes.BITTER_SHORE},
+      {ModBiomes.COLD_SHORE, ModBiomes.COLD_SHORE},
+      {ModBiomes.BEACH, ModBiomes.SHORE},
+      {ModBiomes.BEACH, ModBiomes.SHORE},
+      {ModBiomes.BEACH, ModBiomes.SHORE},
+      {ModBiomes.BEACH, ModBiomes.SHORE},
+      {ModBiomes.BEACH, ModBiomes.SHORE},
+      {ModBiomes.BEACH, ModBiomes.BEACH}
+   };
+
+   private final ResourceKey<Biome>[][] ISLAND_BIOMES = new ResourceKey[][]{
+      {ModBiomes.TUNDRA, ModBiomes.TUNDRA},
+      {ModBiomes.SNOWFIELD, ModBiomes.BITTER_MUSHROOM_ISLES},
+      {ModBiomes.MOORLAND, ModBiomes.COLD_MUSHROOM_ISLES},
+      {ModBiomes.GRASSLAND, ModBiomes.MUSHROOM_ISLES},
+      {ModBiomes.PLAINS, ModBiomes.MUSHROOM_ISLES},
+      {ModBiomes.PRAIRIE, ModBiomes.MUSHROOM_ISLES},
+      {ModBiomes.SAVANNA, ModBiomes.MUSHROOM_ISLES},
+      {ModBiomes.DESERT, ModBiomes.MUSHROOM_ISLES},
+      {ModBiomes.DUNES, ModBiomes.DUNES}
+   };
+
+   private final ResourceKey<Biome>[][] SHALLOWS_BIOMES = new ResourceKey[][]{
+      {ModBiomes.FRIGID_SHOAL, ModBiomes.FRIGID_SHOAL, ModBiomes.FRIGID_SHOAL},
+      {ModBiomes.BITTER_SHOAL, ModBiomes.BITTER_SHOAL, ModBiomes.BITTER_SHOAL},
+      {ModBiomes.COLD_SHOAL, ModBiomes.COLD_SHOAL, ModBiomes.COLD_SHOAL},
+      {ModBiomes.SEAGRASS_MEADOW, ModBiomes.SEA_STACKS, ModBiomes.SHOAL},
+      {ModBiomes.SEAGRASS_MEADOW, ModBiomes.SEA_STACKS, ModBiomes.SHOAL},
+      {ModBiomes.SEAGRASS_MEADOW, ModBiomes.SEA_STACKS, ModBiomes.SHOAL},
+      {ModBiomes.CORAL_REEF, ModBiomes.SEAGRASS_MEADOW, ModBiomes.SEA_STACKS},
+      {ModBiomes.CORAL_REEF, ModBiomes.SEAGRASS_MEADOW, ModBiomes.SEA_STACKS},
+      {ModBiomes.SHOAL, ModBiomes.SHOAL, ModBiomes.SHOAL}
+   };
+   private final ResourceKey<Biome>[][] SHELF_BIOMES = new ResourceKey[][]{
+      {ModBiomes.FRIGID_KELP_FOREST, ModBiomes.FRIGID_MARINE_LAWN, ModBiomes.FRIGID_ROCKY_FLATS},
+      {ModBiomes.BITTER_KELP_FOREST, ModBiomes.BITTER_MARINE_LAWN, ModBiomes.BITTER_ROCKY_FLATS},
+      {ModBiomes.COLD_KELP_FOREST, ModBiomes.COLD_MARINE_LAWN, ModBiomes.COLD_ROCKY_FLATS},
+      {ModBiomes.KELP_FOREST, ModBiomes.MARINE_LAWN, ModBiomes.ROCKY_FLATS},
+      {ModBiomes.KELP_FOREST, ModBiomes.MARINE_LAWN, ModBiomes.ROCKY_FLATS},
+      {ModBiomes.KELP_FOREST, ModBiomes.MARINE_LAWN, ModBiomes.ROCKY_FLATS},
+      {ModBiomes.KELP_FOREST, ModBiomes.MARINE_LAWN, ModBiomes.ROCKY_FLATS},
+      {ModBiomes.KELP_FOREST, ModBiomes.MARINE_LAWN, ModBiomes.ROCKY_FLATS},
+      {ModBiomes.MARINE_LAWN, ModBiomes.MARINE_LAWN, ModBiomes.MARINE_LAWN}
+   };
+   private final ResourceKey<Biome>[][] DEPTHS_BIOMES = new ResourceKey[][]{
+      {ModBiomes.FRIGID_ABYSSAL_GARDEN, ModBiomes.FRIGID_HADAL_BASIN, ModBiomes.FRIGID_DEEPWATER_RUBBLE},
+      {ModBiomes.BITTER_ABYSSAL_GARDEN, ModBiomes.BITTER_HADAL_BASIN, ModBiomes.BITTER_DEEPWATER_RUBBLE},
+      {ModBiomes.ABYSSAL_GARDEN, ModBiomes.HADAL_BASIN, ModBiomes.DEEPWATER_RUBBLE},
+      {ModBiomes.ABYSSAL_GARDEN, ModBiomes.HADAL_BASIN, ModBiomes.DEEPWATER_RUBBLE},
+      {ModBiomes.ABYSSAL_GARDEN, ModBiomes.HADAL_BASIN, ModBiomes.DEEPWATER_RUBBLE},
+      {ModBiomes.ABYSSAL_GARDEN, ModBiomes.HADAL_BASIN, ModBiomes.DEEPWATER_RUBBLE},
+      {ModBiomes.ABYSSAL_GARDEN, ModBiomes.HADAL_BASIN, ModBiomes.DEEPWATER_RUBBLE},
+      {ModBiomes.ABYSSAL_GARDEN, ModBiomes.HADAL_BASIN, ModBiomes.DEEPWATER_RUBBLE},
+      {ModBiomes.ABYSSAL_GARDEN, ModBiomes.HADAL_BASIN, ModBiomes.DEEPWATER_RUBBLE}
    };
 
    public List<Climate.ParameterPoint> spawnTarget() {
@@ -141,157 +214,93 @@ public final class CalciumOverworldBiomeBuilder {
       float riverClearance = 0.16F;
 
       return List.of(
-         new Climate.ParameterPoint(this.FULL_RANGE, this.FULL_RANGE, Climate.Parameter.span(this.inlandContinentalness, this.FULL_RANGE), this.FULL_RANGE, surfaceDepth, Climate.Parameter.span(-1.0F, -0.16F), 0L),
-         new Climate.ParameterPoint(this.FULL_RANGE, this.FULL_RANGE, Climate.Parameter.span(this.inlandContinentalness, this.FULL_RANGE), this.FULL_RANGE, surfaceDepth, Climate.Parameter.span(0.16F, 1.0F), 0L)
+         new Climate.ParameterPoint(this.FULL_RANGE, this.FULL_RANGE, Climate.Parameter.span(this.inlandContinentalness, this.FULL_RANGE), this.FULL_RANGE, surfaceDepth, Climate.Parameter.span(riverClearance, 1.0F), 0L)
       );
 
    }
 
    public void addBiomes(final Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> biomes) {
       this.addOffCoastBiomes(biomes);
+      this.addCoastBiomes(biomes);
       this.addInlandBiomes(biomes);
+      this.addIslandBiomes(biomes);
       this.addUndergroundBiomes(biomes);
    }
 
    private void addOffCoastBiomes(final Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> biomes) {
 
-      for (int oceanIndex = 0; oceanIndex < this.oceanTemperatures.length; oceanIndex++) {
-         Climate.Parameter temperature = this.oceanTemperatures[oceanIndex];
-         this.addSurfaceBiome(biomes, temperature, this.FULL_RANGE, this.deepOceanContinentalness, this.FULL_RANGE, this.FULL_RANGE, 0.0F, this.OCEANS[0][oceanIndex]);
-         this.addSurfaceBiome(biomes, temperature, this.FULL_RANGE, this.oceanContinentalness, this.FULL_RANGE, this.FULL_RANGE, 0.0F, this.OCEANS[1][oceanIndex]);
+      for (int temperatureIndex = 0; temperatureIndex < this.temperatures.length; temperatureIndex++) {
+
+         Climate.Parameter temperature = this.temperatures[temperatureIndex];
+
+         for (int variant = 0; variant < BiomeWeirdnessFunction.MAX_VARIANTS; variant++) {
+
+            this.addOceanBiome(biomes, temperature, this.depthsContinentalness, variant, this.DEPTHS_BIOMES[temperatureIndex][variant]);
+            this.addOceanBiome(biomes, temperature, this.shelfContinentalness, variant, this.SHELF_BIOMES[temperatureIndex][variant]);
+            this.addOceanBiome(biomes, temperature, this.shallowsContinentalness, variant, this.SHALLOWS_BIOMES[temperatureIndex][variant]);
+
+         }
+
+      }
+
+   }
+
+   private void addOceanBiome(final Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> biomes, final Climate.Parameter temperature, final Climate.Parameter continentalness, final int variant, final ResourceKey<Biome> biome) {
+
+      if (biome != null) {
+         this.addSurfaceBiome(biomes, temperature, this.FULL_RANGE, continentalness, this.FULL_RANGE, this.variantSpan(0.0F, 1.0F, variant), 0.0F, biome);
       }
 
    }
 
    private void addInlandBiomes(final Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> biomes) {
 
-      this.addMidSlice(biomes, Climate.Parameter.span(-1.0F, -0.9333F));
-      this.addHighSlice(biomes, Climate.Parameter.span(-0.9333F, -0.7667F));
-      this.addPeaks(biomes, Climate.Parameter.span(-0.7667F, -0.5667F));
-      this.addHighSlice(biomes, Climate.Parameter.span(-0.5667F, -0.4F));
-      this.addMidSlice(biomes, Climate.Parameter.span(-0.4F, -0.2667F));
-      this.addLowSlice(biomes, Climate.Parameter.span(-0.2667F, -0.05F));
-      this.addLowSlice(biomes, Climate.Parameter.span(-0.05F, 0.05F));
-      this.addLowSlice(biomes, Climate.Parameter.span(0.05F, 0.2667F));
-      this.addMidSlice(biomes, Climate.Parameter.span(0.2667F, 0.4F));
-      this.addHighSlice(biomes, Climate.Parameter.span(0.4F, 0.5667F));
-      this.addPeaks(biomes, Climate.Parameter.span(0.5667F, 0.7667F));
-      this.addHighSlice(biomes, Climate.Parameter.span(0.7667F, 0.9333F));
-      this.addMidSlice(biomes, Climate.Parameter.span(0.9333F, 1.0F));
+      for (int variant = 0; variant < BiomeWeirdnessFunction.MAX_VARIANTS; variant++) {
+
+         this.addLowSlice(biomes, this.variantSpan(0.0F, 0.2667F, variant), variant);
+         this.addMidSlice(biomes, this.variantSpan(0.2667F, 0.4F, variant), variant);
+         this.addHighSlice(biomes, this.variantSpan(0.4F, 0.5667F, variant), variant);
+         this.addPeaks(biomes, this.variantSpan(0.5667F, 0.7667F, variant), variant);
+         this.addHighSlice(biomes, this.variantSpan(0.7667F, 0.9333F, variant), variant);
+         this.addMidSlice(biomes, this.variantSpan(0.9333F, 1.0F, variant), variant);
+
+      }
 
    }
 
-   private void addPeaks(final Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> biomes, final Climate.Parameter weirdness) {
+   private void addIslandBiomes(final Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> biomes) {
+
+      Climate.Parameter weirdness = Climate.Parameter.span(BiomeWeirdnessFunction.ISLAND_OFFSET, BiomeWeirdnessFunction.ISLAND_OFFSET + 1.0F);
+      Climate.Parameter inland = Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness);
 
       for (int temperatureIndex = 0; temperatureIndex < this.temperatures.length; temperatureIndex++) {
 
          Climate.Parameter temperature = this.temperatures[temperatureIndex];
 
-         for (int humidityIndex = 0; humidityIndex < this.humidities.length; humidityIndex++) {
-
-            Climate.Parameter humidity = this.humidities[humidityIndex];
-
-            ResourceKey<Biome> middleBiome = this.pickMiddleBiome(temperatureIndex, humidityIndex, weirdness);
-            ResourceKey<Biome> middleBiomeOrBadlandsIfHot = this.pickMiddleBiomeOrBadlandsIfHot(temperatureIndex, humidityIndex, weirdness);
-            ResourceKey<Biome> middleBiomeOrBadlandsIfHotOrSlopeIfCold = this.pickMiddleBiomeOrBadlandsIfHotOrSlopeIfCold(temperatureIndex, humidityIndex, weirdness);
-            ResourceKey<Biome> plateauBiome = this.pickPlateauBiome(temperatureIndex, humidityIndex, weirdness);
-            ResourceKey<Biome> peakBiome = this.pickPeakBiome(temperatureIndex, humidityIndex, weirdness);
-
-            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness), this.erosions[0], weirdness, 0.0F, peakBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.coastContinentalness, this.nearInlandContinentalness), this.erosions[1], weirdness, 0.0F, middleBiomeOrBadlandsIfHotOrSlopeIfCold);
-            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosions[1], weirdness, 0.0F, peakBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.coastContinentalness, this.nearInlandContinentalness), Climate.Parameter.span(this.erosions[2], this.erosions[3]), weirdness, 0.0F, middleBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosions[2], weirdness, 0.0F, plateauBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, this.midInlandContinentalness, this.erosions[3], weirdness, 0.0F, middleBiomeOrBadlandsIfHot);
-            this.addSurfaceBiome(biomes, temperature, humidity, this.farInlandContinentalness, this.erosions[3], weirdness, 0.0F, plateauBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness), this.erosions[4], weirdness, 0.0F, middleBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness), this.erosions[5], weirdness, 0.0F, middleBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness), this.erosions[6], weirdness, 0.0F, middleBiome);
-
+         for (int humidityIndex = 0; humidityIndex < this.islandHumidities.length; humidityIndex++) {
+            this.addSurfaceBiome(biomes, temperature, this.islandHumidities[humidityIndex], Climate.Parameter.span(ShoreDistanceFunction.SHORE_EDGE - 0.02F, ShoreDistanceFunction.COAST_EDGE), this.FULL_RANGE, weirdness, 0.0F, this.ISLAND_COAST_BIOMES[temperatureIndex][humidityIndex]);
+            this.addSurfaceBiome(biomes, temperature, this.islandHumidities[humidityIndex], inland, this.FULL_RANGE, weirdness, 0.0F, this.ISLAND_BIOMES[temperatureIndex][humidityIndex]);
          }
 
       }
 
    }
 
-   private void addHighSlice(final Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> biomes, final Climate.Parameter weirdness) {
+   private void addCoastBiomes(final Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> biomes) {
 
       for (int temperatureIndex = 0; temperatureIndex < this.temperatures.length; temperatureIndex++) {
 
          Climate.Parameter temperature = this.temperatures[temperatureIndex];
+         ResourceKey<Biome> coast = this.COAST_BIOMES[temperatureIndex];
+         ResourceKey<Biome> marsh = this.MARSH_BIOMES[temperatureIndex];
 
-         for (int humidityIndex = 0; humidityIndex < this.humidities.length; humidityIndex++) {
+         for (int variant = 0; variant < BiomeWeirdnessFunction.MAX_VARIANTS; variant++) {
 
-            Climate.Parameter humidity = this.humidities[humidityIndex];
-
-            ResourceKey<Biome> middleBiome = this.pickMiddleBiome(temperatureIndex, humidityIndex, weirdness);
-            ResourceKey<Biome> middleBiomeOrBadlandsIfHot = this.pickMiddleBiomeOrBadlandsIfHot(temperatureIndex, humidityIndex, weirdness);
-            ResourceKey<Biome> middleBiomeOrBadlandsIfHotOrSlopeIfCold = this.pickMiddleBiomeOrBadlandsIfHotOrSlopeIfCold(temperatureIndex, humidityIndex, weirdness);
-            ResourceKey<Biome> plateauBiome = this.pickPlateauBiome(temperatureIndex, humidityIndex, weirdness);
-            ResourceKey<Biome> slopeBiome = this.pickSlopeBiome(temperatureIndex, humidityIndex, weirdness);
-            ResourceKey<Biome> peakBiome = this.pickPeakBiome(temperatureIndex, humidityIndex, weirdness);
-
-            this.addSurfaceBiome(biomes, temperature, humidity, this.coastContinentalness, Climate.Parameter.span(this.erosions[0], this.erosions[1]), weirdness, 0.0F, middleBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, this.nearInlandContinentalness, this.erosions[0], weirdness, 0.0F, slopeBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosions[0], weirdness, 0.0F, peakBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, this.nearInlandContinentalness, this.erosions[1], weirdness, 0.0F, middleBiomeOrBadlandsIfHotOrSlopeIfCold);
-            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosions[1], weirdness, 0.0F, slopeBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.coastContinentalness, this.nearInlandContinentalness), Climate.Parameter.span(this.erosions[2], this.erosions[3]), weirdness, 0.0F, middleBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosions[2], weirdness, 0.0F, plateauBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, this.midInlandContinentalness, this.erosions[3], weirdness, 0.0F, middleBiomeOrBadlandsIfHot);
-            this.addSurfaceBiome(biomes, temperature, humidity, this.farInlandContinentalness, this.erosions[3], weirdness, 0.0F, plateauBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness), this.erosions[4], weirdness, 0.0F, middleBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness), this.erosions[5], weirdness, 0.0F, middleBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness), this.erosions[6], weirdness, 0.0F, middleBiome);
-
-         }
-
-      }
-
-   }
-
-   private void addMidSlice(final Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> biomes, final Climate.Parameter weirdness) {
-
-      this.addSurfaceBiome(biomes, this.FULL_RANGE, this.FULL_RANGE, this.coastContinentalness, Climate.Parameter.span(this.erosions[0], this.erosions[2]), weirdness, 0.0F, Biomes.BEACH);
-
-      for (int temperatureIndex = 0; temperatureIndex < this.temperatures.length; temperatureIndex++) {
-
-         Climate.Parameter temperature = this.temperatures[temperatureIndex];
-
-         for (int humidityIndex = 0; humidityIndex < this.humidities.length; humidityIndex++) {
-
-            Climate.Parameter humidity = this.humidities[humidityIndex];
-            ResourceKey<Biome> middleBiome = this.pickMiddleBiome(temperatureIndex, humidityIndex, weirdness);
-            ResourceKey<Biome> middleBiomeOrBadlandsIfHot = this.pickMiddleBiomeOrBadlandsIfHot(temperatureIndex, humidityIndex, weirdness);
-            ResourceKey<Biome> middleBiomeOrBadlandsIfHotOrSlopeIfCold = this.pickMiddleBiomeOrBadlandsIfHotOrSlopeIfCold(temperatureIndex, humidityIndex, weirdness);
-            ResourceKey<Biome> plateauBiome = this.pickPlateauBiome(temperatureIndex, humidityIndex, weirdness);
-            ResourceKey<Biome> beachBiome = this.pickBeachBiome(temperatureIndex, humidityIndex);
-            ResourceKey<Biome> slopeBiome = this.pickSlopeBiome(temperatureIndex, humidityIndex, weirdness);
-
-            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosions[0], weirdness, 0.0F, slopeBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.nearInlandContinentalness, this.midInlandContinentalness), this.erosions[1], weirdness, 0.0F, middleBiomeOrBadlandsIfHotOrSlopeIfCold);
-            this.addSurfaceBiome(biomes, temperature, humidity, this.farInlandContinentalness, this.erosions[1], weirdness, 0.0F, temperatureIndex == FRIGID ? slopeBiome : plateauBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, this.nearInlandContinentalness, this.erosions[2], weirdness, 0.0F, middleBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, this.midInlandContinentalness, this.erosions[2], weirdness, 0.0F, middleBiomeOrBadlandsIfHot);
-            this.addSurfaceBiome(biomes, temperature, humidity, this.farInlandContinentalness, this.erosions[2], weirdness, 0.0F, plateauBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.coastContinentalness, this.nearInlandContinentalness), this.erosions[3], weirdness, 0.0F, middleBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosions[3], weirdness, 0.0F, middleBiomeOrBadlandsIfHot);
-
-            if (weirdness.max() < 0L) {
-               this.addSurfaceBiome(biomes, temperature, humidity, this.coastContinentalness, Climate.Parameter.span(this.erosions[4], this.erosions[5]), weirdness, 0.0F, beachBiome);
-               this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), Climate.Parameter.span(this.erosions[4], this.erosions[5]), weirdness, 0.0F, middleBiome);
+            if (marsh == null) {
+               this.addCoastBiome(biomes, temperature, this.FULL_RANGE, this.variantSpan(0.0F, 1.0F, variant), coast);
             } else {
-               this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness), Climate.Parameter.span(this.erosions[4], this.erosions[5]), weirdness, 0.0F, middleBiome);
-            }
-
-            if (weirdness.max() < 0L) {
-               this.addSurfaceBiome(biomes, temperature, humidity, this.coastContinentalness, this.erosions[6], weirdness, 0.0F, beachBiome);
-            } else {
-               this.addSurfaceBiome(biomes, temperature, humidity, this.coastContinentalness, this.erosions[6], weirdness, 0.0F, middleBiome);
-            }
-
-            if (temperatureIndex == FRIGID) {
-               this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosions[6], weirdness, 0.0F, middleBiome);
+               this.addCoastBiome(biomes, temperature, Climate.Parameter.span(this.erosions[0], this.erosions[5]), this.variantSpan(0.0F, 1.0F, variant), coast);
+               this.addCoastBiome(biomes, temperature, this.erosions[6], this.variantSpan(0.0F, 1.0F, variant), marsh);
             }
 
          }
@@ -300,9 +309,11 @@ public final class CalciumOverworldBiomeBuilder {
 
    }
 
-   private void addLowSlice(final Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> biomes, final Climate.Parameter weirdness) {
+   private void addCoastBiome(final Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> biomes, final Climate.Parameter temperature, final Climate.Parameter erosion, final Climate.Parameter weirdness, final ResourceKey<Biome> biome) {
+      this.addSurfaceBiome(biomes, temperature, this.FULL_RANGE, this.coastContinentalness, erosion, weirdness, 0.0F, biome);
+   }
 
-      this.addSurfaceBiome(biomes, this.FULL_RANGE, this.FULL_RANGE, this.coastContinentalness, Climate.Parameter.span(this.erosions[0], this.erosions[2]), weirdness, 0.0F, Biomes.BEACH);
+   private void addPeaks(final Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> biomes, final Climate.Parameter weirdness, final int variant) {
 
       for (int temperatureIndex = 0; temperatureIndex < this.temperatures.length; temperatureIndex++) {
 
@@ -312,22 +323,109 @@ public final class CalciumOverworldBiomeBuilder {
 
             Climate.Parameter humidity = this.humidities[humidityIndex];
 
-            ResourceKey<Biome> middleBiome = this.pickMiddleBiome(temperatureIndex, humidityIndex, weirdness);
-            ResourceKey<Biome> middleBiomeOrBadlandsIfHot = this.pickMiddleBiomeOrBadlandsIfHot(temperatureIndex, humidityIndex, weirdness);
-            ResourceKey<Biome> middleBiomeOrBadlandsIfHotOrSlopeIfCold = this.pickMiddleBiomeOrBadlandsIfHotOrSlopeIfCold(temperatureIndex, humidityIndex, weirdness);
-            ResourceKey<Biome> beachBiome = this.pickBeachBiome(temperatureIndex, humidityIndex);
+            ResourceKey<Biome> lowlandsBiome = this.pickLowlandsBiome(temperatureIndex, humidityIndex, variant);
+            ResourceKey<Biome> midlandsBiome = this.pickMidlandsBiome(temperatureIndex);
+            ResourceKey<Biome> highlandsBiome = this.pickHighlandsBiome(temperatureIndex);
 
-            this.addSurfaceBiome(biomes, temperature, humidity, this.nearInlandContinentalness, Climate.Parameter.span(this.erosions[0], this.erosions[1]), weirdness, 0.0F, middleBiomeOrBadlandsIfHot);
-            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), Climate.Parameter.span(this.erosions[0], this.erosions[1]), weirdness, 0.0F, middleBiomeOrBadlandsIfHotOrSlopeIfCold);
-            this.addSurfaceBiome(biomes, temperature, humidity, this.nearInlandContinentalness, Climate.Parameter.span(this.erosions[2], this.erosions[3]), weirdness, 0.0F, middleBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), Climate.Parameter.span(this.erosions[2], this.erosions[3]), weirdness, 0.0F, middleBiomeOrBadlandsIfHot);
-            this.addSurfaceBiome(biomes, temperature, humidity, this.coastContinentalness, Climate.Parameter.span(this.erosions[3], this.erosions[6]), weirdness, 0.0F, beachBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosions[4], weirdness, 0.0F, middleBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosions[5], weirdness, 0.0F, middleBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosions[0], weirdness, 0.0F, highlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, this.nearInlandContinentalness, this.erosions[1], weirdness, 0.0F, lowlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosions[1], weirdness, 0.0F, highlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, this.nearInlandContinentalness, Climate.Parameter.span(this.erosions[2], this.erosions[3]), weirdness, 0.0F, lowlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosions[2], weirdness, 0.0F, midlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, this.midInlandContinentalness, this.erosions[3], weirdness, 0.0F, lowlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, this.farInlandContinentalness, this.erosions[3], weirdness, 0.0F, midlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosions[4], weirdness, 0.0F, lowlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosions[5], weirdness, 0.0F, lowlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosions[6], weirdness, 0.0F, this.pickMarshBiome(temperatureIndex, humidityIndex, variant));
 
-            if (temperatureIndex == FRIGID) {
-               this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosions[6], weirdness, 0.0F, middleBiome);
-            }
+         }
+
+      }
+
+   }
+
+   private void addHighSlice(final Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> biomes, final Climate.Parameter weirdness, final int variant) {
+
+      for (int temperatureIndex = 0; temperatureIndex < this.temperatures.length; temperatureIndex++) {
+
+         Climate.Parameter temperature = this.temperatures[temperatureIndex];
+
+         for (int humidityIndex = 0; humidityIndex < this.humidities.length; humidityIndex++) {
+
+            Climate.Parameter humidity = this.humidities[humidityIndex];
+
+            ResourceKey<Biome> lowlandsBiome = this.pickLowlandsBiome(temperatureIndex, humidityIndex, variant);
+            ResourceKey<Biome> midlandsBiome = this.pickMidlandsBiome(temperatureIndex);
+            ResourceKey<Biome> highlandsBiome = this.pickHighlandsBiome(temperatureIndex);
+
+            this.addSurfaceBiome(biomes, temperature, humidity, this.nearInlandContinentalness, this.erosions[0], weirdness, 0.0F, lowlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosions[0], weirdness, 0.0F, highlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, this.nearInlandContinentalness, this.erosions[1], weirdness, 0.0F, lowlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosions[1], weirdness, 0.0F, lowlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, this.nearInlandContinentalness, Climate.Parameter.span(this.erosions[2], this.erosions[3]), weirdness, 0.0F, lowlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosions[2], weirdness, 0.0F, midlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, this.midInlandContinentalness, this.erosions[3], weirdness, 0.0F, lowlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, this.farInlandContinentalness, this.erosions[3], weirdness, 0.0F, midlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosions[4], weirdness, 0.0F, lowlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosions[5], weirdness, 0.0F, lowlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosions[6], weirdness, 0.0F, this.pickMarshBiome(temperatureIndex, humidityIndex, variant));
+
+         }
+
+      }
+
+   }
+
+   private void addMidSlice(final Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> biomes, final Climate.Parameter weirdness, final int variant) {
+
+      for (int temperatureIndex = 0; temperatureIndex < this.temperatures.length; temperatureIndex++) {
+
+         Climate.Parameter temperature = this.temperatures[temperatureIndex];
+
+         for (int humidityIndex = 0; humidityIndex < this.humidities.length; humidityIndex++) {
+
+            Climate.Parameter humidity = this.humidities[humidityIndex];
+            ResourceKey<Biome> lowlandsBiome = this.pickLowlandsBiome(temperatureIndex, humidityIndex, variant);
+            ResourceKey<Biome> midlandsBiome = this.pickMidlandsBiome(temperatureIndex);
+
+            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosions[0], weirdness, 0.0F, lowlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.nearInlandContinentalness, this.midInlandContinentalness), this.erosions[1], weirdness, 0.0F, lowlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, this.farInlandContinentalness, this.erosions[1], weirdness, 0.0F, temperatureIndex == FRIGID ? lowlandsBiome : midlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, this.nearInlandContinentalness, this.erosions[2], weirdness, 0.0F, lowlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, this.midInlandContinentalness, this.erosions[2], weirdness, 0.0F, lowlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, this.farInlandContinentalness, this.erosions[2], weirdness, 0.0F, midlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, this.nearInlandContinentalness, this.erosions[3], weirdness, 0.0F, lowlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosions[3], weirdness, 0.0F, lowlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), Climate.Parameter.span(this.erosions[4], this.erosions[5]), weirdness, 0.0F, lowlandsBiome);
+
+            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosions[6], weirdness, 0.0F, this.pickMarshBiome(temperatureIndex, humidityIndex, variant));
+
+         }
+
+      }
+
+   }
+
+   private void addLowSlice(final Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> biomes, final Climate.Parameter weirdness, final int variant) {
+
+      for (int temperatureIndex = 0; temperatureIndex < this.temperatures.length; temperatureIndex++) {
+
+         Climate.Parameter temperature = this.temperatures[temperatureIndex];
+
+         for (int humidityIndex = 0; humidityIndex < this.humidities.length; humidityIndex++) {
+
+            Climate.Parameter humidity = this.humidities[humidityIndex];
+
+            ResourceKey<Biome> lowlandsBiome = this.pickLowlandsBiome(temperatureIndex, humidityIndex, variant);
+
+            this.addSurfaceBiome(biomes, temperature, humidity, this.nearInlandContinentalness, Climate.Parameter.span(this.erosions[0], this.erosions[1]), weirdness, 0.0F, lowlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), Climate.Parameter.span(this.erosions[0], this.erosions[1]), weirdness, 0.0F, lowlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, this.nearInlandContinentalness, Climate.Parameter.span(this.erosions[2], this.erosions[3]), weirdness, 0.0F, lowlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), Climate.Parameter.span(this.erosions[2], this.erosions[3]), weirdness, 0.0F, lowlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosions[4], weirdness, 0.0F, lowlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosions[5], weirdness, 0.0F, lowlandsBiome);
+
+            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosions[6], weirdness, 0.0F, this.pickMarshBiome(temperatureIndex, humidityIndex, variant));
 
          }
 
@@ -337,65 +435,42 @@ public final class CalciumOverworldBiomeBuilder {
 
    private void addUndergroundBiomes(final Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> biomes) {
 
-      this.addUndergroundBiome(biomes, this.FULL_RANGE, this.FULL_RANGE, Climate.Parameter.span(0.8F, 1.0F), this.FULL_RANGE, this.FULL_RANGE, 0.0F, Biomes.DRIPSTONE_CAVES);
-      this.addUndergroundBiome(biomes, this.FULL_RANGE, Climate.Parameter.span(0.7F, 1.0F), this.FULL_RANGE, this.FULL_RANGE, this.FULL_RANGE, 0.0F, Biomes.LUSH_CAVES);
-      this.addUndergroundBiome(biomes, this.FULL_RANGE, this.FULL_RANGE, Climate.Parameter.span(this.coastContinentalness, this.inlandContinentalness), Climate.Parameter.span(this.erosions[5], this.erosions[6]), Climate.Parameter.span(-1.1F, -0.85F), 0.0F, Biomes.SULFUR_CAVES);
-      this.addBottomBiome(biomes, this.FULL_RANGE, this.FULL_RANGE, this.FULL_RANGE, Climate.Parameter.span(this.erosions[0], this.erosions[1]), this.FULL_RANGE, 0.0F, Biomes.DEEP_DARK);
+      this.addUndergroundBiome(biomes, this.FULL_RANGE, Climate.Parameter.span(-1.0F, 0.7F), Climate.Parameter.span(0.8F, 1.0F), this.FULL_RANGE, this.FULL_WEIRDNESS, 0.0F, Biomes.DRIPSTONE_CAVES);
+      this.addUndergroundBiome(biomes, this.FULL_RANGE, Climate.Parameter.span(0.7F, 1.0F), this.FULL_RANGE, this.FULL_RANGE, this.FULL_WEIRDNESS, 0.0F, Biomes.LUSH_CAVES);
+      this.addBottomBiome(biomes, this.FULL_RANGE, this.FULL_RANGE, this.FULL_RANGE, Climate.Parameter.span(this.erosions[0], this.erosions[1]), this.FULL_WEIRDNESS, 0.0F, Biomes.DEEP_DARK);
 
-   }
-
-   private ResourceKey<Biome> pickMiddleBiome(final int temperatureIndex, final int humidityIndex, final Climate.Parameter weirdness) {
-      if (weirdness.max() < 0L) {
-         return this.MIDDLE_BIOMES[temperatureIndex][humidityIndex];
-      }
-      else {
-         ResourceKey<Biome> variant = this.MIDDLE_BIOMES_VARIANT[temperatureIndex][humidityIndex];
-         return variant == null ? this.MIDDLE_BIOMES[temperatureIndex][humidityIndex] : variant;
-      }
-   }
-
-   private ResourceKey<Biome> pickMiddleBiomeOrBadlandsIfHot(final int temperatureIndex, final int humidityIndex, final Climate.Parameter weirdness) {
-      return temperatureIndex == ARID || temperatureIndex == TORRID
-         ? this.pickPlateauBiome(temperatureIndex, humidityIndex, weirdness)
-         : this.pickMiddleBiome(temperatureIndex, humidityIndex, weirdness);
-   }
-
-   private ResourceKey<Biome> pickMiddleBiomeOrBadlandsIfHotOrSlopeIfCold(final int temperatureIndex, final int humidityIndex, final Climate.Parameter weirdness) {
-      return temperatureIndex == FRIGID
-         ? this.pickSlopeBiome(temperatureIndex, humidityIndex, weirdness)
-         : this.pickMiddleBiomeOrBadlandsIfHot(temperatureIndex, humidityIndex, weirdness);
-   }
-
-   private ResourceKey<Biome> pickBeachBiome(final int temperatureIndex, final int humidityIndex) {
-      if (temperatureIndex == FRIGID || temperatureIndex == BITTER) {
-         return Biomes.SNOWY_BEACH;
-      }
-      else if (temperatureIndex == ARID || temperatureIndex == TORRID) {
-         return this.MIDDLE_BIOMES[temperatureIndex][humidityIndex];
-      }
-      else {
-         return Biomes.BEACH;
-      }
-   }
-
-   private ResourceKey<Biome> pickPlateauBiome(final int temperatureIndex, final int humidityIndex, final Climate.Parameter weirdness) {
-      if (weirdness.max() >= 0L) {
-         ResourceKey<Biome> variant = this.PLATEAU_BIOMES_VARIANT[temperatureIndex][humidityIndex];
-         if (variant != null) {
-            return variant;
-         }
+      for (int variant = 0; variant < BiomeWeirdnessFunction.MAX_VARIANTS; variant++) {
+         this.addUndergroundBiome(biomes, this.FULL_RANGE, Climate.Parameter.span(-1.0F, 0.7F), Climate.Parameter.span(this.coastContinentalness, this.inlandContinentalness), Climate.Parameter.span(this.erosions[5], this.erosions[6]), this.variantSpan(0.85F, 1.1F, variant), 0.0F, Biomes.SULFUR_CAVES);
+         this.addUndergroundBiome(biomes, Climate.Parameter.span(-1.0F, -0.8F), Climate.Parameter.span(-1.0F, 0.7F), Climate.Parameter.span(this.depthsContinentalness, this.shallowsContinentalness), this.FULL_RANGE, this.variantSpan(0.5F, 1.1F, variant), 0.0F, Biomes.ICE_CAVES);
       }
 
-      return this.PLATEAU_BIOMES[temperatureIndex][humidityIndex];
    }
 
-   private ResourceKey<Biome> pickPeakBiome(final int temperatureIndex, final int humidityIndex, final Climate.Parameter weirdness) {
-      ResourceKey<Biome> peak = this.PEAK_BIOMES[temperatureIndex];
-      return peak == null ? this.pickPlateauBiome(temperatureIndex, humidityIndex, weirdness) : peak;
+   private Climate.Parameter variantSpan(final float min, final float max, final int variant) {
+      float offset = BiomeWeirdnessFunction.STRIDE * variant;
+      return Climate.Parameter.span(min + offset, max + offset);
    }
 
-   private ResourceKey<Biome> pickSlopeBiome(final int temperatureIndex, final int humidityIndex, final Climate.Parameter weirdness) {
-      return this.pickPlateauBiome(temperatureIndex, humidityIndex, weirdness);
+   private ResourceKey<Biome> pickLowlandsBiome(final int temperatureIndex, final int humidityIndex, final int variant) {
+      ResourceKey<Biome> alternate = switch (variant) {
+         case 1 -> this.LOWLANDS_BIOMES_VARIANT_1[temperatureIndex][humidityIndex];
+         case 2 -> this.LOWLANDS_BIOMES_VARIANT_2[temperatureIndex][humidityIndex];
+         default -> null;
+      };
+      return alternate == null ? this.LOWLANDS_BIOMES[temperatureIndex][humidityIndex] : alternate;
+   }
+
+   private ResourceKey<Biome> pickMarshBiome(final int temperatureIndex, final int humidityIndex, final int variant) {
+      ResourceKey<Biome> marsh = this.MARSH_BIOMES[temperatureIndex];
+      return marsh == null ? this.pickLowlandsBiome(temperatureIndex, humidityIndex, variant) : marsh;
+   }
+
+   private ResourceKey<Biome> pickMidlandsBiome(final int temperatureIndex) {
+      return this.MIDLANDS_BIOMES[temperatureIndex];
+   }
+
+   private ResourceKey<Biome> pickHighlandsBiome(final int temperatureIndex) {
+      return this.HIGHLANDS_BIOMES[temperatureIndex];
    }
 
    private void addSurfaceBiome(
@@ -457,20 +532,23 @@ public final class CalciumOverworldBiomeBuilder {
 
       double continentalnessQuantized = Climate.quantizeCoord((float)continentalness);
 
-      if (continentalnessQuantized < this.deepOceanContinentalness.max()) {
-         return "Deep ocean";
+      if (continentalnessQuantized < this.depthsContinentalness.max()) {
+         return "Depths";
       }
-      else if (continentalnessQuantized < this.oceanContinentalness.max()) {
-         return "Ocean";
+      else if (continentalnessQuantized < this.shelfContinentalness.max()) {
+         return "Shelf";
+      }
+      else if (continentalnessQuantized < this.shallowsContinentalness.max()) {
+         return "Shallows";
       }
       else if (continentalnessQuantized < this.coastContinentalness.max()) {
          return "Coast";
       }
       else if (continentalnessQuantized < this.nearInlandContinentalness.max()) {
-         return "Near inland";
+         return "Near Inland";
       }
       else {
-         return continentalnessQuantized < this.midInlandContinentalness.max() ? "Mid inland" : "Far inland";
+         return continentalnessQuantized < this.midInlandContinentalness.max() ? "Mid Inland" : "Far Inland";
       }
 
    }
@@ -511,8 +589,9 @@ public final class CalciumOverworldBiomeBuilder {
 
    @VisibleForDebug public Climate.Parameter[] getContinentalnessThresholds() {
       return new Climate.Parameter[] {
-         this.deepOceanContinentalness,
-         this.oceanContinentalness,
+         this.depthsContinentalness,
+         this.shelfContinentalness,
+         this.shallowsContinentalness,
          this.coastContinentalness,
          this.nearInlandContinentalness,
          this.midInlandContinentalness,

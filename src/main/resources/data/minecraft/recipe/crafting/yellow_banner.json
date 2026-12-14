@@ -4,12 +4,12 @@
   "group": "banner",
   "key": {
     "#": "minecraft:yellow_wool",
-    "|": "minecraft:stick"
+    "@": "calcium:wooden_rod"
   },
   "pattern": [
-    "###",
-    "###",
-    " | "
+    "#",
+    "#",
+    "@"
   ],
   "result": {
     "id": "minecraft:yellow_banner",

@@ -1,0 +1,8 @@
+{
+  "volume": 0.6,
+  "break_sound": "calcium:block.kurodite.break",
+  "step_sound": "calcium:block.kurodite.step",
+  "place_sound": "calcium:block.kurodite.break",
+  "hit_sound": "calcium:block.kurodite.step",
+  "fall_sound": "calcium:block.kurodite.step"
+}

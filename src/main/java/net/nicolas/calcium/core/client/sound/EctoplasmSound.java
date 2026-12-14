@@ -24,7 +24,7 @@ public class EctoplasmSound extends AbstractTickableSoundInstance {
 
     @Override public void tick() {
         net.minecraft.world.level.material.FluidState state = this.player.level().getFluidState(net.minecraft.core.BlockPos.containing(this.player.getEyePosition()));
-        if (this.player.isRemoved() || (!state.is(ModBlocks.ECTOPLASM_STILL) && !state.is(ModBlocks.ECTOPLASM_FLOWING))) {
+        if (this.player.isRemoved() || !state.is(ModBlocks.ECTOPLASM_FLUID)) {
             this.stop();
             return;
         }

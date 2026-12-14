@@ -1,5 +1,11 @@
 {
   "values": [
-    "calcium:woodland"
+    "calcium:oak_forest",
+    "calcium:birch_forest",
+    "calcium:roofed_forest",
+    "calcium:pale_garden",
+    "calcium:woodland",
+    "calcium:rainforest",
+    "calcium:poplar_forest"
   ]
 }

@@ -2,9 +2,7 @@
   "multipart": [
     {
       "apply": [
-        {
-          "model": "minecraft:block/fire_floor0"
-        }
+        { "model": "minecraft:block/fire_floor0" }
       ],
       "when": {
         "east": "false",
@@ -16,9 +14,7 @@
     },
     {
       "apply": [
-        {
-          "model": "minecraft:block/fire_side0"
-        }
+        { "model": "minecraft:block/fire_side0" }
       ],
       "when": {
         "OR": [
@@ -37,10 +33,7 @@
     },
     {
       "apply": [
-        {
-          "model": "minecraft:block/fire_side0",
-          "y": 90
-        }
+        { "model": "minecraft:block/fire_side0", "y": 90 }
       ],
       "when": {
         "OR": [
@@ -59,10 +52,7 @@
     },
     {
       "apply": [
-        {
-          "model": "minecraft:block/fire_side0",
-          "y": 180
-        }
+        { "model": "minecraft:block/fire_side0", "y": 180 }
       ],
       "when": {
         "OR": [
@@ -81,10 +71,7 @@
     },
     {
       "apply": [
-        {
-          "model": "minecraft:block/fire_side0",
-          "y": 270
-        }
+        { "model": "minecraft:block/fire_side0", "y": 270 }
       ],
       "when": {
         "OR": [
@@ -103,9 +90,7 @@
     },
     {
       "apply": [
-        {
-          "model": "minecraft:block/fire_up0"
-        }
+        { "model": "minecraft:block/fire_up0" }
       ],
       "when": {
         "up": "true"

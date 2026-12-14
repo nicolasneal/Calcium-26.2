@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "calcium:kurodite_bricks",
+  "result": {
+    "id": "calcium:kurodite_brick_stairs",
+    "count": 1
+  }
+}

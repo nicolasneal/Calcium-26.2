@@ -1,0 +1,7 @@
+{
+  "break_sound": "minecraft:block.chorus_flower.break",
+  "step_sound": "minecraft:block.chorus_flower.break",
+  "place_sound": "minecraft:block.chorus_flower.break",
+  "hit_sound": "minecraft:block.chorus_flower.break",
+  "fall_sound": "minecraft:block.chorus_flower.break"
+}

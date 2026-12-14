@@ -1,5 +1,12 @@
 {
   "values": [
+    "calcium:karst",
+    "calcium:grassland",
+    "calcium:meadow",
+    "calcium:plains",
+    "calcium:sunflower_fields",
+    "calcium:lavender_fields",
+    "calcium:heath",
     "calcium:prairie"
   ]
 }

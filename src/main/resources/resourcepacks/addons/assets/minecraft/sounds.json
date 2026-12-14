@@ -155,7 +155,6 @@
       }
     ]
   },
-
   "block.dispenser.dispense": {
     "replace": true,
     "subtitle": "subtitles.block.dispenser.dispense",

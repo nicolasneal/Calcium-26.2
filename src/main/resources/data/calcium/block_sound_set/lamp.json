@@ -1,0 +1,7 @@
+{
+  "break_sound": "minecraft:block.lamp.break",
+  "step_sound": "minecraft:block.glass.step",
+  "place_sound": "minecraft:block.lamp.place",
+  "hit_sound": "minecraft:block.glass.hit",
+  "fall_sound": "minecraft:block.glass.fall"
+}

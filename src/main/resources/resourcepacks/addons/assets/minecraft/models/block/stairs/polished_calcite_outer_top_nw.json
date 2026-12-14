@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/stairs/stairs_outer",
+  "textures": {
+    "1": "minecraft:block/stairs/polished_calcite_4",
+    "2": "minecraft:block/stairs/polished_calcite_3",
+    "3": "minecraft:block/stairs/polished_calcite_4",
+    "4": "minecraft:block/stairs/polished_calcite_5",
+    "5": "minecraft:block/polished_calcite",
+    "particle": "minecraft:block/polished_calcite"
+  }
+}
