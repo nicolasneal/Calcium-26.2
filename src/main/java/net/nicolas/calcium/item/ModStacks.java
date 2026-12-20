@@ -23,6 +23,7 @@ public class ModStacks {
             context.modify(Items.MANGROVE_SIGN, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.CHERRY_SIGN, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.PALE_OAK_SIGN, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
+            context.modify(Items.POPLAR_SIGN, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.BAMBOO_SIGN, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.CRIMSON_SIGN, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.WARPED_SIGN, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
@@ -36,6 +37,7 @@ public class ModStacks {
             context.modify(Items.MANGROVE_HANGING_SIGN, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.CHERRY_HANGING_SIGN, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.PALE_OAK_HANGING_SIGN, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
+            context.modify(Items.POPLAR_HANGING_SIGN, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.BAMBOO_HANGING_SIGN, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.CRIMSON_HANGING_SIGN, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.WARPED_HANGING_SIGN, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
@@ -49,6 +51,7 @@ public class ModStacks {
             context.modify(Items.MANGROVE_BOAT, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.CHERRY_BOAT, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.PALE_OAK_BOAT, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
+            context.modify(Items.POPLAR_BOAT, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.BAMBOO_RAFT, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
 
             context.modify(Items.OAK_CHEST_BOAT, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
@@ -60,6 +63,7 @@ public class ModStacks {
             context.modify(Items.MANGROVE_CHEST_BOAT, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.CHERRY_CHEST_BOAT, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.PALE_OAK_CHEST_BOAT, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
+            context.modify(Items.POPLAR_CHEST_BOAT, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.BAMBOO_CHEST_RAFT, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
 
             context.modify(Items.MINECART, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
@@ -92,6 +96,7 @@ public class ModStacks {
             context.modify(Items.MUSIC_DISC_CREATOR_MUSIC_BOX, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.MUSIC_DISC_PRECIPICE, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.MUSIC_DISC_TEARS, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
+            context.modify(Items.MUSIC_DISC_FLURRY, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.MUSIC_DISC_LAVA_CHICKEN, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.MUSIC_DISC_BOUNCE, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
 
@@ -108,6 +113,7 @@ public class ModStacks {
 
             context.modify(Items.ENDER_PEARL, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.SNOWBALL, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
+            context.modify(Items.ICE_BALL, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.BLUE_EGG, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.EGG, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.BROWN_EGG, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));

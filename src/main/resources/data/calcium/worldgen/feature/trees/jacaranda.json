@@ -1,0 +1,61 @@
+{
+  "type": "minecraft:tree",
+  "trunk_provider": {
+    "id": "minecraft:dark_oak_log",
+    "properties": {
+      "axis": "y"
+    }
+  },
+  "trunk_placer": {
+    "type": "calcium:branched_trunk_placer",
+    "base_height": 6,
+    "height_rand_a": 1,
+    "height_rand_b": 0,
+    "branches": 4
+  },
+  "foliage_provider": {
+    "id": "calcium:jacaranda_leaves",
+    "properties": {
+      "distance": "7",
+      "persistent": "false",
+      "waterlogged": "false"
+    }
+  },
+  "foliage_placer": {
+    "type": "calcium:drooping_foliage_placer",
+    "radius": 3,
+    "offset": 0,
+    "lobes": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 4,
+      "max_inclusive": 5
+    },
+    "hanging_chance": 0.45,
+    "stretch": 1.35,
+    "shave": 0.1
+  },
+  "below_trunk_provider": {
+    "type": "minecraft:rule_based",
+    "rules": [
+      {
+        "if_true": {
+          "type": "minecraft:not",
+          "predicate": {
+            "type": "minecraft:matching_block_tag",
+            "tag": "minecraft:cannot_replace_below_tree_trunk"
+          }
+        },
+        "then": {
+          "id": "minecraft:dirt"
+        }
+      }
+    ]
+  },
+  "minimum_size": {
+    "type": "minecraft:two_layers_feature_size",
+    "limit": 0,
+    "upper_size": 0
+  },
+  "ignore_vines": true,
+  "decorators": []
+}

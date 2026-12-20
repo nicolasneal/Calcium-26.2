@@ -17,8 +17,7 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -64,8 +63,8 @@
       "minecraft:spring_lava_frozen"
     ],
     [
-      "minecraft:glow_lichen",
-      "minecraft:seagrass_river"
+      "calcium:patches/seagrass_river",
+      "minecraft:glow_lichen"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -97,17 +96,7 @@
               "weight": 10
             }
           ],
-          "creature": [
-            {
-              "type": "minecraft:goat",
-              "count": {
-                "type": "minecraft:uniform",
-                "min_inclusive": 1,
-                "max_inclusive": 3
-              },
-              "weight": 5
-            }
-          ],
+          "creature": [],
           "monster": [
             {
               "type": "minecraft:zombie",

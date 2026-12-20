@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "minecraft:crafting/brown_cushion"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_brown_wool": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:brown_wool"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_brown_wool"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:crafting/brown_cushion"
+    ]
+  }
+}

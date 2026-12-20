@@ -20,6 +20,9 @@ public abstract class SkyLightEngineMixin {
         if (propagationDirection == Direction.DOWN && (BlockPos.getY(toNode) & 1) == 0 && toState.getFluidState().is(FluidTags.WATER)) {
             return 0;
         }
+        if (opacity == 1 && !toState.getFluidState().is(FluidTags.WATER)) {
+            return (BlockPos.getX(toNode) + BlockPos.getY(toNode) + BlockPos.getZ(toNode) & 1) == 0 ? 1 : 0;
+        }
         return opacity;
     }
 

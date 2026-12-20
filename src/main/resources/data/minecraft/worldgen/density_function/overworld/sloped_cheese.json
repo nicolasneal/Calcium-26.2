@@ -73,12 +73,12 @@
                   "points": [
                     {
                       "derivative": 0.0,
-                      "location": 0.45,
+                      "location": 0.5625,
                       "value": 1.0
                     },
                     {
                       "derivative": 0.0,
-                      "location": 0.55,
+                      "location": 0.6225,
                       "value": {
                         "coordinate": "minecraft:overworld/ridges_folded",
                         "points": [

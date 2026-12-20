@@ -1,5 +1,6 @@
 {
   "textures": {
+    "particle": "#stand",
     "stand": "block/brewing_stand",
     "base": "block/brewing_stand_base"
   },

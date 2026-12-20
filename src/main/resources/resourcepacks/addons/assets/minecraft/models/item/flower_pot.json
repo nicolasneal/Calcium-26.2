@@ -1,6 +1,7 @@
 {
   "ambientocclusion": false,
   "textures": {
+    "particle": "#flowerpot",
     "flowerpot": "block/flower_pot",
     "dirt": "block/dirts/dirt"
   },

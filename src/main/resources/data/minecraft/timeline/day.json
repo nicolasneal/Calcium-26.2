@@ -160,15 +160,15 @@
       "keyframes": [
         {
           "ticks": 133,
-          "value": "#ffffff"
+          "value": "#FFFFFF"
         },
         {
           "ticks": 11867,
-          "value": "#ffffff"
+          "value": "#FFFFFF"
         },
         {
           "ticks": 13670,
-          "value": "#0c0c16"
+          "value": "#0C0C16"
         },
         {
           "ticks": 22330,
@@ -196,11 +196,11 @@
       "keyframes": [
         {
           "ticks": 133,
-          "value": "#ffffff"
+          "value": "#FFFFFF"
         },
         {
           "ticks": 11867,
-          "value": "#ffffff"
+          "value": "#FFFFFF"
         },
         {
           "ticks": 13670,
@@ -217,19 +217,19 @@
       "keyframes": [
         {
           "ticks": 730,
-          "value": "#ffffff"
+          "value": "#FFFFFF"
         },
         {
           "ticks": 11270,
-          "value": "#ffffff"
+          "value": "#FFFFFF"
         },
         {
           "ticks": 13140,
-          "value": "#7a7aff"
+          "value": "#7A7AFF"
         },
         {
           "ticks": 22860,
-          "value": "#7a7aff"
+          "value": "#7A7AFF"
         }
       ],
       "modifier": "multiply"
@@ -246,11 +246,11 @@
         },
         {
           "ticks": 13140,
-          "value": 0.05
+          "value": 0.10
         },
         {
           "ticks": 22860,
-          "value": 0.05
+          "value": 0.10
         }
       ],
       "modifier": "multiply"
@@ -342,131 +342,131 @@
       "keyframes": [
         {
           "ticks": 71,
-          "value": "#5fefa333"
+          "value": "#5FEFA333"
         },
         {
           "ticks": 310,
-          "value": "#29f5ba33"
+          "value": "#29F5BA33"
         },
         {
           "ticks": 565,
-          "value": "#06fbd433"
+          "value": "#06FBD433"
         },
         {
           "ticks": 730,
-          "value": "#00ffe533"
+          "value": "#00FFE533"
         },
         {
           "ticks": 11270,
-          "value": "#00ffe533"
+          "value": "#00FFE533"
         },
         {
           "ticks": 11397,
-          "value": "#04fcd833"
+          "value": "#04FCD833"
         },
         {
           "ticks": 11522,
-          "value": "#0ff9cb33"
+          "value": "#0FF9CB33"
         },
         {
           "ticks": 11690,
-          "value": "#29f5ba33"
+          "value": "#29F5BA33"
         },
         {
           "ticks": 11929,
-          "value": "#5fefa333"
+          "value": "#5FEFA333"
         },
         {
           "ticks": 12243,
-          "value": "#b1e78733"
+          "value": "#B1E78733"
         },
         {
           "ticks": 12358,
-          "value": "#cce47e33"
+          "value": "#CCE47E33"
         },
         {
           "ticks": 12512,
-          "value": "#e9e07233"
+          "value": "#E9E07233"
         },
         {
           "ticks": 12613,
-          "value": "#f6dd6b33"
+          "value": "#F6DD6B33"
         },
         {
           "ticks": 12732,
-          "value": "#feda6333"
+          "value": "#FEDA6333"
         },
         {
           "ticks": 12841,
-          "value": "#fed75c33"
+          "value": "#FED75C33"
         },
         {
           "ticks": 13035,
-          "value": "#ecd25133"
+          "value": "#ECD25133"
         },
         {
           "ticks": 13252,
-          "value": "#c1cc4733"
+          "value": "#C1CC4733"
         },
         {
           "ticks": 13775,
-          "value": "#36be3733"
+          "value": "#36BE3733"
         },
         {
           "ticks": 13888,
-          "value": "#1fbb3533"
+          "value": "#1FBB3533"
         },
         {
           "ticks": 14039,
-          "value": "#09b73333"
+          "value": "#09B73333"
         },
         {
           "ticks": 14192,
-          "value": "#00b33333"
+          "value": "#00B33333"
         },
         {
           "ticks": 21807,
-          "value": "#00b23333"
+          "value": "#00B23333"
         },
         {
           "ticks": 21961,
-          "value": "#09b73333"
+          "value": "#09B73333"
         },
         {
           "ticks": 22112,
-          "value": "#1fbb3533"
+          "value": "#1FBB3533"
         },
         {
           "ticks": 22225,
-          "value": "#36be3733"
+          "value": "#36BE3733"
         },
         {
           "ticks": 22748,
-          "value": "#c1cc4733"
+          "value": "#C1CC4733"
         },
         {
           "ticks": 22965,
-          "value": "#ecd25133"
+          "value": "#ECD25133"
         },
         {
           "ticks": 23159,
-          "value": "#fed75c33"
+          "value": "#FED75C33"
         },
         {
           "ticks": 23272,
-          "value": "#feda6333"
+          "value": "#FEDA6333"
         },
         {
           "ticks": 23488,
-          "value": "#e9e07233"
+          "value": "#E9E07233"
         },
         {
           "ticks": 23642,
-          "value": "#cce47e33"
+          "value": "#CCE47E33"
         },
         {
           "ticks": 23757,
-          "value": "#b1e78733"
+          "value": "#B1E78733"
         }
       ]
     }

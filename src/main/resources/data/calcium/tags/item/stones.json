@@ -1,0 +1,29 @@
+{
+  "values": [
+    "minecraft:stone",
+    "minecraft:smooth_stone",
+    "minecraft:andesite",
+    "minecraft:diorite",
+    "minecraft:granite",
+    "minecraft:deepslate",
+    "minecraft:calcite",
+    "minecraft:tuff",
+    "minecraft:dripstone_block",
+    "minecraft:blackstone",
+    "minecraft:basalt",
+    "minecraft:smooth_basalt",
+    "minecraft:netherrack",
+    "minecraft:end_stone",
+    "minecraft:obsidian",
+    "minecraft:packed_mud",
+    "minecraft:sandstone",
+    "minecraft:red_sandstone",
+    "minecraft:cinnabar",
+    "minecraft:sulfur",
+    "calcium:soulslate",
+    "calcium:mirestone",
+    "calcium:veradite",
+    "calcium:kurodite",
+    "calcium:bloodstone"
+  ]
+}

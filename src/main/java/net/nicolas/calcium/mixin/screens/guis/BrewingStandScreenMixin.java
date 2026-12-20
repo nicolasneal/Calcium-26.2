@@ -26,14 +26,11 @@ public abstract class BrewingStandScreenMixin extends AbstractContainerScreen<Br
         String path = texture.getPath();
         if (path.contains("fuel_length")) {
             instance.blitSprite(pipeline, texture, textureWidth, textureHeight, u, v, this.leftPos + 61, this.topPos + 42, width, height);
-        }
-        else if (path.contains("brew_progress")) {
+        } else if (path.contains("brew_progress")) {
             instance.blitSprite(pipeline, texture, textureWidth, textureHeight, u, v, this.leftPos + 98, this.topPos + 14, width, height);
-        }
-        else if (path.contains("bubbles")) {
+        } else if (path.contains("bubbles")) {
             instance.blitSprite(pipeline, texture, textureWidth, textureHeight, u, v, this.leftPos + 63, this.topPos + 12 + (textureHeight - height), width, height);
-        }
-        else {
+        } else {
             instance.blitSprite(pipeline, texture, textureWidth, textureHeight, u, v, x, y, width, height);
         }
     }

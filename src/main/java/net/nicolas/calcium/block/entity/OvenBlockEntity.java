@@ -1,6 +1,5 @@
 package net.nicolas.calcium.block.entity;
 
-import com.google.common.collect.Lists;
 import com.mojang.serialization.Codec;
 import it.unimi.dsi.fastutil.objects.Reference2IntMap.Entry;
 import it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap;
@@ -45,6 +44,7 @@ import net.nicolas.calcium.core.recipe.oven.OvenRecipeInput;
 import net.nicolas.calcium.screen.oven.OvenScreenHandler;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -140,7 +140,6 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
     }
 
     public static void serverTick(ServerLevel level, BlockPos pos, BlockState state, OvenBlockEntity entity) {
-
         boolean changed = false;
         boolean wasLit;
         boolean isLit;
@@ -149,61 +148,46 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
             wasLit = true;
             entity.litTimeRemaining--;
             isLit = entity.litTimeRemaining > 0;
-        }
-        else {
+        } else {
             wasLit = false;
             isLit = false;
         }
 
         ItemStack fuel = entity.items.get(SLOT_FUEL);
-        OvenRecipeInput input = entity.getRecipeInput();
-        boolean hasIngredients = input.ingredients().stream().anyMatch(stack -> !stack.isEmpty());
+        boolean hasIngredients = entity.hasIngredients();
         boolean hasFuel = !fuel.isEmpty();
 
         if (isLit || hasFuel && hasIngredients) {
-            if (hasIngredients) {
-                RecipeHolder<OvenRecipe> recipe = entity.quickCheck.getRecipeFor(input, level).orElse(null);
-                if (recipe != null) {
-                    int maxStackSize = entity.getMaxStackSize();
-                    ItemStack bakeResult = recipe.value().assemble(input);
-                    if (!bakeResult.isEmpty() && canBake(entity.items, maxStackSize, bakeResult)) {
-                        if (!isLit) {
-                            int newLitTime = ResolvableInt.getFromItem(fuel, DataComponents.COOKING_FUEL, CookingFuel::burnTime, entity.getLootContext(level), 0);
-                            entity.litTimeRemaining = newLitTime;
-                            entity.litTotalTime = newLitTime;
-                            if (newLitTime > 0) {
-                                consumeFuel(entity.items, fuel);
-                                isLit = true;
-                                changed = true;
-                            }
-                        }
-                        if (isLit) {
-                            entity.cookingTimer++;
-                            if (entity.cookingTimer == entity.cookingTotalTime) {
-                                entity.cookingTimer = 0;
-                                entity.cookingTotalTime = recipe.value().cookingTime();
-                                bake(entity.items, recipe.value(), bakeResult);
-                                entity.setRecipeUsed(recipe);
-                                changed = true;
-                            }
-                        }
-                        else {
-                            entity.cookingTimer = 0;
-                        }
-                    }
-                    else {
-                        entity.cookingTimer = 0;
+            OvenRecipeInput input = hasIngredients ? entity.getRecipeInput() : null;
+            RecipeHolder<OvenRecipe> recipe = input != null ? entity.quickCheck.getRecipeFor(input, level).orElse(null) : null;
+            ItemStack bakeResult = recipe != null ? recipe.value().assemble(input) : ItemStack.EMPTY;
+            if (!bakeResult.isEmpty() && canBake(entity.items, entity.getMaxStackSize(), bakeResult)) {
+                if (!isLit) {
+                    int newLitTime = ResolvableInt.getFromItem(fuel, DataComponents.COOKING_FUEL, CookingFuel::burnTime, entity.getLootContext(level), 0);
+                    entity.litTimeRemaining = newLitTime;
+                    entity.litTotalTime = newLitTime;
+                    if (newLitTime > 0) {
+                        consumeFuel(entity.items, fuel);
+                        isLit = true;
+                        changed = true;
                     }
                 }
-                else {
+                if (isLit) {
+                    entity.cookingTimer++;
+                    if (entity.cookingTimer == entity.cookingTotalTime) {
+                        entity.cookingTimer = 0;
+                        entity.cookingTotalTime = recipe.value().cookingTime();
+                        bake(entity.items, recipe.value(), bakeResult);
+                        entity.setRecipeUsed(recipe);
+                        changed = true;
+                    }
+                } else {
                     entity.cookingTimer = 0;
                 }
-            }
-            else {
+            } else {
                 entity.cookingTimer = 0;
             }
-        }
-        else if (entity.cookingTimer > 0) {
+        } else if (entity.cookingTimer > 0) {
             entity.cookingTimer = Math.clamp(entity.cookingTimer - 2, 0, entity.cookingTotalTime);
         }
 
@@ -216,7 +200,15 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
         if (changed) {
             setChanged(level, pos, state);
         }
+    }
 
+    private boolean hasIngredients() {
+        for (int slot = SLOT_INGREDIENT_0; slot <= SLOT_INGREDIENT_3; slot++) {
+            if (!this.items.get(slot).isEmpty()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private OvenRecipeInput getRecipeInput() {
@@ -239,7 +231,6 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
     }
 
     private static boolean canBake(NonNullList<ItemStack> items, int maxStackSize, ItemStack bakeResult) {
-
         ItemStack resultStack = items.get(SLOT_RESULT);
         if (resultStack.isEmpty()) {
             return true;
@@ -252,11 +243,9 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
         int resultCount = resultStack.getCount() + bakeResult.getCount();
         int maxResultCount = Math.min(maxStackSize, bakeResult.getMaxStackSize());
         return resultCount <= maxResultCount;
-
     }
 
     private static void bake(NonNullList<ItemStack> items, OvenRecipe recipe, ItemStack result) {
-
         ItemStack resultStack = items.get(SLOT_RESULT);
         if (resultStack.isEmpty()) {
             items.set(SLOT_RESULT, result.copy());
@@ -264,7 +253,7 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
             resultStack.grow(result.getCount());
         }
 
-        boolean[] consumedSlots = new boolean[4];
+        boolean[] consumedSlots = new boolean[SLOT_INGREDIENT_3 + 1];
         for (Ingredient ingredient : recipe.ingredients()) {
             for (int slot = SLOT_INGREDIENT_0; slot <= SLOT_INGREDIENT_3; slot++) {
                 if (!consumedSlots[slot] && !items.get(slot).isEmpty() && ingredient.test(items.get(slot))) {
@@ -274,12 +263,15 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
                 }
             }
         }
-
     }
 
     @Override public int[] getSlotsForFace(Direction direction) {
-        if (direction == Direction.DOWN) return SLOTS_FOR_DOWN;
-        if (direction == Direction.UP) return SLOTS_FOR_UP;
+        if (direction == Direction.DOWN) {
+            return SLOTS_FOR_DOWN;
+        }
+        if (direction == Direction.UP) {
+            return SLOTS_FOR_UP;
+        }
         return SLOTS_FOR_SIDES;
     }
 
@@ -320,8 +312,12 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
     }
 
     @Override public boolean canPlaceItem(int slot, ItemStack itemStack) {
-        if (slot == SLOT_RESULT) return false;
-        if (slot != SLOT_FUEL) return true;
+        if (slot == SLOT_RESULT) {
+            return false;
+        }
+        if (slot != SLOT_FUEL) {
+            return true;
+        }
         return itemStack.has(DataComponents.COOKING_FUEL);
     }
 
@@ -347,7 +343,7 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
     }
 
     public List<RecipeHolder<?>> getRecipesToAwardAndPopExperience(ServerLevel level, Vec3 position) {
-        List<RecipeHolder<?>> recipesToAward = Lists.newArrayList();
+        List<RecipeHolder<?>> recipesToAward = new ArrayList<>();
         for (Entry<ResourceKey<Recipe<?>>> entry : this.recipesUsed.reference2IntEntrySet()) {
             level.recipeAccess().byKey(entry.getKey()).ifPresent(recipe -> {
                 recipesToAward.add((RecipeHolder<?>) recipe);

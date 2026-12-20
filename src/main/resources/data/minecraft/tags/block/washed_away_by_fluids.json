@@ -31,6 +31,10 @@
     "calcium:celestial_vines_body",
     "calcium:blinkvine_head",
     "calcium:blinkvine_body",
-    "calcium:duckweed"
+    "calcium:lavender",
+    "calcium:wild_pumpkin_stem",
+    "calcium:wild_melon_stem",
+    "calcium:attached_wild_pumpkin_stem",
+    "calcium:attached_wild_melon_stem"
   ]
 }

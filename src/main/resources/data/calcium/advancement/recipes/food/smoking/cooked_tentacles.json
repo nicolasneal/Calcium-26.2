@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_tentacles": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:tentacles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:smoking/cooked_tentacles"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tentacles"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:smoking/cooked_tentacles"
+    ]
+  }
+}

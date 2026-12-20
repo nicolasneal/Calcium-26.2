@@ -32,11 +32,7 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
     @Inject(method = "handleSetBeaconPacket", at = @At("TAIL"))
     private void calcium$handleCustomBeaconSetEffects(ServerboundSetBeaconPacket packet, CallbackInfo ci) {
 
-        if (!(this.player.containerMenu instanceof CustomBeaconScreenHandler menu)) {
-            return;
-        }
-
-        if (!menu.stillValid(this.player)) {
+        if (!(this.player.containerMenu instanceof CustomBeaconScreenHandler menu) || !menu.stillValid(this.player)) {
             return;
         }
 

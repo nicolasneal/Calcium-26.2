@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_gold_coin": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:gold_coin"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "minecraft:smelting/gold_nugget_from_gold_coin"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_gold_coin"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:smelting/gold_nugget_from_gold_coin"
+    ]
+  }
+}

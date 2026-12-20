@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:crafting/white_stinkhorn_cap"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_white_stinkhorn": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:white_stinkhorn"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_white_stinkhorn"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:crafting/white_stinkhorn_cap"
+    ]
+  }
+}

@@ -7,7 +7,7 @@ import net.nicolas.calcium.screen.TooltipSlot;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
-public class TooltipsMixin {
+public abstract class TooltipsMixin {
 
     @Mixin(value = FurnaceFuelSlot.class, targets = "net.minecraft.world.inventory.BrewingStandMenu$FuelSlot")
     public static abstract class FuelSlotMixin implements TooltipSlot {

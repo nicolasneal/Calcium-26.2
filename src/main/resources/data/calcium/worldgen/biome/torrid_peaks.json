@@ -1,7 +1,7 @@
 {
   "temperature": 1.0,
   "downfall": 0.3,
-  "has_precipitation": true,
+  "has_precipitation": false,
   "effects": {
     "water_color": "#5799BF",
     "grass_color": "#9ABE4B",
@@ -17,8 +17,7 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -63,8 +62,8 @@
       "minecraft:spring_lava"
     ],
     [
-      "minecraft:glow_lichen",
-      "minecraft:seagrass_river"
+      "calcium:patches/seagrass_river",
+      "minecraft:glow_lichen"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -78,8 +77,8 @@
         "sound": "minecraft:music.overworld.stony_peaks"
       }
     },
-    "minecraft:visual/fog_color": "#A1C3EF",
-    "minecraft:visual/sky_color": "#6BA0E5",
+    "minecraft:visual/fog_color": "#A4CFF0",
+    "minecraft:visual/sky_color": "#6BA9E5",
     "minecraft:visual/water_fog_color": "#296181",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {

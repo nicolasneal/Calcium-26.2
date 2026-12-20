@@ -17,8 +17,7 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -61,16 +60,14 @@
       "minecraft:spring_lava"
     ],
     [
-      "calcium:patches/toadstool_sparse",
-      "minecraft:glow_lichen",
       "minecraft:patch_tall_grass_2",
       "minecraft:lush_caves_ceiling_vegetation",
       "minecraft:cave_vines",
       "minecraft:lush_caves_clay",
       "minecraft:lush_caves_vegetation",
-      "minecraft:rooted_azalea_tree",
       "minecraft:spore_blossom",
-      "minecraft:classic_vines_cave_feature"
+      "minecraft:classic_vines_cave_feature",
+      "minecraft:glow_lichen"
     ],
     [
       "minecraft:freeze_top_layer"

@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public class AlgalSandBlock extends SandBlock {
 
     public AlgalSandBlock(BlockBehaviour.Properties properties) {
-        super(new ColorRGBA(14406560), properties);
+        super(new ColorRGBA(0xDBD3A0), properties);
     }
 
     @Override protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {

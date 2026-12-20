@@ -1,0 +1,35 @@
+{
+  "feature": "calcium:trees/prairie_noise",
+  "placement": [
+    {
+      "type": "calcium:every_column"
+    },
+    {
+      "type": "calcium:noise",
+      "scale": 128,
+      "min_chance": 0,
+      "max_chance": 0.012,
+      "low_threshold": 0.35,
+      "high_threshold": 0.75,
+      "seed": 3001
+    },
+    {
+      "type": "minecraft:surface_water_depth_filter",
+      "max_water_depth": 0
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR"
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:would_survive",
+        "state": "minecraft:oak_sapling"
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

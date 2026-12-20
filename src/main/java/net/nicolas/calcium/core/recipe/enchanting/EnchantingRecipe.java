@@ -24,6 +24,7 @@ import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.nicolas.calcium.core.recipe.ModRecipes;
+import net.nicolas.calcium.core.recipe.RecipeMatching;
 import net.minecraft.world.level.Level;
 import java.util.ArrayList;
 import java.util.List;
@@ -47,45 +48,34 @@ public class EnchantingRecipe implements Recipe<EnchantingRecipeInput> {
 
     @Override public boolean matches(EnchantingRecipeInput input, Level world) {
 
-        List<ItemStack> inputsToCheck = new ArrayList<>(input.ingredients());
-        inputsToCheck.removeIf(ItemStack::isEmpty);
-
-        if (inputsToCheck.size() != this.ingredients.size()) {
+        if (!RecipeMatching.matchesIngredients(this.ingredients, input.ingredients())) {
             return false;
-        }
-
-        for (Ingredient ingredient : this.ingredients) {
-            boolean found = false;
-            for (int i = 0; i < inputsToCheck.size(); i++) {
-                if (ingredient.test(inputsToCheck.get(i))) {
-                    inputsToCheck.remove(i);
-                    found = true;
-                    break;
-                }
-            }
-            if (!found) return false;
         }
 
         if (requiredEnchantment.isPresent()) {
             ItemStack tablet = input.tablet();
-            var componentType = tablet.is(net.minecraft.world.item.Items.ENCHANTED_BOOK)
+            var componentType = tablet.is(Items.ENCHANTED_BOOK)
                 ? DataComponents.STORED_ENCHANTMENTS
                 : DataComponents.ENCHANTMENTS;
             ItemEnchantments enchantments = tablet.get(componentType);
-            if (enchantments == null) return false;
+            if (enchantments == null) {
+                return false;
+            }
             int currentLevel = enchantments.getLevel(requiredEnchantment.get());
-            if (currentLevel < requiredLevel) return false;
+            if (currentLevel < requiredLevel) {
+                return false;
+            }
         }
 
         ItemStack tablet = input.tablet();
         Enchantment enchantment = this.resultEnchantment.value();
 
-        boolean isBook = tablet.is(net.minecraft.world.item.Items.BOOK) || tablet.is(net.minecraft.world.item.Items.ENCHANTED_BOOK);
+        boolean isBook = tablet.is(Items.BOOK) || tablet.is(Items.ENCHANTED_BOOK);
         if (!isBook && !enchantment.isSupportedItem(tablet)) {
             return false;
         }
 
-        var componentType = tablet.is(net.minecraft.world.item.Items.ENCHANTED_BOOK)
+        var componentType = tablet.is(Items.ENCHANTED_BOOK)
             ? DataComponents.STORED_ENCHANTMENTS
             : DataComponents.ENCHANTMENTS;
 
@@ -98,7 +88,9 @@ public class EnchantingRecipe implements Recipe<EnchantingRecipeInput> {
 
         if (existingEnchants != null) {
             for (Holder<Enchantment> entry : existingEnchants.keySet()) {
-                if (entry.equals(this.resultEnchantment)) continue;
+                if (entry.equals(this.resultEnchantment)) {
+                    continue;
+                }
                 if (!Enchantment.areCompatible(entry, this.resultEnchantment)) {
                     return false;
                 }
@@ -114,20 +106,19 @@ public class EnchantingRecipe implements Recipe<EnchantingRecipeInput> {
         ItemStack inputStack = input.tablet();
         ItemStack result;
 
-        if (inputStack.is(net.minecraft.world.item.Items.BOOK)) {
-            result = new ItemStack(net.minecraft.world.item.Items.ENCHANTED_BOOK, inputStack.getCount());
+        if (inputStack.is(Items.BOOK)) {
+            result = new ItemStack(Items.ENCHANTED_BOOK, inputStack.getCount());
             if (inputStack.has(DataComponents.CUSTOM_NAME)) {
                 result.set(DataComponents.CUSTOM_NAME, inputStack.get(DataComponents.CUSTOM_NAME));
             }
             if (inputStack.has(DataComponents.LORE)) {
                 result.set(DataComponents.LORE, inputStack.get(DataComponents.LORE));
             }
-        }
-        else {
+        } else {
             result = inputStack.copy();
         }
 
-        var componentType = result.is(net.minecraft.world.item.Items.ENCHANTED_BOOK)
+        var componentType = result.is(Items.ENCHANTED_BOOK)
             ? DataComponents.STORED_ENCHANTMENTS
             : DataComponents.ENCHANTMENTS;
 

@@ -11,6 +11,7 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilde
 import net.minecraft.world.level.levelgen.structure.structures.OceanMonumentStructure;
 import net.nicolas.calcium.mixin.accessors.MonumentBuildingAccessor;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -48,7 +49,7 @@ public abstract class OceanMonumentStructureMixin {
         }
     }
 
-    private static void calcium$moveVertically(StructurePiece monument, int offset) {
+    @Unique private static void calcium$moveVertically(StructurePiece monument, int offset) {
         monument.move(0, offset, 0);
 
         for (StructurePiece child : ((MonumentBuildingAccessor) monument).calcium$getChildPieces()) {

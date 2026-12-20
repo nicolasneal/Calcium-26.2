@@ -1,0 +1,43 @@
+{
+  "criteria": {
+    "has_fire_charge": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:fire_charge"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectral_arrow": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:spectral_arrow"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:enchanting/multishot_1"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_fire_charge",
+      "has_spectral_arrow"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:enchanting/multishot_1"
+    ]
+  }
+}

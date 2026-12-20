@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "calcium:item/wild_pumpkin_stem",
+    "tints": [
+      { "type": "minecraft:constant", "value": -2046180 }
+    ]
+  }
+}

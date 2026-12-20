@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_sugar": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:sugar"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:enchanting/efficiency_1"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sugar"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:enchanting/efficiency_1"
+    ]
+  }
+}

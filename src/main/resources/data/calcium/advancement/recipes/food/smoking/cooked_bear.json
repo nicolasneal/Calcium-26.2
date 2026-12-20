@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_bear": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:bear"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:smoking/cooked_bear"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_bear"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:smoking/cooked_bear"
+    ]
+  }
+}

@@ -81,12 +81,12 @@
                             },
                             {
                               "derivative": 0.0,
-                              "location": -0.4,
+                              "location": -0.42,
                               "value": 1.0
                             },
                             {
                               "derivative": 0.0,
-                              "location": -0.34,
+                              "location": -0.32,
                               "value": 0.0
                             }
                           ]
@@ -104,12 +104,12 @@
                         "points": [
                           {
                             "derivative": 0.0,
-                            "location": -0.4,
+                            "location": -0.42,
                             "value": 0.0
                           },
                           {
                             "derivative": 0.0,
-                            "location": -0.34,
+                            "location": -0.32,
                             "value": 1.0
                           },
                           {
@@ -118,8 +118,13 @@
                             "value": 1.0
                           },
                           {
-                            "derivative": 0.0,
+                            "derivative": -20.0,
                             "location": -0.155,
+                            "value": 0.0
+                          },
+                          {
+                            "derivative": 0.0,
+                            "location": -0.154,
                             "value": 0.0
                           }
                         ]
@@ -172,14 +177,7 @@
                         "min": 0.0,
                         "max": 2.0
                       },
-                      "right": {
-                        "type": "minecraft:range_choice",
-                        "input": "calcium:archipelago_mask",
-                        "min_inclusive": 0.5,
-                        "max_exclusive": 2.0,
-                        "when_in_range": "minecraft:overworld/elevation/islands",
-                        "when_out_of_range": "minecraft:overworld/elevation/lowlands"
-                      }
+                      "right": "minecraft:overworld/elevation/lowlands"
                     },
                     "right": {
                       "type": "minecraft:mul",
@@ -236,135 +234,59 @@
               "right": 0.022
             },
             "right": {
-              "type": "minecraft:range_choice",
-              "input": "calcium:archipelago_mask",
-              "min_inclusive": 0.5,
-              "max_exclusive": 2.0,
-              "when_in_range": {
-                "type": "minecraft:spline",
-                "spline": {
-                  "coordinate": "minecraft:overworld/continents",
-                  "points": [
-                    {
-                      "derivative": 0.0,
-                      "location": -0.17,
-                      "value": 1.0
-                    },
-                    {
-                      "derivative": 0.0,
-                      "location": -0.155,
-                      "value": {
-                        "coordinate": "minecraft:overworld/erosion",
-                        "points": [
-                          {
-                            "derivative": 0.0,
-                            "location": 0.55,
-                            "value": 1.0
-                          },
-                          {
-                            "derivative": 0.0,
-                            "location": 0.65,
-                            "value": {
-                              "coordinate": "minecraft:overworld/ridges_folded",
-                              "points": [
-                                {
-                                  "derivative": 0.0,
-                                  "location": 0.25,
-                                  "value": {
-                                    "coordinate": "minecraft:overworld/temperature",
-                                    "points": [
-                                      {
-                                        "derivative": 0.0,
-                                        "location": -0.75,
-                                        "value": 1.0
-                                      },
-                                      {
-                                        "derivative": 0.0,
-                                        "location": -0.7,
-                                        "value": -0.07
-                                      },
-                                      {
-                                        "derivative": 0.0,
-                                        "location": 0.7,
-                                        "value": -0.07
-                                      },
-                                      {
-                                        "derivative": 0.0,
-                                        "location": 0.75,
-                                        "value": 1.0
-                                      }
-                                    ]
-                                  }
-                                },
-                                {
-                                  "derivative": 0.0,
-                                  "location": 0.45,
-                                  "value": 1.0
-                                }
-                              ]
-                            }
+              "type": "minecraft:spline",
+              "spline": {
+                "coordinate": "minecraft:overworld/continents",
+                "points": [
+                  {
+                    "derivative": 0.0,
+                    "location": -0.17,
+                    "value": 1.0
+                  },
+                  {
+                    "derivative": 0.0,
+                    "location": -0.155,
+                    "value": {
+                      "coordinate": "minecraft:overworld/erosion",
+                      "points": [
+                        {
+                          "derivative": 0.0,
+                          "location": 0.5625,
+                          "value": 1.0
+                        },
+                        {
+                          "derivative": 0.0,
+                          "location": 0.6225,
+                          "value": {
+                            "coordinate": "minecraft:overworld/temperature",
+                            "points": [
+                              {
+                                "derivative": 0.0,
+                                "location": -0.781,
+                                "value": 1.0
+                              },
+                              {
+                                "derivative": 0.0,
+                                "location": -0.731,
+                                "value": -0.07
+                              },
+                              {
+                                "derivative": 0.0,
+                                "location": 0.731,
+                                "value": -0.07
+                              },
+                              {
+                                "derivative": 0.0,
+                                "location": 0.781,
+                                "value": 1.0
+                              }
+                            ]
                           }
-                        ]
-                      }
+                        }
+                      ]
                     }
-                  ]
-                }
-              },
-              "when_out_of_range": {
-                "type": "minecraft:spline",
-                "spline": {
-                  "coordinate": "minecraft:overworld/continents",
-                  "points": [
-                    {
-                      "derivative": 0.0,
-                      "location": -0.17,
-                      "value": 1.0
-                    },
-                    {
-                      "derivative": 0.0,
-                      "location": -0.155,
-                      "value": {
-                        "coordinate": "minecraft:overworld/erosion",
-                        "points": [
-                          {
-                            "derivative": 0.0,
-                            "location": 0.45,
-                            "value": 1.0
-                          },
-                          {
-                            "derivative": 0.0,
-                            "location": 0.55,
-                            "value": {
-                              "coordinate": "minecraft:overworld/temperature",
-                              "points": [
-                                {
-                                  "derivative": 0.0,
-                                  "location": -0.8,
-                                  "value": 1.0
-                                },
-                                {
-                                  "derivative": 0.0,
-                                  "location": -0.75,
-                                  "value": -0.07
-                                },
-                                {
-                                  "derivative": 0.0,
-                                  "location": 0.75,
-                                  "value": -0.07
-                                },
-                                {
-                                  "derivative": 0.0,
-                                  "location": 0.8,
-                                  "value": 1.0
-                                }
-                              ]
-                            }
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                }
+                  }
+                ]
               }
             }
           }

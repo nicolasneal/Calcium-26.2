@@ -111,10 +111,8 @@ public class OvenScreenHandler extends RecipeBookMenu {
                 }
             } else {
                 if (this.isFuel(originalStack)) {
-                    if (!this.moveItemStackTo(originalStack, SLOT_FUEL, SLOT_FUEL + 1, false)) {
-                        if (!this.moveItemStackTo(originalStack, SLOT_INGREDIENT_0, SLOT_FUEL, false)) {
-                            return ItemStack.EMPTY;
-                        }
+                    if (!this.moveItemStackTo(originalStack, SLOT_FUEL, SLOT_FUEL + 1, false) && !this.moveItemStackTo(originalStack, SLOT_INGREDIENT_0, SLOT_FUEL, false)) {
+                        return ItemStack.EMPTY;
                     }
                 } else if (!this.moveItemStackTo(originalStack, SLOT_INGREDIENT_0, SLOT_FUEL, false)) {
                     if (slotIndex < INV_SLOT_END) {

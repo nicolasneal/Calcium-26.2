@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "calcium:block/reeds_bottom"
+    },
+    "half=upper": {
+      "model": "calcium:block/reeds_top"
+    }
+  }
+}

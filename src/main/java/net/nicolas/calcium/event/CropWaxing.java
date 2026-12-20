@@ -3,6 +3,7 @@ package net.nicolas.calcium.event;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -14,6 +15,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -35,6 +37,17 @@ public class CropWaxing {
 
     }
 
+    public static boolean isTopOfStack(BlockGetter level, BlockPos pos, Block block) {
+        return !level.getBlockState(pos.above()).is(block);
+    }
+
+    public static BlockState clearWaxWhenCovered(BlockState original, Block block, Direction directionToNeighbour, BlockState neighbourState) {
+        if (directionToNeighbour == Direction.UP && neighbourState.is(block) && original.is(block) && original.getValue(Waxable.WAXED)) {
+            return original.setValue(Waxable.WAXED, false);
+        }
+        return original;
+    }
+
     public static void registerEvents() {
 
         UseBlockCallback.EVENT.register((player, world, hand, hitResult) -> {
@@ -48,7 +61,7 @@ public class CropWaxing {
             }
 
             if (!state.getValue(Waxable.WAXED) && itemStack.is(Items.HONEYCOMB) && ((Waxable) state.getBlock()).canBeWaxed(world, pos, state)) {
-                if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
+                if (world instanceof ServerLevel serverLevel) {
                     waxBlock(serverLevel, player, pos, state, itemStack);
                 }
                 world.playSound(player, pos, SoundEvents.HONEYCOMB_WAX_ON, SoundSource.BLOCKS, 1.0F, 1.0F);
@@ -57,7 +70,7 @@ public class CropWaxing {
             }
 
             if (state.getValue(Waxable.WAXED) && itemStack.is(ItemTags.AXES)) {
-                if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
+                if (world instanceof ServerLevel serverLevel) {
                     unwaxBlock(serverLevel, player, hand, pos, state, itemStack);
                 }
                 world.playSound(player, pos, SoundEvents.HONEYCOMB_WAX_ON, SoundSource.BLOCKS, 1.0F, 1.0F);

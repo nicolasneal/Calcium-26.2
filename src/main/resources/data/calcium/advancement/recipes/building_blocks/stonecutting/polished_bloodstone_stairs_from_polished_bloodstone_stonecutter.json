@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_polished_bloodstone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:polished_bloodstone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:stonecutting/polished_bloodstone_stairs_from_polished_bloodstone_stonecutter"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_polished_bloodstone"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:stonecutting/polished_bloodstone_stairs_from_polished_bloodstone_stonecutter"
+    ]
+  }
+}

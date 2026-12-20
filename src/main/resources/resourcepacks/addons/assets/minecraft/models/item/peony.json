@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/peony"
+    "layer0": "minecraft:item/plants/peony_stem",
+    "layer1": "minecraft:item/plants/peony_flower"
   }
 }

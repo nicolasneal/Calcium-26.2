@@ -20,7 +20,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.BlockHitResult;
@@ -36,7 +35,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(DoorBlock.class)
 public abstract class DoorBlockMixin extends Block implements SimpleWaterloggedBlock {
 
-    public DoorBlockMixin(BlockBehaviour.Properties properties) {
+    protected DoorBlockMixin(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
@@ -52,14 +51,15 @@ public abstract class DoorBlockMixin extends Block implements SimpleWaterloggedB
 
     @ModifyReturnValue(method = "getStateForPlacement(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/level/block/state/BlockState;", at = @At("RETURN"))
     private @Nullable BlockState calcium$waterlogLowerHalf(@Nullable BlockState original, BlockPlaceContext context) {
-        if (original == null) return null;
+        if (original == null) {
+            return null;
+        }
         return WaterloggingHelper.withWaterlogged(original, context.getLevel(), context.getClickedPos());
     }
 
     @Redirect(method = "setPlacedBy", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;setBlockAndUpdate(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Z"))
     private boolean calcium$waterlogUpperHalf(Level level, BlockPos pos, BlockState state) {
-        FluidState fluidState = level.getFluidState(pos);
-        return level.setBlockAndUpdate(pos, state.setValue(BlockStateProperties.WATERLOGGED, fluidState.isSourceOfType(Fluids.WATER)));
+        return level.setBlockAndUpdate(pos, WaterloggingHelper.withWaterlogged(state, level, pos));
     }
 
     @Inject(method = "isPathfindable", at = @At("HEAD"), cancellable = true)
@@ -76,23 +76,17 @@ public abstract class DoorBlockMixin extends Block implements SimpleWaterloggedB
 
     @Inject(method = "useWithoutItem", at = @At("TAIL"))
     private void calcium$rescheduleWaterTickOnUse(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
-        if (level.getBlockState(pos).getValue(BlockStateProperties.WATERLOGGED)) {
-            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
-        }
+        WaterloggingHelper.rescheduleWaterTick(level, pos);
     }
 
     @Inject(method = "setOpen", at = @At("TAIL"))
     private void calcium$rescheduleWaterTickOnSetOpen(@Nullable Entity sourceEntity, Level level, BlockState state, BlockPos pos, boolean shouldOpen, CallbackInfo ci) {
-        if (level.getBlockState(pos).getValue(BlockStateProperties.WATERLOGGED)) {
-            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
-        }
+        WaterloggingHelper.rescheduleWaterTick(level, pos);
     }
 
     @Inject(method = "neighborChanged", at = @At("TAIL"))
     private void calcium$rescheduleWaterTickOnNeighborChanged(BlockState state, Level level, BlockPos pos, Block block, @Nullable Orientation orientation, boolean movedByPiston, CallbackInfo ci) {
-        if (level.getBlockState(pos).getValue(BlockStateProperties.WATERLOGGED)) {
-            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
-        }
+        WaterloggingHelper.rescheduleWaterTick(level, pos);
     }
 
     @Override protected FluidState getFluidState(BlockState state) {

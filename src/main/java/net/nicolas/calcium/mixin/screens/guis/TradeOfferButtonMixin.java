@@ -23,8 +23,8 @@ public abstract class TradeOfferButtonMixin implements TradeButtonAccess {
     }
 
     @ModifyVariable(method = "extractContents", at = @At("STORE"), ordinal = 0)
-    private int calcium$raiseOfferContents(int y) {
-        return y - 1;
+    private int calcium$lowerOfferContents(int y) {
+        return y + 1;
     }
 
     @ModifyArg(method = {"extractContents", "extractAndDecorateCostA"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;itemDecorations(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;II)V"), index = 3)

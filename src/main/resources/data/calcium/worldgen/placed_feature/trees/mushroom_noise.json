@@ -1,0 +1,37 @@
+{
+  "feature": "calcium:trees/mushroom_noise",
+  "placement": [
+    {
+      "type": "calcium:every_column"
+    },
+    {
+      "type": "calcium:noise",
+      "scale": 32,
+      "min_chance": 0.00,
+      "max_chance": 0.02,
+      "low_threshold": -0.6,
+      "high_threshold": 0.6,
+      "exponent": 1.0,
+      "seed": 3001
+    },
+    {
+      "type": "minecraft:surface_water_depth_filter",
+      "max_water_depth": 0
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR"
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:matching_block_tag",
+        "offset": [0, -1, 0],
+        "tag": "minecraft:huge_red_mushroom_can_place_on"
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

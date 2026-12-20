@@ -1,13 +1,13 @@
 {
-  "temperature": 0.95,
-  "downfall": 0.9,
+  "temperature": 2.0,
+  "downfall": 0.0,
   "has_precipitation": true,
   "effects": {
-    "water_color": "#35AAB0",
-    "grass_color": "#59C93C",
-    "dirt_color": "#C17E57",
-    "foliage_color": "#30BB0B",
-    "dry_foliage_color": "#A36346"
+    "water_color": "#50AEA8",
+    "grass_color": "#98C44A",
+    "dirt_color": "#BE8859",
+    "foliage_color": "#7DB532",
+    "dry_foliage_color": "#A37246"
   },
   "carvers": [
     "minecraft:cave",
@@ -17,8 +17,7 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -60,43 +59,28 @@
       "minecraft:spring_lava"
     ],
     [
-      "calcium:patches/tall_grass",
+      "calcium:trees/thicket",
+      "calcium:carpets/grass_dense",
+      "calcium:carpets/tall_grass",
       "calcium:patches/bush_sparse",
-      "calcium:patches/busy_lizzie",
-      "calcium:patches/hibiscus",
+      "calcium:patches/fern",
       "calcium:patches/poker",
-      "calcium:patches/toadstool_sparse",
-      "calcium:patches/portobello_sparse",
-      "minecraft:glow_lichen",
-      "minecraft:bamboo_light",
-      "minecraft:trees_jungle",
-      "minecraft:patch_grass_jungle",
+      "calcium:patches/hibiscus",
+      "calcium:patches/wild_crop",
       "minecraft:patch_sugar_cane",
-      "minecraft:patch_firefly_bush_near_water",
-      "minecraft:vines",
-      "minecraft:patch_melon",
-      "minecraft:seagrass_river"
+      "calcium:patches/firefly_bush_river_sparse",
+      "calcium:patches/reeds",
+      "calcium:patches/seagrass_river",
+      "minecraft:glow_lichen"
     ],
     [
       "minecraft:freeze_top_layer"
     ]
   ],
   "attributes": {
-    "minecraft:audio/background_music": {
-      "default": {
-        "max_delay": 24000,
-        "min_delay": 12000,
-        "sound": "minecraft:music.overworld.jungle"
-      }
-    },
-    "minecraft:gameplay/increased_fire_burnout": true,
-    "minecraft:visual/cloud_color": "#D2E6FFF0",
-    "minecraft:visual/fog_color": "#93D5CC",
-    "minecraft:visual/fog_end_distance": 512,
-    "minecraft:visual/fog_start_distance": -16,
-    "minecraft:visual/sky_color": "#5FAAC5",
-    "minecraft:visual/sky_light_color": "#ECFFED",
-    "minecraft:visual/water_fog_color": "#04201E",
+    "minecraft:visual/fog_color": "#A6E4E5",
+    "minecraft:visual/sky_color": "#64BEDF",
+    "minecraft:visual/water_fog_color": "#26766E",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
         "spawn_costs": {},
@@ -130,27 +114,27 @@
               "weight": 8
             },
             {
-              "type": "minecraft:chicken",
-              "count": 4,
-              "weight": 10
-            },
-            {
-              "type": "minecraft:parrot",
+              "type": "minecraft:horse",
               "count": {
                 "type": "minecraft:uniform",
-                "min_inclusive": 1,
-                "max_inclusive": 2
-              },
-              "weight": 40
-            },
-            {
-              "type": "minecraft:panda",
-              "count": {
-                "type": "minecraft:uniform",
-                "min_inclusive": 1,
-                "max_inclusive": 2
+                "min_inclusive": 2,
+                "max_inclusive": 6
               },
               "weight": 1
+            },
+            {
+              "type": "minecraft:donkey",
+              "count": 1,
+              "weight": 1
+            },
+            {
+              "type": "minecraft:armadillo",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 2,
+                "max_inclusive": 3
+              },
+              "weight": 10
             }
           ],
           "monster": [
@@ -161,7 +145,7 @@
                 "min_inclusive": 3,
                 "max_inclusive": 4
               },
-              "weight": 27
+              "weight": 90
             },
             {
               "type": "minecraft:zombie_villager",
@@ -170,16 +154,16 @@
                 "min_inclusive": 3,
                 "max_inclusive": 4
               },
-              "weight": 3
+              "weight": 9
             },
             {
-              "type": "minecraft:bogged",
+              "type": "minecraft:skeleton",
               "count": {
                 "type": "minecraft:uniform",
                 "min_inclusive": 3,
                 "max_inclusive": 4
               },
-              "weight": 30
+              "weight": 99
             },
             {
               "type": "minecraft:creeper",
@@ -188,7 +172,7 @@
                 "min_inclusive": 3,
                 "max_inclusive": 4
               },
-              "weight": 15
+              "weight": 99
             },
             {
               "type": "minecraft:spider",
@@ -197,29 +181,11 @@
                 "min_inclusive": 3,
                 "max_inclusive": 4
               },
-              "weight": 15
-            },
-            {
-              "type": "minecraft:slime",
-              "count": {
-                "type": "minecraft:uniform",
-                "min_inclusive": 3,
-                "max_inclusive": 4
-              },
-              "weight": 5
+              "weight": 99
             },
             {
               "type": "minecraft:enderman",
               "count": 1,
-              "weight": 1
-            },
-            {
-              "type": "minecraft:witch",
-              "count": {
-                "type": "minecraft:uniform",
-                "min_inclusive": 1,
-                "max_inclusive": 2
-              },
               "weight": 4
             }
           ],

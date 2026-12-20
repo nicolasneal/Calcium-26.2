@@ -16,6 +16,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -31,13 +32,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.minecraft.util.Prediction;
 import org.jspecify.annotations.Nullable;
 
 import java.util.stream.IntStream;
 
 public abstract class ItemDisplayBlockEntity extends RandomizableContainerBlockEntity implements WorldlyContainer {
 
+    private final int[] slots;
     private NonNullList<ItemStack> stacks;
 
     protected ItemDisplayBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -47,10 +48,13 @@ public abstract class ItemDisplayBlockEntity extends RandomizableContainerBlockE
     protected ItemDisplayBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int slots) {
         super(type, pos, state);
         this.stacks = NonNullList.withSize(slots, ItemStack.EMPTY);
+        this.slots = IntStream.range(0, slots).toArray();
     }
 
     @Override public void setChanged() {
-        if (this.level == null || level.isClientSide()) return;
+        if (this.level == null || this.level.isClientSide()) {
+            return;
+        }
         this.serverSideUpdateWhenChanged(this.level.registryAccess());
         if (this.needsToUpdateClientWhenChanged()) {
             this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), Block.UPDATE_CLIENTS);
@@ -78,51 +82,57 @@ public abstract class ItemDisplayBlockEntity extends RandomizableContainerBlockE
         return this.interactWithPlayerItem(player, handIn, stack, 0);
     }
 
-    public InteractionResult interactWithPlayerItem(Player player, InteractionHand handIn, ItemStack handItem, int slot) {
-        if (handIn == InteractionHand.MAIN_HAND) {
-            if (handItem.isEmpty()) {
-                ItemStack it = this.removeItemNoUpdate(slot);
-                if (!it.isEmpty()) {
-                    onItemRemoved(player, it, slot);
-                    if (!this.level.isClientSide()) {
-                        if (!player.addItem(it)) {
-                            player.drop(it, false, Prediction.SERVER_ONLY);
-                        }
-                        SoundEvent removeSound = this.getRemoveItemSound();
-                        if (removeSound != null) {
-                            this.level.playSound(null, this.worldPosition, removeSound, SoundSource.BLOCKS, 1.0F, this.level.getRandom().nextFloat() * 0.10F + 0.95F);
-                        }
-                        this.setChanged();
-                    } else {
-                        this.clientSideUpdateWhenChanged(this.level.registryAccess());
-                    }
-                    return this.level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.SUCCESS_SERVER;
-                }
-            } else if (this.canPlaceItem(slot, handItem)) {
-                ItemStack it = handItem.copy();
-                it.setCount(1);
-                this.setItem(slot, it);
-                handItem.consume(1, player);
-                onItemAdded(player, it, slot);
-                if (!this.level.isClientSide()) {
-                    this.level.playSound(null, this.worldPosition, this.getAddItemSound(), SoundSource.BLOCKS, 1.0F, this.level.getRandom().nextFloat() * 0.10F + 0.95F);
-                } else {
-                    this.clientSideUpdateWhenChanged(this.level.registryAccess());
-                }
-                return this.level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.SUCCESS_SERVER;
-            }
+    public InteractionResult interactWithPlayerItem(Player player, InteractionHand hand, ItemStack handItem, int slot) {
+        if (hand != InteractionHand.MAIN_HAND) {
+            return InteractionResult.PASS;
         }
-        return InteractionResult.PASS;
+        boolean clientSide = this.level.isClientSide();
+        if (handItem.isEmpty()) {
+            ItemStack removed = this.removeItemNoUpdate(slot);
+            if (removed.isEmpty()) {
+                return InteractionResult.PASS;
+            }
+            this.onItemRemoved(player, removed, slot);
+            if (clientSide) {
+                this.clientSideUpdateWhenChanged(this.level.registryAccess());
+            } else {
+                if (!player.addItem(removed)) {
+                    player.drop(removed, false, Prediction.SERVER_ONLY);
+                }
+                this.playSound(this.getRemoveItemSound());
+                this.setChanged();
+            }
+        } else if (this.canPlaceItem(slot, handItem)) {
+            ItemStack added = handItem.copy();
+            added.setCount(1);
+            this.setItem(slot, added);
+            handItem.consume(1, player);
+            this.onItemAdded(player, added, slot);
+            if (clientSide) {
+                this.clientSideUpdateWhenChanged(this.level.registryAccess());
+            } else {
+                this.playSound(this.getAddItemSound());
+            }
+        } else {
+            return InteractionResult.PASS;
+        }
+        return clientSide ? InteractionResult.SUCCESS : InteractionResult.SUCCESS_SERVER;
+    }
+
+    private void playSound(@Nullable SoundEvent sound) {
+        if (sound != null) {
+            this.level.playSound(null, this.worldPosition, sound, SoundSource.BLOCKS, 1.0F, this.level.getRandom().nextFloat() * 0.10F + 0.95F);
+        }
     }
 
     public void onItemRemoved(Player player, ItemStack stack, int slot) {
-        level.gameEvent(GameEvent.BLOCK_CHANGE, worldPosition, GameEvent.Context.of(player, getBlockState()));
+        this.level.gameEvent(GameEvent.BLOCK_CHANGE, this.worldPosition, GameEvent.Context.of(player, this.getBlockState()));
     }
 
     public void onItemAdded(Player player, ItemStack stack, int slot) {
-        level.gameEvent(GameEvent.BLOCK_CHANGE, worldPosition, GameEvent.Context.of(player, getBlockState()));
+        this.level.gameEvent(GameEvent.BLOCK_CHANGE, this.worldPosition, GameEvent.Context.of(player, this.getBlockState()));
         if (player instanceof ServerPlayer serverPlayer) {
-            CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(serverPlayer, worldPosition, stack);
+            CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(serverPlayer, this.worldPosition, stack);
             player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
         }
     }
@@ -142,8 +152,11 @@ public abstract class ItemDisplayBlockEntity extends RandomizableContainerBlockE
             ContainerHelper.loadAllItems(input, this.stacks);
         }
         if (this.level != null) {
-            if (this.level.isClientSide()) this.clientSideUpdateWhenChanged(level.registryAccess());
-            else this.serverSideUpdateWhenChanged(level.registryAccess());
+            if (this.level.isClientSide()) {
+                this.clientSideUpdateWhenChanged(this.level.registryAccess());
+            } else {
+                this.serverSideUpdateWhenChanged(this.level.registryAccess());
+            }
         }
     }
 
@@ -199,7 +212,7 @@ public abstract class ItemDisplayBlockEntity extends RandomizableContainerBlockE
     }
 
     @Override public int[] getSlotsForFace(Direction side) {
-        return IntStream.range(0, this.getContainerSize()).toArray();
+        return this.slots;
     }
 
 }

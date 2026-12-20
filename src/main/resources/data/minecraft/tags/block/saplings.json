@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "calcium:willow_sapling"
+    "calcium:willow_sapling",
+    "calcium:jacaranda_sapling"
   ]
 }

@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "calcium:guzmania_crop",
-    "calcium:manedrop_crop"
+    "calcium:manedrop_crop",
+    "calcium:wild_pumpkin_stem",
+    "calcium:wild_melon_stem",
+    "calcium:attached_wild_pumpkin_stem",
+    "calcium:attached_wild_melon_stem"
   ]
 }

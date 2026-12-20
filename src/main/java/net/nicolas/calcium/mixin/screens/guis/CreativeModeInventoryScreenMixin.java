@@ -31,38 +31,22 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
     private void calcium$modifyCreativeArmorSlotPositions(Args args) {
         int slotIndex = args.get(1);
         if (slotIndex >= 5 && slotIndex < 9) {
-            args.set(2, calcium$armorSlotX(slotIndex - 5));
-            args.set(3, calcium$armorSlotY());
+            args.set(2, calcium$slotX(slotIndex - 5));
+            args.set(3, 8);
         } else if (slotIndex == 45) {
-            args.set(2, calcium$secondRowSlotX(3));
-            args.set(3, calcium$secondRowSlotY());
+            args.set(2, calcium$slotX(3));
+            args.set(3, 32);
         } else if (slotIndex >= 46 && slotIndex <= 48) {
-            args.set(2, calcium$secondRowSlotX(slotIndex - 46));
-            args.set(3, calcium$secondRowSlotY());
+            args.set(2, calcium$slotX(slotIndex - 46));
+            args.set(3, 32);
         } else {
             // Every other slot follows the screen 1px to the left.
             args.set(2, (int) args.get(2) - 1);
         }
     }
 
-    @Unique
-    private int calcium$armorSlotX(int pos) {
+    @Unique private static int calcium$slotX(int pos) {
         return 8 + pos * 18;
-    }
-
-    @Unique
-    private int calcium$armorSlotY() {
-        return 8;
-    }
-
-    @Unique
-    private int calcium$secondRowSlotX(int pos) {
-        return 8 + pos * 18;
-    }
-
-    @Unique
-    private int calcium$secondRowSlotY() {
-        return 32;
     }
 
     @ModifyArg(method = "showTab", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/Slot;<init>(Lnet/minecraft/world/Container;IIILnet/minecraft/world/inventory/Slot$Section;)V"), index = 2)
@@ -83,61 +67,31 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
 
     @ModifyArg(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/social/EntityPortraitWidget;extractEntityInInventoryFollowsMouse(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIFFLnet/minecraft/world/entity/Entity;)V"), index = 1)
     private int calcium$modifyCreativeEntityViewportX0(int x0) {
-        return this.leftPos + calcium$entityViewportX();
+        return this.leftPos + 84;
     }
 
     @ModifyArg(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/social/EntityPortraitWidget;extractEntityInInventoryFollowsMouse(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIFFLnet/minecraft/world/entity/Entity;)V"), index = 2)
     private int calcium$modifyCreativeEntityViewportY0(int y0) {
-        return this.topPos + calcium$entityViewportY();
+        return this.topPos + 8;
     }
 
     @ModifyArg(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/social/EntityPortraitWidget;extractEntityInInventoryFollowsMouse(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIFFLnet/minecraft/world/entity/Entity;)V"), index = 3)
     private int calcium$modifyCreativeEntityViewportX1(int x1) {
-        return this.leftPos + calcium$entityViewportX() + calcium$entityViewportWidth();
+        return this.leftPos + 84 + 28;
     }
 
     @ModifyArg(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/social/EntityPortraitWidget;extractEntityInInventoryFollowsMouse(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIFFLnet/minecraft/world/entity/Entity;)V"), index = 4)
     private int calcium$modifyCreativeEntityViewportY1(int y1) {
-        return this.topPos + calcium$entityViewportY() + calcium$entityViewportHeight();
-    }
-
-    @Unique
-    private int calcium$entityViewportX() {
-        return 84;
-    }
-
-    @Unique
-    private int calcium$entityViewportY() {
-        return 8;
-    }
-
-    @Unique
-    private int calcium$entityViewportWidth() {
-        return 28;
-    }
-
-    @Unique
-    private int calcium$entityViewportHeight() {
-        return 40;
+        return this.topPos + 8 + 40;
     }
 
     @ModifyArg(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/social/EntityPortraitWidget;extractEntityInInventoryFollowsMouse(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIFFLnet/minecraft/world/entity/Entity;)V"), index = 5)
     private float calcium$modifyCreativeEntityViewportSize(float size) {
-        return calcium$entityViewportSize();
-    }
-
-    @Unique
-    private float calcium$entityViewportSize() {
         return 18.0F;
     }
 
     @ModifyArg(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/social/EntityPortraitWidget;extractEntityInInventoryFollowsMouse(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIFFLnet/minecraft/world/entity/Entity;)V"), index = 6)
     private float calcium$modifyCreativeEntityViewportOffsetY(float offsetY) {
-        return calcium$entityViewportOffsetY();
-    }
-
-    @Unique
-    private float calcium$entityViewportOffsetY() {
         return 0.05F;
     }
 

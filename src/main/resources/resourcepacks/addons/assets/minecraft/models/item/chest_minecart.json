@@ -1,6 +1,7 @@
 {
   "texture_size": [64, 64],
   "textures": {
+    "particle": "#chest",
     "minecart": "block/minecart/minecart",
     "chest": "entity/chest/normal"
   },

@@ -6,10 +6,12 @@ import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityT
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.cauldron.CauldronInteractions;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
@@ -31,11 +33,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.Vec3;
 import net.nicolas.calcium.block.ModBlocks;
+import net.nicolas.calcium.block.WheatHalves;
 import net.nicolas.calcium.entity.ModAttributes;
 import net.nicolas.calcium.entity.ModEntities;
 import net.nicolas.calcium.core.particle.ModParticleTypes;
 import net.nicolas.calcium.event.BoatChestConversion;
-import net.nicolas.calcium.event.WheatHalves;
 import net.nicolas.calcium.event.MinecartBlockConversion;
 import net.nicolas.calcium.event.Cracking;
 import net.nicolas.calcium.event.CropWaxing;
@@ -61,7 +63,7 @@ import net.nicolas.calcium.sound.ModSounds;
 import net.nicolas.calcium.worldgen.ModDensityFunctions;
 import net.nicolas.calcium.worldgen.ModFeatures;
 import net.nicolas.calcium.worldgen.ModPlacements;
-import net.nicolas.calcium.worldgen.ModFoliagePlacers;
+import net.nicolas.calcium.worldgen.ModTrees;
 
 import java.util.Map;
 
@@ -108,24 +110,16 @@ public class Calcium implements ModInitializer {
         ModDensityFunctions.initialize();
         ModFeatures.initialize();
         ModPlacements.initialize();
-        ModFoliagePlacers.initialize();
+        ModTrees.initialize();
 
         // Resource Pack Initialization
 
         FabricLoader.getInstance().getModContainer("calcium").ifPresent(container -> {
-            ResourceManagerHelper.registerBuiltinResourcePack(Identifier.fromNamespaceAndPath("calcium", "cubic"), container, net.minecraft.network.chat.Component.nullToEmpty("§l3D Sun & Moon §r§7[1.0.0]"), ResourcePackActivationType.DEFAULT_ENABLED);
-        });
-
-        FabricLoader.getInstance().getModContainer("calcium").ifPresent(container -> {
-            ResourceManagerHelper.registerBuiltinResourcePack(Identifier.fromNamespaceAndPath("calcium", "bushy"), container, net.minecraft.network.chat.Component.nullToEmpty("§lBushy Leaves §r§7[1.0.0]"), ResourcePackActivationType.DEFAULT_ENABLED);
-        });
-
-        FabricLoader.getInstance().getModContainer("calcium").ifPresent(container -> {
-            ResourceManagerHelper.registerBuiltinResourcePack(Identifier.fromNamespaceAndPath("calcium", "overlays"), container, net.minecraft.network.chat.Component.nullToEmpty("§lBlock Overlays §r§7[2.1.1]"), ResourcePackActivationType.DEFAULT_ENABLED);
-        });
-
-        FabricLoader.getInstance().getModContainer("calcium").ifPresent(container -> {
-            ResourceManagerHelper.registerBuiltinResourcePack(Identifier.fromNamespaceAndPath("calcium", "addons"), container, net.minecraft.network.chat.Component.nullToEmpty("§lNicolas's Add-Ons §r§7[1.2.1]"), ResourcePackActivationType.ALWAYS_ENABLED);
+            registerPack(container, "stone", "§lAlternative Stone §r§7[1.0.0]", ResourcePackActivationType.DEFAULT_ENABLED);
+            registerPack(container, "cubic", "§l3D Sun & Moon §r§7[1.0.0]", ResourcePackActivationType.DEFAULT_ENABLED);
+            registerPack(container, "bushy", "§lBushy Leaves §r§7[1.0.0]", ResourcePackActivationType.DEFAULT_ENABLED);
+            registerPack(container, "overlays", "§lBlock Overlays §r§7[2.1.1]", ResourcePackActivationType.DEFAULT_ENABLED);
+            registerPack(container, "addons", "§lNicolas's Add-Ons §r§7[2.2.1]", ResourcePackActivationType.ALWAYS_ENABLED);
         });
 
         // Cauldron Behavior
@@ -148,7 +142,7 @@ public class Calcium implements ModInitializer {
             double z = Math.clamp(((float) (seed >> 8 & 15L) / 15.0F - 0.5) * 0.5, -0.25, 0.25);
             return new Vec3(x, 0.0, z);
         };
-        for (Block block : new Block[]{Blocks.KELP, Blocks.KELP_PLANT, Blocks.FERN, Blocks.BUSH, Blocks.DEAD_BUSH, Blocks.RED_SHRUB, Blocks.FIREFLY_BUSH, Blocks.SWEET_BERRY_BUSH}) {
+        for (Block block : new Block[]{Blocks.KELP, Blocks.KELP_PLANT, Blocks.FERN, Blocks.BUSH, Blocks.DEAD_BUSH, Blocks.RED_SHRUB, Blocks.FIREFLY_BUSH, Blocks.SWEET_BERRY_BUSH, Blocks.BROWN_MUSHROOM, Blocks.RED_MUSHROOM}) {
             for (BlockState state : block.getStateDefinition().getPossibleStates()) {
                 ((BlockStateBaseAccessor) state).setOffsetFunction(xzOffset);
             }
@@ -161,10 +155,18 @@ public class Calcium implements ModInitializer {
             double z = Math.clamp(((float) (seed >> 8 & 15L) / 15.0F - 0.5) * 0.5, -0.25, 0.25);
             return new Vec3(x, y, z);
         };
-        for (Block block : new Block[]{Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.SUNFLOWER, Blocks.SEAGRASS}) {
+        for (Block block : new Block[]{Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.SUNFLOWER, Blocks.SEAGRASS, Blocks.TALL_SEAGRASS, ModBlocks.REEDS}) {
             for (BlockState state : block.getStateDefinition().getPossibleStates()) {
                 ((BlockStateBaseAccessor) state).setOffsetFunction(xyzOffset);
             }
+        }
+
+        BlockBehaviour.OffsetFunction lavenderOffset = (state, pos) -> {
+            Vec3 offset = xyzOffset.evaluate(state, pos);
+            return new Vec3(offset.x, offset.y * 0.625, offset.z);
+        };
+        for (BlockState state : ModBlocks.LAVENDER.getStateDefinition().getPossibleStates()) {
+            ((BlockStateBaseAccessor) state).setOffsetFunction(lavenderOffset);
         }
 
         // Packed Mud Set Map Color
@@ -200,6 +202,9 @@ public class Calcium implements ModInitializer {
         fireBlock.calcium$setFlammable(ModBlocks.WILLOW_FENCE, 5, 20);
         fireBlock.calcium$setFlammable(ModBlocks.WILLOW_FENCE_GATE, 5, 20);
         fireBlock.calcium$setFlammable(ModBlocks.WILLOW_LEAVES, 30, 60);
+        fireBlock.calcium$setFlammable(ModBlocks.JACARANDA_LEAVES, 30, 60);
+        fireBlock.calcium$setFlammable(ModBlocks.LAVENDER, 60, 100);
+        fireBlock.calcium$setFlammable(ModBlocks.REEDS, 60, 100);
         fireBlock.calcium$setFlammable(ModBlocks.WILLOW_SHELF, 30, 20);
 
         ((FabricBlockEntityType) BlockEntityTypes.SHELF).addValidBlock(ModBlocks.CHORUS_SHELF);
@@ -216,7 +221,10 @@ public class Calcium implements ModInitializer {
         hangingSignType.addValidBlock(ModBlocks.CHORUS_WALL_HANGING_SIGN);
         hangingSignType.addValidBlock(ModBlocks.WILLOW_HANGING_SIGN);
         hangingSignType.addValidBlock(ModBlocks.WILLOW_WALL_HANGING_SIGN);
+    }
 
+    private static void registerPack(ModContainer container, String name, String title, ResourcePackActivationType type) {
+        ResourceManagerHelper.registerBuiltinResourcePack(Identifier.fromNamespaceAndPath("calcium", name), container, Component.nullToEmpty(title), type);
     }
 
 }

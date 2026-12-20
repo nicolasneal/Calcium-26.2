@@ -56,24 +56,16 @@ public abstract class BucketItemMixin {
     }
 
     @Inject(method = "emptyContents", at = @At("HEAD"), cancellable = true)
-    private void calcium$evaporateEctoplasm(LivingEntity user, Level world, BlockPos pos, BlockHitResult hitResult, CallbackInfoReturnable<Boolean> cir) {
-
-        if (this.content == ModBlocks.ECTOPLASM_FLUID) {
-
-            boolean isOverworld = world.dimension() == Level.OVERWORLD;
-            boolean isTheEnd = world.dimension() == Level.END;
-
-            if (isOverworld || isTheEnd) {
-                Player playerEntity = (user instanceof Player) ? (Player) user : null;
-                world.playSound(playerEntity, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.SOUL_ESCAPE, SoundSource.BLOCKS, 0.8F, 2.6F + (world.getRandom().nextFloat() - world.getRandom().nextFloat()) * 0.8F);
-                for(int i = 0; i < 8; ++i) {
-                    world.addParticle(ParticleTypes.SOUL, (double)pos.getX() + Math.random(), (double)pos.getY() + Math.random(), (double)pos.getZ() + Math.random(), 0.0, 0.0, 0.0);
-                }
-                cir.setReturnValue(true);
-            }
-
+    private void calcium$evaporateEctoplasm(LivingEntity user, Level level, BlockPos pos, BlockHitResult hitResult, CallbackInfoReturnable<Boolean> cir) {
+        if (this.content != ModBlocks.ECTOPLASM_FLUID || (level.dimension() != Level.OVERWORLD && level.dimension() != Level.END)) {
+            return;
         }
-
+        Player player = user instanceof Player p ? p : null;
+        level.playSound(player, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.SOUL_ESCAPE, SoundSource.BLOCKS, 0.8F, 2.6F + (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.8F);
+        for (int i = 0; i < 8; i++) {
+            level.addParticle(ParticleTypes.SOUL, pos.getX() + level.getRandom().nextDouble(), pos.getY() + level.getRandom().nextDouble(), pos.getZ() + level.getRandom().nextDouble(), 0.0, 0.0, 0.0);
+        }
+        cir.setReturnValue(true);
     }
 
 }

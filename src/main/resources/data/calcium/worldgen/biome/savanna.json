@@ -1,12 +1,12 @@
 {
   "temperature": 2.0,
   "downfall": 0.0,
-  "has_precipitation": false,
+  "has_precipitation": true,
   "effects": {
     "water_color": "#6C9D9F",
-    "grass_color": "#C1BE55",
-    "dirt_color": "#C8986C",
-    "foliage_color": "#96AC43",
+    "grass_color": "#CFC960",
+    "dirt_color": "#C09669",
+    "foliage_color": "#9BB049",
     "dry_foliage_color": "#A38046"
   },
   "carvers": [
@@ -17,8 +17,7 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -60,23 +59,26 @@
       "minecraft:spring_lava"
     ],
     [
-      "calcium:carpets/grass_scarce",
+      "calcium:trees/savanna_noise",
+      "calcium:trees/savanna_river",
+      "calcium:trees/oak_shrub",
+      "calcium:carpets/grass_sparse",
+      "calcium:carpets/pampas",
+      "calcium:patches/dry_grass",
       "calcium:patches/bush_sparse",
-      "calcium:patches/pampas",
-      "calcium:patches/poppy",
-      "minecraft:glow_lichen",
-      "minecraft:trees_savanna",
-      "minecraft:patch_sugar_cane",
-      "minecraft:patch_firefly_bush_near_water",
-      "minecraft:seagrass_river"
+      "calcium:patches/wild_crop",
+      "calcium:patches/firefly_bush_river_sparse",
+      "calcium:patches/reeds",
+      "calcium:patches/seagrass_river",
+      "minecraft:glow_lichen"
     ],
     [
       "minecraft:freeze_top_layer"
     ]
   ],
   "attributes": {
-    "minecraft:visual/fog_color": "#A3D9E8",
-    "minecraft:visual/sky_color": "#6AB7D0",
+    "minecraft:visual/fog_color": "#A4DFEC",
+    "minecraft:visual/sky_color": "#67B2E3",
     "minecraft:visual/water_fog_color": "#3E6463",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {

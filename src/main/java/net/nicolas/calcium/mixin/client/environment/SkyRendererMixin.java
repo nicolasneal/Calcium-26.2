@@ -34,13 +34,19 @@ public abstract class SkyRendererMixin {
     }
 
     @ModifyConstant(method = "renderSun", constant = @Constant(floatValue = 100.0F))
-    private float calcium$pushSunFarther(float original) { return 120.0F; }
+    private float calcium$pushSunFarther(float original) {
+        return 120.0F;
+    }
 
     @ModifyConstant(method = "renderMoon", constant = @Constant(floatValue = 100.0F))
-    private float calcium$pushMoonFarther(float original) { return 120.0F; }
+    private float calcium$pushMoonFarther(float original) {
+        return 120.0F;
+    }
 
     @ModifyConstant(method = "buildStars", constant = @Constant(floatValue = 100.0F))
-    private float calcium$pushStarsFarther(float original) { return 120.0F; }
+    private float calcium$pushStarsFarther(float original) {
+        return 120.0F;
+    }
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
     private void calcium$applyHighAltitudeSkyEffects(ClientLevel level, float partialTicks, Camera camera, SkyRenderState state, CallbackInfo ci) {

@@ -3,7 +3,6 @@
   "input": "minecraft:overworld/ridges",
   "selector": "minecraft:overworld/continents",
   "ocean_below": -0.183,
-  "islands": "calcium:archipelago_mask",
   "land": {
     "cell_size": 192.0,
     "jitter": 0.9,

@@ -1,4 +1,7 @@
 {
+  "textures": {
+    "particle": "#texture"
+  },
   "texture_size": [16, 32],
   "elements": [
     {

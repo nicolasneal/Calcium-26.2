@@ -3,11 +3,11 @@
   "downfall": 0.5,
   "has_precipitation": true,
   "effects": {
-    "water_color": "#91D4FF",
-    "grass_color": "#9DC1A1",
-    "dirt_color": "#A88775",
-    "foliage_color": "#9AC197",
-    "dry_foliage_color": "#8F7A5A"
+    "water_color": "#94C6F7",
+    "grass_color": "#CADED2",
+    "dirt_color": "#B6ACA1",
+    "foliage_color": "#DCF0DA",
+    "dry_foliage_color": "#A19279"
   },
   "carvers": [
     "minecraft:cave",
@@ -17,8 +17,7 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -60,10 +59,7 @@
       "minecraft:spring_lava"
     ],
     [
-      "calcium:carpets/grass_sparse",
-      "calcium:patches/icy_iris",
-      "minecraft:glow_lichen",
-      "minecraft:trees_snowy"
+      "minecraft:glow_lichen"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -79,61 +75,26 @@
     },
     "minecraft:gameplay/creature_world_gen_spawn_probability": 0.07,
     "minecraft:gameplay/increased_fire_burnout": true,
-    "minecraft:visual/fog_color": "#C6D6ED",
-    "minecraft:visual/fog_end_distance": 384,
-    "minecraft:visual/fog_start_distance": -16,
-    "minecraft:visual/sky_color": "#A5BEE3",
+    "minecraft:visual/fog_color": "#D4E0F0",
+    "minecraft:visual/fog_end_distance": 256,
+    "minecraft:visual/fog_start_distance": -32,
+    "minecraft:visual/sky_color": "#BACCE8",
     "minecraft:visual/sky_light_color": "#FBFEFF",
-    "minecraft:visual/water_fog_color": "#4E86AB",
+    "minecraft:visual/water_fog_color": "#6D9DBD",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
         "spawn_costs": {},
         "spawns_by_category": {
-          "ambient": [
-            {
-              "type": "minecraft:bat",
-              "count": 8,
-              "weight": 10
-            }
-          ],
-          "creature": [
-            {
-              "type": "minecraft:rabbit",
-              "count": {
-                "type": "minecraft:uniform",
-                "min_inclusive": 2,
-                "max_inclusive": 3
-              },
-              "weight": 10
-            },
-            {
-              "type": "minecraft:polar_bear",
-              "count": {
-                "type": "minecraft:uniform",
-                "min_inclusive": 1,
-                "max_inclusive": 2
-              },
-              "weight": 1
-            }
-          ],
+          "ambient": [],
           "monster": [
             {
-              "type": "minecraft:zombie",
+              "type": "minecraft:frostbite",
               "count": {
                 "type": "minecraft:uniform",
                 "min_inclusive": 3,
                 "max_inclusive": 4
               },
-              "weight": 90
-            },
-            {
-              "type": "minecraft:zombie_villager",
-              "count": {
-                "type": "minecraft:uniform",
-                "min_inclusive": 3,
-                "max_inclusive": 4
-              },
-              "weight": 9
+              "weight": 99
             },
             {
               "type": "minecraft:stray",

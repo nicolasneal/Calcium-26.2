@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/white_tulip"
+    "layer0": "minecraft:item/plants/white_tulip_stem",
+    "layer1": "minecraft:item/plants/white_tulip_flower"
   }
 }

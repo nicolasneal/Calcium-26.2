@@ -37,7 +37,7 @@ public abstract class WaterFogEnvironmentMixin {
     @ModifyReturnValue(method = "getBaseColor", at = @At("RETURN"))
     private Vector3fc calcium$scaleColorByDaylight(Vector3fc color, ClientLevel level, Camera camera, int renderDistance, float partialTicks) {
         float daylightFactor = camera.attributeProbe().getValue(EnvironmentAttributes.SKY_LIGHT_FACTOR, partialTicks);
-        float multiplier = Mth.lerp(1.0F, 1.0F, daylightFactor);
+        float multiplier = daylightFactor;
         float blueMultiplier = 1.0F - (1.0F - multiplier) * (1.0F - BLUE_STRENGTH);
         float overallBrightness = Mth.lerp(daylightFactor, BRIGHTNESS, 1.0F);
         return new Vector3f(Math.clamp(color.x() * multiplier * overallBrightness, 0.0F, 1.0F), Math.clamp(color.y() * multiplier * overallBrightness, 0.0F, 1.0F), Math.clamp(color.z() * blueMultiplier * overallBrightness, 0.0F, 1.0F));

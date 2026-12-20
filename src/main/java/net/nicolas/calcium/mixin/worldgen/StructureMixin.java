@@ -30,20 +30,15 @@ import java.util.Set;
 @Mixin(Structure.class)
 public abstract class StructureMixin {
 
-    @Unique
-    private static final int CALCIUM$SPACING = 4;
+    @Unique private static final int CALCIUM$SPACING = 4;
 
-    @Unique
-    private static final int CALCIUM$VILLAGE_SPACING = 8;
+    @Unique private static final int CALCIUM$VILLAGE_SPACING = 8;
 
-    @Unique
-    private static final float CALCIUM$VILLAGE_RELIEF = 8.0F;
+    @Unique private static final float CALCIUM$VILLAGE_RELIEF = 8.0F;
 
-    @Unique
-    private static final float CALCIUM$BLOCKS_PER_DEPTH = 128.0F;
+    @Unique private static final float CALCIUM$BLOCKS_PER_DEPTH = 128.0F;
 
-    @Unique
-    private static final Set<ResourceKey<Structure>> CALCIUM$SEA_STRUCTURES = Set.of(
+    @Unique private static final Set<ResourceKey<Structure>> CALCIUM$SEA_STRUCTURES = Set.of(
         BuiltinStructures.SHIPWRECK,
         BuiltinStructures.SHIPWRECK_BEACHED,
         BuiltinStructures.OCEAN_MONUMENT,
@@ -52,8 +47,7 @@ public abstract class StructureMixin {
         BuiltinStructures.RUINED_PORTAL_OCEAN
     );
 
-    @Shadow
-    public abstract GenerationStep.Decoration step();
+    @Shadow public abstract GenerationStep.Decoration step();
 
     @ModifyReturnValue(method = "generate", at = @At("RETURN"))
     private StructureStart calcium$keepOffWater(StructureStart start, @Local(argsOnly = true) Holder<Structure> structure, @Local(argsOnly = true) ResourceKey<Level> level, @Local(argsOnly = true) ChunkGenerator generator, @Local(argsOnly = true) RandomState randomState) {
@@ -85,8 +79,7 @@ public abstract class StructureMixin {
         return start;
     }
 
-    @Unique
-    private static boolean calcium$isFlat(BoundingBox box, DensitySampler depth, SamplerContext context, int seaLevel) {
+    @Unique private static boolean calcium$isFlat(BoundingBox box, DensitySampler depth, SamplerContext context, int seaLevel) {
         float lowest = Float.MAX_VALUE;
         float highest = -Float.MAX_VALUE;
         for (int x = box.minX(); x < box.maxX() + CALCIUM$VILLAGE_SPACING; x += CALCIUM$VILLAGE_SPACING) {

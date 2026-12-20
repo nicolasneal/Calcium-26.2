@@ -17,10 +17,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(EnchantingTableBlock.class)
-public class EnchantingTableBlockMixin {
+public abstract class EnchantingTableBlockMixin {
 
     @Inject(method = "getMenuProvider", at = @At("HEAD"), cancellable = true)
-    private void openCustomScreen(BlockState state, Level level, BlockPos pos, CallbackInfoReturnable<MenuProvider> cir) {
+    private void calcium$openCustomScreen(BlockState state, Level level, BlockPos pos, CallbackInfoReturnable<MenuProvider> cir) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
 
         if (blockEntity instanceof EnchantingTableBlockEntity tableEntity) {

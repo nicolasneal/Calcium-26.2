@@ -4,7 +4,10 @@ import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractFurnaceScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
+import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractFurnaceMenu;
 
 import org.spongepowered.asm.mixin.Mixin;
@@ -14,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(AbstractFurnaceScreen.class)
 public abstract class AbstractFurnaceScreenMixin extends AbstractRecipeBookScreen<AbstractFurnaceMenu> {
 
-    public AbstractFurnaceScreenMixin(AbstractFurnaceMenu handler, net.minecraft.client.gui.screens.recipebook.RecipeBookComponent recipeBook, net.minecraft.world.entity.player.Inventory inventory, net.minecraft.network.chat.Component title) {
+    public AbstractFurnaceScreenMixin(AbstractFurnaceMenu handler, RecipeBookComponent<?> recipeBook, Inventory inventory, Component title) {
         super(handler, recipeBook, inventory, title);
     }
 
@@ -26,9 +29,7 @@ public abstract class AbstractFurnaceScreenMixin extends AbstractRecipeBookScree
             int newX = 48;
             int baseNewY = 36;
             instance.blitSprite(renderPipeline, location, spriteWidth, spriteHeight, u, v, this.leftPos + newX, this.topPos + baseNewY + (14 - height), width, height);
-        }
-
-        else if (spriteWidth == 24 && spriteHeight == 16) {
+        } else if (spriteWidth == 24 && spriteHeight == 16) {
             int newX = 72;
             int newY = 34;
             instance.blitSprite(renderPipeline, location, spriteWidth, spriteHeight, u, v, this.leftPos + newX, this.topPos + newY, width, height);

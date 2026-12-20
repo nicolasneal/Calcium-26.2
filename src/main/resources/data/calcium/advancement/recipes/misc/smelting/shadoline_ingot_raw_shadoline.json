@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_raw_shadoline": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:raw_shadoline"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:smelting/shadoline_ingot_raw_shadoline"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_shadoline"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:smelting/shadoline_ingot_raw_shadoline"
+    ]
+  }
+}

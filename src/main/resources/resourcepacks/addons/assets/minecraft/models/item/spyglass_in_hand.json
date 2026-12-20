@@ -1,5 +1,6 @@
 {
   "textures": {
+    "particle": "#spyglass",
     "spyglass": "item/spyglass_model"
   },
   "elements": [

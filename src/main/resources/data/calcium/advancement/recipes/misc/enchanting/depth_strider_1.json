@@ -1,0 +1,43 @@
+{
+  "criteria": {
+    "has_dolphin_fin": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:dolphin_fin"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_ink_sac": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:ink_sac"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:enchanting/depth_strider_1"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ink_sac",
+      "has_dolphin_fin"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:enchanting/depth_strider_1"
+    ]
+  }
+}

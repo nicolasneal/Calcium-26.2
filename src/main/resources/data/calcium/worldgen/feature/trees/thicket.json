@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:random_selector",
+  "default": "minecraft:oak_leaf_litter",
+  "features": [
+    {
+      "chance": 0.4,
+      "feature": "minecraft:acacia"
+    },
+    {
+      "chance": 0.65833333,
+      "feature": "minecraft:jungle_tree"
+    },
+    {
+      "chance": 0.48780488,
+      "feature": "minecraft:fancy_oak_leaf_litter"
+    },
+    {
+      "chance": 0.04761905,
+      "feature": "minecraft:fallen_jungle_tree"
+    },
+    {
+      "chance": 0.05,
+      "feature": "minecraft:fallen_oak_tree"
+    }
+  ]
+}

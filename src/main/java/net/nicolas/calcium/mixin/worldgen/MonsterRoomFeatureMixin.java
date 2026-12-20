@@ -12,12 +12,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(MonsterRoomFeature.class)
-public class MonsterRoomFeatureMixin {
+public abstract class MonsterRoomFeatureMixin {
 
-    @Shadow
-    @Final
-    @Mutable
-    private static EntityType<?>[] MOBS;
+    @Shadow @Final @Mutable private static EntityType<?>[] MOBS;
 
     @Inject(method = "<clinit>", at = @At("TAIL"))
     private static void calcium$setSpawnerMobs(CallbackInfo ci) {

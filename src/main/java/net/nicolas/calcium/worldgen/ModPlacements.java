@@ -11,7 +11,7 @@ import net.nicolas.calcium.worldgen.placement.NoiseChance;
 public class ModPlacements {
 
     public static final MapCodec<EveryColumn> EVERY_COLUMN = register("every_column", EveryColumn.CODEC);
-    public static final MapCodec<NoiseChance> NOISE_CHANCE = register("noise_chance", NoiseChance.CODEC);
+    public static final MapCodec<NoiseChance> NOISE_CHANCE = register("noise", NoiseChance.CODEC);
 
     private static <P extends PlacementModifier> MapCodec<P> register(String name, MapCodec<P> codec) {
         return Registry.register(BuiltInRegistries.PLACEMENT_MODIFIER_TYPE, Identifier.fromNamespaceAndPath("calcium", name), codec);

@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 
 @Mixin(CrafterMenu.class)
-public class CrafterScreenHandlerMixin {
+public abstract class CrafterScreenHandlerMixin {
 
     @ModifyConstant(method = "addSlots", constant = @Constant(intValue = 26))
     private int calcium$modifyInputGridX(int constant) {

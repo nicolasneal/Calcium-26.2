@@ -1,6 +1,7 @@
 {
   "texture_size": [128, 128],
   "textures": {
+    "particle": "#boat",
     "boat": "#boat",
     "chest_boat": "entity/chest_boat/oak"
   },

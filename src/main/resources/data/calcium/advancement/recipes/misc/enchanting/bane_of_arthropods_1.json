@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_fermented_spider_eye": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:fermented_spider_eye"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:enchanting/bane_of_arthropods_1"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_fermented_spider_eye"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:enchanting/bane_of_arthropods_1"
+    ]
+  }
+}

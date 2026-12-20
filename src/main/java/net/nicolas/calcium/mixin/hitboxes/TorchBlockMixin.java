@@ -16,11 +16,11 @@ public abstract class TorchBlockMixin extends Block {
 
     @Unique private static final VoxelShape CALCIUM_SHAPE = Block.column(4.0, 0.0, 11.0);
 
-    public TorchBlockMixin(Properties settings) {
-        super(settings);
+    public TorchBlockMixin(Properties properties) {
+        super(properties);
     }
 
-    @Override public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+    @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return CALCIUM_SHAPE;
     }
 

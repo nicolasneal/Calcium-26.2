@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(HangingSignEditScreen.class)
-public class HangingSignEditScreenMixin {
+public abstract class HangingSignEditScreenMixin {
 
     @Inject(method = "extractSignBackground", at = @At("HEAD"))
     private void calcium$lowerHangingSign(GuiGraphicsExtractor graphics, CallbackInfo ci) {

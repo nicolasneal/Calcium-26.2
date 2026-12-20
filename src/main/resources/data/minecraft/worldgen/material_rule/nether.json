@@ -665,6 +665,12 @@
           "id": "minecraft:blackstone"
         }
       }
+    },
+    {
+      "type": "minecraft:block",
+      "result_state": {
+        "id": "minecraft:netherrack"
+      }
     }
   ]
 }

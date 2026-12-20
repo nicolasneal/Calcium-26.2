@@ -3,11 +3,11 @@
   "downfall": 0.5,
   "has_precipitation": true,
   "effects": {
-    "water_color": "#91D4FF",
-    "grass_color": "#B5CCC0",
-    "dirt_color": "#A88A7C",
-    "foliage_color": "#60A17B",
-    "dry_foliage_color": "#8F7A5A"
+    "water_color": "#94C6F7",
+    "grass_color": "#CADED2",
+    "dirt_color": "#B6ACA1",
+    "foliage_color": "#DCF0DA",
+    "dry_foliage_color": "#A19279"
   },
   "carvers": [
     "minecraft:cave",
@@ -17,8 +17,7 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -63,10 +62,7 @@
       "minecraft:spring_lava"
     ],
     [
-      "calcium:carpets/grass_sparse",
-      "minecraft:glow_lichen",
-      "minecraft:trees_snowy",
-      "minecraft:seagrass_river"
+      "minecraft:glow_lichen"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -82,12 +78,12 @@
     },
     "minecraft:gameplay/creature_world_gen_spawn_probability": 0.07,
     "minecraft:gameplay/increased_fire_burnout": true,
-    "minecraft:visual/fog_color": "#C6D6ED",
-    "minecraft:visual/fog_end_distance": 384,
-    "minecraft:visual/fog_start_distance": -16,
-    "minecraft:visual/sky_color": "#A5BEE3",
+    "minecraft:visual/fog_color": "#D4E0F0",
+    "minecraft:visual/fog_end_distance": 256,
+    "minecraft:visual/fog_start_distance": -32,
+    "minecraft:visual/sky_color": "#BACCE8",
     "minecraft:visual/sky_light_color": "#FBFEFF",
-    "minecraft:visual/water_fog_color": "#4E86AB",
+    "minecraft:visual/water_fog_color": "#6D9DBD",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
         "spawn_costs": {},
@@ -151,11 +147,6 @@
               "type": "minecraft:enderman",
               "count": 1,
               "weight": 2
-            },
-            {
-              "type": "minecraft:frostbite",
-              "count": 4,
-              "weight": 25
             }
           ],
           "underground_water_creature": [

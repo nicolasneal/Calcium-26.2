@@ -10,7 +10,7 @@ public interface SnifferAccessor {
 
     @Accessor("DATA_STATE")
     static EntityDataAccessor<Sniffer.State> calcium$getDataState() {
-        throw new UnsupportedOperationException();
+        throw new AssertionError();
     }
 
 }

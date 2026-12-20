@@ -1,5 +1,6 @@
 {
   "textures": {
+    "particle": "#command_block_front",
     "minecart": "block/minecart/minecart",
     "command_block_back": "block/command_block_back",
     "command_block_front": "block/command_block_front",

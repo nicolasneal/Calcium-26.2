@@ -2,6 +2,7 @@ package net.nicolas.calcium.block.custom;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
@@ -14,25 +15,26 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class GenericPlantBlock extends Block {
 
-    public GenericPlantBlock(Properties settings) {
-        super(settings);
+    private static final VoxelShape SHAPE = Block.box(4.0, 0.0, 4.0, 12.0, 10.0, 12.0);
+
+    public GenericPlantBlock(Properties properties) {
+        super(properties);
     }
 
-    private static final VoxelShape SHAPE = Block.box(4.0, 0.0, 4.0, 12.0, 10.0, 12.0);
-    @Override protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+    @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE.move(state.getOffset(pos));
     }
 
-    @Override protected boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
+    @Override protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         BlockPos floorPos = pos.below();
-        return world.getBlockState(floorPos).isFaceSturdy(world, floorPos, Direction.UP);
+        return level.getBlockState(floorPos).isFaceSturdy(level, floorPos, Direction.UP);
     }
 
-    @Override protected BlockState updateShape(BlockState state, LevelReader world, ScheduledTickAccess tickView, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, net.minecraft.util.RandomSource random) {
-        if (direction == Direction.DOWN && !this.canSurvive(state, world, pos)) {
+    @Override protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {
+        if (direction == Direction.DOWN && !this.canSurvive(state, level, pos)) {
             return Blocks.AIR.defaultBlockState();
         }
-        return super.updateShape(state, world, tickView, pos, direction, neighborPos, neighborState, random);
+        return super.updateShape(state, level, ticks, pos, direction, neighbourPos, neighbourState, random);
     }
 
     @Override protected boolean isPathfindable(BlockState state, PathComputationType type) {

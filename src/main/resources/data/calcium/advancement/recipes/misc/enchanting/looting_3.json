@@ -1,0 +1,43 @@
+{
+  "criteria": {
+    "has_four_leaf_clover": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:four_leaf_clover"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_lapis_lazuli": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:lapis_lazuli"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:enchanting/looting_3"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_lapis_lazuli",
+      "has_four_leaf_clover"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:enchanting/looting_3"
+    ]
+  }
+}

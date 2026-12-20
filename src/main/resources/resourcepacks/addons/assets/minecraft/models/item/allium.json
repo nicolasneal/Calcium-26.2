@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/allium"
+    "layer0": "minecraft:item/plants/allium_stem",
+    "layer1": "minecraft:item/plants/allium_flower"
   }
 }

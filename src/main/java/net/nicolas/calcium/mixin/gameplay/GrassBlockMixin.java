@@ -12,9 +12,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(GrassBlock.class)
-public class GrassBlockMixin {
+public abstract class GrassBlockMixin {
 
     @Redirect(method = "placeBonemealEffect", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/BonemealableBlock;performBonemeal(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/util/RandomSource;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/BonemealSource;)V"))
-    private static void calcium$preventTallGrass(BonemealableBlock instance, ServerLevel world, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {}
+    private static void calcium$preventTallGrass(BonemealableBlock instance, ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {}
 
 }

@@ -23,11 +23,11 @@ public abstract class WallHangingSignBlockMixin extends Block {
     @Unique private static final VoxelShape BAR_Z = Block.box(0.0, 14.0, 7.0, 16.0, 16.0, 9.0);
     @Unique private static final VoxelShape SHAPE_Z = Shapes.or(BOARD_Z, BAR_Z);
 
-    public WallHangingSignBlockMixin(Properties settings) {
-        super(settings);
+    public WallHangingSignBlockMixin(Properties properties) {
+        super(properties);
     }
 
-    @Override public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+    @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return state.getValue(WallHangingSignBlock.FACING).getAxis() == Direction.Axis.X ? SHAPE_X : SHAPE_Z;
     }
 

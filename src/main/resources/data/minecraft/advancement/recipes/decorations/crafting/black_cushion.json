@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "minecraft:crafting/black_cushion"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_black_wool": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:black_wool"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_black_wool"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:crafting/black_cushion"
+    ]
+  }
+}

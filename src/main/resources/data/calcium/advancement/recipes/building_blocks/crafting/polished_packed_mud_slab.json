@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_packed_mud": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:packed_mud"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:crafting/polished_packed_mud_slab"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_packed_mud"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:crafting/polished_packed_mud_slab"
+    ]
+  }
+}

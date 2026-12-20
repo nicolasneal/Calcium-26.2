@@ -47,7 +47,9 @@ public abstract class AnvilBlockMixin extends FallingBlock implements SimpleWate
 
     @ModifyReturnValue(method = "damage", at = @At("RETURN"))
     private static @Nullable BlockState calcium$preserveWaterloggedOnDamage(@Nullable BlockState damaged, BlockState blockState) {
-        if (damaged == null) return null;
+        if (damaged == null) {
+            return null;
+        }
         return damaged.setValue(BlockStateProperties.WATERLOGGED, blockState.getValue(BlockStateProperties.WATERLOGGED));
     }
 

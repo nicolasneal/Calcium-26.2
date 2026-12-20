@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:random_selector",
+  "default": "minecraft:oak_leaf_litter",
+  "features": [
+    {
+      "chance": 0.9,
+      "feature": "minecraft:acacia"
+    },
+    {
+      "chance": 0.5,
+      "feature": "minecraft:fancy_oak_leaf_litter"
+    },
+    {
+      "chance": 0.05,
+      "feature": "minecraft:fallen_oak_tree"
+    }
+  ]
+}

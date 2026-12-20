@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:stonecutting/veradite_brick_slab_from_veradite_bricks_stonecutter"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_veradite_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:veradite_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_veradite_bricks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:stonecutting/veradite_brick_slab_from_veradite_bricks_stonecutter"
+    ]
+  }
+}

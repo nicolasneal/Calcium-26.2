@@ -14,8 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Slime.class)
 public abstract class SlimeMixin {
 
-    @Unique
-    private static ParticleOptions calcium$slimeBlockParticle;
+    @Unique private static ParticleOptions calcium$slimeBlockParticle;
 
     @Inject(method = "getParticleType", at = @At("HEAD"), cancellable = true)
     private void calcium$useSlimeBlockParticle(final CallbackInfoReturnable<ParticleOptions> cir) {
@@ -24,4 +23,5 @@ public abstract class SlimeMixin {
         }
         cir.setReturnValue(calcium$slimeBlockParticle);
     }
+
 }

@@ -1,28 +1,19 @@
 package net.nicolas.calcium.block.custom;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.nicolas.calcium.item.ModTags;
 
 public class TallEndPlantBlock extends DoublePlantBlock {
 
-    public TallEndPlantBlock(Properties settings) {
-        super(settings);
+    public TallEndPlantBlock(Properties properties) {
+        super(properties);
     }
 
-    @Override protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        if (state.getValue(HALF) != DoubleBlockHalf.UPPER) {
-            BlockPos floorPos = pos.below();
-            BlockState floorState = level.getBlockState(floorPos);
-            return floorState.is(BlockTags.SUPPORTS_VEGETATION) || floorState.is(ModTags.END_PLANT_PLACEMENT);
-        } else {
-            BlockState belowState = level.getBlockState(pos.below());
-            return belowState.is(this) && belowState.getValue(HALF) == DoubleBlockHalf.LOWER;
-        }
+    @Override protected boolean mayPlaceOn(BlockState floor, BlockGetter level, BlockPos pos) {
+        return super.mayPlaceOn(floor, level, pos) || floor.is(ModTags.END_PLANT_PLACEMENT);
     }
 
 }

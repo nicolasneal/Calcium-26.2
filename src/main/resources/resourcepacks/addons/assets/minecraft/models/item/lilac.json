@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/lilac"
+    "layer0": "minecraft:item/plants/lilac_stem",
+    "layer1": "minecraft:item/plants/lilac_flower"
   }
 }

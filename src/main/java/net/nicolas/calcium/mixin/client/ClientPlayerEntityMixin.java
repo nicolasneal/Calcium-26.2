@@ -1,5 +1,6 @@
 package net.nicolas.calcium.mixin.client;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
@@ -23,18 +24,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(LocalPlayer.class)
 public abstract class ClientPlayerEntityMixin {
 
-    @Shadow @Final protected net.minecraft.client.Minecraft minecraft;
+    @Shadow @Final protected Minecraft minecraft;
 
-    @Unique private boolean submergedInEctoplasm;
+    @Unique private boolean calcium$submergedInEctoplasm;
 
     @Inject(method = "updateIsUnderwater", at = @At("RETURN"))
     private void calcium$tickEctoplasmSounds(CallbackInfoReturnable<Boolean> cir) {
 
         LocalPlayer player = (LocalPlayer) (Object) this;
-        boolean wasSubmerged = this.submergedInEctoplasm;
+        boolean wasSubmerged = this.calcium$submergedInEctoplasm;
         FluidState state = player.level().getFluidState(BlockPos.containing(player.getEyePosition()));
         boolean isSubmerged = state.is(ModBlocks.ECTOPLASM_FLUID);
-        this.submergedInEctoplasm = isSubmerged;
+        this.calcium$submergedInEctoplasm = isSubmerged;
 
         if (!wasSubmerged && isSubmerged) {
             this.minecraft.getSoundManager().play(new EctoplasmSound(player));
@@ -43,8 +44,7 @@ public abstract class ClientPlayerEntityMixin {
                 SoundEvents.AMBIENT_UNDERWATER_ENTER,
                 SoundSource.AMBIENT, 1.0F, 1.0F, false
             );
-        }
-        else if (wasSubmerged && !isSubmerged) {
+        } else if (wasSubmerged && !isSubmerged) {
             player.level().playLocalSound(
                 player.getX(), player.getY(), player.getZ(),
                 SoundEvents.AMBIENT_UNDERWATER_EXIT,
@@ -56,7 +56,9 @@ public abstract class ClientPlayerEntityMixin {
 
     @Inject(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/ClientInput;tick()V", shift = At.Shift.AFTER))
     private void calcium$suppressMovementForViewfinder(CallbackInfo ci) {
-        if (!ViewfinderController.isActive()) return;
+        if (!ViewfinderController.isActive()) {
+            return;
+        }
         LocalPlayer player = (LocalPlayer) (Object) this;
         player.input.keyPresses = Input.EMPTY;
         ((ClientInputAccessor) (Object) player.input).setMoveVector(Vec2.ZERO);

@@ -2,20 +2,17 @@
   "type": "minecraft:cache",
   "input": {
     "type": "calcium:shore_distance",
-    "input": {
-      "type": "calcium:archipelago",
-      "input": "calcium:mainland"
-    },
+    "input": "calcium:mainland",
     "coast_width": {
-      "base": 20,
+      "base": 15,
       "variation": 5
     },
     "shallows_width": {
-      "base": 200,
+      "base": 250,
       "variation": 50
     },
     "shelf_width": {
-      "base": 300,
+      "base": 350,
       "variation": 50
     },
     "variation_scale": 400,

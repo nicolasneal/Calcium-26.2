@@ -18,7 +18,6 @@
     [],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface",
       "minecraft:rooted_sulfur_spring",
       "minecraft:sulfur_pool"
     ],
@@ -65,10 +64,9 @@
       "minecraft:spring_lava"
     ],
     [
-      "calcium:patches/portobello_sparse",
-      "minecraft:glow_lichen",
       "minecraft:trees_plains",
-      "minecraft:patch_grass_plain"
+      "minecraft:patch_grass_plain",
+      "minecraft:glow_lichen"
     ],
     [
       "minecraft:freeze_top_layer"

@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/rose_bush"
+    "layer0": "minecraft:item/plants/rose_bush_stem",
+    "layer1": "minecraft:item/plants/rose_bush_flower"
   }
 }

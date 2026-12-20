@@ -1,13 +1,13 @@
 {
-  "temperature": 0.5,
-  "downfall": 0.8,
+  "temperature": 0.8,
+  "downfall": 0.4,
   "has_precipitation": true,
   "effects": {
-    "water_color": "#4B95BC",
-    "grass_color": "#83BB6E",
-    "dirt_color": "#B99164",
-    "foliage_color": "#64A949",
-    "dry_foliage_color": "#A17148"
+    "water_color": "#4589B1",
+    "grass_color": "#8AB86B",
+    "dirt_color": "#AF9066",
+    "foliage_color": "#74A949",
+    "dry_foliage_color": "#9F764B"
   },
   "carvers": [
     "minecraft:cave",
@@ -17,8 +17,7 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -52,24 +51,27 @@
       "minecraft:underwater_magma",
       "calcium:disks/silt",
       "minecraft:disk_clay",
-      "minecraft:disk_gravel",
-      "minecraft:ore_emerald"
+      "minecraft:disk_gravel"
     ],
-    [
-      "minecraft:ore_infested"
-    ],
+    [],
     [
       "minecraft:spring_water",
       "minecraft:spring_lava"
     ],
     [
+      "calcium:trees/meadow_noise",
+      "calcium:trees/meadow_river",
       "calcium:carpets/grass_dense",
-      "calcium:patches/bush_sparse",
-      "minecraft:glow_lichen",
+      "calcium:carpets/tall_grass",
+      "calcium:patches/clovers",
       "minecraft:flower_meadow",
-      "minecraft:trees_meadow",
-      "minecraft:wildflowers_meadow",
-      "minecraft:seagrass_river"
+      "calcium:patches/bush_dense",
+      "calcium:patches/wild_crop",
+      "minecraft:patch_sugar_cane",
+      "calcium:patches/firefly_bush_river_sparse",
+      "calcium:patches/reeds",
+      "calcium:patches/seagrass_river",
+      "minecraft:glow_lichen"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -80,11 +82,11 @@
       "default": {
         "max_delay": 24000,
         "min_delay": 12000,
-        "sound": "minecraft:music.overworld.meadow"
+        "sound": "minecraft:music.overworld.forest"
       }
     },
-    "minecraft:visual/fog_color": "#A1C3EF",
-    "minecraft:visual/sky_color": "#6BA0E5",
+    "minecraft:visual/fog_color": "#A4D6F0",
+    "minecraft:visual/sky_color": "#6BB6E5",
     "minecraft:visual/water_fog_color": "#296181",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
@@ -99,31 +101,42 @@
           ],
           "creature": [
             {
-              "type": "minecraft:donkey",
-              "count": {
-                "type": "minecraft:uniform",
-                "min_inclusive": 1,
-                "max_inclusive": 2
-              },
-              "weight": 1
+              "type": "minecraft:sheep",
+              "count": 4,
+              "weight": 12
             },
             {
-              "type": "minecraft:rabbit",
+              "type": "minecraft:pig",
+              "count": 4,
+              "weight": 10
+            },
+            {
+              "type": "minecraft:chicken",
+              "count": 4,
+              "weight": 10
+            },
+            {
+              "type": "minecraft:cow",
+              "count": 4,
+              "weight": 8
+            },
+            {
+              "type": "minecraft:horse",
               "count": {
                 "type": "minecraft:uniform",
                 "min_inclusive": 2,
                 "max_inclusive": 6
               },
-              "weight": 2
+              "weight": 5
             },
             {
-              "type": "minecraft:sheep",
+              "type": "minecraft:donkey",
               "count": {
                 "type": "minecraft:uniform",
-                "min_inclusive": 2,
-                "max_inclusive": 4
+                "min_inclusive": 1,
+                "max_inclusive": 3
               },
-              "weight": 2
+              "weight": 1
             }
           ],
           "monster": [
@@ -176,6 +189,17 @@
               "type": "minecraft:enderman",
               "count": 1,
               "weight": 4
+            }
+          ],
+          "water_ambient": [
+            {
+              "type": "minecraft:salmon",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 5
+              },
+              "weight": 5
             }
           ],
           "underground_water_creature": [

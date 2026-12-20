@@ -26,11 +26,9 @@ public final class CalciumTintMath {
 
         if (max == r) {
             hue = ((g - b) / delta) % 6.0F;
-        }
-        else if (max == g) {
+        } else if (max == g) {
             hue = (b - r) / delta + 2.0F;
-        }
-        else {
+        } else {
             hue = (r - g) / delta + 4.0F;
         }
 

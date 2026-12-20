@@ -1,5 +1,8 @@
 {
   "parent": "block/block",
+  "textures": {
+    "particle": "#texture"
+  },
   "elements": [
     {
       "from": [5, 6, 6],

@@ -64,7 +64,30 @@
                             "max_exclusive": 2.0,
                             "when_in_range": {
                               "type": "minecraft:range_choice",
-                              "input": "minecraft:overworld/continents",
+                              "input": {
+                                "type": "minecraft:cache",
+                                "input": {
+                                  "type": "calcium:shore_distance",
+                                  "input": "calcium:mainland",
+                                  "coast_width": {
+                                    "base": 27.6,
+                                    "variation": 5
+                                  },
+                                  "shallows_width": {
+                                    "base": 200,
+                                    "variation": 50
+                                  },
+                                  "shelf_width": {
+                                    "base": 300,
+                                    "variation": 50
+                                  },
+                                  "variation_scale": 400,
+                                  "edge_roughness": {
+                                    "scale": 160,
+                                    "strength": 80
+                                  }
+                                }
+                              },
                               "min_inclusive": -0.37,
                               "max_exclusive": -0.095,
                               "when_in_range": 1.0,
@@ -278,11 +301,7 @@
     }
   },
   "continents": "minecraft:overworld/continents",
-  "height": {
-    "type": "minecraft:add",
-    "left": "minecraft:overworld/offset",
-    "right": "calcium:archipelago_mask"
-  },
+  "height": "minecraft:overworld/offset",
   "rainfall": "minecraft:overworld/vegetation",
   "shape": {
     "min_width": 5.0,

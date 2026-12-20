@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 
 @Mixin(CrafterScreen.class)
-public class CrafterScreenMixin {
+public abstract class CrafterScreenMixin {
 
     @ModifyConstant(method = "extractRedstone", constant = @Constant(intValue = 9))
     private int calcium$modifyArrowX(int constant) {

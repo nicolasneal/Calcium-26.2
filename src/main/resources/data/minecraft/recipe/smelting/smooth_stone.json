@@ -3,7 +3,7 @@
   "category": "blocks",
   "cookingtime": 200,
   "experience": 0.35,
-  "ingredient": "minecraft:stone",
+  "ingredient": "#calcium:stones",
   "result": {
     "id": "minecraft:smooth_stone"
   }

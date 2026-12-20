@@ -1,7 +1,6 @@
 {
   "replace": true,
   "values": [
-    "calcium:desert",
-    "calcium:oasis"
+    "calcium:desert"
   ]
 }

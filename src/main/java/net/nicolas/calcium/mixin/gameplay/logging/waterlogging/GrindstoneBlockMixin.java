@@ -41,7 +41,9 @@ public abstract class GrindstoneBlockMixin extends FaceAttachedHorizontalDirecti
 
     @Override public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockState state = super.getStateForPlacement(context);
-        if (state == null) return null;
+        if (state == null) {
+            return null;
+        }
         return WaterloggingHelper.withWaterlogged(state, context.getLevel(), context.getClickedPos());
     }
 

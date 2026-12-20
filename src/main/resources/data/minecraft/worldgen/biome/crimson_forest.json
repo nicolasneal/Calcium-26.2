@@ -17,7 +17,9 @@
     [],
     [],
     [],
-    [],
+    [
+      "calcium:ores/bloodstone"
+    ],
     [
       "minecraft:spring_open",
       "minecraft:patch_fire",

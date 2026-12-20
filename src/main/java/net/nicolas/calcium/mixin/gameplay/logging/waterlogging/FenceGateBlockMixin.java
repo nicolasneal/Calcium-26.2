@@ -24,7 +24,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.FluidState;
 import net.nicolas.calcium.core.util.WaterloggingHelper;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.BlockHitResult;
@@ -73,23 +72,17 @@ public abstract class FenceGateBlockMixin extends HorizontalDirectionalBlock imp
 
     @Inject(method = "useWithoutItem", at = @At("TAIL"))
     private void calcium$rescheduleWaterTickOnUse(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
-        if (level.getBlockState(pos).getValue(BlockStateProperties.WATERLOGGED)) {
-            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
-        }
+        WaterloggingHelper.rescheduleWaterTick(level, pos);
     }
 
     @Inject(method = "onExplosionHit", at = @At("TAIL"))
     private void calcium$rescheduleWaterTickOnExplosion(BlockState state, ServerLevel level, BlockPos pos, Explosion explosion, BiConsumer<ItemStack, BlockPos> onHit, CallbackInfo ci) {
-        if (level.getBlockState(pos).getValue(BlockStateProperties.WATERLOGGED)) {
-            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
-        }
+        WaterloggingHelper.rescheduleWaterTick(level, pos);
     }
 
     @Inject(method = "neighborChanged", at = @At("TAIL"))
     private void calcium$rescheduleWaterTickOnNeighborChanged(BlockState state, Level level, BlockPos pos, Block block, @Nullable Orientation orientation, boolean movedByPiston, CallbackInfo ci) {
-        if (level.getBlockState(pos).getValue(BlockStateProperties.WATERLOGGED)) {
-            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
-        }
+        WaterloggingHelper.rescheduleWaterTick(level, pos);
     }
 
     @Override protected FluidState getFluidState(BlockState state) {

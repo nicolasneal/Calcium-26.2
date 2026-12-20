@@ -17,7 +17,9 @@ public abstract class ShulkerBulletMixin {
     @Inject(method = "tick", at = @At("HEAD"))
     private void calcium$startLoopSound(CallbackInfo ci) {
         ShulkerBullet self = (ShulkerBullet) (Object) this;
-        if (!self.level().isClientSide() || this.calcium$startedLoopSound) return;
+        if (!self.level().isClientSide() || this.calcium$startedLoopSound) {
+            return;
+        }
         this.calcium$startedLoopSound = true;
         Minecraft.getInstance().getSoundManager().play(new ShulkerBulletLoopSound(self));
     }

@@ -1,8 +1,8 @@
 {
   "parent": "block/block",
   "textures": {
-    "3": "block/small_dripleaf_stem_top2",
-    "4": "block/small_dripleaf_stem_top3",
+    "stem_top_2": "block/small_dripleaf_stem_top2",
+    "stem_top_3": "block/small_dripleaf_stem_top3",
     "particle": "block/small_dripleafs",
     "top": "block/small_dripleafs",
     "side": "block/small_dripleaf_side"
@@ -14,12 +14,12 @@
       "shade_direction_override": "up",
       "rotation": {"angle": 45, "axis": "y", "origin": [8, 8, 8]},
       "faces": {
-        "north": {"uv": [5, 2, 12, 16], "texture": "#4"},
-        "east": {"uv": [0, 0, 0, 0], "texture": "#4"},
-        "south": {"uv": [12, 2, 5, 16], "texture": "#4"},
-        "west": {"uv": [0, 0, 0, 0], "texture": "#4"},
-        "up": {"uv": [0, 0, 0, 0], "texture": "#4"},
-        "down": {"uv": [0, 0, 0, 0], "texture": "#4"}
+        "north": {"uv": [5, 2, 12, 16], "texture": "#stem_top_3"},
+        "east": {"uv": [0, 0, 0, 0], "texture": "#stem_top_3"},
+        "south": {"uv": [12, 2, 5, 16], "texture": "#stem_top_3"},
+        "west": {"uv": [0, 0, 0, 0], "texture": "#stem_top_3"},
+        "up": {"uv": [0, 0, 0, 0], "texture": "#stem_top_3"},
+        "down": {"uv": [0, 0, 0, 0], "texture": "#stem_top_3"}
       }
     },
     {
@@ -28,12 +28,12 @@
       "shade_direction_override": "up",
       "rotation": {"angle": -45, "axis": "y", "origin": [8, 8, 8]},
       "faces": {
-        "north": {"uv": [5, 2, 12, 16], "texture": "#3"},
-        "east": {"uv": [0, 0, 0, 0], "texture": "#3"},
-        "south": {"uv": [12, 2, 5, 16], "texture": "#3"},
-        "west": {"uv": [0, 0, 0, 0], "texture": "#3"},
-        "up": {"uv": [0, 0, 0, 0], "texture": "#3"},
-        "down": {"uv": [0, 0, 0, 0], "texture": "#3"}
+        "north": {"uv": [5, 2, 12, 16], "texture": "#stem_top_2"},
+        "east": {"uv": [0, 0, 0, 0], "texture": "#stem_top_2"},
+        "south": {"uv": [12, 2, 5, 16], "texture": "#stem_top_2"},
+        "west": {"uv": [0, 0, 0, 0], "texture": "#stem_top_2"},
+        "up": {"uv": [0, 0, 0, 0], "texture": "#stem_top_2"},
+        "down": {"uv": [0, 0, 0, 0], "texture": "#stem_top_2"}
       }
     },
     {

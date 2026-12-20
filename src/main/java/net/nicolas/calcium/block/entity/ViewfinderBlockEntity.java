@@ -3,13 +3,13 @@ package net.nicolas.calcium.block.entity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -65,7 +65,7 @@ public class ViewfinderBlockEntity extends BlockEntity {
         this.zoom = zoom;
         this.setChanged();
         if (this.level != null && !this.level.isClientSide()) {
-            this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 3);
+            this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), Block.UPDATE_ALL);
         }
     }
 
@@ -86,16 +86,14 @@ public class ViewfinderBlockEntity extends BlockEntity {
         }
     }
 
-    @Override
-    protected void saveAdditional(ValueOutput output) {
+    @Override protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         output.putFloat("aim_yaw", this.aimYaw);
         output.putFloat("aim_pitch", this.aimPitch);
         output.putFloat("zoom", this.zoom);
     }
 
-    @Override
-    protected void loadAdditional(ValueInput input) {
+    @Override protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         this.aimYaw = input.getFloatOr("aim_yaw", 0.0F);
         this.aimPitch = input.getFloatOr("aim_pitch", 0.0F);

@@ -1,0 +1,897 @@
+{
+  "type": "minecraft:sequence",
+  "features": [
+    {
+      "feature": "minecraft:huge_brown_mushroom",
+      "placement": []
+    },
+    {
+      "feature": {
+        "type": "minecraft:overlay",
+        "features": [
+          {
+            "feature": {
+              "type": "minecraft:simple_block",
+              "to_place": {
+                "id": "minecraft:brown_mushroom_block",
+                "properties": {
+                  "down": "false",
+                  "east": "false",
+                  "north": "true",
+                  "south": "false",
+                  "up": "true",
+                  "west": "true"
+                }
+              }
+            },
+            "placement": [
+              {
+                "type": "minecraft:offset",
+                "x": -2,
+                "y": 0,
+                "z": -1
+              },
+              {
+                "type": "minecraft:environment_scan",
+                "direction_of_search": "up",
+                "target_condition": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:brown_mushroom_block"
+                },
+                "max_steps": 16
+              },
+              {
+                "type": "minecraft:offset",
+                "x": -1,
+                "y": -1,
+                "z": 0
+              },
+              {
+                "type": "minecraft:block_predicate_filter",
+                "predicate": {
+                  "type": "minecraft:any_of",
+                  "predicates": [
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:air"
+                    },
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:replaceable_by_mushrooms"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "feature": {
+              "type": "minecraft:simple_block",
+              "to_place": {
+                "id": "minecraft:brown_mushroom_block",
+                "properties": {
+                  "down": "false",
+                  "east": "false",
+                  "north": "false",
+                  "south": "false",
+                  "up": "true",
+                  "west": "true"
+                }
+              }
+            },
+            "placement": [
+              {
+                "type": "minecraft:offset",
+                "x": -2,
+                "y": 0,
+                "z": 0
+              },
+              {
+                "type": "minecraft:environment_scan",
+                "direction_of_search": "up",
+                "target_condition": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:brown_mushroom_block"
+                },
+                "max_steps": 16
+              },
+              {
+                "type": "minecraft:offset",
+                "x": -1,
+                "y": -1,
+                "z": 0
+              },
+              {
+                "type": "minecraft:block_predicate_filter",
+                "predicate": {
+                  "type": "minecraft:any_of",
+                  "predicates": [
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:air"
+                    },
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:replaceable_by_mushrooms"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "feature": {
+              "type": "minecraft:simple_block",
+              "to_place": {
+                "id": "minecraft:brown_mushroom_block",
+                "properties": {
+                  "down": "false",
+                  "east": "false",
+                  "north": "false",
+                  "south": "true",
+                  "up": "true",
+                  "west": "true"
+                }
+              }
+            },
+            "placement": [
+              {
+                "type": "minecraft:offset",
+                "x": -2,
+                "y": 0,
+                "z": 1
+              },
+              {
+                "type": "minecraft:environment_scan",
+                "direction_of_search": "up",
+                "target_condition": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:brown_mushroom_block"
+                },
+                "max_steps": 16
+              },
+              {
+                "type": "minecraft:offset",
+                "x": -1,
+                "y": -1,
+                "z": 0
+              },
+              {
+                "type": "minecraft:block_predicate_filter",
+                "predicate": {
+                  "type": "minecraft:any_of",
+                  "predicates": [
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:air"
+                    },
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:replaceable_by_mushrooms"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "feature": {
+              "type": "minecraft:simple_block",
+              "to_place": {
+                "id": "minecraft:brown_mushroom_block",
+                "properties": {
+                  "down": "false",
+                  "east": "false",
+                  "north": "true",
+                  "south": "false",
+                  "up": "true",
+                  "west": "true"
+                }
+              }
+            },
+            "placement": [
+              {
+                "type": "minecraft:offset",
+                "x": -2,
+                "y": 0,
+                "z": -1
+              },
+              {
+                "type": "minecraft:environment_scan",
+                "direction_of_search": "up",
+                "target_condition": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:brown_mushroom_block"
+                },
+                "max_steps": 16
+              },
+              {
+                "type": "minecraft:offset",
+                "x": 0,
+                "y": -1,
+                "z": -1
+              },
+              {
+                "type": "minecraft:block_predicate_filter",
+                "predicate": {
+                  "type": "minecraft:any_of",
+                  "predicates": [
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:air"
+                    },
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:replaceable_by_mushrooms"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "feature": {
+              "type": "minecraft:simple_block",
+              "to_place": {
+                "id": "minecraft:brown_mushroom_block",
+                "properties": {
+                  "down": "false",
+                  "east": "false",
+                  "north": "false",
+                  "south": "true",
+                  "up": "true",
+                  "west": "true"
+                }
+              }
+            },
+            "placement": [
+              {
+                "type": "minecraft:offset",
+                "x": -2,
+                "y": 0,
+                "z": 1
+              },
+              {
+                "type": "minecraft:environment_scan",
+                "direction_of_search": "up",
+                "target_condition": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:brown_mushroom_block"
+                },
+                "max_steps": 16
+              },
+              {
+                "type": "minecraft:offset",
+                "x": 0,
+                "y": -1,
+                "z": 1
+              },
+              {
+                "type": "minecraft:block_predicate_filter",
+                "predicate": {
+                  "type": "minecraft:any_of",
+                  "predicates": [
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:air"
+                    },
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:replaceable_by_mushrooms"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "feature": {
+              "type": "minecraft:simple_block",
+              "to_place": {
+                "id": "minecraft:brown_mushroom_block",
+                "properties": {
+                  "down": "false",
+                  "east": "false",
+                  "north": "true",
+                  "south": "false",
+                  "up": "true",
+                  "west": "true"
+                }
+              }
+            },
+            "placement": [
+              {
+                "type": "minecraft:offset",
+                "x": -1,
+                "y": 0,
+                "z": -2
+              },
+              {
+                "type": "minecraft:environment_scan",
+                "direction_of_search": "up",
+                "target_condition": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:brown_mushroom_block"
+                },
+                "max_steps": 16
+              },
+              {
+                "type": "minecraft:offset",
+                "x": 0,
+                "y": -1,
+                "z": -1
+              },
+              {
+                "type": "minecraft:block_predicate_filter",
+                "predicate": {
+                  "type": "minecraft:any_of",
+                  "predicates": [
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:air"
+                    },
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:replaceable_by_mushrooms"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "feature": {
+              "type": "minecraft:simple_block",
+              "to_place": {
+                "id": "minecraft:brown_mushroom_block",
+                "properties": {
+                  "down": "false",
+                  "east": "false",
+                  "north": "false",
+                  "south": "true",
+                  "up": "true",
+                  "west": "true"
+                }
+              }
+            },
+            "placement": [
+              {
+                "type": "minecraft:offset",
+                "x": -1,
+                "y": 0,
+                "z": 2
+              },
+              {
+                "type": "minecraft:environment_scan",
+                "direction_of_search": "up",
+                "target_condition": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:brown_mushroom_block"
+                },
+                "max_steps": 16
+              },
+              {
+                "type": "minecraft:offset",
+                "x": 0,
+                "y": -1,
+                "z": 1
+              },
+              {
+                "type": "minecraft:block_predicate_filter",
+                "predicate": {
+                  "type": "minecraft:any_of",
+                  "predicates": [
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:air"
+                    },
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:replaceable_by_mushrooms"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "feature": {
+              "type": "minecraft:simple_block",
+              "to_place": {
+                "id": "minecraft:brown_mushroom_block",
+                "properties": {
+                  "down": "false",
+                  "east": "false",
+                  "north": "true",
+                  "south": "false",
+                  "up": "true",
+                  "west": "false"
+                }
+              }
+            },
+            "placement": [
+              {
+                "type": "minecraft:offset",
+                "x": 0,
+                "y": 0,
+                "z": -2
+              },
+              {
+                "type": "minecraft:environment_scan",
+                "direction_of_search": "up",
+                "target_condition": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:brown_mushroom_block"
+                },
+                "max_steps": 16
+              },
+              {
+                "type": "minecraft:offset",
+                "x": 0,
+                "y": -1,
+                "z": -1
+              },
+              {
+                "type": "minecraft:block_predicate_filter",
+                "predicate": {
+                  "type": "minecraft:any_of",
+                  "predicates": [
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:air"
+                    },
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:replaceable_by_mushrooms"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "feature": {
+              "type": "minecraft:simple_block",
+              "to_place": {
+                "id": "minecraft:brown_mushroom_block",
+                "properties": {
+                  "down": "false",
+                  "east": "false",
+                  "north": "false",
+                  "south": "true",
+                  "up": "true",
+                  "west": "false"
+                }
+              }
+            },
+            "placement": [
+              {
+                "type": "minecraft:offset",
+                "x": 0,
+                "y": 0,
+                "z": 2
+              },
+              {
+                "type": "minecraft:environment_scan",
+                "direction_of_search": "up",
+                "target_condition": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:brown_mushroom_block"
+                },
+                "max_steps": 16
+              },
+              {
+                "type": "minecraft:offset",
+                "x": 0,
+                "y": -1,
+                "z": 1
+              },
+              {
+                "type": "minecraft:block_predicate_filter",
+                "predicate": {
+                  "type": "minecraft:any_of",
+                  "predicates": [
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:air"
+                    },
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:replaceable_by_mushrooms"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "feature": {
+              "type": "minecraft:simple_block",
+              "to_place": {
+                "id": "minecraft:brown_mushroom_block",
+                "properties": {
+                  "down": "false",
+                  "east": "true",
+                  "north": "true",
+                  "south": "false",
+                  "up": "true",
+                  "west": "false"
+                }
+              }
+            },
+            "placement": [
+              {
+                "type": "minecraft:offset",
+                "x": 1,
+                "y": 0,
+                "z": -2
+              },
+              {
+                "type": "minecraft:environment_scan",
+                "direction_of_search": "up",
+                "target_condition": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:brown_mushroom_block"
+                },
+                "max_steps": 16
+              },
+              {
+                "type": "minecraft:offset",
+                "x": 0,
+                "y": -1,
+                "z": -1
+              },
+              {
+                "type": "minecraft:block_predicate_filter",
+                "predicate": {
+                  "type": "minecraft:any_of",
+                  "predicates": [
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:air"
+                    },
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:replaceable_by_mushrooms"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "feature": {
+              "type": "minecraft:simple_block",
+              "to_place": {
+                "id": "minecraft:brown_mushroom_block",
+                "properties": {
+                  "down": "false",
+                  "east": "true",
+                  "north": "false",
+                  "south": "true",
+                  "up": "true",
+                  "west": "false"
+                }
+              }
+            },
+            "placement": [
+              {
+                "type": "minecraft:offset",
+                "x": 1,
+                "y": 0,
+                "z": 2
+              },
+              {
+                "type": "minecraft:environment_scan",
+                "direction_of_search": "up",
+                "target_condition": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:brown_mushroom_block"
+                },
+                "max_steps": 16
+              },
+              {
+                "type": "minecraft:offset",
+                "x": 0,
+                "y": -1,
+                "z": 1
+              },
+              {
+                "type": "minecraft:block_predicate_filter",
+                "predicate": {
+                  "type": "minecraft:any_of",
+                  "predicates": [
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:air"
+                    },
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:replaceable_by_mushrooms"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "feature": {
+              "type": "minecraft:simple_block",
+              "to_place": {
+                "id": "minecraft:brown_mushroom_block",
+                "properties": {
+                  "down": "false",
+                  "east": "true",
+                  "north": "true",
+                  "south": "false",
+                  "up": "true",
+                  "west": "false"
+                }
+              }
+            },
+            "placement": [
+              {
+                "type": "minecraft:offset",
+                "x": 2,
+                "y": 0,
+                "z": -1
+              },
+              {
+                "type": "minecraft:environment_scan",
+                "direction_of_search": "up",
+                "target_condition": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:brown_mushroom_block"
+                },
+                "max_steps": 16
+              },
+              {
+                "type": "minecraft:offset",
+                "x": 0,
+                "y": -1,
+                "z": -1
+              },
+              {
+                "type": "minecraft:block_predicate_filter",
+                "predicate": {
+                  "type": "minecraft:any_of",
+                  "predicates": [
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:air"
+                    },
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:replaceable_by_mushrooms"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "feature": {
+              "type": "minecraft:simple_block",
+              "to_place": {
+                "id": "minecraft:brown_mushroom_block",
+                "properties": {
+                  "down": "false",
+                  "east": "true",
+                  "north": "false",
+                  "south": "true",
+                  "up": "true",
+                  "west": "false"
+                }
+              }
+            },
+            "placement": [
+              {
+                "type": "minecraft:offset",
+                "x": 2,
+                "y": 0,
+                "z": 1
+              },
+              {
+                "type": "minecraft:environment_scan",
+                "direction_of_search": "up",
+                "target_condition": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:brown_mushroom_block"
+                },
+                "max_steps": 16
+              },
+              {
+                "type": "minecraft:offset",
+                "x": 0,
+                "y": -1,
+                "z": 1
+              },
+              {
+                "type": "minecraft:block_predicate_filter",
+                "predicate": {
+                  "type": "minecraft:any_of",
+                  "predicates": [
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:air"
+                    },
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:replaceable_by_mushrooms"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "feature": {
+              "type": "minecraft:simple_block",
+              "to_place": {
+                "id": "minecraft:brown_mushroom_block",
+                "properties": {
+                  "down": "false",
+                  "east": "true",
+                  "north": "true",
+                  "south": "false",
+                  "up": "true",
+                  "west": "false"
+                }
+              }
+            },
+            "placement": [
+              {
+                "type": "minecraft:offset",
+                "x": 2,
+                "y": 0,
+                "z": -1
+              },
+              {
+                "type": "minecraft:environment_scan",
+                "direction_of_search": "up",
+                "target_condition": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:brown_mushroom_block"
+                },
+                "max_steps": 16
+              },
+              {
+                "type": "minecraft:offset",
+                "x": 1,
+                "y": -1,
+                "z": 0
+              },
+              {
+                "type": "minecraft:block_predicate_filter",
+                "predicate": {
+                  "type": "minecraft:any_of",
+                  "predicates": [
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:air"
+                    },
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:replaceable_by_mushrooms"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "feature": {
+              "type": "minecraft:simple_block",
+              "to_place": {
+                "id": "minecraft:brown_mushroom_block",
+                "properties": {
+                  "down": "false",
+                  "east": "true",
+                  "north": "false",
+                  "south": "false",
+                  "up": "true",
+                  "west": "false"
+                }
+              }
+            },
+            "placement": [
+              {
+                "type": "minecraft:offset",
+                "x": 2,
+                "y": 0,
+                "z": 0
+              },
+              {
+                "type": "minecraft:environment_scan",
+                "direction_of_search": "up",
+                "target_condition": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:brown_mushroom_block"
+                },
+                "max_steps": 16
+              },
+              {
+                "type": "minecraft:offset",
+                "x": 1,
+                "y": -1,
+                "z": 0
+              },
+              {
+                "type": "minecraft:block_predicate_filter",
+                "predicate": {
+                  "type": "minecraft:any_of",
+                  "predicates": [
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:air"
+                    },
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:replaceable_by_mushrooms"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "feature": {
+              "type": "minecraft:simple_block",
+              "to_place": {
+                "id": "minecraft:brown_mushroom_block",
+                "properties": {
+                  "down": "false",
+                  "east": "true",
+                  "north": "false",
+                  "south": "true",
+                  "up": "true",
+                  "west": "false"
+                }
+              }
+            },
+            "placement": [
+              {
+                "type": "minecraft:offset",
+                "x": 2,
+                "y": 0,
+                "z": 1
+              },
+              {
+                "type": "minecraft:environment_scan",
+                "direction_of_search": "up",
+                "target_condition": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:brown_mushroom_block"
+                },
+                "max_steps": 16
+              },
+              {
+                "type": "minecraft:offset",
+                "x": 1,
+                "y": -1,
+                "z": 0
+              },
+              {
+                "type": "minecraft:block_predicate_filter",
+                "predicate": {
+                  "type": "minecraft:any_of",
+                  "predicates": [
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:air"
+                    },
+                    {
+                      "type": "minecraft:matching_block_tag",
+                      "tag": "minecraft:replaceable_by_mushrooms"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "placement": []
+    }
+  ]
+}

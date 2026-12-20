@@ -1,5 +1,6 @@
 {
   "textures": {
+    "particle": "#hook",
     "hook": "block/tripwire_hook"
   },
   "elements": [

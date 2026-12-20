@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:random_selector",
+  "default": {
+    "feature": "calcium:trees/jacaranda",
+    "placement": []
+  },
+  "features": [
+    {
+      "chance": 0.4,
+      "feature": "minecraft:fancy_oak_bees_0002_leaf_litter"
+    },
+    {
+      "chance": 0.5,
+      "feature": "minecraft:birch_bees_002_leaf_litter"
+    }
+  ]
+}

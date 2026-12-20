@@ -13,13 +13,11 @@ public final class ModBlockTintSources {
     private static BlockTintSource biomeColorTint(int defaultColor, ColorResolver resolver) {
         return new BlockTintSource() {
 
-            @Override
-            public int color(BlockState state) {
+            @Override public int color(BlockState state) {
                 return defaultColor;
             }
 
-            @Override
-            public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
+            @Override public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
                 return level.getBlockTint(pos, resolver);
             }
 
@@ -38,18 +36,15 @@ public final class ModBlockTintSources {
 
     private static final BlockTintSource GRASS_UNTINTED_PARTICLE = new BlockTintSource() {
 
-        @Override
-        public int color(BlockState state) {
+        @Override public int color(BlockState state) {
             return GRASS.color(state);
         }
 
-        @Override
-        public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
+        @Override public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
             return GRASS.colorInWorld(state, level, pos);
         }
 
-        @Override
-        public int colorAsTerrainParticle(BlockState state, BlockAndTintGetter level, BlockPos pos) {
+        @Override public int colorAsTerrainParticle(BlockState state, BlockAndTintGetter level, BlockPos pos) {
             return 0xFFFFFF;
         }
 
@@ -61,18 +56,15 @@ public final class ModBlockTintSources {
 
     private static final BlockTintSource GRASS_DIRT_PARTICLE = new BlockTintSource() {
 
-        @Override
-        public int color(BlockState state) {
+        @Override public int color(BlockState state) {
             return GRASS.color(state);
         }
 
-        @Override
-        public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
+        @Override public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
             return GRASS.colorInWorld(state, level, pos);
         }
 
-        @Override
-        public int colorAsTerrainParticle(BlockState state, BlockAndTintGetter level, BlockPos pos) {
+        @Override public int colorAsTerrainParticle(BlockState state, BlockAndTintGetter level, BlockPos pos) {
             return DIRT.colorAsTerrainParticle(state, level, pos);
         }
 

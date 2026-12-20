@@ -26,8 +26,7 @@ public abstract class IceBlockMixin {
         }
     }
 
-    @Unique
-    private static boolean calcium$ectoplasmAccountsForLight(ServerLevel level, BlockPos pos, int brightness) {
+    @Unique private static boolean calcium$ectoplasmAccountsForLight(ServerLevel level, BlockPos pos, int brightness) {
         int reach = ECTOPLASM_LIGHT - brightness;
         for (BlockPos nearby : BlockPos.betweenClosed(pos.offset(-reach, -reach, -reach), pos.offset(reach, reach, reach))) {
             if (nearby.distManhattan(pos) <= reach && calcium$emitsEctoplasmLight(level, nearby)) {
@@ -37,8 +36,7 @@ public abstract class IceBlockMixin {
         return false;
     }
 
-    @Unique
-    private static boolean calcium$emitsEctoplasmLight(ServerLevel level, BlockPos pos) {
+    @Unique private static boolean calcium$emitsEctoplasmLight(ServerLevel level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
         return state.is(ModBlocks.ECTOPLASM) || state.is(ModBlocks.ECTOPLASM_CAULDRON) || level.getFluidState(pos).getType() == ModBlocks.ECTOPLASM_FLUID;
     }

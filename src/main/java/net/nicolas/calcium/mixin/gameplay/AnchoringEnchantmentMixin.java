@@ -72,8 +72,7 @@ public abstract class AnchoringEnchantmentMixin extends Entity {
     @Override public void updateSwimming() {
         if (this.calcium$hasAnchoring()) {
             this.setSwimming(false);
-        }
-        else {
+        } else {
             super.updateSwimming();
         }
     }

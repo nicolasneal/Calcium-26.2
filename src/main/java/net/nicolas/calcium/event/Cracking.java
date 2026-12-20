@@ -11,13 +11,12 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.AABB;
 import net.nicolas.calcium.block.ModBlocks;
 
@@ -166,7 +165,7 @@ public class Cracking {
                 if (crackedState.isPresent()) {
                     if (!world.isClientSide()) {
                         world.setBlock(blockPos, crackedState.get(), Block.UPDATE_ALL);
-                        itemStack.hurtAndBreak(1, playerEntity, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+                        itemStack.hurtAndBreak(1, playerEntity, hand);
                         spawnCrackParticles((ServerLevel) world, blockPos, blockState);
                     }
                     world.playSound(null, blockPos, SoundEvents.TURTLE_EGG_CRACK, SoundSource.BLOCKS, 1.0F, 1.0F);
@@ -230,7 +229,7 @@ public class Cracking {
 
         BlockState newState = targetBlock.defaultBlockState();
 
-        for (net.minecraft.world.level.block.state.properties.Property<?> property : originalState.getProperties()) {
+        for (Property<?> property : originalState.getProperties()) {
             if (newState.hasProperty(property)) {
                 newState = copyProperty(originalState, newState, property);
             }
@@ -240,7 +239,7 @@ public class Cracking {
 
     }
 
-    private static <T extends Comparable<T>> BlockState copyProperty(BlockState source, BlockState target, net.minecraft.world.level.block.state.properties.Property<T> property) {
+    private static <T extends Comparable<T>> BlockState copyProperty(BlockState source, BlockState target, Property<T> property) {
         return target.setValue(property, source.getValue(property));
     }
 

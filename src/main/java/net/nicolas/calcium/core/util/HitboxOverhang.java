@@ -14,8 +14,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class HitboxOverhang {
 
-    private HitboxOverhang() {
-    }
+    private HitboxOverhang() {}
 
     public static BlockHitResult pick(Level level, ClipContext context, BlockHitResult hit) {
         Vec3 from = context.getFrom();

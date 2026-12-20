@@ -11,18 +11,19 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class DirtPlantBlock extends GenericPlantBlock {
 
-    public DirtPlantBlock(Properties settings) {
-        super(settings);
+    private static final VoxelShape SHAPE = Block.box(1.0, 0.0, 1.0, 15.0, 14.0, 15.0);
+
+    public DirtPlantBlock(Properties properties) {
+        super(properties);
     }
 
-    private static final VoxelShape SHAPE = Block.box(1.0, 0.0, 1.0, 15.0, 14.0, 15.0);
-    @Override protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+    @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE.move(state.getOffset(pos));
     }
 
-    @Override protected boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
+    @Override protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         BlockPos floorPos = pos.below();
-        BlockState floor = world.getBlockState(floorPos);
+        BlockState floor = level.getBlockState(floorPos);
         return floor.is(BlockTags.SUPPORTS_VEGETATION);
     }
 

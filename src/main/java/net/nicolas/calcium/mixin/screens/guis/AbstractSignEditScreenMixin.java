@@ -33,8 +33,7 @@ public abstract class AbstractSignEditScreenMixin extends Screen {
             bgWidth = 110;
             bgHeight = 86;
             backgroundTexture = Identifier.withDefaultNamespace("textures/gui/container/hanging_sign.png");
-        }
-        else {
+        } else {
             bgWidth = 122;
             bgHeight = 74;
             backgroundTexture = Identifier.withDefaultNamespace("textures/gui/container/sign.png");

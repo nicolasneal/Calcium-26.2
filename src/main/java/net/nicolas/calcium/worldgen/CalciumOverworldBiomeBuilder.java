@@ -18,7 +18,7 @@ public final class CalciumOverworldBiomeBuilder {
    public static final ThreadLocal<Boolean> VANILLA_BOOTSTRAP = ThreadLocal.withInitial(() -> false);
 
    private final Climate.Parameter FULL_RANGE = Climate.Parameter.span(-1.0F, 1.0F);
-   private final Climate.Parameter FULL_WEIRDNESS = Climate.Parameter.span(-1.0F, BiomeWeirdnessFunction.ISLAND_OFFSET + 1.0F);
+   private final Climate.Parameter FULL_WEIRDNESS = Climate.Parameter.span(-1.0F, BiomeWeirdnessFunction.STRIDE * (BiomeWeirdnessFunction.MAX_VARIANTS - 1) + 1.0F);
 
    private static final int FRIGID = 0;
    private static final int BITTER = 1;
@@ -42,14 +42,9 @@ public final class CalciumOverworldBiomeBuilder {
       Climate.Parameter.point(1.0F)
    };
    private final Climate.Parameter[] humidities = new Climate.Parameter[]{
-      Climate.Parameter.span(-1.0F, -0.28F),
-      Climate.Parameter.span(-0.28F, 0.03F),
-      Climate.Parameter.span(0.03F, 0.25F),
-      Climate.Parameter.span(0.25F, 1.0F)
-   };
-   private final Climate.Parameter[] islandHumidities = new Climate.Parameter[]{
-      Climate.Parameter.span(-1.0F, 0.0F),
-      Climate.Parameter.span(0.0F, 1.0F)
+      Climate.Parameter.span(-1.0F, -0.105F),
+      Climate.Parameter.span(-0.105F, 0.105F),
+      Climate.Parameter.span(0.105F, 1.0F)
    };
    private final Climate.Parameter[] erosions = new Climate.Parameter[]{
       Climate.Parameter.span(-1.0F, -0.78F),
@@ -57,8 +52,8 @@ public final class CalciumOverworldBiomeBuilder {
       Climate.Parameter.span(-0.375F, -0.2225F),
       Climate.Parameter.span(-0.2225F, 0.05F),
       Climate.Parameter.span(0.05F, 0.45F),
-      Climate.Parameter.span(0.45F, 0.55F),
-      Climate.Parameter.span(0.55F, 1.0F)
+      Climate.Parameter.span(0.45F, 0.6F),
+      Climate.Parameter.span(0.6F, 1.0F)
    };
 
    private final Climate.Parameter depthsContinentalness = Climate.Parameter.span(-1.2F, ShoreDistanceFunction.DEPTHS_EDGE);
@@ -71,47 +66,47 @@ public final class CalciumOverworldBiomeBuilder {
    private final Climate.Parameter farInlandContinentalness = Climate.Parameter.span(0.3F, 1.0F);
 
    private final ResourceKey<Biome>[][] LOWLANDS_BIOMES = new ResourceKey[][]{
-      {ModBiomes.TUNDRA, ModBiomes.TUNDRA, ModBiomes.TUNDRA, ModBiomes.TUNDRA},
-      {ModBiomes.GLACIER, ModBiomes.SNOWFIELD, ModBiomes.BOREAL_FOREST, ModBiomes.PLACEHOLDER},
-      {ModBiomes.STEPPE, ModBiomes.MOORLAND, ModBiomes.TAIGA, ModBiomes.REDWOODS},
-      {ModBiomes.KARST, ModBiomes.GRASSLAND, ModBiomes.POPLAR_FOREST, ModBiomes.PINE_FOREST},
-      {ModBiomes.MEADOW, ModBiomes.PLAINS, ModBiomes.OAK_FOREST, ModBiomes.ROOFED_FOREST},
-      {ModBiomes.HEATH, ModBiomes.PRAIRIE, ModBiomes.WOODLAND, ModBiomes.RAINFOREST},
-      {ModBiomes.BRUSHLAND, ModBiomes.SAVANNA, ModBiomes.THICKET, ModBiomes.JUNGLE},
-      {ModBiomes.BADLANDS, ModBiomes.DESERT, ModBiomes.VELD, ModBiomes.DRY_FOREST},
-      {ModBiomes.DUNES, ModBiomes.DUNES, ModBiomes.DUNES, ModBiomes.DUNES}
+      {ModBiomes.TUNDRA, ModBiomes.TUNDRA, ModBiomes.TUNDRA},
+      {ModBiomes.SNOWFIELD, ModBiomes.BOREAL_FOREST, ModBiomes.OLD_GROWTH},
+      {ModBiomes.MOORLAND, ModBiomes.TAIGA, ModBiomes.REDWOODS},
+      {ModBiomes.MEADOW, ModBiomes.DAPPLED_FOREST, ModBiomes.PINE_FOREST},
+      {ModBiomes.PLAINS, ModBiomes.OAK_FOREST, ModBiomes.ROOFED_FOREST},
+      {ModBiomes.PRAIRIE, ModBiomes.WOODLAND, ModBiomes.RAINFOREST},
+      {ModBiomes.SAVANNA, ModBiomes.THICKET, ModBiomes.JUNGLE},
+      {ModBiomes.DESERT, ModBiomes.VELD, ModBiomes.DRY_FOREST},
+      {ModBiomes.DUNES, ModBiomes.DUNES, ModBiomes.DUNES}
    };
    private final ResourceKey<Biome>[][] LOWLANDS_BIOMES_VARIANT_1 = new ResourceKey[][]{
-      {null, null, null, null},
-      {null, null, null, null},
-      {null, null, ModBiomes.WINDSWEPT_FOREST, null},
-      {null, null, null, null},
-      {null, ModBiomes.SUNFLOWER_FIELDS, ModBiomes.BIRCH_FOREST, null},
-      {null, null, null, null},
-      {null, null, null, null},
-      {null, null, null, null},
-      {null, null, null, null}
+      {null, null, null},
+      {null, null, null},
+      {null, null, null},
+      {null, null, null},
+      {ModBiomes.SUNFLOWER_FIELDS, ModBiomes.BIRCH_FOREST, null},
+      {null, null, null},
+      {ModBiomes.SHRUBLAND, null, null},
+      {null, null, null},
+      {null, null, null}
    };
    private final ResourceKey<Biome>[][] LOWLANDS_BIOMES_VARIANT_2 = new ResourceKey[][]{
-      {ModBiomes.ICE_SPIKES, ModBiomes.ICE_SPIKES, ModBiomes.ICE_SPIKES, ModBiomes.ICE_SPIKES},
-      {null, null, null, null},
-      {null, null, ModBiomes.WINDSWEPT_FOREST, null},
-      {null, null, null, null},
-      {null, ModBiomes.LAVENDER_FIELDS, ModBiomes.BIRCH_FOREST, ModBiomes.PALE_GARDEN},
-      {null, null, null, null},
-      {null, null, null, ModBiomes.BAMBOO_JUNGLE},
-      {null, ModBiomes.OASIS, null, null},
-      {ModBiomes.HAMADA, ModBiomes.HAMADA, ModBiomes.HAMADA, ModBiomes.HAMADA}
+      {null, null, null},
+      {null, null, null},
+      {null, null, null},
+      {null, null, null},
+      {ModBiomes.LAVENDER_FIELDS, ModBiomes.BIRCH_FOREST, ModBiomes.PALE_GARDEN},
+      {null, null, null},
+      {ModBiomes.SHRUBLAND, null, ModBiomes.BAMBOO_JUNGLE},
+      {null, null, null},
+      {null, null, null}
    };
    private final ResourceKey<Biome>[] MIDLANDS_BIOMES = new ResourceKey[]{
       ModBiomes.TUNDRA,
-      ModBiomes.PLACEHOLDER,
+      ModBiomes.ICE_SPIKES,
       ModBiomes.HILLS,
-      ModBiomes.PLACEHOLDER,
+      ModBiomes.STEPPE,
       ModBiomes.CHERRY_GROVE,
-      ModBiomes.PLACEHOLDER,
+      ModBiomes.PLATEAU,
       ModBiomes.MESA,
-      ModBiomes.PLACEHOLDER,
+      ModBiomes.BADLANDS,
       ModBiomes.DUNES
    };
    private final ResourceKey<Biome>[] HIGHLANDS_BIOMES = new ResourceKey[]{
@@ -148,30 +143,6 @@ public final class CalciumOverworldBiomeBuilder {
       ModBiomes.MANGROVE_SWAMP,
       null,
       null
-   };
-
-   private final ResourceKey<Biome>[][] ISLAND_COAST_BIOMES = new ResourceKey[][]{
-      {ModBiomes.FRIGID_SHORE, ModBiomes.FRIGID_SHORE},
-      {ModBiomes.BITTER_SHORE, ModBiomes.BITTER_SHORE},
-      {ModBiomes.COLD_SHORE, ModBiomes.COLD_SHORE},
-      {ModBiomes.BEACH, ModBiomes.SHORE},
-      {ModBiomes.BEACH, ModBiomes.SHORE},
-      {ModBiomes.BEACH, ModBiomes.SHORE},
-      {ModBiomes.BEACH, ModBiomes.SHORE},
-      {ModBiomes.BEACH, ModBiomes.SHORE},
-      {ModBiomes.BEACH, ModBiomes.BEACH}
-   };
-
-   private final ResourceKey<Biome>[][] ISLAND_BIOMES = new ResourceKey[][]{
-      {ModBiomes.TUNDRA, ModBiomes.TUNDRA},
-      {ModBiomes.SNOWFIELD, ModBiomes.BITTER_MUSHROOM_ISLES},
-      {ModBiomes.MOORLAND, ModBiomes.COLD_MUSHROOM_ISLES},
-      {ModBiomes.GRASSLAND, ModBiomes.MUSHROOM_ISLES},
-      {ModBiomes.PLAINS, ModBiomes.MUSHROOM_ISLES},
-      {ModBiomes.PRAIRIE, ModBiomes.MUSHROOM_ISLES},
-      {ModBiomes.SAVANNA, ModBiomes.MUSHROOM_ISLES},
-      {ModBiomes.DESERT, ModBiomes.MUSHROOM_ISLES},
-      {ModBiomes.DUNES, ModBiomes.DUNES}
    };
 
    private final ResourceKey<Biome>[][] SHALLOWS_BIOMES = new ResourceKey[][]{
@@ -223,7 +194,6 @@ public final class CalciumOverworldBiomeBuilder {
       this.addOffCoastBiomes(biomes);
       this.addCoastBiomes(biomes);
       this.addInlandBiomes(biomes);
-      this.addIslandBiomes(biomes);
       this.addUndergroundBiomes(biomes);
    }
 
@@ -263,24 +233,6 @@ public final class CalciumOverworldBiomeBuilder {
          this.addPeaks(biomes, this.variantSpan(0.5667F, 0.7667F, variant), variant);
          this.addHighSlice(biomes, this.variantSpan(0.7667F, 0.9333F, variant), variant);
          this.addMidSlice(biomes, this.variantSpan(0.9333F, 1.0F, variant), variant);
-
-      }
-
-   }
-
-   private void addIslandBiomes(final Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> biomes) {
-
-      Climate.Parameter weirdness = Climate.Parameter.span(BiomeWeirdnessFunction.ISLAND_OFFSET, BiomeWeirdnessFunction.ISLAND_OFFSET + 1.0F);
-      Climate.Parameter inland = Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness);
-
-      for (int temperatureIndex = 0; temperatureIndex < this.temperatures.length; temperatureIndex++) {
-
-         Climate.Parameter temperature = this.temperatures[temperatureIndex];
-
-         for (int humidityIndex = 0; humidityIndex < this.islandHumidities.length; humidityIndex++) {
-            this.addSurfaceBiome(biomes, temperature, this.islandHumidities[humidityIndex], Climate.Parameter.span(ShoreDistanceFunction.SHORE_EDGE - 0.02F, ShoreDistanceFunction.COAST_EDGE), this.FULL_RANGE, weirdness, 0.0F, this.ISLAND_COAST_BIOMES[temperatureIndex][humidityIndex]);
-            this.addSurfaceBiome(biomes, temperature, this.islandHumidities[humidityIndex], inland, this.FULL_RANGE, weirdness, 0.0F, this.ISLAND_BIOMES[temperatureIndex][humidityIndex]);
-         }
 
       }
 
@@ -361,7 +313,7 @@ public final class CalciumOverworldBiomeBuilder {
             this.addSurfaceBiome(biomes, temperature, humidity, this.nearInlandContinentalness, this.erosions[0], weirdness, 0.0F, lowlandsBiome);
             this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosions[0], weirdness, 0.0F, highlandsBiome);
             this.addSurfaceBiome(biomes, temperature, humidity, this.nearInlandContinentalness, this.erosions[1], weirdness, 0.0F, lowlandsBiome);
-            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosions[1], weirdness, 0.0F, lowlandsBiome);
+            this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosions[1], weirdness, 0.0F, midlandsBiome);
             this.addSurfaceBiome(biomes, temperature, humidity, this.nearInlandContinentalness, Climate.Parameter.span(this.erosions[2], this.erosions[3]), weirdness, 0.0F, lowlandsBiome);
             this.addSurfaceBiome(biomes, temperature, humidity, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosions[2], weirdness, 0.0F, midlandsBiome);
             this.addSurfaceBiome(biomes, temperature, humidity, this.midInlandContinentalness, this.erosions[3], weirdness, 0.0F, lowlandsBiome);
@@ -516,14 +468,11 @@ public final class CalciumOverworldBiomeBuilder {
    public static String getDebugStringForPeaksAndValleys(final double peaksAndValleys) {
       if (peaksAndValleys < NoiseRouterData.peaksAndValleys(0.05F)) {
          return "Valley";
-      }
-      else if (peaksAndValleys < NoiseRouterData.peaksAndValleys(0.2667F)) {
+      } else if (peaksAndValleys < NoiseRouterData.peaksAndValleys(0.2667F)) {
          return "Low";
-      }
-      else if (peaksAndValleys < NoiseRouterData.peaksAndValleys(0.4F)) {
+      } else if (peaksAndValleys < NoiseRouterData.peaksAndValleys(0.4F)) {
          return "Mid";
-      }
-      else {
+      } else {
          return peaksAndValleys < NoiseRouterData.peaksAndValleys(0.5667F) ? "High" : "Peak";
       }
    }
@@ -534,20 +483,15 @@ public final class CalciumOverworldBiomeBuilder {
 
       if (continentalnessQuantized < this.depthsContinentalness.max()) {
          return "Depths";
-      }
-      else if (continentalnessQuantized < this.shelfContinentalness.max()) {
+      } else if (continentalnessQuantized < this.shelfContinentalness.max()) {
          return "Shelf";
-      }
-      else if (continentalnessQuantized < this.shallowsContinentalness.max()) {
+      } else if (continentalnessQuantized < this.shallowsContinentalness.max()) {
          return "Shallows";
-      }
-      else if (continentalnessQuantized < this.coastContinentalness.max()) {
+      } else if (continentalnessQuantized < this.coastContinentalness.max()) {
          return "Coast";
-      }
-      else if (continentalnessQuantized < this.nearInlandContinentalness.max()) {
+      } else if (continentalnessQuantized < this.nearInlandContinentalness.max()) {
          return "Near Inland";
-      }
-      else {
+      } else {
          return continentalnessQuantized < this.midInlandContinentalness.max() ? "Mid Inland" : "Far Inland";
       }
 

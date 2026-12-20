@@ -2,7 +2,6 @@ package net.nicolas.calcium.entity.custom;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BubbleColumnUpParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -78,14 +77,7 @@ public class GiantClam extends Mob {
             return;
         }
 
-        BlockPos below = this.blockPosition().below();
-        if (this.level().getBlockState(below).is(ModTags.GIANT_CLAM_ANCHOR)) {
-            if (!this.isAnchored()) {
-                this.setAnchored(true);
-            }
-        } else {
-            this.setAnchored(false);
-        }
+        this.setAnchored(this.level().getBlockState(this.blockPosition().below()).is(ModTags.GIANT_CLAM_ANCHOR));
 
         if (this.isAnchored() && this.isInWater() && this.isAlive() && this.level() instanceof ServerLevel serverLevel) {
             if (this.random.nextInt(600) == 0 && this.getOpenTicks() == 0) {

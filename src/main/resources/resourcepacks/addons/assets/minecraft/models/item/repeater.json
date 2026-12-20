@@ -2,6 +2,7 @@
   "parent": "block/block_higher",
   "ambientocclusion": false,
   "textures": {
+    "particle": "#slab",
     "slab": "block/smooth_stone",
     "top": "block/repeater",
     "unlit": "block/redstone_torch_off"

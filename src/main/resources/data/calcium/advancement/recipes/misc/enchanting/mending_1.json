@@ -1,0 +1,43 @@
+{
+  "criteria": {
+    "has_diamond": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:diamond"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_pixie_dust": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:pixie_dust"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:enchanting/mending_1"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_pixie_dust",
+      "has_diamond"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:enchanting/mending_1"
+    ]
+  }
+}

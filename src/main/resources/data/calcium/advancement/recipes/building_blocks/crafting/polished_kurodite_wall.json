@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_kurodite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:kurodite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:crafting/polished_kurodite_wall"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_kurodite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:crafting/polished_kurodite_wall"
+    ]
+  }
+}

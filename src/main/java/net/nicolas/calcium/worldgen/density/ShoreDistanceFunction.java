@@ -36,10 +36,6 @@ public record ShoreDistanceFunction(DensityFunction input, Width coastWidth, Wid
     private static final float DEPTHS_RUN = 80.0F;
     private static final float ROUGHNESS_RAMP = 100.0F;
     private static final float ROUGHNESS_START = 50.0F;
-    private static final float ISLAND_SHALLOWS = 100.0F;
-    private static final float ISLAND_SHELF = 150.0F;
-    private static final float ISLAND_COAST = 5.0F;
-    private static final float ISLAND_DROP = 9.0F;
     private static final float POCKET_REACH = 12.0F;
 
     private static final Map<Key, WeakReference<Shoreline>> SHARED = new HashMap<>();
@@ -89,12 +85,10 @@ public record ShoreDistanceFunction(DensityFunction input, Width coastWidth, Wid
 
     }
 
-    @Override
-    public DensitySampler compileSampler(CompileContext context) {
+    @Override public DensitySampler compileSampler(CompileContext context) {
         long salt = context.createRandom(SALT_ID).nextLong();
         DensitySampler compiled = this.input.compileSampler(context);
-        ArchipelagoFunction.Sites islands = this.input instanceof ArchipelagoFunction archipelago ? archipelago.sites(context) : null;
-        return new Sampler(this, compiled, salt, share(new Key(this, salt), compiled), islands);
+        return new Sampler(this, compiled, salt, share(new Key(this, salt), compiled));
     }
 
     private static synchronized Shoreline share(Key key, DensitySampler input) {
@@ -103,40 +97,41 @@ public record ShoreDistanceFunction(DensityFunction input, Width coastWidth, Wid
         Shoreline shoreline = reference == null ? null : reference.get();
         if (shoreline == null) {
             ShoreDistanceFunction function = key.function;
-            float oceanReach = function.shallowsWidth.most() + function.shelfWidth.most() + DEPTHS_RUN + function.edgeRoughness.strength;
-            float landReach = (function.coastWidth.most() - 17.5F) * (1.0F + RAMP_EXTENT) + INLAND_BLEND;
-            shoreline = new Shoreline(input, Math.max(oceanReach, landReach));
+            shoreline = new Shoreline(input, Math.max(function.oceanReach(), function.landReach()));
             SHARED.put(key, new WeakReference<>(shoreline));
         }
         return shoreline;
     }
 
-    @Override
-    public DensityFunction rewriteChildren(DfRewriteRule rule) {
+    private float oceanReach() {
+        return this.shallowsWidth.most() + this.shelfWidth.most() + DEPTHS_RUN + this.edgeRoughness.strength;
+    }
+
+    private float landReach() {
+        return (this.coastWidth.most() - 17.5F) * (1.0F + RAMP_EXTENT) + INLAND_BLEND;
+    }
+
+    @Override public DensityFunction rewriteChildren(DfRewriteRule rule) {
         DensityFunction rewritten = rule.rewrite(this.input);
         return rewritten == this.input ? this : new ShoreDistanceFunction(rewritten, this.coastWidth, this.shallowsWidth, this.shelfWidth, this.variationScale, this.edgeRoughness);
     }
 
-    @Override
-    public Interval range() {
+    @Override public Interval range() {
         Interval range = this.input.range();
         return Interval.of(Math.min(range.min(), DEPTHS_FLOOR), Math.max(range.max(), LOWLANDS_FLOOR));
     }
 
-    @Override
-    public int domainAxes() {
+    @Override public int domainAxes() {
         return this.input.domainAxes() | AXIS_X | AXIS_Z;
     }
 
-    @Override
-    public MapCodec<? extends DensityFunction> codec() {
+    @Override public MapCodec<? extends DensityFunction> codec() {
         return CODEC;
     }
 
-    record Sampler(ShoreDistanceFunction function, DensitySampler input, long salt, Shoreline shoreline, ArchipelagoFunction.Sites islands) implements DensitySampler {
+    record Sampler(ShoreDistanceFunction function, DensitySampler input, long salt, Shoreline shoreline) implements DensitySampler {
 
-        @Override
-        public void sampleVolume(SamplerContext context, DensityBuffer buffer, DensityVolume volume) {
+        @Override public void sampleVolume(SamplerContext context, DensityBuffer buffer, DensityVolume volume) {
             this.input.sampleVolume(context, buffer, volume);
             for (int x = 0; x < volume.sizeX(); x++) {
                 for (int z = 0; z < volume.sizeZ(); z++) {
@@ -152,23 +147,25 @@ public record ShoreDistanceFunction(DensityFunction input, Width coastWidth, Wid
             return this.shoreline.distance(blockX, blockZ);
         }
 
-        @Override
-        public float sampleValue(SamplerContext context, int x, int y, int z) {
+        boolean speck(int blockX, int blockZ) {
+            return this.shoreline.dryCorners(blockX, blockZ) == 0;
+        }
+
+        @Override public float sampleValue(SamplerContext context, int x, int y, int z) {
             return this.shape(this.input.sampleValue(context, x, y, z), x, z);
         }
 
         private float shape(float raw, int blockX, int blockZ) {
             float distance = this.shoreline.distance(blockX, blockZ);
-            float island = this.islands == null ? 0.0F : this.islands.weight(blockX, blockZ, distance);
             double scaledX = blockX / (double) this.function.variationScale;
             double scaledZ = blockZ / (double) this.function.variationScale;
 
-            if (raw >= WATERLINE || distance > POCKET_REACH && this.shoreline.dry(blockX, blockZ)) {
-                if (island == 0.0F && distance >= (this.function.coastWidth.most() - 17.5F) * (1.0F + RAMP_EXTENT) + INLAND_BLEND) {
+            int dryCorners = this.shoreline.dryCorners(blockX, blockZ);
+            if (raw >= WATERLINE && dryCorners > 0 || distance > POCKET_REACH && dryCorners == 4) {
+                if (distance >= this.function.landReach()) {
                     return lerp(1.0F, LOWLANDS_FLOOR, Math.max(raw, LOWLANDS_FLOOR));
                 }
                 float coast = Math.max(1.0F, this.function.coastWidth.at(ValueNoise.sample(this.salt, scaledX, scaledZ, 1)) - 17.5F);
-                coast += (ISLAND_COAST - coast) * island;
                 if (distance <= coast) {
                     return lerp(distance / coast, WATERLINE, COAST_EDGE);
                 }
@@ -176,27 +173,21 @@ public record ShoreDistanceFunction(DensityFunction input, Width coastWidth, Wid
                 if (distance <= coast + rise) {
                     return lerp((distance - coast) / rise, COAST_EDGE, LOWLANDS_FLOOR);
                 }
-                float blend = Math.min(1.0F, (distance - coast - rise) / (INLAND_BLEND - 56.0F * island));
+                float blend = Math.min(1.0F, (distance - coast - rise) / INLAND_BLEND);
                 return lerp(blend * blend * (3.0F - 2.0F * blend), LOWLANDS_FLOOR, Math.max(raw, LOWLANDS_FLOOR));
             }
 
-            if (distance >= this.function.shallowsWidth.most() + this.function.shelfWidth.most() + DEPTHS_RUN + this.function.edgeRoughness.strength) {
+            if (distance >= this.function.oceanReach()) {
                 return lerp(1.0F, DEPTHS_EDGE, DEPTHS_FLOOR);
             }
 
-            if (island > 0.0F) {
-                distance += (this.islands.merge(blockX, blockZ, distance) - distance) * island;
-            }
             distance += this.function.edgeRoughness.offset(this.salt, blockX, blockZ) * Math.clamp((distance - ROUGHNESS_START) / ROUGHNESS_RAMP, 0.0F, 1.0F);
-            distance += ISLAND_DROP * island;
 
             float shallows = this.function.shallowsWidth.at(ValueNoise.sample(this.salt, scaledX, scaledZ, 2));
-            shallows += (ISLAND_SHALLOWS - this.function.shallowsWidth.base) * island;
             if (distance <= shallows) {
                 return lerp(distance / shallows, WATERLINE, SHELF_EDGE);
             }
             float shelf = this.function.shelfWidth.at(ValueNoise.sample(this.salt, scaledX, scaledZ, 3));
-            shelf += (ISLAND_SHELF - this.function.shelfWidth.base) * island;
             if (distance <= shallows + shelf) {
                 return lerp((distance - shallows) / shelf, SHELF_EDGE, DEPTHS_EDGE);
             }
@@ -270,12 +261,12 @@ public record ShoreDistanceFunction(DensityFunction input, Width coastWidth, Wid
             return (float) Math.sqrt(best);
         }
 
-        private boolean dry(int blockX, int blockZ) {
+        private int dryCorners(int blockX, int blockZ) {
             int tileX = Math.floorDiv(blockX, SPAN);
             int tileZ = Math.floorDiv(blockZ, SPAN);
             boolean[] dry = (this.margin > NEAR_MARGIN ? this.tile(this.nearTiles, NEAR_MARGIN, tileX, tileZ) : this.tile(this.tiles, this.margin, tileX, tileZ)).dry;
             int node = (blockZ - tileZ * SPAN) / SPACING * (CELLS + 1) + (blockX - tileX * SPAN) / SPACING;
-            return dry[node] && dry[node + 1] && dry[node + CELLS + 1] && dry[node + CELLS + 2];
+            return (dry[node] ? 1 : 0) + (dry[node + 1] ? 1 : 0) + (dry[node + CELLS + 1] ? 1 : 0) + (dry[node + CELLS + 2] ? 1 : 0);
         }
 
         private Field tile(ConcurrentHashMap<Long, Tile> cache, int margin, int tileX, int tileZ) {
@@ -363,55 +354,54 @@ public record ShoreDistanceFunction(DensityFunction input, Width coastWidth, Wid
                     dry[z * (CELLS + 1) + x] = values[(z + margin) * size + x + margin] >= WATERLINE;
                     if (segment < 0) {
                         tile[offset] = Float.NaN;
-                    }
-                    else {
+                    } else {
                         System.arraycopy(segments, segment * 4, tile, offset, 4);
                     }
                 }
             }
-    return new Field(tile, dry);
-}
-
-private static void fillPockets(float[] values, int size) {
-    boolean[] seen = new boolean[values.length];
-    int[] pool = new int[values.length];
-    for (int start = 0; start < values.length; start++) {
-        if (seen[start] || values[start] >= WATERLINE) {
-            continue;
+            return new Field(tile, dry);
         }
-        seen[start] = true;
-        pool[0] = start;
-        int count = 1;
-        int minX = size;
-        int maxX = 0;
-        int minZ = size;
-        int maxZ = 0;
-        for (int next = 0; next < count; next++) {
-            int x = pool[next] % size;
-            int z = pool[next] / size;
-            minX = Math.min(minX, x);
-            maxX = Math.max(maxX, x);
-            minZ = Math.min(minZ, z);
-            maxZ = Math.max(maxZ, z);
-            for (int otherZ = Math.max(0, z - 1); otherZ <= Math.min(size - 1, z + 1); otherZ++) {
-                for (int otherX = Math.max(0, x - 1); otherX <= Math.min(size - 1, x + 1); otherX++) {
-                    int other = otherZ * size + otherX;
-                    if (!seen[other] && values[other] < WATERLINE) {
-                        seen[other] = true;
-                        pool[count++] = other;
+
+        private static void fillPockets(float[] values, int size) {
+            boolean[] seen = new boolean[values.length];
+            int[] pool = new int[values.length];
+            for (int start = 0; start < values.length; start++) {
+                if (seen[start] || values[start] >= WATERLINE) {
+                    continue;
+                }
+                seen[start] = true;
+                pool[0] = start;
+                int count = 1;
+                int minX = size;
+                int maxX = 0;
+                int minZ = size;
+                int maxZ = 0;
+                for (int next = 0; next < count; next++) {
+                    int x = pool[next] % size;
+                    int z = pool[next] / size;
+                    minX = Math.min(minX, x);
+                    maxX = Math.max(maxX, x);
+                    minZ = Math.min(minZ, z);
+                    maxZ = Math.max(maxZ, z);
+                    for (int otherZ = Math.max(0, z - 1); otherZ <= Math.min(size - 1, z + 1); otherZ++) {
+                        for (int otherX = Math.max(0, x - 1); otherX <= Math.min(size - 1, x + 1); otherX++) {
+                            int other = otherZ * size + otherX;
+                            if (!seen[other] && values[other] < WATERLINE) {
+                                seen[other] = true;
+                                pool[count++] = other;
+                            }
+                        }
+                    }
+                }
+                if (count <= POCKET_NODES && minX > 0 && minZ > 0 && maxX < size - 1 && maxZ < size - 1 && maxX - minX <= POCKET_SPAN && maxZ - minZ <= POCKET_SPAN) {
+                    for (int i = 0; i < count; i++) {
+                        values[pool[i]] = WATERLINE;
                     }
                 }
             }
         }
-        if (count <= POCKET_NODES && minX > 0 && minZ > 0 && maxX < size - 1 && maxZ < size - 1 && maxX - minX <= POCKET_SPAN && maxZ - minZ <= POCKET_SPAN) {
-            for (int i = 0; i < count; i++) {
-                values[pool[i]] = WATERLINE;
-            }
-        }
-    }
-}
 
-private static void spread(int margin, int[] nearest, float[] best, int size, int x, int z, int direction, float[] segments) {
+        private static void spread(int margin, int[] nearest, float[] best, int size, int x, int z, int direction, float[] segments) {
             int node = z * size + x;
             int previousZ = z + direction;
             if (previousZ >= 0 && previousZ < size) {

@@ -24,13 +24,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class CampfireBlockMixin {
 
     @Inject(method = "useItemOn", at = @At("HEAD"), cancellable = true)
-    private void onUseWithItem(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
+    private void calcium$lightWithStick(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
 
-        if (state.getValue(CampfireBlock.LIT)) return;
-        if (state.getValue(CampfireBlock.WATERLOGGED)) return;
+        if (state.getValue(CampfireBlock.LIT) || state.getValue(CampfireBlock.WATERLOGGED)) {
+            return;
+        }
 
-        ItemStack itemStack = player.getItemInHand(hand);
-        if (itemStack.is(Items.STICK)) {
+        if (stack.is(Items.STICK)) {
             level.playSound(null, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.4F + 0.8F);
 
             if (!level.isClientSide()) {
@@ -38,12 +38,11 @@ public abstract class CampfireBlockMixin {
                     level.setBlockAndUpdate(pos, state.setValue(CampfireBlock.LIT, true));
                 }
                 if (!player.isCreative()) {
-                    itemStack.shrink(1);
+                    stack.shrink(1);
                 }
             }
 
             cir.setReturnValue(InteractionResult.SUCCESS);
-            cir.cancel();
 
         }
 

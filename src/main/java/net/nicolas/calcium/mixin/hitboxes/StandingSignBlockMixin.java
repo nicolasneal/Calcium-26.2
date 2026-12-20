@@ -27,14 +27,11 @@ public abstract class StandingSignBlockMixin {
     @Inject(method = "getShape", at = @At("HEAD"), cancellable = true)
     private void calcium$shapeStandingSign(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context, CallbackInfoReturnable<VoxelShape> cir) {
         if ((Object) this instanceof StandingSignBlock) {
-            int rotation = state.getValue(StandingSignBlock.ROTATION);
-            if (rotation % 8 == 0) {
-                cir.setReturnValue(PERPENDICULAR_SHAPE_X);
-            } else if (rotation % 8 == 4) {
-                cir.setReturnValue(PERPENDICULAR_SHAPE_Z);
-            } else {
-                cir.setReturnValue(ROTATED_SHAPE);
-            }
+            cir.setReturnValue(switch (state.getValue(StandingSignBlock.ROTATION) % 8) {
+                case 0 -> PERPENDICULAR_SHAPE_X;
+                case 4 -> PERPENDICULAR_SHAPE_Z;
+                default -> ROTATED_SHAPE;
+            });
         }
     }
 

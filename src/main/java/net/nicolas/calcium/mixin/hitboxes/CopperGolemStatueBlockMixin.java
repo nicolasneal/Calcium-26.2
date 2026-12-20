@@ -15,8 +15,8 @@ public abstract class CopperGolemStatueBlockMixin extends Block {
 
     @Unique private static final VoxelShape NEW_SHAPE = Block.column(12.0, 0.0, 16.0);
 
-    public CopperGolemStatueBlockMixin(Properties settings) {
-        super(settings);
+    public CopperGolemStatueBlockMixin(Properties properties) {
+        super(properties);
     }
 
     @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

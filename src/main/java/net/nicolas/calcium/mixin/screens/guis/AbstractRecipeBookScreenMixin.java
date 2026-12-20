@@ -5,6 +5,8 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.client.input.KeyEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.RecipeBookMenu;
 import net.nicolas.calcium.core.CalciumClient;
 import org.spongepowered.asm.mixin.Final;
@@ -22,7 +24,7 @@ public abstract class AbstractRecipeBookScreenMixin<T extends RecipeBookMenu> ex
 
     @Shadow protected abstract void onRecipeBookButtonClick();
 
-    public AbstractRecipeBookScreenMixin(T menu, net.minecraft.world.entity.player.Inventory inventory, net.minecraft.network.chat.Component title) {
+    public AbstractRecipeBookScreenMixin(T menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
     }
 
@@ -33,8 +35,12 @@ public abstract class AbstractRecipeBookScreenMixin<T extends RecipeBookMenu> ex
 
     @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
     private void calcium$toggleRecipeBookWithR(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
-        if (!CalciumClient.TOGGLE_RECIPE_BOOK_KEY.matches(event)) return;
-        if (this.recipeBookComponent.isVisible() && this.isInputCaptured()) return;
+        if (!CalciumClient.TOGGLE_RECIPE_BOOK_KEY.matches(event)) {
+            return;
+        }
+        if (this.recipeBookComponent.isVisible() && this.isInputCaptured()) {
+            return;
+        }
 
         this.recipeBookComponent.toggleVisibility();
         this.updateScreenPositions();

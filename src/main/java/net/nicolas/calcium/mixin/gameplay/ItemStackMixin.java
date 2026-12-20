@@ -45,11 +45,7 @@ public abstract class ItemStackMixin {
     private void calcium$fixRarity(CallbackInfoReturnable<Rarity> cir) {
 
         if (COMMON_RARITY_ITEMS.contains(this.getItem())) {
-            if (this.isEnchanted()) {
-                cir.setReturnValue(Rarity.RARE);
-            } else {
-                cir.setReturnValue(Rarity.COMMON);
-            }
+            cir.setReturnValue(this.isEnchanted() ? Rarity.RARE : Rarity.COMMON);
         }
 
     }

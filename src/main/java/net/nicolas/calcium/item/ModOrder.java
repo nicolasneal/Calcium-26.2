@@ -655,6 +655,7 @@ public class ModOrder {
             Items.ORANGE_POPLAR_LEAVES,
             Items.YELLOW_POPLAR_LEAVES,
             ModBlocks.WILLOW_LEAVES,
+            ModBlocks.JACARANDA_LEAVES,
             Items.AZALEA_LEAVES,
             Items.FLOWERING_AZALEA_LEAVES,
             Items.MUSHROOM_STEM,
@@ -772,12 +773,14 @@ public class ModOrder {
             Items.PALE_OAK_SAPLING,
             Items.POPLAR_SAPLING,
             ModBlocks.WILLOW_SAPLING,
+            ModBlocks.JACARANDA_SAPLING,
             Items.AZALEA,
             Items.FLOWERING_AZALEA,
 
             Items.SHORT_GRASS,
             Items.BUSH,
             Items.FERN,
+            ModBlocks.LAVENDER,
             Items.FIREFLY_BUSH,
             Items.RED_SHRUB,
             ModBlocks.BUSY_LIZZIE,
@@ -787,6 +790,7 @@ public class ModOrder {
             ModBlocks.ICY_IRIS,
             Items.SEAGRASS,
 
+            ModBlocks.REEDS,
             ModBlocks.BARLEY,
             ModBlocks.SEA_OATS,
             ModBlocks.PAMPAS,
@@ -835,7 +839,6 @@ public class ModOrder {
 
             Items.HANGING_ROOTS,
             Items.VINE,
-            ModBlocks.DUCKWEED,
             Items.LILY_PAD,
             Items.GLOW_LICHEN,
             Items.SCULK_VEIN,
@@ -848,6 +851,8 @@ public class ModOrder {
             ModBlocks.WILD_CARROT,
             ModBlocks.WILD_POTATO,
             ModBlocks.WILD_BEETROOT,
+            ModBlocks.WILD_PUMPKIN_STEM,
+            ModBlocks.WILD_MELON_STEM,
 
             Items.COCOA_BEANS,
             Items.SUGAR_CANE,

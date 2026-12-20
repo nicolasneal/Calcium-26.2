@@ -1,0 +1,54 @@
+{
+  "criteria": {
+    "has_ender_eye": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:ender_eye"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_ghast_tentacle": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:ghast_tentacle"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_pixie_dust": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:pixie_dust"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:enchanting/feather_falling_4"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_pixie_dust",
+      "has_ghast_tentacle",
+      "has_ender_eye"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:enchanting/feather_falling_4"
+    ]
+  }
+}

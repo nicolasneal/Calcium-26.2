@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:stonecutting/polished_veradite_from_veradite_stonecutter"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_veradite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:veradite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_veradite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:stonecutting/polished_veradite_from_veradite_stonecutter"
+    ]
+  }
+}

@@ -8,4 +8,5 @@ public final class ModFluids {
     public static final FlowingFluid ECTOPLASM = new EctoplasmFluid();
 
     private ModFluids() {}
+
 }

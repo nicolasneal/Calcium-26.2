@@ -17,8 +17,7 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -60,13 +59,12 @@
       "minecraft:spring_lava"
     ],
     [
-      "calcium:carpets/grass_scarce",
-      "calcium:patches/bush_sparse",
-      "minecraft:glow_lichen",
       "minecraft:trees_water",
+      "calcium:patches/bush_sparse",
       "minecraft:warm_ocean_vegetation",
       "minecraft:seagrass_warm",
-      "minecraft:sea_pickle"
+      "minecraft:sea_pickle",
+      "minecraft:glow_lichen"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -184,6 +182,15 @@
                 "max_inclusive": 2
               },
               "weight": 2
+            },
+            {
+              "type": "calcium:sunfish",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 2
+              },
+              "weight": 5
             }
           ]
         }

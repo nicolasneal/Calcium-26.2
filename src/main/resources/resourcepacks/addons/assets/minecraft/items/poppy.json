@@ -1,0 +1,10 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "minecraft:item/poppy",
+    "tints": [
+      { "type": "calcium:biome", "kind": "grass" },
+      { "type": "minecraft:constant", "value": 16777215 }
+    ]
+  }
+}

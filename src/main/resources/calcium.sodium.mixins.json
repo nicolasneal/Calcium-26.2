@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "package": "net.nicolas.calcium.mixin.client.biomeblend",
+  "compatibilityLevel": "JAVA_25",
+  "minVersion": "0.8",
+  "client": [
+    "SodiumLevelColorCacheMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

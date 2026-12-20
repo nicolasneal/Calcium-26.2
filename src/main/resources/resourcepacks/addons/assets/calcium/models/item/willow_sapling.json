@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "calcium:item/willow_sapling"
+    "layer0": "calcium:block/willow_sapling"
   }
 }

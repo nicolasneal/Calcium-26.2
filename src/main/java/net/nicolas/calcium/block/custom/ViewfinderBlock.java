@@ -8,7 +8,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
@@ -25,10 +24,10 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.nicolas.calcium.block.ModBlocks;
+import net.nicolas.calcium.core.util.WaterloggingHelper;
 import net.nicolas.calcium.block.entity.ViewfinderBlockEntity;
 import org.jspecify.annotations.Nullable;
 
@@ -51,9 +50,7 @@ public class ViewfinderBlock extends DirectionalBlock implements EntityBlock, Si
     }
 
     @Override public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-        LevelAccessor level = context.getLevel();
-        BlockPos pos = context.getClickedPos();
-        return this.defaultBlockState().setValue(FACING, context.getClickedFace()).setValue(WATERLOGGED, level.getFluidState(pos).isSourceOfType(Fluids.WATER));
+        return WaterloggingHelper.withWaterlogged(this.defaultBlockState().setValue(FACING, context.getClickedFace()), context.getLevel(), context.getClickedPos());
     }
 
     @Override protected BlockState rotate(BlockState state, Rotation rotation) {
@@ -65,13 +62,11 @@ public class ViewfinderBlock extends DirectionalBlock implements EntityBlock, Si
     }
 
     @Override protected FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
+        return WaterloggingHelper.fluidState(state, super.getFluidState(state));
     }
 
     @Override protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction directionToNeighbour, BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {
-        if (state.getValue(WATERLOGGED)) {
-            ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
-        }
+        WaterloggingHelper.scheduleWaterTick(ticks, level, pos, state);
         return super.updateShape(state, level, ticks, pos, directionToNeighbour, neighbourPos, neighbourState, random);
     }
 

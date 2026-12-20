@@ -15,8 +15,8 @@ public abstract class BannerBlockMixin extends Block {
 
     @Unique private static final VoxelShape NEW_SHAPE = Block.column(10.0, 0.0, 30.0);
 
-    public BannerBlockMixin(Properties settings) {
-        super(settings);
+    public BannerBlockMixin(Properties properties) {
+        super(properties);
     }
 
     @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

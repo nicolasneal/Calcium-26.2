@@ -6,7 +6,7 @@
     "water_color": "#4B95BC",
     "grass_color": "#E4CE9F",
     "dirt_color": "#CFA87C",
-    "foliage_color": "#77AB2F",
+    "foliage_color": "#88B739",
     "dry_foliage_color": "#A37546"
   },
   "carvers": [
@@ -17,8 +17,7 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -60,22 +59,19 @@
       "minecraft:spring_lava"
     ],
     [
-      "calcium:carpets/grass_sparse",
-      "calcium:patches/bush_sparse",
+      "calcium:carpets/grass_scarce",
+      "calcium:patches/dry_grass",
       "calcium:patches/sea_oats",
-      "minecraft:glow_lichen",
-      "minecraft:patch_dry_grass_desert",
-      "minecraft:patch_sugar_cane",
-      "minecraft:patch_firefly_bush_near_water",
-      "minecraft:seagrass_river"
+      "calcium:patches/seagrass_river",
+      "minecraft:glow_lichen"
     ],
     [
       "minecraft:freeze_top_layer"
     ]
   ],
   "attributes": {
-    "minecraft:visual/fog_color": "#A1C3EF",
-    "minecraft:visual/sky_color": "#6BA0E5",
+    "minecraft:visual/fog_color": "#A4CFF0",
+    "minecraft:visual/sky_color": "#6BA9E5",
     "minecraft:visual/water_fog_color": "#296181",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {

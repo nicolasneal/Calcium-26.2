@@ -52,18 +52,14 @@ public class TallCropBlock extends DoublePlantBlock implements BonemealableBlock
         return false;
     }
 
-    @Override protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
-        if (state.getValue(AGE) == 0) {
-            return this.shapeStage0();
-        }
-        if (state.getValue(AGE) == 1) {
-            return this.shapeStage1();
-        }
+    @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         boolean upper = state.getValue(HALF) == DoubleBlockHalf.UPPER;
-        if (state.getValue(AGE) == 2) {
-            return upper ? this.shapeStage2Upper() : this.shapeStage2Lower();
-        }
-        return upper ? this.shapeStage3Upper() : this.shapeStage3Lower();
+        return switch (state.getValue(AGE)) {
+            case 0 -> this.shapeStage0();
+            case 1 -> this.shapeStage1();
+            case 2 -> upper ? this.shapeStage2Upper() : this.shapeStage2Lower();
+            default -> upper ? this.shapeStage3Upper() : this.shapeStage3Lower();
+        };
     }
 
     protected VoxelShape shapeStage0() {
@@ -157,17 +153,17 @@ public class TallCropBlock extends DoublePlantBlock implements BonemealableBlock
         return state.getValue(AGE) >= MAX_AGE;
     }
 
-    private TallCropBlock.@Nullable PosAndState getLowerHalf(LevelReader level, BlockPos pos, BlockState state) {
+    private @Nullable PosAndState getLowerHalf(LevelReader level, BlockPos pos, BlockState state) {
         if (isLower(state)) {
-            return new TallCropBlock.PosAndState(pos, state);
+            return new PosAndState(pos, state);
         }
         BlockPos lowerPos = pos.below();
         BlockState lowerState = level.getBlockState(lowerPos);
-        return isLower(lowerState) ? new TallCropBlock.PosAndState(lowerPos, lowerState) : null;
+        return isLower(lowerState) ? new PosAndState(lowerPos, lowerState) : null;
     }
 
     @Override public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
-        TallCropBlock.PosAndState lowerHalf = this.getLowerHalf(level, pos, state);
+        PosAndState lowerHalf = this.getLowerHalf(level, pos, state);
         if (lowerHalf == null || lowerHalf.state.getValue(WAXED)) {
             return false;
         }
@@ -179,7 +175,7 @@ public class TallCropBlock extends DoublePlantBlock implements BonemealableBlock
     }
 
     @Override public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
-        TallCropBlock.PosAndState lowerHalf = this.getLowerHalf(level, pos, state);
+        PosAndState lowerHalf = this.getLowerHalf(level, pos, state);
         if (lowerHalf != null) {
             this.grow(level, lowerHalf.state, lowerHalf.pos);
         }

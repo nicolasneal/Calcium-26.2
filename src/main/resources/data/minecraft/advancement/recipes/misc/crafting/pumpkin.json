@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_pumpkin_slice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:pumpkin_slice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "minecraft:crafting/pumpkin"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_pumpkin_slice"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:crafting/pumpkin"
+    ]
+  }
+}

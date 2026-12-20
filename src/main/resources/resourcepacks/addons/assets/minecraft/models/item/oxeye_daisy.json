@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/oxeye_daisy"
+    "layer0": "minecraft:item/plants/oxeye_daisy_stem",
+    "layer1": "minecraft:item/plants/oxeye_daisy_flower"
   }
 }

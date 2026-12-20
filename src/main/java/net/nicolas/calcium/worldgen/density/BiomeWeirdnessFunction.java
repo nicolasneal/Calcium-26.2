@@ -15,13 +15,11 @@ import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 import net.minecraft.world.level.levelgen.densityfunction.ScopedDensityBuffer;
 
 import java.util.List;
-import java.util.Optional;
 
-public record BiomeWeirdnessFunction(DensityFunction input, DensityFunction selector, float oceanBelow, Layout land, Layout ocean, Optional<DensityFunction> islands) implements DensityFunction {
+public record BiomeWeirdnessFunction(DensityFunction input, DensityFunction selector, float oceanBelow, Layout land, Layout ocean) implements DensityFunction {
 
     public static final int MAX_VARIANTS = 3;
     public static final float STRIDE = 2.0F;
-    public static final float ISLAND_OFFSET = STRIDE * MAX_VARIANTS;
 
     private static final Identifier SALT_ID = Identifier.fromNamespaceAndPath("calcium", "biome_weirdness");
     private static final long OCEAN_SALT = 0x5DEECE66DL;
@@ -31,8 +29,7 @@ public record BiomeWeirdnessFunction(DensityFunction input, DensityFunction sele
         DensityFunction.CODEC.fieldOf("selector").forGetter(BiomeWeirdnessFunction::selector),
         Codec.FLOAT.fieldOf("ocean_below").forGetter(BiomeWeirdnessFunction::oceanBelow),
         Layout.CODEC.fieldOf("land").forGetter(BiomeWeirdnessFunction::land),
-        Layout.CODEC.fieldOf("ocean").forGetter(BiomeWeirdnessFunction::ocean),
-        DensityFunction.CODEC.optionalFieldOf("islands").forGetter(BiomeWeirdnessFunction::islands)
+        Layout.CODEC.fieldOf("ocean").forGetter(BiomeWeirdnessFunction::ocean)
     ).apply(instance, BiomeWeirdnessFunction::new));
 
     public record Layout(float cellSize, float jitter, float reach, float edgeWarpScale, float edgeWarpStrength, List<Float> shares) {
@@ -74,53 +71,42 @@ public record BiomeWeirdnessFunction(DensityFunction input, DensityFunction sele
 
     }
 
-    @Override
-    public DensitySampler compileSampler(CompileContext context) {
+    @Override public DensitySampler compileSampler(CompileContext context) {
         long salt = context.createRandom(SALT_ID).nextLong();
-        return new Sampler(this.input.compileSampler(context), this.selector.compileSampler(context), this.oceanBelow, this.land.compile(salt), this.ocean.compile(salt ^ OCEAN_SALT), this.islands.map(function -> function.compileSampler(context)).orElse(null));
+        return new Sampler(this.input.compileSampler(context), this.selector.compileSampler(context), this.oceanBelow, this.land.compile(salt), this.ocean.compile(salt ^ OCEAN_SALT));
     }
 
-    @Override
-    public DensityFunction rewriteChildren(DfRewriteRule rule) {
+    @Override public DensityFunction rewriteChildren(DfRewriteRule rule) {
         DensityFunction rewrittenInput = rule.rewrite(this.input);
         DensityFunction rewrittenSelector = rule.rewrite(this.selector);
-        Optional<DensityFunction> rewrittenIslands = this.islands.map(rule::rewrite);
-        return rewrittenInput == this.input && rewrittenSelector == this.selector && rewrittenIslands.orElse(null) == this.islands.orElse(null) ? this : new BiomeWeirdnessFunction(rewrittenInput, rewrittenSelector, this.oceanBelow, this.land, this.ocean, rewrittenIslands);
+        return rewrittenInput == this.input && rewrittenSelector == this.selector ? this : new BiomeWeirdnessFunction(rewrittenInput, rewrittenSelector, this.oceanBelow, this.land, this.ocean);
     }
 
-    @Override
-    public Interval range() {
+    @Override public Interval range() {
         Interval range = this.input.range();
         float high = Math.max(Math.abs(range.min()), Math.abs(range.max()));
         float low = range.min() <= 0.0F && range.max() >= 0.0F ? 0.0F : Math.min(Math.abs(range.min()), Math.abs(range.max()));
         int variants = Math.max(this.land.shares.size(), this.ocean.shares.size());
-        return Interval.of(low, high + (this.islands.isPresent() ? ISLAND_OFFSET : STRIDE * (variants - 1)));
+        return Interval.of(low, high + STRIDE * (variants - 1));
     }
 
-    @Override
-    public int domainAxes() {
-        return this.input.domainAxes() | this.selector.domainAxes() | this.islands.map(DensityFunction::domainAxes).orElse(0) | AXIS_X | AXIS_Z;
+    @Override public int domainAxes() {
+        return this.input.domainAxes() | this.selector.domainAxes() | AXIS_X | AXIS_Z;
     }
 
-    @Override
-    public MapCodec<? extends DensityFunction> codec() {
+    @Override public MapCodec<? extends DensityFunction> codec() {
         return CODEC;
     }
 
-    private record Sampler(DensitySampler input, DensitySampler selector, float oceanBelow, Patches land, Patches ocean, DensitySampler islands) implements DensitySampler {
+    private record Sampler(DensitySampler input, DensitySampler selector, float oceanBelow, Patches land, Patches ocean) implements DensitySampler {
 
-        @Override
-        public void sampleVolume(SamplerContext context, DensityBuffer buffer, DensityVolume volume) {
+        @Override public void sampleVolume(SamplerContext context, DensityBuffer buffer, DensityVolume volume) {
             this.input.sampleVolume(context, buffer, volume);
-            try (ScopedDensityBuffer selected = context.acquireBuffer(volume); ScopedDensityBuffer masked = context.acquireBuffer(volume)) {
+            try (ScopedDensityBuffer selected = context.acquireBuffer(volume)) {
                 this.selector.sampleVolume(context, selected, volume);
-                if (this.islands != null) {
-                    this.islands.sampleVolume(context, masked, volume);
-                }
                 for (int x = 0; x < volume.sizeX(); x++) {
                     for (int z = 0; z < volume.sizeZ(); z++) {
-                        float mask = this.islands == null ? 0.0F : masked.get(volume.indexUnchecked(x, 0, z));
-                        float offset = this.offset(selected.get(volume.indexUnchecked(x, 0, z)), mask, volume.blockX(x), volume.blockZ(z));
+                        float offset = this.offset(selected.get(volume.indexUnchecked(x, 0, z)), volume.blockX(x), volume.blockZ(z));
                         for (int y = 0; y < volume.sizeY(); y++) {
                             int index = volume.indexUnchecked(x, y, z);
                             buffer.set(index, Math.min(Math.abs(buffer.get(index)), 1.0F) + offset);
@@ -130,16 +116,11 @@ public record BiomeWeirdnessFunction(DensityFunction input, DensityFunction sele
             }
         }
 
-        @Override
-        public float sampleValue(SamplerContext context, int x, int y, int z) {
-            float mask = this.islands == null ? 0.0F : this.islands.sampleValue(context, x, 0, z);
-            return Math.min(Math.abs(this.input.sampleValue(context, x, y, z)), 1.0F) + this.offset(this.selector.sampleValue(context, x, 0, z), mask, x, z);
+        @Override public float sampleValue(SamplerContext context, int x, int y, int z) {
+            return Math.min(Math.abs(this.input.sampleValue(context, x, y, z)), 1.0F) + this.offset(this.selector.sampleValue(context, x, 0, z), x, z);
         }
 
-        private float offset(float selected, float mask, int blockX, int blockZ) {
-            if (mask > 0.5F && selected >= this.oceanBelow - 0.02F) {
-                return ISLAND_OFFSET;
-            }
+        private float offset(float selected, int blockX, int blockZ) {
             return STRIDE * (selected < this.oceanBelow ? this.ocean : this.land).variant(blockX, blockZ);
         }
 

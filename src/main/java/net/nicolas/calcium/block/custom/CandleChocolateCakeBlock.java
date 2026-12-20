@@ -2,12 +2,13 @@ package net.nicolas.calcium.block.custom;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.stats.Stats;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -27,7 +28,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraft.stats.Stats;
 import net.nicolas.calcium.block.ModBlocks;
 import net.nicolas.calcium.item.ModItems;
 
@@ -41,14 +41,12 @@ public class CandleChocolateCakeBlock extends AbstractCandleBlock {
     private static final VoxelShape SHAPE = Shapes.or(Block.column(2.0, 8.0, 14.0), Block.column(14.0, 0.0, 8.0));
     private static final Map<CandleBlock, CandleChocolateCakeBlock> BY_CANDLE = new HashMap<>();
     private static final Iterable<Vec3> PARTICLE_OFFSETS = List.of(new Vec3(8.0, 16.0, 8.0).scale(0.0625));
-    private final CandleBlock candleBlock;
 
     public CandleChocolateCakeBlock(Block block, Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(LIT, false));
         if (block instanceof CandleBlock matchingCandleBlock) {
             BY_CANDLE.put(matchingCandleBlock, this);
-            this.candleBlock = matchingCandleBlock;
         } else {
             throw new IllegalArgumentException("Expected block to be of " + CandleBlock.class + " was " + block.getClass());
         }

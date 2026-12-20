@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:random_selector",
+  "default": "calcium:trees/dark_oak_shelf",
+  "features": [
+    {
+      "chance": 0.025,
+      "feature": {
+        "feature": "calcium:trees/huge_brown_mushroom",
+        "placement": []
+      }
+    },
+    {
+      "chance": 0.02564103,
+      "feature": {
+        "feature": "minecraft:huge_red_mushroom",
+        "placement": []
+      }
+    },
+    {
+      "chance": 0.00526316,
+      "feature": "minecraft:fallen_oak_tree"
+    },
+    {
+      "chance": 0.05291005,
+      "feature": "minecraft:birch_bees_002_leaf_litter"
+    },
+    {
+      "chance": 0.21787709,
+      "feature": "calcium:trees/fancy_oak_shelf"
+    }
+  ]
+}

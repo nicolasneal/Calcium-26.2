@@ -33,20 +33,19 @@ public class ModItems {
 
     public static final String MOD_ID = "calcium";
 
-    // BLOCKS (5)
+    // BLOCKS (4)
 
-    public static final Item WILLOW_SIGN = register("willow_sign", settings -> new StandingAndWallBlockItem(ModBlocks.WILLOW_SIGN, ModBlocks.WILLOW_WALL_SIGN, Direction.DOWN, settings), new Item.Properties().useBlockDescriptionPrefix().stacksTo(64).signText());
-    public static final Item WILLOW_HANGING_SIGN = register("willow_hanging_sign", settings -> new HangingSignItem(ModBlocks.WILLOW_HANGING_SIGN, ModBlocks.WILLOW_WALL_HANGING_SIGN, settings), new Item.Properties().useBlockDescriptionPrefix().stacksTo(64).signText());
-    public static final Item CHORUS_SIGN = register("chorus_sign", settings -> new StandingAndWallBlockItem(ModBlocks.CHORUS_SIGN, ModBlocks.CHORUS_WALL_SIGN, Direction.DOWN, settings), new Item.Properties().useBlockDescriptionPrefix().stacksTo(64).signText());
-    public static final Item CHORUS_HANGING_SIGN = register("chorus_hanging_sign", settings -> new HangingSignItem(ModBlocks.CHORUS_HANGING_SIGN, ModBlocks.CHORUS_WALL_HANGING_SIGN, settings), new Item.Properties().useBlockDescriptionPrefix().stacksTo(64).signText());
-    public static final Item DUCKWEED = register("duckweed", settings -> new PlaceOnFluidBlockItem(ModBlocks.DUCKWEED, settings), new Item.Properties().useBlockDescriptionPrefix().stacksTo(64));
+    public static final Item WILLOW_SIGN = register("willow_sign", properties -> new StandingAndWallBlockItem(ModBlocks.WILLOW_SIGN, ModBlocks.WILLOW_WALL_SIGN, Direction.DOWN, properties), new Item.Properties().useBlockDescriptionPrefix().stacksTo(64).signText());
+    public static final Item CHORUS_SIGN = register("chorus_sign", properties -> new StandingAndWallBlockItem(ModBlocks.CHORUS_SIGN, ModBlocks.CHORUS_WALL_SIGN, Direction.DOWN, properties), new Item.Properties().useBlockDescriptionPrefix().stacksTo(64).signText());
+    public static final Item WILLOW_HANGING_SIGN = register("willow_hanging_sign", properties -> new HangingSignItem(ModBlocks.WILLOW_HANGING_SIGN, ModBlocks.WILLOW_WALL_HANGING_SIGN, properties), new Item.Properties().useBlockDescriptionPrefix().stacksTo(64).signText());
+    public static final Item CHORUS_HANGING_SIGN = register("chorus_hanging_sign", properties -> new HangingSignItem(ModBlocks.CHORUS_HANGING_SIGN, ModBlocks.CHORUS_WALL_HANGING_SIGN, properties), new Item.Properties().useBlockDescriptionPrefix().stacksTo(64).signText());
 
     // TRANSPORTATION (4)
 
-    public static final Item WILLOW_BOAT = register("willow_boat", settings -> new BoatItem(settings), new Item.Properties().stacksTo(1).spawns(ModEntities.WILLOW_BOAT));
-    public static final Item WILLOW_CHEST_BOAT = register("willow_chest_boat", settings -> new BoatItem(settings), new Item.Properties().stacksTo(1).spawns(ModEntities.WILLOW_CHEST_BOAT));
-    public static final Item CHORUS_BOAT = register("chorus_boat", settings -> new BoatItem(settings), new Item.Properties().stacksTo(1).spawns(ModEntities.CHORUS_BOAT));
-    public static final Item CHORUS_CHEST_BOAT = register("chorus_chest_boat", settings -> new BoatItem(settings), new Item.Properties().stacksTo(1).spawns(ModEntities.CHORUS_CHEST_BOAT));
+    public static final Item WILLOW_BOAT = register("willow_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(ModEntities.WILLOW_BOAT));
+    public static final Item WILLOW_CHEST_BOAT = register("willow_chest_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(ModEntities.WILLOW_CHEST_BOAT));
+    public static final Item CHORUS_BOAT = register("chorus_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(ModEntities.CHORUS_BOAT));
+    public static final Item CHORUS_CHEST_BOAT = register("chorus_chest_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(ModEntities.CHORUS_CHEST_BOAT));
 
     // INGREDIENTS (19)
 
@@ -73,10 +72,9 @@ public class ModItems {
 
     public static final Item CRESCENT_BANNER_PATTERN = register("crescent_banner_pattern", Item::new, new Item.Properties().stacksTo(64).delayedComponent(DataComponents.PROVIDES_BANNER_PATTERNS, context -> context.getOrThrow(TagKey.create(Registries.BANNER_PATTERN, Identifier.fromNamespaceAndPath(MOD_ID, "pattern_item/crescent")))));
 
-    // FOOD AND DRINK (18)
+    // FOOD AND DRINK (20)
 
-    public static final Item FISH = register("fish", Item::new, new Item.Properties().stacksTo(64).food(ModFoods.FISH));
-    public static final Item COOKED_FISH = register("cooked_fish", Item::new, new Item.Properties().stacksTo(64).food(ModFoods.COOKED_FISH));
+    public static final Item AZUREBERRIES = register("azureberries", Item::new, new Item.Properties().stacksTo(64).food(ModFoods.AZUREBERRIES));
     public static final Item CHEVAL = register("cheval", Item::new, new Item.Properties().stacksTo(64).food(ModFoods.CHEVAL));
     public static final Item COOKED_CHEVAL = register("cooked_cheval", Item::new, new Item.Properties().stacksTo(64).food(ModFoods.COOKED_CHEVAL));
     public static final Item BEAR = register("bear", Item::new, new Item.Properties().stacksTo(64).food(ModFoods.BEAR));
@@ -87,48 +85,49 @@ public class ModItems {
     public static final Item COOKED_CHEVON = register("cooked_chevon", Item::new, new Item.Properties().stacksTo(64).food(ModFoods.COOKED_CHEVON));
     public static final Item FROG = register("frog", Item::new, new Item.Properties().stacksTo(64).food(ModFoods.FROG));
     public static final Item COOKED_FROG = register("cooked_frog", Item::new, new Item.Properties().stacksTo(64).food(ModFoods.COOKED_FROG));
+    public static final Item FISH = register("fish", Item::new, new Item.Properties().stacksTo(64).food(ModFoods.FISH));
+    public static final Item COOKED_FISH = register("cooked_fish", Item::new, new Item.Properties().stacksTo(64).food(ModFoods.COOKED_FISH));
     public static final Item TENTACLES = register("tentacles", Item::new, new Item.Properties().stacksTo(64).food(ModFoods.TENTACLES));
     public static final Item COOKED_TENTACLES = register("cooked_tentacles", Item::new, new Item.Properties().stacksTo(64).food(ModFoods.COOKED_TENTACLES));
     public static final Item COOKED_EGG = register("cooked_egg", Item::new, new Item.Properties().stacksTo(64).food(ModFoods.COOKED_EGG));
     public static final Item CHOCOLATE = register("chocolate", Item::new, new Item.Properties().stacksTo(64).food(ModFoods.CHOCOLATE));
-    public static final Item CHOCOLATE_CAKE = register("chocolate_cake", settings -> new BlockItem(ModBlocks.CHOCOLATE_CAKE, settings), new Item.Properties().useBlockDescriptionPrefix().stacksTo(64));
-    public static final Item PUMPKIN_CAKE_ROLL = register("pumpkin_cake_roll", settings -> new BlockItem(ModBlocks.PUMPKIN_CAKE_ROLL, settings), new Item.Properties().useBlockDescriptionPrefix().stacksTo(64));
-    public static final Item CHORUS_CAKE_ROLL = register("chorus_cake_roll", settings -> new BlockItem(ModBlocks.CHORUS_CAKE_ROLL, settings), new Item.Properties().useBlockDescriptionPrefix().stacksTo(64));
-    public static final Item AZUREBERRIES = register("azureberries", Item::new, new Item.Properties().stacksTo(64).food(ModFoods.AZUREBERRIES));
+    public static final Item CHOCOLATE_CAKE = register("chocolate_cake", properties -> new BlockItem(ModBlocks.CHOCOLATE_CAKE, properties), new Item.Properties().useBlockDescriptionPrefix().stacksTo(64));
+    public static final Item PUMPKIN_CAKE_ROLL = register("pumpkin_cake_roll", properties -> new BlockItem(ModBlocks.PUMPKIN_CAKE_ROLL, properties), new Item.Properties().useBlockDescriptionPrefix().stacksTo(64));
+    public static final Item CHORUS_CAKE_ROLL = register("chorus_cake_roll", properties -> new BlockItem(ModBlocks.CHORUS_CAKE_ROLL, properties), new Item.Properties().useBlockDescriptionPrefix().stacksTo(64));
 
     // SEEDS (3)
 
-    public static final Item MANEDROP_SEEDS = register("manedrop_seeds", settings -> new BlockItem(ModBlocks.MANEDROP_CROP, settings), new Item.Properties().stacksTo(64));
-    public static final Item GUZMANIA_SEEDS = register("guzmania_seeds", settings -> new BlockItem(ModBlocks.GUZMANIA_CROP, settings), new Item.Properties().stacksTo(64));
-    public static final Item AZUREBERRY_SEEDS = register("azureberry_seeds", settings -> new BlockItem(ModBlocks.AZUREBERRY_VINES, settings), new Item.Properties().stacksTo(64));
+    public static final Item AZUREBERRY_SEEDS = register("azureberry_seeds", properties -> new BlockItem(ModBlocks.AZUREBERRY_VINES, properties), new Item.Properties().stacksTo(64));
+    public static final Item GUZMANIA_SEEDS = register("guzmania_seeds", properties -> new BlockItem(ModBlocks.GUZMANIA_CROP, properties), new Item.Properties().stacksTo(64));
+    public static final Item MANEDROP_SEEDS = register("manedrop_seeds", properties -> new BlockItem(ModBlocks.MANEDROP_CROP, properties), new Item.Properties().stacksTo(64));
 
-    // TOOLS & UTILITY (11)
+    // TOOLS & UTILITY (12, 1)
 
+    public static final Item SIGNAL_CARD = register("signal_card", SignalCardItem::new, new Item.Properties().stacksTo(64));
+    public static final DataComponentType<GlobalPos> LINKED_FEED = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Identifier.fromNamespaceAndPath(MOD_ID, "linked_feed"), DataComponentType.<GlobalPos>builder().persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC).build());
     public static final Item WRENCH = register("wrench", WrenchItem::new, new Item.Properties().durability(238).enchantable(14).component(DataComponents.DEBUG_STICK_STATE, DebugStickState.EMPTY));
+    public static final Item BABY_SUNFISH_BUCKET = register("baby_sunfish_bucket", properties -> new MobBucketItem(ModEntities.SUNFISH, Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, properties), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(64));
+    public static final Item ECTOPLASM_BUCKET = register("ectoplasm_bucket", properties -> new EctoplasmBucketItem(ModBlocks.ECTOPLASM_FLUID, properties), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(64));
     public static final Item COPPER_COIN = register("copper_coin", Item::new, new Item.Properties().stacksTo(64));
     public static final Item IRON_COIN = register("iron_coin", Item::new, new Item.Properties().stacksTo(64));
     public static final Item GOLD_COIN = register("gold_coin", Item::new, new Item.Properties().stacksTo(64));
     public static final Item NETHERITE_COIN = register("netherite_coin", Item::new, new Item.Properties().stacksTo(64));
-    public static final Item ECTOPLASM_BUCKET = register("ectoplasm_bucket", settings -> new EctoplasmBucketItem(ModBlocks.ECTOPLASM_FLUID, settings), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(64));
-    public static final Item BABY_SUNFISH_BUCKET = register("baby_sunfish_bucket", settings -> new MobBucketItem(ModEntities.SUNFISH, Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, settings), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(64));
     public static final Item MUSIC_DISC_EPILOGUE = register("music_disc_epilogue", Item::new, new Item.Properties().jukeboxPlayable(ModSoundGroups.EPILOGUE).stacksTo(64));
     public static final Item MUSIC_DISC_BLISS = register("music_disc_bliss", Item::new, new Item.Properties().jukeboxPlayable(ModSoundGroups.BLISS).stacksTo(64));
     public static final Item MUSIC_DISC_DECAY = register("music_disc_decay", Item::new, new Item.Properties().jukeboxPlayable(ModSoundGroups.DECAY).stacksTo(64));
     public static final Item MUSIC_DISC_GLARE = register("music_disc_glare", Item::new, new Item.Properties().jukeboxPlayable(ModSoundGroups.GLARE).stacksTo(64));
-    public static final Item SIGNAL_CARD = register("signal_card", SignalCardItem::new, new Item.Properties().stacksTo(64));
-    public static final DataComponentType<GlobalPos> LINKED_FEED = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Identifier.fromNamespaceAndPath(MOD_ID, "linked_feed"), DataComponentType.<GlobalPos>builder().persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC).build());
 
     // SPAWN EGGS (3)
 
+    public static final Item SUNFISH_SPAWN_EGG = register("sunfish_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(ModEntities.SUNFISH).dispensed(DispenseBehaviorIds.SPAWN_EGG).stacksTo(64));
     public static final Item SEA_COW_SPAWN_EGG = register("sea_cow_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(ModEntities.SEA_COW).dispensed(DispenseBehaviorIds.SPAWN_EGG).stacksTo(64));
     public static final Item GIANT_CLAM_SPAWN_EGG = register("giant_clam_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(ModEntities.GIANT_CLAM).dispensed(DispenseBehaviorIds.SPAWN_EGG).stacksTo(64));
-    public static final Item SUNFISH_SPAWN_EGG = register("sunfish_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(ModEntities.SUNFISH).dispensed(DispenseBehaviorIds.SPAWN_EGG).stacksTo(64));
 
     public static void initialize() {}
 
-    private static <T extends Item> T register(String name, Function<Item.Properties, T> constructor, Item.Properties settings) {
+    private static <T extends Item> T register(String name, Function<Item.Properties, T> constructor, Item.Properties properties) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, name));
-        T item = constructor.apply(settings.setId(key));
+        T item = constructor.apply(properties.setId(key));
         if (item instanceof BlockItem blockItem) {
             blockItem.registerBlocks(Item.BY_BLOCK, item);
         }

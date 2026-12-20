@@ -57,7 +57,7 @@ public class WrenchItem extends Item {
             return InteractionResult.FAIL;
         }
         if (player instanceof ServerPlayer serverPlayer) {
-            this.cycleValue(serverPlayer, pos, state, newState, stack, context.getHand());
+            cycleValue(serverPlayer, pos, state, newState, stack, context.getHand());
         }
         return InteractionResult.SUCCESS;
     }
@@ -82,7 +82,7 @@ public class WrenchItem extends Item {
         });
     }
 
-    private void cycleValue(ServerPlayer player, BlockPos pos, BlockState state, BlockState newState, ItemStack stack, InteractionHand hand) {
+    private static void cycleValue(ServerPlayer player, BlockPos pos, BlockState state, BlockState newState, ItemStack stack, InteractionHand hand) {
         ServerLevel level = player.level();
         level.setBlock(pos, newState, 18);
         spawnBreakParticles(level, pos, state);

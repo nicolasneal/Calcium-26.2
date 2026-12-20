@@ -32,15 +32,8 @@ public abstract class DriedGhastBlockMixin extends HorizontalDirectionalBlock im
         builder.add(WAXED);
     }
 
-    @Inject(method = "tick", at = @At("HEAD"), cancellable = true)
-    private void calcium$freezeHydrationWhileWaxed(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
-        if (state.getValue(WAXED)) {
-            ci.cancel();
-        }
-    }
-
-    @Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)
-    private void calcium$skipSchedulingWhileWaxed(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
+    @Inject(method = {"tick", "randomTick"}, at = @At("HEAD"), cancellable = true)
+    private void calcium$freezeWhileWaxed(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
         if (state.getValue(WAXED)) {
             ci.cancel();
         }

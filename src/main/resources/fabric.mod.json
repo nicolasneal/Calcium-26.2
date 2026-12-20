@@ -15,7 +15,8 @@
   "icon": "assets/calcium/icon.png",
   "environment": "*",
   "mixins": [
-    "calcium.mixins.json"
+    "calcium.mixins.json",
+    "calcium.sodium.mixins.json"
   ],
   "entrypoints": {
     "main": [
@@ -23,6 +24,12 @@
     ],
     "client": [
       "net.nicolas.calcium.core.CalciumClient"
+    ],
+    "sodium:config_api_user": [
+      "net.nicolas.calcium.core.client.biomeblend.sodium.SodiumBiomeBlendConfigEntryPoint"
+    ],
+    "modmenu": [
+      "net.nicolas.calcium.core.client.CalciumModMenu"
     ]
   },
   "depends": {

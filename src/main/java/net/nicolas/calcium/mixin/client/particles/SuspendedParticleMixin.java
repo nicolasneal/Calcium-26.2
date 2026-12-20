@@ -13,8 +13,7 @@ public abstract class SuspendedParticleMixin implements TranslucentParticle {
 
     @Unique private boolean calcium$translucent = false;
 
-    @Override @Unique
-    public void calcium$setTranslucent(boolean translucent) {
+    @Override @Unique public void calcium$setTranslucent(boolean translucent) {
         this.calcium$translucent = translucent;
     }
 

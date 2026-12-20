@@ -17,7 +17,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.material.Fluids;
 import net.nicolas.calcium.core.util.WaterloggingHelper;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
@@ -46,14 +45,15 @@ public abstract class AbstractBedBlockMixin extends HorizontalDirectionalBlock i
 
     @ModifyReturnValue(method = "getStateForPlacement(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/level/block/state/BlockState;", at = @At("RETURN"))
     private @Nullable BlockState calcium$waterlogFootHalf(@Nullable BlockState original, BlockPlaceContext context) {
-        if (original == null) return null;
+        if (original == null) {
+            return null;
+        }
         return WaterloggingHelper.withWaterlogged(original, context.getLevel(), context.getClickedPos());
     }
 
     @Redirect(method = "setPlacedBy", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;setBlockAndUpdate(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Z"))
     private boolean calcium$waterlogHeadHalf(Level level, BlockPos pos, BlockState state) {
-        FluidState fluidState = level.getFluidState(pos);
-        return level.setBlockAndUpdate(pos, state.setValue(BlockStateProperties.WATERLOGGED, fluidState.isSourceOfType(Fluids.WATER)));
+        return level.setBlockAndUpdate(pos, WaterloggingHelper.withWaterlogged(state, level, pos));
     }
 
     @Inject(method = "updateShape", at = @At("HEAD"))

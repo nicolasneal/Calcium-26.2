@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_manedrop": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:manedrop"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:crafting/dyes/purple_dye_from_manedrop"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_manedrop"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:crafting/dyes/purple_dye_from_manedrop"
+    ]
+  }
+}

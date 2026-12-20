@@ -19,8 +19,8 @@ public abstract class IcicleBlockMixin extends Block {
     @Unique private static final VoxelShape CALCIUM_SHAPE_TIP_UP = Block.column(8.0, 0.0, 13.0);
     @Unique private static final VoxelShape CALCIUM_SHAPE_TIP_DOWN = Block.column(8.0, 3.0, 16.0);
 
-    public IcicleBlockMixin(Properties settings) {
-        super(settings);
+    public IcicleBlockMixin(Properties properties) {
+        super(properties);
     }
 
     @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

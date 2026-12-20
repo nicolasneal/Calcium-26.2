@@ -13,8 +13,8 @@ import net.nicolas.calcium.block.ModBlocks;
 
 public class IcyPlantBlock extends DirtPlantBlock implements BonemealableBlock {
 
-    public IcyPlantBlock(Properties settings) {
-        super(settings);
+    public IcyPlantBlock(Properties properties) {
+        super(properties);
     }
 
     @Override public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {

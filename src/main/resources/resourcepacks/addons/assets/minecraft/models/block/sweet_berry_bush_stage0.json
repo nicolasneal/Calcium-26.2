@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/tinted_cross",
+  "textures": {
+    "particle": "minecraft:block/particles/sweet_berry_bush_stage0",
+    "cross": "minecraft:block/plants/sweet_berry_bush_stage0_leaves"
+  }
+}

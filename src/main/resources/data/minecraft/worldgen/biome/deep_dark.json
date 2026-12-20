@@ -57,9 +57,9 @@
     ],
     [],
     [
-      "minecraft:glow_lichen",
       "minecraft:trees_plains",
-      "minecraft:patch_grass_plain"
+      "minecraft:patch_grass_plain",
+      "minecraft:glow_lichen"
     ],
     [
       "minecraft:freeze_top_layer"

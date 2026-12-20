@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/cornflower"
+    "layer0": "minecraft:item/plants/cornflower_stem",
+    "layer1": "minecraft:item/plants/cornflower_flower"
   }
 }

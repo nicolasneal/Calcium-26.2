@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_granite_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:granite_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:stonecutting/granite_brick_stairs_from_granite_bricks_stonecutter"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_granite_bricks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:stonecutting/granite_brick_stairs_from_granite_bricks_stonecutter"
+    ]
+  }
+}

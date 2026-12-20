@@ -3,10 +3,10 @@
   "downfall": 0.8,
   "has_precipitation": true,
   "effects": {
-    "water_color": "#718F9E",
+    "water_color": "#4F8497",
     "grass_color": "#778272",
-    "dirt_color": "#8E7B69",
-    "foliage_color": "#878D76",
+    "dirt_color": "#877360",
+    "foliage_color": "#95B081",
     "dry_foliage_color": "#A0A69C"
   },
   "carvers": [
@@ -17,8 +17,7 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -62,13 +61,13 @@
     [
       "calcium:carpets/grass_dense",
       "calcium:patches/tall_grass",
-      "minecraft:glow_lichen",
       "minecraft:pale_garden_vegetation",
       "minecraft:pale_moss_patch",
       "minecraft:pale_garden_flowers",
       "minecraft:flower_pale_garden",
-      "calcium:patches/pumpkin_scarce",
-      "minecraft:seagrass_river"
+      "calcium:patches/reeds",
+      "calcium:patches/seagrass_river",
+      "minecraft:glow_lichen"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -76,12 +75,12 @@
   ],
   "attributes": {
     "minecraft:visual/cloud_color": "#7DFFFFFF",
-    "minecraft:visual/fog_color": "#877F79",
-    "minecraft:visual/fog_end_distance": 384,
-    "minecraft:visual/fog_start_distance": -128,
-    "minecraft:visual/sky_color": "#AAB4B9",
+    "minecraft:visual/fog_color": "#8D867F",
+    "minecraft:visual/fog_end_distance": 256,
+    "minecraft:visual/fog_start_distance": -64,
+    "minecraft:visual/sky_color": "#ADB9BF",
     "minecraft:visual/sky_light_factor": 0.75,
-    "minecraft:visual/water_fog_color": "#556980",
+    "minecraft:visual/water_fog_color": "#356278",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
         "spawn_costs": {},

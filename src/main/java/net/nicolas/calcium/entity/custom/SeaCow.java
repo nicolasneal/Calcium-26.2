@@ -1,13 +1,11 @@
 package net.nicolas.calcium.entity.custom;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
@@ -45,10 +43,10 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.nicolas.calcium.core.util.MilkingHelper;
+import net.nicolas.calcium.core.util.TemperatureVariants;
 import net.nicolas.calcium.entity.ModEntities;
 import net.nicolas.calcium.item.ModTags;
 import net.nicolas.calcium.sound.ModSoundGroups;
@@ -123,9 +121,8 @@ public class SeaCow extends Animal {
 
     @Override public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnReason, @Nullable SpawnGroupData spawnGroupData) {
         SpawnGroupData result = super.finalizeSpawn(level, difficulty, spawnReason, spawnGroupData);
-        Holder<Biome> biome = level.getBiome(this.blockPosition());
-        SeaCowVariant variant = biome.is(BiomeTags.SPAWNS_COLD_VARIANT_FARM_ANIMALS) ? SeaCowVariant.COLD
-            : biome.is(BiomeTags.SPAWNS_WARM_VARIANT_FARM_ANIMALS) ? SeaCowVariant.WARM
+        SeaCowVariant variant = TemperatureVariants.isCold(level, this.blockPosition()) ? SeaCowVariant.COLD
+            : TemperatureVariants.isWarm(level, this.blockPosition()) ? SeaCowVariant.WARM
             : SeaCowVariant.TEMPERATE;
         this.setVariant(variant);
         return result;

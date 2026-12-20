@@ -8,12 +8,12 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class TallDryPlantBlock extends DoublePlantBlock {
 
-    public TallDryPlantBlock(Properties settings) {
-        super(settings);
+    public TallDryPlantBlock(Properties properties) {
+        super(properties);
     }
 
-    @Override protected boolean mayPlaceOn(BlockState floor, BlockGetter world, BlockPos pos) {
-        return floor.is(BlockTags.SUPPORTS_DRY_VEGETATION) || super.mayPlaceOn(floor, world, pos);
+    @Override protected boolean mayPlaceOn(BlockState floor, BlockGetter level, BlockPos pos) {
+        return floor.is(BlockTags.SUPPORTS_DRY_VEGETATION) || super.mayPlaceOn(floor, level, pos);
     }
 
 }

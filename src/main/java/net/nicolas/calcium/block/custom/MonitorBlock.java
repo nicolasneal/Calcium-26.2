@@ -35,9 +35,7 @@ public class MonitorBlock extends HorizontalDirectionalBlock implements EntityBl
 
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(FACING);
-        builder.add(BlockStateProperties.POWERED);
-        builder.add(CONNECTED);
+        builder.add(FACING, BlockStateProperties.POWERED, CONNECTED);
     }
 
     @Override public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {

@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_hide": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:hide"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:cooking/leather"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_hide"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:cooking/leather"
+    ]
+  }
+}

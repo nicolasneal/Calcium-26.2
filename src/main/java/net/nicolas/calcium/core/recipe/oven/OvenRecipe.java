@@ -20,8 +20,8 @@ import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.level.Level;
 import net.nicolas.calcium.block.ModBlocks;
 import net.nicolas.calcium.core.recipe.ModRecipes;
+import net.nicolas.calcium.core.recipe.RecipeMatching;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class OvenRecipe implements Recipe<OvenRecipeInput> {
@@ -51,28 +51,7 @@ public class OvenRecipe implements Recipe<OvenRecipeInput> {
     }
 
     @Override public boolean matches(OvenRecipeInput input, Level level) {
-
-        List<ItemStack> inputsToCheck = new ArrayList<>(input.ingredients());
-        inputsToCheck.removeIf(ItemStack::isEmpty);
-
-        if (inputsToCheck.size() != this.ingredients.size()) {
-            return false;
-        }
-
-        for (Ingredient ingredient : this.ingredients) {
-            boolean found = false;
-            for (int i = 0; i < inputsToCheck.size(); i++) {
-                if (ingredient.test(inputsToCheck.get(i))) {
-                    inputsToCheck.remove(i);
-                    found = true;
-                    break;
-                }
-            }
-            if (!found) return false;
-        }
-
-        return true;
-
+        return RecipeMatching.matchesIngredients(this.ingredients, input.ingredients());
     }
 
     @Override public ItemStack assemble(OvenRecipeInput input) {

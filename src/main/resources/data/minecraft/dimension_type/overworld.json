@@ -39,11 +39,12 @@
       }
     },
     "minecraft:visual/ambient_light_color": "#040404",
-    "minecraft:visual/cloud_color": "#ccffffff",
+    "minecraft:visual/cloud_color": "#CCFFFFFF",
     "minecraft:visual/cloud_height": 192.33,
-    "minecraft:visual/fog_color": "#c0d8ff",
+    "minecraft:visual/fog_color": "#C0D8FF",
     "minecraft:visual/has_sky_occluder": true,
-    "minecraft:visual/sky_color": "#78a7ff"
+    "minecraft:visual/sky_color": "#78A7FF",
+    "minecraft:visual/water_fog_end_distance": 64.0
   },
   "coordinate_scale": 1.0,
   "default_clock": "minecraft:overworld",

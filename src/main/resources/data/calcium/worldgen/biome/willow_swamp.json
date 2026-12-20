@@ -17,8 +17,7 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -61,26 +60,19 @@
       "minecraft:spring_lava"
     ],
     [
+      "minecraft:trees_swamp",
       "calcium:carpets/grass_dense",
-      "calcium:patches/barley",
-      "calcium:patches/tall_grass",
+      "minecraft:patch_dead_bush",
       "calcium:patches/bush_sparse",
-      "calcium:patches/blue_orchid",
-      "calcium:patches/pontederia",
-      "calcium:patches/toadstool_sparse",
-      "calcium:patches/portobello_sparse",
       "calcium:patches/black_stinkhorn",
       "calcium:patches/white_stinkhorn",
-      "minecraft:glow_lichen",
-      "minecraft:trees_swamp",
-      "minecraft:patch_dead_bush",
+      "calcium:patches/pumpkin",
+      "minecraft:patch_sugar_cane",
+      "calcium:patches/firefly_bush_river_dense",
       "minecraft:patch_waterlily",
-      "minecraft:patch_sugar_cane_swamp",
-      "minecraft:patch_pumpkin",
-      "minecraft:patch_firefly_bush_swamp",
-      "minecraft:patch_firefly_bush_near_water_swamp",
-      "minecraft:seagrass_swamp",
-      "minecraft:seagrass_river"
+      "calcium:patches/reeds",
+      "calcium:patches/seagrass_river",
+      "minecraft:glow_lichen"
     ],
     [
       "minecraft:freeze_top_layer"

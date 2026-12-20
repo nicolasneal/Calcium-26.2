@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/azure_bluet"
+    "layer0": "minecraft:item/plants/azure_bluet_stem",
+    "layer1": "minecraft:item/plants/azure_bluet_flower"
   }
 }

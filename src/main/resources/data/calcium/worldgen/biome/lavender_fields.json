@@ -4,9 +4,9 @@
   "has_precipitation": true,
   "effects": {
     "water_color": "#4B95BC",
-    "grass_color": "#90BF57",
-    "dirt_color": "#BE885E",
-    "foliage_color": "#76B231",
+    "grass_color": "#93C46C",
+    "dirt_color": "#B99164",
+    "foliage_color": "#72B650",
     "dry_foliage_color": "#A37546"
   },
   "carvers": [
@@ -59,23 +59,21 @@
       "minecraft:spring_lava"
     ],
     [
-      "calcium:carpets/grass_noise",
-      "calcium:carpets/tall_grass_noise",
-      "calcium:trees/oak_noise",
-      "calcium:patches/bush_dense",
+      "calcium:trees/lavender_noise",
+      "calcium:trees/lavender_river",
+      "calcium:carpets/grass_dense",
+      "calcium:carpets/tall_grass",
+      "calcium:patches/lavender",
       "calcium:patches/clovers",
-      "calcium:patches/cornflower_noise",
-      "calcium:patches/poppy_noise",
+      "calcium:patches/bush_sparse",
       "calcium:patches/dandelion_noise",
-      "calcium:patches/oxeye_daisy_noise",
-      "calcium:patches/wild_wheat",
-      "calcium:patches/wild_carrot",
-      "calcium:patches/wild_potato",
-      "calcium:patches/wild_beetroot",
-      "minecraft:glow_lichen",
+      "calcium:patches/azure_bluet_noise",
+      "calcium:patches/wild_crop",
       "minecraft:patch_sugar_cane",
-      "minecraft:patch_firefly_bush_near_water",
-      "minecraft:seagrass_river"
+      "calcium:patches/firefly_bush_river_sparse",
+      "calcium:patches/reeds",
+      "calcium:patches/seagrass_river",
+      "minecraft:glow_lichen"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -89,8 +87,8 @@
         "sound": "minecraft:music.overworld.forest"
       }
     },
-    "minecraft:visual/fog_color": "#A1C3EF",
-    "minecraft:visual/sky_color": "#6BA0E5",
+    "minecraft:visual/fog_color": "#A2CCF8",
+    "minecraft:visual/sky_color": "#78A1F8",
     "minecraft:visual/water_fog_color": "#296181",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
@@ -193,6 +191,17 @@
               "type": "minecraft:enderman",
               "count": 1,
               "weight": 4
+            }
+          ],
+          "water_ambient": [
+            {
+              "type": "minecraft:salmon",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 5
+              },
+              "weight": 5
             }
           ],
           "underground_water_creature": [

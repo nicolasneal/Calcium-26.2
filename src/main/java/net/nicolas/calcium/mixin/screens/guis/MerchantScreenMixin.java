@@ -27,13 +27,11 @@ public abstract class MerchantScreenMixin extends AbstractContainerScreen<Mercha
         super(handler, inventory, title);
     }
 
-    @Override
-    public int calcium$getShopItem() {
+    @Override public int calcium$getShopItem() {
         return this.selectedOfferIndex;
     }
 
-    @Override
-    public boolean calcium$hasSelectedTrade() {
+    @Override public boolean calcium$hasSelectedTrade() {
         return this.hasSelectedTrade;
     }
 

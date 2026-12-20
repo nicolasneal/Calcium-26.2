@@ -1,0 +1,43 @@
+{
+  "criteria": {
+    "has_slime_ball": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:slime_ball"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:enchanting/knockback_1"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_wind_charge": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:wind_charge"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_slime_ball",
+      "has_wind_charge"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:enchanting/knockback_1"
+    ]
+  }
+}

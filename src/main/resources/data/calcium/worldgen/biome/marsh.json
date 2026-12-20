@@ -3,10 +3,10 @@
   "downfall": 0.9,
   "has_precipitation": true,
   "effects": {
-    "water_color": "#517766",
-    "grass_color": "#6A7039",
-    "dirt_color": "#936144",
-    "foliage_color": "#677D3B",
+    "water_color": "#577751",
+    "grass_color": "#6B722F",
+    "dirt_color": "#925829",
+    "foliage_color": "#6A842F",
     "dry_foliage_color": "#7B5334"
   },
   "carvers": [
@@ -17,8 +17,7 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -61,26 +60,20 @@
       "minecraft:spring_lava"
     ],
     [
+      "minecraft:trees_swamp",
       "calcium:carpets/grass_dense",
-      "calcium:patches/barley",
-      "calcium:patches/tall_grass",
-      "calcium:patches/bush_sparse",
-      "calcium:patches/blue_orchid",
-      "calcium:patches/pontederia",
-      "calcium:patches/toadstool_sparse",
-      "calcium:patches/portobello_sparse",
+      "calcium:carpets/tall_grass",
+      "minecraft:patch_dead_bush",
+      "calcium:patches/bush_dense",
       "calcium:patches/black_stinkhorn",
       "calcium:patches/white_stinkhorn",
-      "minecraft:glow_lichen",
-      "minecraft:trees_swamp",
-      "minecraft:patch_dead_bush",
+      "calcium:patches/pumpkin",
+      "minecraft:patch_sugar_cane",
+      "calcium:patches/firefly_bush_river_dense",
       "minecraft:patch_waterlily",
-      "minecraft:patch_sugar_cane_swamp",
-      "minecraft:patch_pumpkin",
-      "minecraft:patch_firefly_bush_swamp",
-      "minecraft:patch_firefly_bush_near_water_swamp",
-      "minecraft:seagrass_swamp",
-      "minecraft:seagrass_river"
+      "calcium:patches/reeds",
+      "calcium:patches/seagrass_river",
+      "minecraft:glow_lichen"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -94,13 +87,13 @@
         "sound": "minecraft:music.overworld.swamp"
       }
     },
-    "minecraft:visual/cloud_color": "#DBC8DCD2",
+    "minecraft:visual/cloud_color": "#DBC8DCD0",
     "minecraft:visual/fog_color": "#99B8B6",
     "minecraft:visual/fog_end_distance": 384,
     "minecraft:visual/fog_start_distance": -32,
     "minecraft:visual/sky_color": "#5E8E8C",
     "minecraft:visual/sky_light_color": "#ECFFED",
-    "minecraft:visual/water_fog_color": "#2C4C3D",
+    "minecraft:visual/water_fog_color": "#2C4C31",
     "minecraft:visual/water_fog_end_distance": {
       "argument": 0.5,
       "modifier": "multiply"

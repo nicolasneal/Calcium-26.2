@@ -16,11 +16,11 @@ public abstract class TallPlantBlockMixin extends VegetationBlock {
 
     @Unique private static final VoxelShape CALCIUM_SHAPE = Block.column(14.0, 0.0, 16.0);
 
-    public TallPlantBlockMixin(Properties settings) {
-        super(settings);
+    public TallPlantBlockMixin(Properties properties) {
+        super(properties);
     }
 
-    @Override public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+    @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return CALCIUM_SHAPE.move(state.getOffset(pos));
     }
 

@@ -1,0 +1,65 @@
+{
+  "below_trunk_provider": {
+    "rules": [
+      {
+        "if_true": {
+          "blocks": "minecraft:barrier",
+          "type": "minecraft:matching_blocks"
+        },
+        "then": {
+          "id": "minecraft:dirt"
+        }
+      }
+    ],
+    "type": "minecraft:rule_based"
+  },
+  "decorators": [
+    {
+      "block_provider": {
+        "id": "minecraft:spruce_leaves",
+        "properties": {
+          "snowy": "true"
+        }
+      },
+      "from_height": 0.15,
+      "type": "calcium:cover_logs"
+    }
+  ],
+  "foliage_placer": {
+    "bare_height": 3,
+    "droop": true,
+    "max_radius": 4,
+    "offset": 0,
+    "radius": 0,
+    "type": "calcium:fir_foliage_placer"
+  },
+  "foliage_provider": {
+    "id": "minecraft:spruce_leaves",
+    "properties": {
+      "snowy": "true"
+    }
+  },
+  "ignore_vines": true,
+  "minimum_size": {
+    "limit": 2,
+    "lower_size": 1,
+    "type": "minecraft:two_layers_feature_size",
+    "upper_size": 3
+  },
+  "trunk_placer": {
+    "bare_height": 3,
+    "base_height": 16,
+    "height_rand_a": 4,
+    "height_rand_b": 0,
+    "max_radius": 4,
+    "thick": false,
+    "type": "calcium:fir_trunk_placer"
+  },
+  "trunk_provider": {
+    "id": "minecraft:spruce_log",
+    "properties": {
+      "axis": "y"
+    }
+  },
+  "type": "minecraft:tree"
+}

@@ -1,7 +1,7 @@
 {
   "temperature": 2.0,
   "downfall": 0.0,
-  "has_precipitation": false,
+  "has_precipitation": true,
   "effects": {
     "water_color": "#759EA5",
     "grass_color": "#D4CA7F",
@@ -17,8 +17,7 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -62,14 +61,14 @@
       "minecraft:spring_lava"
     ],
     [
-      "calcium:carpets/grass_sparse",
+      "calcium:carpets/grass_scarce",
       "calcium:patches/bush_sparse",
-      "minecraft:glow_lichen",
-      "minecraft:patch_dry_grass_desert",
       "minecraft:patch_dead_bush_2",
-      "minecraft:patch_sugar_cane_desert",
       "minecraft:patch_cactus_desert",
-      "minecraft:seagrass_river"
+      "minecraft:patch_sugar_cane",
+      "calcium:patches/firefly_bush_river_sparse",
+      "calcium:patches/seagrass_river",
+      "minecraft:glow_lichen"
     ],
     [
       "minecraft:freeze_top_layer"

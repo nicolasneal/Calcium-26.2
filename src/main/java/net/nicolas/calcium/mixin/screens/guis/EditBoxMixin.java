@@ -35,8 +35,7 @@ public abstract class EditBoxMixin {
         }
     }
 
-    @Unique
-    private boolean calcium$isHangingSignLine() {
+    @Unique private boolean calcium$isHangingSignLine() {
         return (Object) this instanceof SignLineAccess && Minecraft.getInstance().gui.screen() instanceof HangingSignEditScreen;
     }
 

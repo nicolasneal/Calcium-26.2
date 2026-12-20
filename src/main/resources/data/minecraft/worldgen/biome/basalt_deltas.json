@@ -21,7 +21,9 @@
       "minecraft:large_basalt_columns"
     ],
     [],
-    [],
+    [
+      "calcium:ores/bloodstone"
+    ],
     [
       "minecraft:basalt_blobs",
       "minecraft:blackstone_blobs",

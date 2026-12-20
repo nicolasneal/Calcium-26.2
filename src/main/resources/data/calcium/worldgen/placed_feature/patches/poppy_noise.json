@@ -10,19 +10,19 @@
       "type": "calcium:every_column"
     },
     {
-      "type": "calcium:noise_chance",
-      "noise_factor": 48,
-      "seed": 2002,
-      "noise_low": 0.6,
-      "noise_high": 1.0,
+      "type": "calcium:noise",
+      "scale": 48,
       "min_chance": 0.0,
-      "max_chance": 0.40,
-      "empty_below": true,
-      "exponent": 2.0
+      "max_chance": 0.35,
+      "low_threshold": 0.65,
+      "high_threshold": 1.0,
+      "exponent": 2.0,
+      "seed": 2003,
+      "cutoff": true
     },
     {
       "type": "minecraft:heightmap",
-      "heightmap": "MOTION_BLOCKING"
+      "heightmap": "MOTION_BLOCKING_NO_LEAVES"
     },
     {
       "type": "minecraft:biome"

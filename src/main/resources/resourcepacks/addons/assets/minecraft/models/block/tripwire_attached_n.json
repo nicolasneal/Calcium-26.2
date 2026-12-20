@@ -1,7 +1,8 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "1": "block/string"
+    "particle": "#string",
+    "string": "block/string"
   },
   "elements": [
     {
@@ -10,12 +11,12 @@
       "shade_direction_override": "up",
       "rotation": {"angle": 0, "axis": "y", "origin": [0, 0, -8]},
       "faces": {
-        "north": {"uv": [0, 0, 0, 0], "texture": "#1"},
-        "east": {"uv": [0, 0, 0, 0], "texture": "#1"},
-        "south": {"uv": [0, 0, 0, 0], "texture": "#1"},
-        "west": {"uv": [0, 0, 0, 0], "texture": "#1"},
-        "up": {"uv": [0, 0, 12, 1], "rotation": 90, "texture": "#1"},
-        "down": {"uv": [12, 0, 0, 1], "rotation": 90, "texture": "#1"}
+        "north": {"uv": [0, 0, 0, 0], "texture": "#string"},
+        "east": {"uv": [0, 0, 0, 0], "texture": "#string"},
+        "south": {"uv": [0, 0, 0, 0], "texture": "#string"},
+        "west": {"uv": [0, 0, 0, 0], "texture": "#string"},
+        "up": {"uv": [0, 0, 12, 1], "rotation": 90, "texture": "#string"},
+        "down": {"uv": [12, 0, 0, 1], "rotation": 90, "texture": "#string"}
       }
     }
   ]

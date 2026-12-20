@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:random_selector",
+  "default": {
+    "feature": "calcium:trees/cherry_bees",
+    "placement": [
+      {
+        "type": "minecraft:block_predicate_filter",
+        "predicate": {
+          "type": "minecraft:would_survive",
+          "state": "minecraft:cherry_sapling"
+        }
+      }
+    ]
+  },
+  "features": [
+    {
+      "chance": 0.05,
+      "feature": "minecraft:fancy_oak_bees_002"
+    },
+    {
+      "chance": 0.05263157894736842,
+      "feature": "minecraft:oak_bees_0002_leaf_litter"
+    }
+  ]
+}

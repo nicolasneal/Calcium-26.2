@@ -21,8 +21,8 @@ public class StinkhornBlock extends GenericPlantBlock implements BonemealableBlo
 
     private final ResourceKey<Feature> feature;
 
-    public StinkhornBlock(ResourceKey<Feature> feature, Properties settings) {
-        super(settings);
+    public StinkhornBlock(ResourceKey<Feature> feature, Properties properties) {
+        super(properties);
         this.feature = feature;
     }
 

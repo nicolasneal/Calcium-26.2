@@ -10,10 +10,10 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.InsideBlockEffectType;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
@@ -30,9 +30,7 @@ import net.minecraft.world.level.material.FluidState;
 import net.nicolas.calcium.block.ModBlocks;
 import net.nicolas.calcium.core.particle.ModParticleTypes;
 import net.nicolas.calcium.sound.ModSoundGroups;
-
 import org.jspecify.annotations.Nullable;
-
 import java.util.Optional;
 
 public class EctoplasmFluid extends FlowingFluid {
@@ -51,41 +49,41 @@ public class EctoplasmFluid extends FlowingFluid {
         return ModBlocks.ECTOPLASM.defaultBlockState().setValue(BlockStateProperties.LEVEL, getLegacyLevel(state));
     }
 
-    @Override protected void beforeDestroyingBlock(LevelAccessor world, BlockPos pos, BlockState state) {
-        final BlockEntity blockEntity = state.hasBlockEntity() ? world.getBlockEntity(pos) : null;
-        Block.dropResources(state, world, pos, blockEntity);
+    @Override protected void beforeDestroyingBlock(LevelAccessor level, BlockPos pos, BlockState state) {
+        final BlockEntity blockEntity = state.hasBlockEntity() ? level.getBlockEntity(pos) : null;
+        Block.dropResources(state, level, pos, blockEntity);
     }
 
-    @Override protected int getDropOff(LevelReader world) {
+    @Override protected int getDropOff(LevelReader level) {
         return 2;
     }
 
-    @Override public int getTickDelay(LevelReader world) {
+    @Override public int getTickDelay(LevelReader level) {
         return 15;
     }
 
-    @Override protected boolean canBeReplacedWith(FluidState state, BlockGetter world, BlockPos pos, FluidState other, Direction direction) {
+    @Override protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, FluidState other, Direction direction) {
         return false;
     }
 
-    @Override public void tick(ServerLevel world, BlockPos pos, BlockState state, FluidState fluidState) {
-        if (!(state.getBlock() instanceof LiquidBlock) || !this.reactWithNeighbors(world, pos, fluidState)) {
-            super.tick(world, pos, state, fluidState);
+    @Override public void tick(ServerLevel level, BlockPos pos, BlockState state, FluidState fluidState) {
+        if (!(state.getBlock() instanceof LiquidBlock) || !this.reactWithNeighbors(level, pos, fluidState)) {
+            super.tick(level, pos, state, fluidState);
         }
     }
 
-    private boolean reactWithNeighbors(ServerLevel world, BlockPos pos, FluidState fluidState) {
-        Block fromAbove = solidFor(world.getBlockState(pos.above()));
+    private boolean reactWithNeighbors(ServerLevel level, BlockPos pos, FluidState fluidState) {
+        Block fromAbove = solidFor(level.getBlockState(pos.above()));
         if (fromAbove != null) {
-            solidify(world, pos, fluidState.isSource() ? Blocks.BLACKSTONE : fromAbove);
+            solidify(level, pos, fluidState.isSource() ? Blocks.BLACKSTONE : fromAbove);
             return true;
         }
 
         for (Direction direction : SOLIDIFIED_DIRECTIONS) {
             BlockPos neighborPos = pos.relative(direction);
-            Block result = solidFor(world.getBlockState(neighborPos));
+            Block result = solidFor(level.getBlockState(neighborPos));
             if (result != null) {
-                solidify(world, neighborPos, result);
+                solidify(level, neighborPos, result);
             }
         }
         return false;
@@ -102,9 +100,9 @@ public class EctoplasmFluid extends FlowingFluid {
         return fluidState.is(FluidTags.LAVA) ? ModBlocks.SOULSLATE : null;
     }
 
-    private static void solidify(ServerLevel world, BlockPos pos, Block result) {
-        world.setBlock(pos, result.defaultBlockState(), Block.UPDATE_ALL);
-        world.levelEvent(LevelEvent.LAVA_FIZZ, pos, 0);
+    private static void solidify(ServerLevel level, BlockPos pos, Block result) {
+        level.setBlock(pos, result.defaultBlockState(), Block.UPDATE_ALL);
+        level.levelEvent(LevelEvent.LAVA_FIZZ, pos, 0);
     }
 
     @Override protected void entityInside(Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier) {
@@ -112,11 +110,11 @@ public class EctoplasmFluid extends FlowingFluid {
         effectApplier.apply(InsideBlockEffectType.EXTINGUISH);
     }
 
-    @Override protected boolean canConvertToSource(ServerLevel world) {
+    @Override protected boolean canConvertToSource(ServerLevel level) {
         return false;
     }
 
-    @Override protected int getSlopeFindDistance(LevelReader world) {
+    @Override protected int getSlopeFindDistance(LevelReader level) {
         return 0;
     }
 
@@ -124,10 +122,10 @@ public class EctoplasmFluid extends FlowingFluid {
         return Optional.of(ModSoundGroups.ECTOPLASM_BUCKET_FILL);
     }
 
-    @Override public void animateTick(Level world, BlockPos pos, FluidState state, RandomSource random) {
+    @Override public void animateTick(Level level, BlockPos pos, FluidState state, RandomSource random) {
 
         if (random.nextInt(600) == 0) {
-            world.playLocalSound(pos, ModSoundGroups.ECTOPLASM_AMBIENT, SoundSource.BLOCKS, 0.3F, 1.0F, false);
+            level.playLocalSound(pos, ModSoundGroups.ECTOPLASM_AMBIENT, SoundSource.BLOCKS, 0.3F, 1.0F, false);
         }
 
         BlockPos abovePos = pos.above();
@@ -135,12 +133,12 @@ public class EctoplasmFluid extends FlowingFluid {
         double y = pos.getY() + 1.0;
         double z = pos.getZ() + random.nextDouble();
 
-        if (state.isSource() && !world.getBlockState(abovePos).isSolidRender() && random.nextInt(55) == 0) {
-            world.addParticle(ModParticleTypes.ECTOPLASM_RAYS, x, y, z, 0.0, 0.0, 0.0);
+        if (state.isSource() && !level.getBlockState(abovePos).isSolidRender() && random.nextInt(55) == 0) {
+            level.addParticle(ModParticleTypes.ECTOPLASM_RAYS, x, y, z, 0.0, 0.0, 0.0);
         }
 
         if (random.nextInt(28) == 0) {
-            world.addParticle(ModParticleTypes.ECTOPLASM_SPLASH, x, y, z, 0.0, 0.0, 0.0);
+            level.addParticle(ModParticleTypes.ECTOPLASM_SPLASH, x, y, z, 0.0, 0.0, 0.0);
         }
     }
 

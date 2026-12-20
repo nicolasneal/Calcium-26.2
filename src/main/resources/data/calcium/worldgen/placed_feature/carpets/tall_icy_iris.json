@@ -1,0 +1,39 @@
+{
+  "feature": {
+    "type": "minecraft:simple_block",
+    "to_place": {
+      "id": "calcium:tall_icy_iris",
+      "properties": {
+        "half": "lower"
+      }
+    }
+  },
+  "placement": [
+    {
+      "type": "calcium:every_column"
+    },
+    {
+      "type": "calcium:noise",
+      "scale": 32,
+      "min_chance": 0,
+      "max_chance": 0.15,
+      "low_threshold": 0.8,
+      "high_threshold": 0.8,
+      "seed": 1003
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "MOTION_BLOCKING_NO_LEAVES"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:matching_blocks",
+        "blocks": "minecraft:air"
+      }
+    }
+  ]
+}

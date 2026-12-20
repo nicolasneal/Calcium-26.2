@@ -30,8 +30,7 @@ public abstract class RedstoneLampBlockMixin {
         calcium$playToggleSound(level, pos, !state.getValue(RedstoneLampBlock.LIT));
     }
 
-    @Unique
-    private static void calcium$playToggleSound(Level level, BlockPos pos, boolean turningOn) {
+    @Unique private static void calcium$playToggleSound(Level level, BlockPos pos, boolean turningOn) {
         level.playSound(null, pos, turningOn ? ModSoundGroups.LAMP_ON : ModSoundGroups.LAMP_OFF, SoundSource.BLOCKS, 1.0F, 1.0F);
     }
 

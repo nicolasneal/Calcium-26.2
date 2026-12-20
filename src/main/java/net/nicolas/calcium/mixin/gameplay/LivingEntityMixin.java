@@ -19,8 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
 
-    @Unique
-    private static final TagKey<EntityType<?>> IGNORES_WITHER = TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath("calcium", "ignores_wither"));
+    @Unique private static final TagKey<EntityType<?>> IGNORES_WITHER = TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath("calcium", "ignores_wither"));
 
     @Inject(method = "canBeAffected", at = @At("HEAD"), cancellable = true)
     private void calcium$ignoreWither(final MobEffectInstance newEffect, final CallbackInfoReturnable<Boolean> cir) {

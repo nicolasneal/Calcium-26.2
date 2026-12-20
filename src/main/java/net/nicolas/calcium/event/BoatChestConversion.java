@@ -1,7 +1,12 @@
 package net.nicolas.calcium.event;
 
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -12,17 +17,28 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.entity.vehicle.boat.AbstractChestBoat;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CopperChestBlock;
 
 import java.util.List;
 
 public class BoatChestConversion {
 
+    public static final AttachmentType<Block> BOAT_CHEST = AttachmentRegistry.create(
+        Identifier.fromNamespaceAndPath("calcium", "boat_chest"),
+        builder -> builder
+            .persistent(BuiltInRegistries.BLOCK.byNameCodec())
+            .syncWith(ByteBufCodecs.registry(Registries.BLOCK), AttachmentSyncPredicate.all())
+    );
+
     public static void registerEvents() {
         UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
             ItemStack stack = player.getItemInHand(hand);
-            if (!stack.is(Items.CHEST) || player.isSpectator() || !(entity instanceof AbstractBoat boat) || boat instanceof AbstractChestBoat || boat.getPassengers().size() > 1) {
+            Block copperChest = stack.getItem() instanceof BlockItem item && item.getBlock() instanceof CopperChestBlock block ? block : null;
+            if (!stack.is(Items.CHEST) && copperChest == null || player.isSpectator() || !(entity instanceof AbstractBoat boat) || boat instanceof AbstractChestBoat || boat.getPassengers().size() > 1) {
                 return InteractionResult.PASS;
             }
 
@@ -32,6 +48,9 @@ public class BoatChestConversion {
             }
 
             if (world instanceof ServerLevel level && chestType.create(level, EntitySpawnReason.CONVERSION) instanceof AbstractChestBoat chestBoat) {
+                if (copperChest != null) {
+                    chestBoat.setAttached(BOAT_CHEST, copperChest);
+                }
                 convert(level, boat, chestBoat);
                 level.playSound(null, boat.blockPosition(), SoundEvents.LLAMA_CHEST, SoundSource.BLOCKS, 1.0F, 1.0F);
                 if (!player.getAbilities().instabuild) {

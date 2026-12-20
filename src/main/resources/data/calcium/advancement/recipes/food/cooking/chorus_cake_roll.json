@@ -1,0 +1,54 @@
+{
+  "criteria": {
+    "has_batter": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:batter"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_chorus_fruit": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:chorus_fruit"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_sugar": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:sugar"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:cooking/chorus_cake_roll"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_batter",
+      "has_chorus_fruit",
+      "has_sugar"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:cooking/chorus_cake_roll"
+    ]
+  }
+}

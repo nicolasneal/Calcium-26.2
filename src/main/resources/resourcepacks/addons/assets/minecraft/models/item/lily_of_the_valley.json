@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/lily_of_the_valley"
+    "layer0": "minecraft:item/plants/lily_of_the_valley_stem",
+    "layer1": "minecraft:item/plants/lily_of_the_valley_flower"
   }
 }

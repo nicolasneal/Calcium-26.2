@@ -60,8 +60,7 @@ public abstract class SpeleothemBlockMixin extends Block implements CropWaxing.W
         }
     }
 
-    @Unique
-    private boolean calcium$isWaxedTip(BlockState state) {
+    @Unique private boolean calcium$isWaxedTip(BlockState state) {
         return state.is(this) && state.getValue(WAXED);
     }
 

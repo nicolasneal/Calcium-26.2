@@ -16,15 +16,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(MultiPlayerGameMode.class)
 public abstract class MultiPlayerGameModeMixin {
 
-    @Unique
-    private static final int CALCIUM$INSTAMINE_HOLD_TICKS = 20;
+    @Unique private static final int INSTAMINE_HOLD_TICKS = 20;
 
     @Shadow @Final private Minecraft minecraft;
 
     @Shadow private int destroyDelay;
 
-    @Unique
-    private int calcium$holdTicks;
+    @Unique private int calcium$holdTicks;
 
     @Inject(method = "tick", at = @At("HEAD"))
     private void calcium$trackMiningKeyHold(final CallbackInfo ci) {
@@ -33,7 +31,7 @@ public abstract class MultiPlayerGameModeMixin {
 
     @Inject(method = "continueDestroyBlock", at = @At("HEAD"))
     private void calcium$removeCreativeMiningDelay(final BlockPos pos, final Direction direction, final CallbackInfoReturnable<Boolean> cir) {
-        if (this.calcium$holdTicks >= CALCIUM$INSTAMINE_HOLD_TICKS && this.minecraft.player.getAbilities().instabuild) {
+        if (this.calcium$holdTicks >= INSTAMINE_HOLD_TICKS && this.minecraft.player.getAbilities().instabuild) {
             this.destroyDelay = 0;
         }
     }

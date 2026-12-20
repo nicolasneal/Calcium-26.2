@@ -1,5 +1,6 @@
 {
   "textures": {
+    "particle": "#lever",
     "lever": "block/lever"
   },
   "elements": [

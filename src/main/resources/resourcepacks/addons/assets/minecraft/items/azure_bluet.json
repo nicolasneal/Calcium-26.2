@@ -1,0 +1,10 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "minecraft:item/azure_bluet",
+    "tints": [
+      { "type": "calcium:biome", "kind": "grass" },
+      { "type": "minecraft:constant", "value": 16777215 }
+    ]
+  }
+}

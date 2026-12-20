@@ -19,15 +19,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ChunkTerrainBuilder.class)
 public abstract class ChunkTerrainBuilderMixin {
 
-    @Shadow
-    @Final
-    private MaterialRuleContext ruleContext;
+    @Shadow @Final private MaterialRuleContext ruleContext;
 
-    @Unique
-    private boolean calcium$roofed;
+    @Unique private boolean calcium$roofed;
 
-    @Unique
-    private boolean calcium$buried;
+    @Unique private boolean calcium$buried;
 
     @Inject(method = "fillColumn", at = @At("HEAD"))
     private void calcium$startAtOpenSky(CallbackInfo ci) {
@@ -55,8 +51,7 @@ public abstract class ChunkTerrainBuilderMixin {
         return block;
     }
 
-    @Unique
-    private void calcium$findGap(BlockState block) {
+    @Unique private void calcium$findGap(BlockState block) {
         if (this.calcium$roofed && !this.calcium$buried && block != NoiseColumn.SOLID) {
             this.calcium$buried = true;
             this.ruleContext.getMinSurfaceLevel();

@@ -34,6 +34,8 @@ dependencies {
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 	compileOnly fileTree(dir: "run/mods", include: "continuity-*.jar")
+	compileOnly fileTree(dir: "run/mods", include: "modmenu-*.jar")
+	compileOnly fileTree(dir: "run/mods", include: "sodium-fabric-*.jar")
 }
 
 processResources {

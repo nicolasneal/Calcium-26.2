@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 @Mixin(BrewingStandMenu.class)
-public class BrewingStandScreenHandlerMixin {
+public abstract class BrewingStandScreenHandlerMixin {
 
     @ModifyArg(method = "<init>(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/Container;Lnet/minecraft/world/inventory/ContainerData;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/BrewingStandMenu$PotionSlot;<init>(Lnet/minecraft/world/item/crafting/RecipeAccess;Lnet/minecraft/world/Container;III)V", ordinal = 0), index = 3)
     private int calcium$modifyPotionSlot0X(int x) {

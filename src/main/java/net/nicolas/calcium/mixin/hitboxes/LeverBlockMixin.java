@@ -20,11 +20,11 @@ public abstract class LeverBlockMixin extends Block {
 
     @Unique private static final Map<AttachFace, Map<Direction, VoxelShape>> SHAPES = Shapes.rotateAttachFace(Block.boxZ(6.0, 8.0, 13.0, 16.0));
 
-    public LeverBlockMixin(Properties settings) {
-        super(settings);
+    public LeverBlockMixin(Properties properties) {
+        super(properties);
     }
 
-    @Override public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+    @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPES.get(state.getValue(LeverBlock.FACE)).get(state.getValue(LeverBlock.FACING));
     }
 

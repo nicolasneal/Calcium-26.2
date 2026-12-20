@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 @Mixin(HorseInventoryMenu.class)
-public class HorseScreenHandlerMixin {
+public abstract class HorseScreenHandlerMixin {
 
     @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/HorseInventoryMenu$1;<init>(Lnet/minecraft/world/inventory/HorseInventoryMenu;Lnet/minecraft/world/Container;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;IIILnet/minecraft/resources/Identifier;Lnet/minecraft/world/entity/animal/equine/AbstractHorse;)V"), index = 6)
     private int calcium$modifySaddleSlotY(int y) {

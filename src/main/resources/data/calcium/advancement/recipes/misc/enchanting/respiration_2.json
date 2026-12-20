@@ -1,0 +1,43 @@
+{
+  "criteria": {
+    "has_dolphin_fin": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:dolphin_fin"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:enchanting/respiration_2"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_turtle_scute": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:turtle_scute"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_turtle_scute",
+      "has_dolphin_fin"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:enchanting/respiration_2"
+    ]
+  }
+}

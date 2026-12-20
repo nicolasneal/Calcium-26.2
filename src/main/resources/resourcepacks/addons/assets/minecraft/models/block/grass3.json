@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/grass_cross",
   "textures": {
-    "cross": "minecraft:block/grass3"
+    "cross": "minecraft:block/plants/grass3"
   }
 }

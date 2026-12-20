@@ -5,6 +5,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.recipebook.ServerPlaceRecipe;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -16,6 +18,7 @@ import net.minecraft.world.inventory.RecipeBookType;
 import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -86,8 +89,12 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
     }
 
     private int getXpCost(int ingredientCount) {
-        if (ingredientCount <= 3) return 1;
-        if (ingredientCount <= 6) return 2;
+        if (ingredientCount <= 3) {
+            return 1;
+        }
+        if (ingredientCount <= 6) {
+            return 2;
+        }
         return 3;
     }
 
@@ -111,7 +118,7 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
 
     private void updateResult(Level world) {
 
-        if (!world.isClientSide() && world instanceof net.minecraft.server.level.ServerLevel serverWorld) {
+        if (!world.isClientSide() && world instanceof ServerLevel serverWorld) {
 
             ItemStack tablet = this.inventory.getItem(1);
             List<ItemStack> ingredients = this.getCurrentIngredients();
@@ -139,8 +146,7 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
                     this.outputInventory.setItem(0, ItemStack.EMPTY);
                 }
 
-            }
-            else {
+            } else {
                 this.outputInventory.setItem(0, ItemStack.EMPTY);
                 this.levelCost.set(0);
             }
@@ -163,27 +169,17 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
                     return ItemStack.EMPTY;
                 }
                 slot.onQuickCraft(originalStack, newStack);
-            }
-            else if (invSlot < 36) {
-                if (originalStack.is(Items.LAPIS_LAZULI)) {
-                    if (!this.moveItemStackTo(originalStack, 36, 37, false)) {
-                        if (!this.moveItemStackTo(originalStack, 37, 47, false)) {
-                            return ItemStack.EMPTY;
-                        }
-                    }
-                } else {
-                    if (!this.moveItemStackTo(originalStack, 37, 47, false)) {
-                        return ItemStack.EMPTY;
-                    }
+            } else if (invSlot < 36) {
+                boolean placed = originalStack.is(Items.LAPIS_LAZULI) && this.moveItemStackTo(originalStack, 36, 37, false);
+                if (!placed && !this.moveItemStackTo(originalStack, 37, 47, false)) {
+                    return ItemStack.EMPTY;
                 }
-            }
-            else if (!this.moveItemStackTo(originalStack, 0, 36, false)) {
+            } else if (!this.moveItemStackTo(originalStack, 0, 36, false)) {
                 return ItemStack.EMPTY;
             }
             if (originalStack.isEmpty()) {
                 slot.setByPlayer(ItemStack.EMPTY);
-            }
-            else {
+            } else {
                 slot.setChanged();
             }
             if (originalStack.getCount() == newStack.getCount()) {
@@ -306,7 +302,9 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
 
         for (int i = 0; i < playerItems.size() && lapisNeeded > 0; i++) {
             ItemStack candidate = playerItems.get(i);
-            if (candidate.isEmpty() || !candidate.is(Items.LAPIS_LAZULI)) continue;
+            if (candidate.isEmpty() || !candidate.is(Items.LAPIS_LAZULI)) {
+                continue;
+            }
 
             ItemStack taken = inventory.removeItem(i, Math.min(lapisNeeded, candidate.getCount()));
             ItemStack lapisSlotStack = this.inventory.getItem(0);
@@ -327,8 +325,7 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
             super(size);
         }
 
-        @Override
-        public void setChanged() {
+        @Override public void setChanged() {
             super.setChanged();
             CustomEnchantingScreenHandler.this.slotsChanged(this);
         }
@@ -346,7 +343,9 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
 
         @Override public boolean mayPickup(Player player) {
 
-            if (player.getAbilities().instabuild) return true;
+            if (player.getAbilities().instabuild) {
+                return true;
+            }
 
             int ingredientCount = 0;
             for (int i = 2; i < 11; i++) {
@@ -364,7 +363,7 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
 
         @Override public void onTake(Player player, ItemStack stack) {
 
-            player.level().playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.ENCHANTMENT_TABLE_USE, net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, player.level().getRandom().nextFloat() * 0.1F + 0.9F);
+            player.level().playSound(null, player.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 1.0F, player.level().getRandom().nextFloat() * 0.1F + 0.9F);
 
             int ingredientCount = 0;
             for (int i = 2; i < 11; i++) {
@@ -386,7 +385,7 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
             for (int i = 2; i < 11; ++i) {
                 ItemStack ingredientStack = CustomEnchantingScreenHandler.this.inventory.getItem(i);
                 if (!ingredientStack.isEmpty()) {
-                    net.minecraft.world.item.ItemStackTemplate remainderTemplate = ingredientStack.getItem().getCraftingRemainder();
+                    ItemStackTemplate remainderTemplate = ingredientStack.getItem().getCraftingRemainder();
                     ItemStack remainder = remainderTemplate != null ? remainderTemplate.create() : ItemStack.EMPTY;
 
                     ingredientStack.shrink(1);

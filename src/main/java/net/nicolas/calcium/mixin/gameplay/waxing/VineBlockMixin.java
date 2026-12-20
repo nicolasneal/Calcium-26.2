@@ -1,6 +1,9 @@
 package net.nicolas.calcium.mixin.gameplay.waxing;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
@@ -36,6 +39,25 @@ public abstract class VineBlockMixin extends Block implements CropWaxing.Waxable
         if (state.getValue(WAXED)) {
             ci.cancel();
         }
+    }
+
+    @WrapOperation(method = "randomTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z"))
+    private boolean calcium$noGrowthOntoUndersides(ServerLevel level, BlockPos pos, BlockState state, int flags, Operation<Boolean> original) {
+        if (state.getValue(VineBlock.UP)) {
+            BlockState existing = level.getBlockState(pos);
+            if (existing.is(this) && existing.getValue(VineBlock.UP)) {
+                return original.call(level, pos, state, flags);
+            }
+            state = state.setValue(VineBlock.UP, false);
+            boolean supported = false;
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                supported |= state.getValue(VineBlock.getPropertyForFace(direction));
+            }
+            if (!supported) {
+                return false;
+            }
+        }
+        return original.call(level, pos, state, flags);
     }
 
 }

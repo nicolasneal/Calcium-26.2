@@ -22,8 +22,7 @@ public record BiomeItemTintSource(Kind kind) implements ItemTintSource {
 
     public static final MapCodec<BiomeItemTintSource> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(StringRepresentable.fromEnum(Kind::values).fieldOf("kind").forGetter(BiomeItemTintSource::kind)).apply(instance, BiomeItemTintSource::new));
 
-    @Override
-    public int calculate(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity owner) {
+    @Override public int calculate(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity owner) {
         Minecraft minecraft = Minecraft.getInstance();
         BlockState state = Blocks.AIR.defaultBlockState();
         BlockTintSource source = this.kind.source();
@@ -38,8 +37,7 @@ public record BiomeItemTintSource(Kind kind) implements ItemTintSource {
         return ARGB.opaque(source.colorInWorld(state, minecraft.level, pos));
     }
 
-    @Override
-    public MapCodec<BiomeItemTintSource> type() {
+    @Override public MapCodec<BiomeItemTintSource> type() {
         return MAP_CODEC;
     }
 
@@ -69,8 +67,7 @@ public record BiomeItemTintSource(Kind kind) implements ItemTintSource {
             return this.source;
         }
 
-        @Override
-        public String getSerializedName() {
+        @Override public String getSerializedName() {
             return this.name;
         }
 

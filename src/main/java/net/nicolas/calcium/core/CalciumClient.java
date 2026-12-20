@@ -42,17 +42,18 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.nicolas.calcium.block.ModBlocks;
 import net.nicolas.calcium.block.entity.MonitorBlockEntity;
 import net.nicolas.calcium.block.entity.ViewfinderBlockEntity;
+import net.nicolas.calcium.core.client.CalciumConfig;
 import net.nicolas.calcium.core.client.color.BiomeItemTintSource;
 import net.nicolas.calcium.core.client.color.ModBlockTintSources;
 import net.nicolas.calcium.core.client.model.TopVariantModel;
 import net.nicolas.calcium.core.client.environment.UnderwaterDepth;
-import net.nicolas.calcium.core.client.giantclam.GiantClamModel;
-import net.nicolas.calcium.core.client.giantclam.GiantClamRenderer;
+import net.nicolas.calcium.entity.client.giantclam.GiantClamModel;
+import net.nicolas.calcium.entity.client.giantclam.GiantClamRenderer;
 import net.nicolas.calcium.core.client.monitor.MonitorStaticSoundHandler;
-import net.nicolas.calcium.core.client.seacow.SeaCowModel;
-import net.nicolas.calcium.core.client.seacow.SeaCowRenderer;
-import net.nicolas.calcium.core.client.sunfish.SunfishModel;
-import net.nicolas.calcium.core.client.sunfish.SunfishRenderer;
+import net.nicolas.calcium.entity.client.seacow.SeaCowModel;
+import net.nicolas.calcium.entity.client.seacow.SeaCowRenderer;
+import net.nicolas.calcium.entity.client.sunfish.SunfishModel;
+import net.nicolas.calcium.entity.client.sunfish.SunfishRenderer;
 import net.nicolas.calcium.core.client.particle.EctoplasmRayParticle;
 import net.nicolas.calcium.core.particle.ModParticleTypes;
 import net.minecraft.client.particle.SplashParticle;
@@ -90,6 +91,7 @@ public class CalciumClient implements ClientModInitializer {
     public static final ModelLayerLocation CHORUS_CHEST_BOAT_LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath("calcium", "chest_boat/chorus"), "main");
 
     @Override public void onInitializeClient() {
+        CalciumConfig.load();
 
         KeyMappingHelper.registerKeyMapping(TOGGLE_RECIPE_BOOK_KEY);
         KeyMappingHelper.registerKeyMapping(ROTATE_EXTRA_SLOTS_KEY);
@@ -176,7 +178,9 @@ public class CalciumClient implements ClientModInitializer {
         });
 
         ClientTickEvents.START_CLIENT_TICK.register(client -> {
-            if (!ViewfinderController.isActive()) return;
+            if (!ViewfinderController.isActive()) {
+                return;
+            }
             if (client.options.keyInventory.consumeClick()) {
                 ViewfinderController.stopLooking();
                 return;
@@ -199,6 +203,9 @@ public class CalciumClient implements ClientModInitializer {
         Registry.register(BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, Identifier.fromNamespaceAndPath("calcium", "biome"), BiomeItemTintSource.MAP_CODEC);
         CustomUnbakedBlockStateModel.register(Identifier.fromNamespaceAndPath("calcium", "top_variant"), TopVariantModel.Unbaked.CODEC);
 
+        BlockColorRegistry.register(List.of(BlockTintSources.stem()), ModBlocks.WILD_PUMPKIN_STEM, ModBlocks.WILD_MELON_STEM);
+        BlockColorRegistry.register(List.of(BlockTintSources.constant(-2046180)), ModBlocks.ATTACHED_WILD_PUMPKIN_STEM, ModBlocks.ATTACHED_WILD_MELON_STEM);
+
         BlockColorRegistry.register(
             List.of(BlockTintSources.grass()),
             ModBlocks.WILD_WHEAT,
@@ -207,6 +214,29 @@ public class CalciumClient implements ClientModInitializer {
             ModBlocks.WILD_BEETROOT,
             ModBlocks.BARLEY,
             ModBlocks.CLOVERS
+        );
+
+        BlockColorRegistry.register(
+            List.of(ModBlockTintSources.grassUntintedParticle()),
+            Blocks.CORNFLOWER,
+            Blocks.POPPY,
+            Blocks.DANDELION,
+            Blocks.SWEET_BERRY_BUSH,
+            Blocks.OXEYE_DAISY,
+            Blocks.AZURE_BLUET,
+            Blocks.ALLIUM,
+            Blocks.BLUE_ORCHID,
+            Blocks.LILY_OF_THE_VALLEY,
+            Blocks.RED_TULIP,
+            Blocks.ORANGE_TULIP,
+            Blocks.PINK_TULIP,
+            Blocks.WHITE_TULIP,
+            Blocks.ROSE_BUSH,
+            Blocks.LILAC,
+            Blocks.PEONY,
+            ModBlocks.PONTEDERIA,
+            ModBlocks.HIBISCUS,
+            ModBlocks.POKER
         );
 
         BlockTintSource dirtTint = ModBlockTintSources.dirt();

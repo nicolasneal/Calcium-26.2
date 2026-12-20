@@ -19,8 +19,8 @@ public abstract class WallBannerBlockMixin extends Block {
 
     @Unique private static final Map<Direction, VoxelShape> NEW_SHAPES = Shapes.rotateHorizontal(Block.boxZ(16.0, 0.0, 16.0, 13.0, 16.0));
 
-    public WallBannerBlockMixin(Properties settings) {
-        super(settings);
+    public WallBannerBlockMixin(Properties properties) {
+        super(properties);
     }
 
     @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

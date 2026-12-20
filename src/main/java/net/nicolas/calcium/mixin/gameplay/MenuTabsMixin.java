@@ -92,8 +92,7 @@ public abstract class MenuTabsMixin {
         }
     }
 
-    @Unique
-    private ResourceKey<CreativeModeTab> calcium$key() {
+    @Unique private ResourceKey<CreativeModeTab> calcium$key() {
         return BuiltInRegistries.CREATIVE_MODE_TAB.getResourceKey((CreativeModeTab) (Object) this).orElse(null);
     }
 

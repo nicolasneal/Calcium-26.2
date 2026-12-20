@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "calcium:block/plants/pontederia_stem",
+    "layer1": "calcium:block/plants/pontederia_flower"
+  }
+}

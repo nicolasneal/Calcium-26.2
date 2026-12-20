@@ -20,7 +20,6 @@ public abstract class CauldronInteractionsMixin {
     private static void calcium$blockWaterInNether(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, ItemStack itemInHand, CallbackInfoReturnable<InteractionResult> cir) {
         if (level.dimension() == Level.NETHER) {
             cir.setReturnValue(InteractionResult.PASS);
-            cir.cancel();
         }
     }
 

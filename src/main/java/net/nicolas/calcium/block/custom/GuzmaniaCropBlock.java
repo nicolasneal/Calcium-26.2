@@ -8,7 +8,6 @@ public class GuzmaniaCropBlock extends TallCropBlock {
 
     private static final VoxelShape SHAPE_STAGE_0 = Block.column(8.0, -1.0, 10.0);
     private static final VoxelShape SHAPE_STAGE_1 = Block.column(12.0, -1.0, 16.0);
-    private static final VoxelShape SHAPE_STAGE_2_LOWER = Block.column(12.0, -1.0, 16.0);
     private static final VoxelShape SHAPE_STAGE_2_UPPER = Block.column(12.0, 0.0, 10.0);
     private static final VoxelShape SHAPE_STAGE_3_LOWER = Block.column(14.0, -1.0, 16.0);
     private static final VoxelShape SHAPE_STAGE_3_UPPER = Block.column(14.0, 0.0, 14.0);
@@ -22,9 +21,6 @@ public class GuzmaniaCropBlock extends TallCropBlock {
     }
     @Override protected VoxelShape shapeStage1() {
         return SHAPE_STAGE_1;
-    }
-    @Override protected VoxelShape shapeStage2Lower() {
-        return SHAPE_STAGE_2_LOWER;
     }
     @Override protected VoxelShape shapeStage2Upper() {
         return SHAPE_STAGE_2_UPPER;

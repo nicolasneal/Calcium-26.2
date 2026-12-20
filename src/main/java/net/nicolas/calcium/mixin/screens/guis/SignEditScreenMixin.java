@@ -24,7 +24,7 @@ public abstract class SignEditScreenMixin extends AbstractSignEditScreen {
     }
 
     @Inject(method = "extractSignBackground", at = @At("HEAD"), cancellable = true)
-    private void renderSignBackgroundReplacement(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+    private void calcium$replaceSignBackground(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         graphics.pose().pushMatrix();
         graphics.pose().translate(-48.0f, -24.0f);
         graphics.pose().scale(6.0f, 6.0f);

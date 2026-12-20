@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(SnifferRenderState.class)
-public class SnifferRenderStateMixin implements SnifferSaddleAccess, SnifferChestRenderAccess {
+public abstract class SnifferRenderStateMixin implements SnifferSaddleAccess, SnifferChestRenderAccess {
 
     @Unique private ItemStack calcium$saddle = ItemStack.EMPTY;
     @Unique private boolean calcium$hasChest;

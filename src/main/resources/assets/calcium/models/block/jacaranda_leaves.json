@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "calcium:block/jacaranda_leaves",
+    "particle": "calcium:block/jacaranda_leaves"
+  }
+}

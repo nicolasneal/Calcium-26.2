@@ -15,20 +15,16 @@ public class ModBiomes {
 
     public static final ResourceKey<Biome> TUNDRA = register("tundra");
     public static final ResourceKey<Biome> ICE_SPIKES = register("ice_spikes");
-    public static final ResourceKey<Biome> GLACIER = register("glacier");
     public static final ResourceKey<Biome> SNOWFIELD = register("snowfield");
     public static final ResourceKey<Biome> BOREAL_FOREST = register("boreal_forest");
-    public static final ResourceKey<Biome> PLACEHOLDER = register("placeholder");
+    public static final ResourceKey<Biome> OLD_GROWTH = register("old_growth");
     public static final ResourceKey<Biome> STEPPE = register("steppe");
     public static final ResourceKey<Biome> MOORLAND = register("moorland");
     public static final ResourceKey<Biome> TAIGA = register("taiga");
-    public static final ResourceKey<Biome> WINDSWEPT_FOREST = register("windswept_forest");
     public static final ResourceKey<Biome> REDWOODS = register("redwoods");
-    public static final ResourceKey<Biome> KARST = register("karst");
-    public static final ResourceKey<Biome> GRASSLAND = register("grassland");
-    public static final ResourceKey<Biome> POPLAR_FOREST = register("poplar_forest");
-    public static final ResourceKey<Biome> PINE_FOREST = register("pine_forest");
     public static final ResourceKey<Biome> MEADOW = register("meadow");
+    public static final ResourceKey<Biome> DAPPLED_FOREST = register("dappled_forest");
+    public static final ResourceKey<Biome> PINE_FOREST = register("pine_forest");
     public static final ResourceKey<Biome> PLAINS = register("plains");
     public static final ResourceKey<Biome> SUNFLOWER_FIELDS = register("sunflower_fields");
     public static final ResourceKey<Biome> LAVENDER_FIELDS = register("lavender_fields");
@@ -36,26 +32,24 @@ public class ModBiomes {
     public static final ResourceKey<Biome> BIRCH_FOREST = register("birch_forest");
     public static final ResourceKey<Biome> ROOFED_FOREST = register("roofed_forest");
     public static final ResourceKey<Biome> PALE_GARDEN = register("pale_garden");
-    public static final ResourceKey<Biome> HEATH = register("heath");
     public static final ResourceKey<Biome> PRAIRIE = register("prairie");
     public static final ResourceKey<Biome> WOODLAND = register("woodland");
     public static final ResourceKey<Biome> RAINFOREST = register("rainforest");
-    public static final ResourceKey<Biome> BRUSHLAND = register("brushland");
+    public static final ResourceKey<Biome> SHRUBLAND = register("shrubland");
     public static final ResourceKey<Biome> SAVANNA = register("savanna");
     public static final ResourceKey<Biome> THICKET = register("thicket");
     public static final ResourceKey<Biome> JUNGLE = register("jungle");
     public static final ResourceKey<Biome> BAMBOO_JUNGLE = register("bamboo_jungle");
     public static final ResourceKey<Biome> BADLANDS = register("badlands");
     public static final ResourceKey<Biome> DESERT = register("desert");
-    public static final ResourceKey<Biome> OASIS = register("oasis");
     public static final ResourceKey<Biome> VELD = register("veld");
     public static final ResourceKey<Biome> DRY_FOREST = register("dry_forest");
     public static final ResourceKey<Biome> DUNES = register("dunes");
-    public static final ResourceKey<Biome> HAMADA = register("hamada");
 
     public static final ResourceKey<Biome> HILLS = register("hills");
     public static final ResourceKey<Biome> CHERRY_GROVE = register("cherry_grove");
     public static final ResourceKey<Biome> MESA = register("mesa");
+    public static final ResourceKey<Biome> PLATEAU = register("plateau");
 
     public static final ResourceKey<Biome> FRIGID_PEAKS = register("frigid_peaks");
     public static final ResourceKey<Biome> SNOWY_PEAKS = register("snowy_peaks");
@@ -72,12 +66,8 @@ public class ModBiomes {
     public static final ResourceKey<Biome> FRIGID_SHORE = register("frigid_shore");
     public static final ResourceKey<Biome> BITTER_SHORE = register("bitter_shore");
     public static final ResourceKey<Biome> COLD_SHORE = register("cold_shore");
-    public static final ResourceKey<Biome> SHORE = register("shore");
     public static final ResourceKey<Biome> BEACH = register("beach");
 
-    public static final ResourceKey<Biome> BITTER_MUSHROOM_ISLES = register("bitter_mushroom_isles");
-    public static final ResourceKey<Biome> COLD_MUSHROOM_ISLES = register("cold_mushroom_isles");
-    public static final ResourceKey<Biome> MUSHROOM_ISLES = register("mushroom_isles");
 
     // Water Biomes
 

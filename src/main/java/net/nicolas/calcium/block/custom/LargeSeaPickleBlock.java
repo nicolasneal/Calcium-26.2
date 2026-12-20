@@ -86,11 +86,8 @@ public class LargeSeaPickleBlock extends VegetationBlock implements Bonemealable
         BlockState aboveState = level.getBlockState(pos.above());
         LargeSeaPickleType type = state.getValue(TYPE);
         boolean isWater = state.getValue(WATERLOGGED);
-        if (type == LargeSeaPickleType.BOTTOM) {
-            type = LargeSeaPickleType.DOUBLE;
-        }
-        if (aboveState.is(this) && type == LargeSeaPickleType.DOUBLE) {
-            type = LargeSeaPickleType.BOTTOM;
+        if (type != LargeSeaPickleType.SINGLE) {
+            type = aboveState.is(this) ? LargeSeaPickleType.BOTTOM : LargeSeaPickleType.DOUBLE;
         }
         return state.setValue(TIP, shouldTipBeTrue(isWater, type == LargeSeaPickleType.SINGLE, aboveState)).setValue(TYPE, type);
     }

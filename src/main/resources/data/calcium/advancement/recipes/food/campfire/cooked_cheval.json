@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_cheval": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:cheval"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:campfire/cooked_cheval"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cheval"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:campfire/cooked_cheval"
+    ]
+  }
+}

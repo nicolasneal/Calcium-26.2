@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:random_selector",
+  "default": "minecraft:birch_bees_002_leaf_litter",
+  "features": [
+    {
+      "chance": 0.0125,
+      "feature": "minecraft:fallen_birch_tree"
+    },
+    {
+      "chance": 0.10126582,
+      "feature": "minecraft:fancy_oak_bees_0002_leaf_litter"
+    }
+  ]
+}

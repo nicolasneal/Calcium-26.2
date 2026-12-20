@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_soulslate_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:soulslate_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:stonecutting/soulslate_brick_slab_from_soulslate_bricks_stonecutter"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_soulslate_bricks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:stonecutting/soulslate_brick_slab_from_soulslate_bricks_stonecutter"
+    ]
+  }
+}

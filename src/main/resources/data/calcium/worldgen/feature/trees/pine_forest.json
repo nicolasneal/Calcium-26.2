@@ -1,0 +1,47 @@
+{
+  "type": "minecraft:random_selector",
+  "default": {
+    "feature": "calcium:trees/spruce_small",
+    "placement": [
+      {
+        "type": "minecraft:block_predicate_filter",
+        "predicate": {
+          "type": "minecraft:would_survive",
+          "state": "minecraft:spruce_sapling"
+        }
+      }
+    ]
+  },
+  "features": [
+    {
+      "chance": 0.005,
+      "feature": {
+        "feature": "calcium:trees/fallen_spruce",
+        "placement": [
+          {
+            "type": "minecraft:block_predicate_filter",
+            "predicate": {
+              "type": "minecraft:would_survive",
+              "state": "minecraft:spruce_sapling"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "chance": 0.10050251,
+      "feature": {
+        "feature": "calcium:trees/spruce_large",
+        "placement": [
+          {
+            "type": "minecraft:block_predicate_filter",
+            "predicate": {
+              "type": "minecraft:would_survive",
+              "state": "minecraft:spruce_sapling"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

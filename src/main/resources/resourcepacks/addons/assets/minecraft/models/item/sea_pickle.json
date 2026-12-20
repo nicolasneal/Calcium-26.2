@@ -1,6 +1,7 @@
 {
   "parent": "block/block",
   "textures": {
+    "particle": "#texture",
     "texture": "block/sea_pickle"
   },
   "elements": [

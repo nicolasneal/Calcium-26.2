@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:random_selector",
+  "default": "minecraft:jungle_tree",
+  "features": [
+    {
+      "chance": 0.15,
+      "feature": "minecraft:mega_jungle_tree_checked"
+    },
+    {
+      "chance": 0.00588235,
+      "feature": "minecraft:fallen_jungle_tree"
+    },
+    {
+      "chance": 0.53254438,
+      "feature": "calcium:trees/jungle_shrub"
+    }
+  ]
+}

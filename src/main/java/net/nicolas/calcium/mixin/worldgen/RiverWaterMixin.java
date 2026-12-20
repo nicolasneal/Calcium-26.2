@@ -39,8 +39,7 @@ public abstract class RiverWaterMixin implements IntPredicate {
         }
     }
 
-    @Override
-    public boolean test(final int y) {
+    @Override public boolean test(final int y) {
         return y >= this.calcium$riverbedFrom;
     }
 

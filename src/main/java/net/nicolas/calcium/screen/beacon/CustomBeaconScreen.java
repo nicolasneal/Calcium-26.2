@@ -44,8 +44,7 @@ public class CustomBeaconScreen extends AbstractContainerScreen<CustomBeaconScre
         return effect.unwrapKey().map(ResourceKey::identifier).map(id -> id.withPrefix("mob_effect/")).orElseGet(MissingTextureAtlasSprite::getLocation);
     }
 
-    @Override
-    protected void init() {
+    @Override protected void init() {
         super.init();
         this.buttons.clear();
 
@@ -111,15 +110,13 @@ public class CustomBeaconScreen extends AbstractContainerScreen<CustomBeaconScre
         }
     }
 
-    @Override
-    public void containerTick() {
+    @Override public void containerTick() {
         super.containerTick();
         int properties = this.menu.getProperties();
         this.buttons.forEach(button -> button.tick(properties));
     }
 
-    @Override
-    public void extractBackground(GuiGraphicsExtractor graphics) {
+    @Override public void extractBackground(GuiGraphicsExtractor graphics) {
         super.extractBackground(graphics);
         int i = (this.width - this.imageWidth) / 2;
         int j = (this.height - this.imageHeight) / 2;
@@ -147,14 +144,11 @@ public class CustomBeaconScreen extends AbstractContainerScreen<CustomBeaconScre
             Identifier identifier;
             if (!this.active) {
                 identifier = BUTTON_DISABLED_TEXTURE;
-            }
-            else if (this.disabled) {
+            } else if (this.disabled) {
                 identifier = BUTTON_SELECTED_TEXTURE;
-            }
-            else if (this.isHovered) {
+            } else if (this.isHovered) {
                 identifier = BUTTON_HIGHLIGHTED_TEXTURE;
-            }
-            else {
+            } else {
                 identifier = BUTTON_TEXTURE;
             }
             graphics.blitSprite(GuiPipeline.TEXTURED, identifier, this.getX(), this.getY(), this.width, this.height);

@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_mirestone_shadoline_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:mirestone_shadoline_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:blasting/shadoline_ingot_mirestone_shadoline_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_mirestone_shadoline_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:blasting/shadoline_ingot_mirestone_shadoline_ore"
+    ]
+  }
+}

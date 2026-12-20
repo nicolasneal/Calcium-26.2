@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_polished_bloodstone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:polished_bloodstone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:crafting/chiseled_bloodstone"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_polished_bloodstone"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:crafting/chiseled_bloodstone"
+    ]
+  }
+}

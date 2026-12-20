@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "minecraft:crafting/pink_cushion"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_pink_wool": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:pink_wool"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_pink_wool"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:crafting/pink_cushion"
+    ]
+  }
+}

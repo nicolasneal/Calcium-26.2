@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": [
+      { "model": "calcium:block/wild_melon_stem" },
+      { "model": "calcium:block/wild_melon_stem", "y": 90 },
+      { "model": "calcium:block/wild_melon_stem", "y": 180 },
+      { "model": "calcium:block/wild_melon_stem", "y": 270 }
+    ]
+  }
+}

@@ -9,11 +9,15 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CopperChestBlock;
 
 import java.util.List;
+import java.util.Optional;
 
 public class MinecartBlockConversion {
 
@@ -34,7 +38,10 @@ public class MinecartBlockConversion {
             }
 
             ItemStack stack = player.getItemInHand(hand);
-            Conversion conversion = CONVERSIONS.stream().filter(candidate -> stack.is(candidate.item())).findFirst().orElse(null);
+            Block copperChest = stack.getItem() instanceof BlockItem item && item.getBlock() instanceof CopperChestBlock block ? block : null;
+            Conversion conversion = copperChest != null
+                ? new Conversion(stack.getItem(), EntityTypes.CHEST_MINECART)
+                : CONVERSIONS.stream().filter(candidate -> stack.is(candidate.item())).findFirst().orElse(null);
             if (conversion == null) {
                 return InteractionResult.PASS;
             }
@@ -44,6 +51,9 @@ public class MinecartBlockConversion {
                 converted.setDeltaMovement(minecart.getDeltaMovement());
                 converted.setCustomName(minecart.getCustomName());
                 converted.setCustomNameVisible(minecart.isCustomNameVisible());
+                if (copperChest != null) {
+                    converted.setCustomDisplayBlockState(Optional.of(copperChest.defaultBlockState()));
+                }
                 minecart.discard();
                 level.addFreshEntity(converted);
                 level.playSound(null, converted.blockPosition(), SoundEvents.LLAMA_CHEST, SoundSource.BLOCKS, 1.0F, 1.0F);

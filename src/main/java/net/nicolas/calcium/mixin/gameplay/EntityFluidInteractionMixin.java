@@ -35,8 +35,7 @@ public abstract class EntityFluidInteractionMixin {
         return fluid.getFlowScale(level);
     }
 
-    @Unique
-    private static boolean calcium$isTouchingRealLava(Entity entity) {
+    @Unique private static boolean calcium$isTouchingRealLava(Entity entity) {
         AABB box = entity.getBoundingBox();
         BlockPos min = BlockPos.containing(box.minX, box.minY, box.minZ);
         BlockPos max = BlockPos.containing(box.maxX, box.maxY, box.maxZ);

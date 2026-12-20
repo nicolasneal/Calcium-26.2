@@ -13,6 +13,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.stats.Stats;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -46,6 +48,7 @@ import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
@@ -98,6 +101,10 @@ public class Sunfish extends PathfinderMob implements Bucketable {
         this.goalSelector.addGoal(4, new TemptGoal(this, 0.7, stack -> stack.is(ModTags.SUNFISH_FEEDS), false));
         this.goalSelector.addGoal(5, new SunfishBaskingGoal(this));
         this.goalSelector.addGoal(6, new RandomSwimmingGoal(this, 0.5, 10));
+    }
+
+    public static boolean checkSpawnRules(EntityType<Sunfish> type, ServerLevelAccessor level, EntitySpawnReason spawnReason, BlockPos pos, RandomSource random) {
+        return pos.getY() > level.getSeaLevel() - 13 && pos.getY() < level.getSeaLevel() && level.getFluidState(pos).is(FluidTags.WATER) && level.getFluidState(pos.above()).is(FluidTags.WATER);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -275,8 +282,7 @@ public class Sunfish extends PathfinderMob implements Bucketable {
     @Override public void handleEntityEvent(byte id) {
         if (id == 18) {
             this.spawnHeartParticles(7);
-        }
-        else {
+        } else {
             super.handleEntityEvent(id);
         }
     }
@@ -284,14 +290,7 @@ public class Sunfish extends PathfinderMob implements Bucketable {
     @Override public void tick() {
         super.tick();
         if (!this.isBaby()) {
-            if (this.isInWater()) {
-                if (this.getPose() != Pose.SWIMMING) {
-                    this.setPose(Pose.SWIMMING);
-                }
-            }
-            else if (this.getPose() != Pose.STANDING) {
-                this.setPose(Pose.STANDING);
-            }
+            this.setPose(this.isInWater() ? Pose.SWIMMING : Pose.STANDING);
         }
         if (this.level().isClientSide()) {
             this.setupAnimationStates();
@@ -334,16 +333,13 @@ public class Sunfish extends PathfinderMob implements Bucketable {
                 if (this.idleAnimationTimeout <= 0) {
                     this.idleAnimationTimeout = 80;
                     this.idleAnimationState.start(this.tickCount);
-                }
-                else {
+                } else {
                     this.idleAnimationTimeout--;
                 }
-            }
-            else if (this.landAnimationTimeout <= 0) {
+            } else if (this.landAnimationTimeout <= 0) {
                 this.landAnimationTimeout = 40;
                 this.landAnimationState.start(this.tickCount);
-            }
-            else {
+            } else {
                 this.landAnimationTimeout--;
             }
         }
@@ -492,8 +488,7 @@ public class Sunfish extends PathfinderMob implements Bucketable {
                 motion = motion.add(0.0, -0.02, 0.0);
             }
             this.setDeltaMovement(motion);
-        }
-        else {
+        } else {
             super.travel(movementInput);
         }
     }
@@ -520,8 +515,7 @@ public class Sunfish extends PathfinderMob implements Bucketable {
                     this.hurtServer(serverLevel, this.damageSources().drown(), 2.0F);
                 }
             }
-        }
-        else {
+        } else {
             this.setAirSupply(300);
         }
     }
@@ -532,6 +526,10 @@ public class Sunfish extends PathfinderMob implements Bucketable {
 
     @Override public boolean removeWhenFarAway(double distance) {
         return !this.fromBucket() && !this.hasCustomName();
+    }
+
+    @Override public boolean checkSpawnObstruction(LevelReader level) {
+        return level.isUnobstructed(this);
     }
 
     @Override public int getAmbientSoundInterval() {

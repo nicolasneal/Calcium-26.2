@@ -1,0 +1,43 @@
+{
+  "criteria": {
+    "has_lapis_lazuli": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:lapis_lazuli"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_pixie_dust": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:pixie_dust"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:enchanting/silk_touch_1"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_lapis_lazuli",
+      "has_pixie_dust"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:enchanting/silk_touch_1"
+    ]
+  }
+}

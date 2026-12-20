@@ -19,6 +19,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(InventoryMenu.class)
 public abstract class PlayerScreenHandlerMixin extends AbstractContainerMenu {
 
+    @Unique private static final int OFFHAND_SLOT_X = 77;
+    @Unique private static final int OFFHAND_SLOT_Y = 62;
+
     protected PlayerScreenHandlerMixin(@Nullable MenuType<?> type, int syncId) {
         super(type, syncId);
     }
@@ -26,55 +29,24 @@ public abstract class PlayerScreenHandlerMixin extends AbstractContainerMenu {
     @Inject(method = "<init>", at = @At("TAIL"))
     private void calcium$addExtraSlots(Inventory inventory, boolean active, Player owner, CallbackInfo ci) {
         Container extraSlots = ((ExtraSlotsAccess) owner).calcium$getExtraSlots();
-        int x = calcium$extraSlotX();
         for (int i = 0; i < 3; i++) {
-            this.addSlot(new Slot(extraSlots, i, x, calcium$extraSlotY(i), Slot.Section.EQUIPMENT));
+            this.addSlot(new Slot(extraSlots, i, OFFHAND_SLOT_X, OFFHAND_SLOT_Y - 18 - (2 - i) * 18, Slot.Section.EQUIPMENT));
         }
-    }
-
-    @Unique
-    private int calcium$extraSlotX() {
-        return calcium$offhandSlotX();
-    }
-
-    @Unique
-    private int calcium$extraSlotY(int index) {
-        return calcium$offhandSlotY() - 18 - (2 - index) * 18;
-    }
-
-    @Unique
-    private int calcium$armorSlotX() {
-        return 8;
     }
 
     @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/ArmorSlot;<init>(Lnet/minecraft/world/Container;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;IIILnet/minecraft/resources/Identifier;)V"), index = 4)
     private int calcium$modifyArmorSlotsX(int x) {
-        return calcium$armorSlotX();
-    }
-
-    @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/ArmorSlot;<init>(Lnet/minecraft/world/Container;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;IIILnet/minecraft/resources/Identifier;)V"), index = 5)
-    private int calcium$modifyArmorSlotsY(int y) {
-        return y;
-    }
-
-    @Unique
-    private int calcium$offhandSlotX() {
-        return 77;
-    }
-
-    @Unique
-    private int calcium$offhandSlotY() {
-        return 62;
+        return 8;
     }
 
     @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/InventoryMenu$1;<init>(Lnet/minecraft/world/inventory/InventoryMenu;Lnet/minecraft/world/Container;IIILnet/minecraft/world/inventory/Slot$Section;Lnet/minecraft/world/entity/player/Player;)V"), index = 3)
     private int calcium$modifyOffhandSlotX(int x) {
-        return calcium$offhandSlotX();
+        return OFFHAND_SLOT_X;
     }
 
     @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/InventoryMenu$1;<init>(Lnet/minecraft/world/inventory/InventoryMenu;Lnet/minecraft/world/Container;IIILnet/minecraft/world/inventory/Slot$Section;Lnet/minecraft/world/entity/player/Player;)V"), index = 4)
     private int calcium$modifyOffhandSlotY(int y) {
-        return calcium$offhandSlotY();
+        return OFFHAND_SLOT_Y;
     }
 
     @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/InventoryMenu;addCraftingGridSlots(II)V"), index = 0)

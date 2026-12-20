@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
     // custom Sign models. This mixin affects both the Wall Sign and the Standing Sign.
 
 @Mixin(StandingSignRenderer.class)
-public class SignBlockEntityRendererMixin {
+public abstract class SignBlockEntityRendererMixin {
 
     @Redirect(method = "textTransformation", at = @At(value = "INVOKE", target = "Lorg/joml/Matrix4f;translate(Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;"))
     private static Matrix4f calcium$modifyTextOffset(Matrix4f instance, Vector3fc offset, PlainSignBlock.Attachment attachmentType, float angle, boolean isFrontText) {

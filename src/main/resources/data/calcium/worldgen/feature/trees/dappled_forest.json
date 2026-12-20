@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:random_selector",
+  "default": "minecraft:orange_poplar_leaf_litter",
+  "features": [
+    {
+      "chance": 0.2475,
+      "feature": "minecraft:red_poplar_leaf_litter"
+    },
+    {
+      "chance": 0.32890365,
+      "feature": "minecraft:yellow_poplar_leaf_litter"
+    },
+    {
+      "chance": 0.0990099,
+      "feature": "minecraft:spruce_checked"
+    },
+    {
+      "chance": 0.21978022,
+      "feature": "minecraft:fancy_oak_leaf_litter"
+    },
+    {
+      "chance": 0.01408451,
+      "feature": "minecraft:fallen_poplar_tree"
+    }
+  ]
+}

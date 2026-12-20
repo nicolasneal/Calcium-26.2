@@ -1,11 +1,10 @@
 {
   "replace": true,
   "values": [
-    "calcium:glacier",
     "calcium:snowfield",
     "calcium:boreal_forest",
+    "calcium:old_growth",
     "calcium:snowy_peaks",
-    "calcium:bitter_shore",
-    "calcium:bitter_mushroom_isles"
+    "calcium:bitter_shore"
   ]
 }

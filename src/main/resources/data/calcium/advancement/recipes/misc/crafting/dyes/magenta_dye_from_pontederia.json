@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_pontederia": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:pontederia"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:crafting/dyes/magenta_dye_from_pontederia"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_pontederia"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:crafting/dyes/magenta_dye_from_pontederia"
+    ]
+  }
+}

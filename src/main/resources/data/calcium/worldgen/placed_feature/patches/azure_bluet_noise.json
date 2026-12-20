@@ -1,0 +1,51 @@
+{
+  "feature": {
+    "type": "minecraft:simple_block",
+    "to_place": {
+      "id": "minecraft:azure_bluet"
+    }
+  },
+  "placement": [
+    {
+      "type": "calcium:every_column"
+    },
+    {
+      "type": "calcium:noise",
+      "scale": 48,
+      "min_chance": 0.0,
+      "max_chance": 0.35,
+      "low_threshold": 0.65,
+      "high_threshold": 1.0,
+      "exponent": 2.0,
+      "seed": 2004,
+      "cutoff": true
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "MOTION_BLOCKING_NO_LEAVES"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:all_of",
+        "predicates": [
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:air",
+              "minecraft:short_grass"
+            ]
+          },
+          {
+            "type": "minecraft:matching_blocks",
+            "offset": [0, -1, 0],
+            "blocks": "minecraft:grass_block"
+          }
+        ]
+      }
+    }
+  ]
+}

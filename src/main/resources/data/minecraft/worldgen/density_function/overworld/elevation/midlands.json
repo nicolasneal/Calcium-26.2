@@ -85,6 +85,21 @@
             "points": [
               {
                 "derivative": 0.0,
+                "location": -1.0,
+                "value": 0.2
+              },
+              {
+                "derivative": 0.0,
+                "location": -0.2,
+                "value": 0.2
+              },
+              {
+                "derivative": 0.0,
+                "location": 0.2,
+                "value": 0.35
+              },
+              {
+                "derivative": 0.0,
                 "location": 0.4,
                 "value": 0.35
               },

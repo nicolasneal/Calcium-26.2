@@ -17,8 +17,7 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -60,20 +59,17 @@
       "minecraft:spring_lava"
     ],
     [
-      "calcium:carpets/grass_scarce",
+      "minecraft:trees_taiga",
       "calcium:patches/bush_sparse",
       "calcium:patches/black_stinkhorn",
       "calcium:patches/white_stinkhorn",
-      "minecraft:glow_lichen",
+      "calcium:patches/firefly_bush_river_sparse",
       "minecraft:patch_large_fern",
-      "minecraft:trees_taiga",
-      "minecraft:patch_firefly_bush_near_water",
       "minecraft:patch_berry_common",
-      "minecraft:seagrass_river"
+      "calcium:patches/seagrass_river",
+      "minecraft:glow_lichen"
     ],
-    [
-      "minecraft:freeze_top_layer"
-    ]
+    []
   ],
   "attributes": {
     "minecraft:audio/background_music": {

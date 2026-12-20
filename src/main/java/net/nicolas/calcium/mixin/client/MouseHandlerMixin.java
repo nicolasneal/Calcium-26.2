@@ -14,6 +14,9 @@ public abstract class MouseHandlerMixin {
 
     @Redirect(method = "turnPlayer", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;turn(DD)V"))
     private void calcium$redirectTurnForViewfinder(LocalPlayer player, double xo, double yo) {
+        if (player.isSleeping()) {
+            return;
+        }
         if (ViewfinderController.isActive()) {
             ViewfinderController.addMouseDelta(xo, yo);
             return;

@@ -4,7 +4,7 @@
   "has_precipitation": true,
   "effects": {
     "water_color": "#91D4FF",
-    "grass_color": "#9DC1A1",
+    "grass_color": "#B6CFB9",
     "dirt_color": "#A88775",
     "foliage_color": "#9AC197",
     "dry_foliage_color": "#8F7A5A"
@@ -17,8 +17,7 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -60,11 +59,14 @@
       "minecraft:spring_lava"
     ],
     [
-      "calcium:carpets/grass_sparse",
-      "minecraft:glow_lichen",
-      "minecraft:patch_large_fern",
       "minecraft:trees_taiga",
-      "minecraft:patch_berry_rare"
+      "calcium:carpets/grass_scarce",
+      "calcium:carpets/icy_iris",
+      "calcium:carpets/tall_icy_iris",
+      "calcium:carpets/fern",
+      "calcium:patches/bush_dense",
+      "minecraft:patch_berry_rare",
+      "minecraft:glow_lichen"
     ],
     [
       "minecraft:freeze_top_layer"

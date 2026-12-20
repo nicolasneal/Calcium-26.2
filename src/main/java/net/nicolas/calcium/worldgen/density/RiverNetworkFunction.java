@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.IntPredicate;
 
 public record RiverNetworkFunction(DensityFunction input, DensityFunction continents, DensityFunction height, DensityFunction rainfall, Shape shape) implements DensityFunction {
 
@@ -51,8 +52,7 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
 
     }
 
-    @Override
-    public DensitySampler compileSampler(CompileContext context) {
+    @Override public DensitySampler compileSampler(CompileContext context) {
         long salt = context.createRandom(SALT_ID).nextLong();
         DfRewriteRule coarse = uncached(false);
         DensityFunction shore = uncached(true).rewrite(this.continents);
@@ -64,8 +64,7 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
 
     private static DfRewriteRule uncached(boolean keepShore) {
         return new DfRewriteRule() {
-            @Override
-            public DensityFunction rewrite(DensityFunction function) {
+            @Override public DensityFunction rewrite(DensityFunction function) {
                 DensityFunction inlined = DfRewriteRule.INLINE_REFERENCE.rewrite(function);
                 if (!keepShore && inlined instanceof ShoreDistanceFunction shore) {
                     return this.rewrite(shore.input());
@@ -78,32 +77,27 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
         };
     }
 
-    @Override
-    public DensityFunction rewriteChildren(DfRewriteRule rule) {
+    @Override public DensityFunction rewriteChildren(DfRewriteRule rule) {
         DensityFunction rewritten = rule.rewrite(this.input);
         return rewritten == this.input ? this : new RiverNetworkFunction(rewritten, this.continents, this.height, this.rainfall, this.shape);
     }
 
-    @Override
-    public Interval range() {
+    @Override public Interval range() {
         Interval range = this.input.range();
         return Interval.of(Math.min(range.min(), CARVED_AIR), Math.max(range.max(), RIVERBED));
     }
 
-    @Override
-    public int domainAxes() {
+    @Override public int domainAxes() {
         return this.input.domainAxes() | AXIS_X | AXIS_Y | AXIS_Z;
     }
 
-    @Override
-    public MapCodec<? extends DensityFunction> codec() {
+    @Override public MapCodec<? extends DensityFunction> codec() {
         return CODEC;
     }
 
     private record Sampler(DensitySampler input, Network network) implements DensitySampler {
 
-        @Override
-        public void sampleVolume(SamplerContext context, DensityBuffer buffer, DensityVolume volume) {
+        @Override public void sampleVolume(SamplerContext context, DensityBuffer buffer, DensityVolume volume) {
             this.input.sampleVolume(context, buffer, volume);
             int sizeX = volume.sizeX();
             int sizeY = volume.sizeY();
@@ -121,6 +115,9 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
                     if (!this.network.column(column, lattice, volume.blockX(x), volume.blockZ(z))) {
                         continue;
                     }
+                    int blockX = volume.blockX(x);
+                    int blockZ = volume.blockZ(z);
+                    keepPool(column, y -> this.input.sampleValue(context, blockX, y, blockZ) > 0.0F);
                     for (int y = Math.max(0, Math.floorDiv(column.lowest() - bottom, step)); y < sizeY; y++) {
                         int index = volume.indexUnchecked(x, y, z);
                         float density = buffer.get(index);
@@ -132,6 +129,18 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
                     if (column.top > column.base) {
                         fill(buffer, volume, x, z, column, bottom, step);
                     }
+                }
+            }
+        }
+
+        private static void keepPool(Column column, IntPredicate solid) {
+            if (column.floor == Integer.MIN_VALUE || solid.test(SEA) || solid.test(SEA - 1)) {
+                return;
+            }
+            for (int y = SEA - 2; y >= SEA - Column.BANK_DEPTH; y--) {
+                if (solid.test(y)) {
+                    column.floor = Math.min(column.floor, y + 1);
+                    return;
                 }
             }
         }
@@ -152,8 +161,7 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
             }
         }
 
-        @Override
-        public float sampleValue(SamplerContext context, int x, int y, int z) {
+        @Override public float sampleValue(SamplerContext context, int x, int y, int z) {
             float density = this.input.sampleValue(context, x, y, z);
             if (!this.network.shapes(x, z, x, z)) {
                 return density;
@@ -162,6 +170,7 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
             if (!this.network.column(column, new Lattice(this.network, context), x, z)) {
                 return density;
             }
+            keepPool(column, level -> this.input.sampleValue(context, x, level, z) > 0.0F);
             float shaped = column.apply(density, y);
             if (shaped <= 0.0F && y >= column.base && y < column.top) {
                 for (int below = y - 1; below >= column.base - 1; below--) {
@@ -231,7 +240,8 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
         private static final int INLAND = 9;
         private static final int COAST = 10;
         private static final int SLOPE = 11;
-        private static final int CHANNELS = 12;
+        private static final int FOOT = 12;
+        private static final int CHANNELS = 13;
 
         private final Network network;
         private final SamplerContext context;
@@ -378,7 +388,7 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
         private static final float SHORTEST_RIVER = 400.0F;
         private static final float SHORTEST_TRIBUTARY = 200.0F;
         private static final float FLARE_LEAST = 10.0F;
-        private static final float FLARE_MOST = 40.0F;
+        private static final float FLARE_MOST = 32.0F;
         private static final float FLARE_RUN = 4.0F;
         private static final float FLARE_SHORTEST = 64.0F;
         private static final float FLARE_LONGEST = 160.0F;
@@ -389,6 +399,8 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
         private static final float WIDE_RATE = 0.25F;
         private static final float WIDE_DEPTH = 3.0F;
         private static final float ESTUARY = 128.0F;
+        private static final float ESTUARY_OPEN = 32.0F;
+        private static final float ESTUARY_CLOSE = 28.0F;
         private static final float WIDEST = 1.8F;
         private static final float STEADY_FROM = 2.0F;
         private static final float STEADY_TO = 5.0F;
@@ -408,6 +420,8 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
         private static final float MOST_HILL = 40.0F;
         private static final float GENTLE_HILL = 24.0F;
         private static final float STEEP_RUN = 8.0F;
+        private static final float FOOT_FLOOR = 10.0F;
+        private static final float FOOT_SLOPE = 0.4F;
         private static final int FILL_DEPTH = 12;
         private static final int PEAK_STEP = 4;
         private static final int HILL_LIMIT = 65536;
@@ -467,16 +481,20 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
         private void terrain(float[] values, int base, SamplerContext context, int blockX, int blockZ) {
             values[base + Lattice.HEIGHT] = this.surface(context, this.ground, blockX, blockZ);
             values[base + Lattice.CONTINENTS] = this.continents.sampleValue(context, blockX, 0, blockZ);
+            if (this.coast != null && values[base + Lattice.CONTINENTS] >= ShoreDistanceFunction.WATERLINE && this.coast.speck(blockX, blockZ)) {
+                values[base + Lattice.CONTINENTS] = Math.nextDown(ShoreDistanceFunction.WATERLINE);
+            }
             values[base + Lattice.SHORE] = this.coast == null || values[base + Lattice.CONTINENTS] < ShoreDistanceFunction.WATERLINE ? 0.0F : this.coast.distance(blockX, blockZ);
             boolean land = values[base + Lattice.CONTINENTS] >= ShoreDistanceFunction.WATERLINE;
             float away = this.coast == null ? FAR : land ? values[base + Lattice.SHORE] : this.coast.distance(blockX, blockZ);
-            values[base + Lattice.COAST] = (land ? away : -away) - (this.coast == null || this.coast.islands() == null ? 0.0F : 14.0F * this.coast.islands().weight(blockX, blockZ, away));
+            values[base + Lattice.COAST] = land ? away : -away;
             if (land || away < COAST_FOOT + BLEND) {
                 this.hill(values, base, blockX, blockZ);
             } else {
                 values[base + Lattice.HILL] = 0.0F;
                 values[base + Lattice.SLOPE] = 0.0F;
                 values[base + Lattice.INLAND] = 0.0F;
+                values[base + Lattice.FOOT] = 0.0F;
             }
         }
 
@@ -497,6 +515,7 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
         private void hill(float[] values, int base, int blockX, int blockZ) {
             float highest = 0.0F;
             float gentlest = 0.0F;
+            float foot = 0.0F;
             float total = 0.0F;
             float weights = 0.0F;
             int reach = (int) HILL_REACH;
@@ -522,6 +541,7 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
                         total += height * near * near;
                         weights += near * near;
                     }
+                    foot = Math.max(foot, height - FOOT_FLOOR - FOOT_SLOPE * (float) Math.sqrt(squared));
                     float kept = 1.0F - smooth(((float) Math.sqrt(squared) - HILL_FULL) / (HILL_REACH - HILL_FULL));
                     highest = Math.max(highest, height * kept);
                     gentlest = Math.max(gentlest, height * (1.0F - smooth((height - GENTLE_HILL) / STEEP_RUN)) * kept);
@@ -530,6 +550,7 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
             values[base + Lattice.HILL] = highest;
             values[base + Lattice.SLOPE] = gentlest;
             values[base + Lattice.INLAND] = total / Math.max(1.0F, weights);
+            values[base + Lattice.FOOT] = foot;
         }
 
         private boolean near(int minX, int minZ, int maxX, int maxZ) {
@@ -559,7 +580,7 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
                 pieces = NONE;
             }
 
-float nearest = VALLEY;
+            float nearest = VALLEY;
             float bowl = 0.0F;
             boolean shaped = false;
             float soft = 0.0F;
@@ -626,7 +647,8 @@ float nearest = VALLEY;
             boolean beach = coastward > -COAST_CLEAR && coastward < FAR;
             boolean sea = coastward > -80.0F && coastward < FAR;
             float offshore = Math.max(0.0F, -past);
-            float depth = 22.0F * (1.0F - (float) Math.exp(-offshore * offshore / (22.0F * (offshore + 14.0F))));
+            float sunk = Math.max(0.0F, 1.0F - past);
+            float depth = 22.0F * (1.0F - (float) Math.exp(-sunk * sunk / (22.0F * (sunk + 14.0F))));
             int shelf = SEA - Math.round(depth);
             column.hold = 1.0F - smooth((offshore - 24.0F) / 40.0F);
             if (reach >= FAR && !beach) {
@@ -686,7 +708,7 @@ float nearest = VALLEY;
                 rise = Math.min(rise, bank(height * curve, past - run, variation, coastward));
                 float amount = inland * (1.0F - smooth((past - run) / run));
                 if (amount > 0.0F) {
-                    raised = amount * curve;
+                    raised = Math.min(amount * curve, 6.0F + Math.max(0.0F, lattice.get(Lattice.FOOT)));
                 }
             }
             column.ceiling = SEA + Math.max(0, Math.round(rise));
@@ -699,7 +721,7 @@ float nearest = VALLEY;
                 column.top = Math.max(column.top, shelf);
                 column.base = Math.min(column.base, SEA - 56);
             }
-if (column.land && nearest < BANK) {
+            if (column.land && nearest < BANK) {
                 column.floor = (int) (SEA - Math.max(0.0F, nearest - 3.0F) * 0.7F);
             }
             return true;
@@ -832,10 +854,7 @@ if (column.land && nearest < BANK) {
             for (int i = count - 1; i >= 0; i--) {
                 int node = order[i];
                 int next = parent[node];
-                if (next < 0) {
-                    continue;
-                }
-                if (!river[node]) {
+                if (next < 0 || !river[node]) {
                     continue;
                 }
                 lake[node] = this.lake(main[node] < 0, ground, size, node, originX + node % size, originZ + node / size);
@@ -913,8 +932,19 @@ if (column.land && nearest < BANK) {
                         float runX = pointsX[2] - pointsX[1];
                         float runZ = pointsZ[2] - pointsZ[1];
                         float scale = ESTUARY / (float) Math.max(1.0, Math.hypot(runX, runZ));
+                        float offshore = 0.0F;
                         for (int i = 1; i <= PIECES; i++) {
                             float[] point = this.bend(baseX, baseZ, pointsX[2] + runX * scale * i / PIECES, pointsZ[2] + runZ * scale * i / PIECES);
+                            if (this.coast != null) {
+                                int worldX = (int) Math.floor(baseX + point[0]);
+                                int worldZ = (int) Math.floor(baseZ + point[1]);
+                                boolean land = this.continents.sampleValue(SamplerContext.builder().build(), worldX, 0, worldZ) >= ShoreDistanceFunction.WATERLINE;
+                                float away = land ? 0.0F : this.coast.distance(worldX, worldZ);
+                                if (offshore >= ESTUARY_OPEN && away < ESTUARY_CLOSE) {
+                                    break;
+                                }
+                                offshore = Math.max(offshore, away);
+                            }
                             this.add(buckets, near, far, Piece.river(previousX, previousZ, point[0], point[1], previousWidth, previousWidth, 1.0F - (i - 1) / (float) PIECES, 1.0F - i / (float) PIECES, true, 0.0F, 0.0F));
                             previousX = point[0];
                             previousZ = point[1];
@@ -948,20 +978,20 @@ if (column.land && nearest < BANK) {
             return new Plan(packed, near, reached ? far : null);
         }
 
-private float[] bend(float baseX, float baseZ, float x, float z) {
-    double targetX = baseX + (double) x;
-    double targetZ = baseZ + (double) z;
-    double sourceX = targetX;
-    double sourceZ = targetZ;
-    for (int i = 0; i < BEND_STEPS; i++) {
-        double movedX = 0.5 * (targetX - this.shiftX(sourceX, sourceZ) - sourceX);
-        sourceZ += 0.5 * (targetZ - this.shiftZ(sourceX, sourceZ) - sourceZ);
-        sourceX += movedX;
-    }
-    return new float[]{(float) (sourceX - baseX), (float) (sourceZ - baseZ)};
-}
+        private float[] bend(float baseX, float baseZ, float x, float z) {
+            double targetX = baseX + (double) x;
+            double targetZ = baseZ + (double) z;
+            double sourceX = targetX;
+            double sourceZ = targetZ;
+            for (int i = 0; i < BEND_STEPS; i++) {
+                double movedX = 0.5 * (targetX - this.shiftX(sourceX, sourceZ) - sourceX);
+                sourceZ += 0.5 * (targetZ - this.shiftZ(sourceX, sourceZ) - sourceZ);
+                sourceX += movedX;
+            }
+            return new float[]{(float) (sourceX - baseX), (float) (sourceZ - baseZ)};
+        }
 
-private static void prune(float[] placeX, float[] placeZ, boolean[] river, int[] main, int[] parent, float[] lake, float[] flow, float[] distance, int[] order, int count) {
+        private static void prune(float[] placeX, float[] placeZ, boolean[] river, int[] main, int[] parent, float[] lake, float[] flow, float[] distance, int[] order, int count) {
             float[] length = new float[river.length];
             int[] longest = new int[river.length];
             Arrays.fill(longest, -1);

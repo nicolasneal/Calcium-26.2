@@ -9,7 +9,9 @@ import net.minecraft.world.entity.vehicle.boat.AbstractChestBoat;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.gamerules.GameRules;
+import net.nicolas.calcium.event.BoatChestConversion;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -21,12 +23,12 @@ public abstract class ChestBoatMixin {
     private void calcium$dropBoatAndChestSeparately(AbstractChestBoat instance, ServerLevel level, Item dropItem, Operation<Void> original) {
         original.call(instance, level, calcium$boatItem(dropItem));
         if (level.getGameRules().get(GameRules.ENTITY_DROPS)) {
-            instance.spawnAtLocation(level, new ItemStack(Items.CHEST));
+            Block copperChest = instance.getAttached(BoatChestConversion.BOAT_CHEST);
+            instance.spawnAtLocation(level, copperChest != null ? new ItemStack(copperChest) : new ItemStack(Items.CHEST));
         }
     }
 
-    @Unique
-    private static Item calcium$boatItem(Item chestBoatItem) {
+    @Unique private static Item calcium$boatItem(Item chestBoatItem) {
         Identifier key = BuiltInRegistries.ITEM.getKey(chestBoatItem);
         String path = key.getPath();
         String boatPath;

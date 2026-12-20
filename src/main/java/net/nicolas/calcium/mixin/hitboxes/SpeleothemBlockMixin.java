@@ -18,8 +18,8 @@ public abstract class SpeleothemBlockMixin extends Block {
     @Unique private static final VoxelShape CALCIUM_SHAPE_TIP_UP = Block.column(10.0, 0.0, 12.0);
     @Unique private static final VoxelShape CALCIUM_SHAPE_TIP_DOWN = Block.column(10.0, 4.0, 16.0);
 
-    public SpeleothemBlockMixin(Properties settings) {
-        super(settings);
+    public SpeleothemBlockMixin(Properties properties) {
+        super(properties);
     }
 
     @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

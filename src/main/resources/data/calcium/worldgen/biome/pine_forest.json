@@ -3,10 +3,10 @@
   "downfall": 0.8,
   "has_precipitation": true,
   "effects": {
-    "water_color": "#3E7DA5",
-    "grass_color": "#80AD7C",
-    "dirt_color": "#A37B5B",
-    "foliage_color": "#71A061",
+    "water_color": "#528583",
+    "grass_color": "#7F9A54",
+    "dirt_color": "#A07858",
+    "foliage_color": "#88A84E",
     "dry_foliage_color": "#9A764F"
   },
   "carvers": [
@@ -17,8 +17,7 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -60,16 +59,18 @@
       "minecraft:spring_lava"
     ],
     [
-      "calcium:carpets/grass_scarce",
-      "calcium:patches/bush_sparse",
+      "calcium:trees/pine_forest",
+      "calcium:carpets/grass_sparse",
+      "calcium:carpets/fern",
+      "calcium:carpets/large_fern",
+      "calcium:patches/sweet_berry_bush",
+      "calcium:patches/tulips",
       "calcium:patches/black_stinkhorn",
       "calcium:patches/white_stinkhorn",
-      "minecraft:glow_lichen",
-      "minecraft:patch_large_fern",
-      "minecraft:trees_taiga",
-      "minecraft:patch_firefly_bush_near_water",
-      "minecraft:patch_berry_common",
-      "minecraft:seagrass_river"
+      "calcium:patches/firefly_bush_river_sparse",
+      "calcium:patches/reeds",
+      "calcium:patches/seagrass_river",
+      "minecraft:glow_lichen"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -83,9 +84,9 @@
         "sound": "minecraft:music.overworld.old_growth_taiga"
       }
     },
-    "minecraft:visual/fog_color": "#A8C1D6",
-    "minecraft:visual/sky_color": "#749DBF",
-    "minecraft:visual/water_fog_color": "#194E70",
+    "minecraft:visual/fog_color": "#A3BDD4",
+    "minecraft:visual/sky_color": "#6F9BBF",
+    "minecraft:visual/water_fog_color": "#356563",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
         "spawn_costs": {},

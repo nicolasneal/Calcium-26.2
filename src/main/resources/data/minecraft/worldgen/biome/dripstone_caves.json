@@ -17,8 +17,7 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode",
@@ -64,10 +63,9 @@
       "minecraft:spring_lava"
     ],
     [
-      "calcium:patches/portobello_sparse",
-      "minecraft:glow_lichen",
       "minecraft:trees_plains",
-      "minecraft:patch_grass_plain"
+      "minecraft:patch_grass_plain",
+      "minecraft:glow_lichen"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -81,7 +79,7 @@
         "sound": "minecraft:music.overworld.dripstone_caves"
       }
     },
-    "minecraft:visual/fog_color": "#B0C3C6",
+    "minecraft:visual/fog_color": "#CAC5A9",
     "minecraft:visual/fog_end_distance": 128,
     "minecraft:visual/fog_start_distance": -16,
     "minecraft:visual/sky_color": "#82A1A5",

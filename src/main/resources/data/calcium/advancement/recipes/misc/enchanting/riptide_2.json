@@ -1,0 +1,43 @@
+{
+  "criteria": {
+    "has_nautilus_shell": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:nautilus_shell"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "calcium:enchanting/riptide_2"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_wind_charge": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:wind_charge"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_wind_charge",
+      "has_nautilus_shell"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcium:enchanting/riptide_2"
+    ]
+  }
+}

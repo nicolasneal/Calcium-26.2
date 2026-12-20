@@ -60,18 +60,15 @@ public abstract class CropBlockMixin extends VegetationBlock implements CropWaxi
         }
     }
 
-    @Override
-    public void onWaxed(ServerLevel level, BlockPos pos, BlockState waxedState) {
+    @Override public void onWaxed(ServerLevel level, BlockPos pos, BlockState waxedState) {
         this.calcium$setOtherHalfWaxed(level, pos, waxedState, true);
     }
 
-    @Override
-    public void onUnwaxed(ServerLevel level, BlockPos pos, BlockState unwaxedState) {
+    @Override public void onUnwaxed(ServerLevel level, BlockPos pos, BlockState unwaxedState) {
         this.calcium$setOtherHalfWaxed(level, pos, unwaxedState, false);
     }
 
-    @Unique
-    private void calcium$setOtherHalfWaxed(ServerLevel level, BlockPos pos, BlockState state, boolean waxed) {
+    @Unique private void calcium$setOtherHalfWaxed(ServerLevel level, BlockPos pos, BlockState state, boolean waxed) {
         if (!state.is(Blocks.WHEAT)) {
             return;
         }

@@ -20,11 +20,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(NoiseBasedChunkGenerator.class)
 public abstract class CarvingFilterMixin {
 
-    @Unique
-    private static final int PROTECTED_DEPTH = 23;
+    @Unique private static final int PROTECTED_DEPTH = 23;
 
-    @Unique
-    private static final float BLOCKS_PER_DEPTH = 128.0F;
+    @Unique private static final float BLOCKS_PER_DEPTH = 128.0F;
 
     @Inject(method = "generateCarvingMask", at = @At("RETURN"))
     private void calcium$keepCarversOutOfShores(CallbackInfoReturnable<CarvingMask> cir, @Local(argsOnly = true) ChunkAccess chunk, @Local(argsOnly = true) RandomState random) {
@@ -49,8 +47,7 @@ public abstract class CarvingFilterMixin {
                 float continentalness = continents.sampleValue(context, blockX, 0, blockZ);
                 if (continentalness < ShoreDistanceFunction.SHELF_EDGE || continentalness > ShoreDistanceFunction.COAST_EDGE) {
                     floors[cell] = Integer.MAX_VALUE;
-                }
-                else {
+                } else {
                     int surface = seaLevel + (int) (depth.sampleValue(context, blockX, seaLevel, blockZ) * BLOCKS_PER_DEPTH);
                     floors[cell] = Math.min(surface, seaLevel) - PROTECTED_DEPTH;
                 }

@@ -5,6 +5,8 @@ import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
+import net.minecraft.client.gui.components.PlayerTabOverlay;
+import net.minecraft.client.gui.screens.LevelLoadingScreen;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
@@ -14,18 +16,28 @@ import net.minecraft.util.Mth;
 import net.nicolas.calcium.core.client.HudModeAccess;
 import net.nicolas.calcium.core.client.viewfinder.ViewfinderController;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Hud.class)
-public class HudMixin implements HudModeAccess {
+public abstract class HudMixin implements HudModeAccess {
 
     @Shadow private boolean isHidden;
+
+    @Shadow private void extractHotbarAndDecorations(GuiGraphicsExtractor graphics) {}
+
+    @Shadow private void extractChat(GuiGraphicsExtractor graphics) {}
+
+    @Shadow @Final private PlayerTabOverlay tabList;
+
     @Unique private static final int NORMAL_MODE = 0;
     @Unique private static final int HAND_MODE = 1;
     @Unique private static final int MODE_COUNT = 3;
@@ -33,6 +45,11 @@ public class HudMixin implements HudModeAccess {
 
     @Override public boolean calcium$isHandMode() {
         return calcium$hudMode == HAND_MODE;
+    }
+
+    @ModifyConstant(method = "extractSleepOverlay", constant = @Constant(floatValue = 220.0F))
+    private float calcium$lighterSleepOverlay(float original) {
+        return 153.0F;
     }
 
     @Inject(method = "toggle", at = @At("HEAD"), cancellable = true)
@@ -52,7 +69,14 @@ public class HudMixin implements HudModeAccess {
     @Inject(method = "extractRenderState", at = @At("TAIL"))
     private void calcium$showHandInHandMode(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (calcium$hudMode == HAND_MODE) {
-            Minecraft.getInstance().gameRenderer.gameRenderState().guiRenderState.isHudHidden = false;
+            Minecraft minecraft = Minecraft.getInstance();
+            minecraft.gameRenderer.gameRenderState().guiRenderState.isHudHidden = false;
+            if (!(minecraft.gui.screen() instanceof LevelLoadingScreen)) {
+                graphics.nextStratum();
+                this.extractHotbarAndDecorations(graphics);
+                this.extractChat(graphics);
+                this.tabList.extractRenderState(graphics);
+            }
         }
     }
 
@@ -90,7 +114,7 @@ public class HudMixin implements HudModeAccess {
         }
     }
 
-    private static final Identifier VIEWFINDER_SCOPE_LOCATION = Identifier.fromNamespaceAndPath("calcium", "textures/misc/viewfinder_scope.png");
+    @Unique private static final Identifier VIEWFINDER_SCOPE_LOCATION = Identifier.fromNamespaceAndPath("calcium", "textures/misc/viewfinder_scope.png");
 
     @Inject(method = "extractCameraOverlays", at = @At("TAIL"))
     private void calcium$viewfinderScopeOverlay(GuiGraphicsExtractor graphics, CallbackInfo ci) {

@@ -44,7 +44,9 @@ public abstract class WallBannerBlockMixin extends AbstractBannerBlock implement
 
     @ModifyReturnValue(method = "getStateForPlacement(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/level/block/state/BlockState;", at = @At("RETURN"))
     private @Nullable BlockState calcium$waterlogPlacement(@Nullable BlockState original, BlockPlaceContext context) {
-        if (original == null) return null;
+        if (original == null) {
+            return null;
+        }
         return WaterloggingHelper.withWaterlogged(original, context.getLevel(), context.getClickedPos());
     }
 

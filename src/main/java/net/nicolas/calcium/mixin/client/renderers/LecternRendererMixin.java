@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
     // Enchanting Table Book entity texture, which is designed to appear enchanted.
 
 @Mixin(LecternRenderer.class)
-public class LecternRendererMixin {
+public abstract class LecternRendererMixin {
 
     @Redirect(method = "submit", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/blockentity/EnchantTableRenderer;BOOK_TEXTURE:Lnet/minecraft/client/resources/model/sprite/SpriteId;"))
     private SpriteId calcium$useLecternBookTexture() {

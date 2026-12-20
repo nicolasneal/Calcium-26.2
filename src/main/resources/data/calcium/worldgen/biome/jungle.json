@@ -3,10 +3,10 @@
   "downfall": 0.9,
   "has_precipitation": true,
   "effects": {
-    "water_color": "#35AAB0",
-    "grass_color": "#59C93C",
+    "water_color": "#33BFB0",
+    "grass_color": "#61BF33",
     "dirt_color": "#C17E57",
-    "foliage_color": "#30BB0B",
+    "foliage_color": "#5EB91B",
     "dry_foliage_color": "#A36346"
   },
   "carvers": [
@@ -17,8 +17,7 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -60,22 +59,21 @@
       "minecraft:spring_lava"
     ],
     [
-      "calcium:patches/tall_grass",
-      "calcium:patches/bush_sparse",
-      "calcium:patches/busy_lizzie",
-      "calcium:patches/hibiscus",
-      "calcium:patches/poker",
-      "calcium:patches/toadstool_sparse",
-      "calcium:patches/portobello_sparse",
-      "minecraft:glow_lichen",
+      "calcium:trees/jungle",
       "minecraft:bamboo_light",
-      "minecraft:trees_jungle",
-      "minecraft:patch_grass_jungle",
+      "calcium:carpets/grass_dense",
+      "calcium:carpets/tall_grass",
+      "calcium:patches/fern",
+      "calcium:patches/busy_lizzie",
+      "calcium:patches/poker",
+      "calcium:patches/hibiscus",
+      "calcium:patches/melon",
       "minecraft:patch_sugar_cane",
-      "minecraft:patch_firefly_bush_near_water",
+      "calcium:patches/firefly_bush_river_dense",
+      "calcium:patches/reeds",
+      "calcium:patches/seagrass_river",
       "minecraft:vines",
-      "minecraft:patch_melon",
-      "minecraft:seagrass_river"
+      "minecraft:glow_lichen"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -90,13 +88,12 @@
       }
     },
     "minecraft:gameplay/increased_fire_burnout": true,
-    "minecraft:visual/cloud_color": "#D2E6FFF0",
-    "minecraft:visual/fog_color": "#93D5CC",
-    "minecraft:visual/fog_end_distance": 512,
+    "minecraft:visual/fog_color": "#9DE5DA",
+    "minecraft:visual/fog_end_distance": 384,
     "minecraft:visual/fog_start_distance": -16,
-    "minecraft:visual/sky_color": "#5FAAC5",
-    "minecraft:visual/sky_light_color": "#ECFFED",
-    "minecraft:visual/water_fog_color": "#04201E",
+    "minecraft:visual/sky_color": "#60C9DA",
+    "minecraft:visual/sky_light_color": "#E8FFEE",
+    "minecraft:visual/water_fog_color": "#0E8778",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
         "spawn_costs": {},

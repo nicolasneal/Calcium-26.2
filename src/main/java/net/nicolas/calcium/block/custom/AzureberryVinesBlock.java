@@ -55,7 +55,7 @@ public class AzureberryVinesBlock extends Block implements BonemealableBlock, Cr
         this.registerDefaultState(this.defaultBlockState().setValue(AGE, 0).setValue(FACING, Direction.UP).setValue(WAXED, false));
     }
 
-    @Override protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+    @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPES.get(state.getValue(FACING));
     }
 
@@ -73,11 +73,11 @@ public class AzureberryVinesBlock extends Block implements BonemealableBlock, Cr
         return level.getBlockState(supportPos).isFaceSturdy(level, supportPos, facing);
     }
 
-    @Override protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
+    @Override protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {
         if (direction == state.getValue(FACING).getOpposite() && !state.canSurvive(level, pos)) {
             return Blocks.AIR.defaultBlockState();
         }
-        return super.updateShape(state, level, ticks, pos, direction, neighborPos, neighborState, random);
+        return super.updateShape(state, level, ticks, pos, direction, neighbourPos, neighbourState, random);
     }
 
     @Override public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {

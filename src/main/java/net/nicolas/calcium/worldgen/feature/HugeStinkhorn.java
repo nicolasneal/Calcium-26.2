@@ -32,11 +32,7 @@ public record HugeStinkhorn(Holder<BlockStateProvider> capProvider, Holder<Block
     }
 
     @Override public int getTreeHeight(RandomSource random) {
-        int height = random.nextInt(2) + MAX_CAP_HEIGHT;
-        if (random.nextInt(12) == 0) {
-            height *= 2;
-        }
-        return height;
+        return random.nextInt(2) + MAX_CAP_HEIGHT;
     }
 
     @Override public int getTreeRadiusForHeight(int capHeight, int height, int foliageRadius, int y) {

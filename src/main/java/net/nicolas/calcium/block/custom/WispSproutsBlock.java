@@ -11,11 +11,11 @@ public class WispSproutsBlock extends EndPlantBlock {
 
     private static final VoxelShape SHAPE = Block.box(1.0, 0.0, 1.0, 15.0, 3.0, 15.0);
 
-    public WispSproutsBlock(Properties settings) {
-        super(settings);
+    public WispSproutsBlock(Properties properties) {
+        super(properties);
     }
 
-    @Override protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+    @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE.move(state.getOffset(pos));
     }
 

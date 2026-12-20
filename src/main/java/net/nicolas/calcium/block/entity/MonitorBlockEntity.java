@@ -32,26 +32,22 @@ public class MonitorBlockEntity extends ItemDisplayBlockEntity {
         return ModSoundGroups.SIGNAL_CARD_EJECT;
     }
 
-    @Nullable public GlobalPos getLinkedPos() {
+    public @Nullable GlobalPos getLinkedPos() {
         return this.getDisplayedItem().get(ModItems.LINKED_FEED);
     }
 
-    @Nullable public ViewfinderBlockEntity getLinkedViewfinder() {
+    public @Nullable ViewfinderBlockEntity getLinkedViewfinder() {
         GlobalPos linked = getLinkedPos();
         if (linked == null || this.level == null || linked.dimension() != this.level.dimension()) {
             return null;
         }
-        if (this.level.getBlockEntity(linked.pos()) instanceof ViewfinderBlockEntity viewfinder) {
-            return viewfinder;
-        }
-        return null;
+        return this.level.getBlockEntity(linked.pos()) instanceof ViewfinderBlockEntity viewfinder ? viewfinder : null;
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, MonitorBlockEntity monitor) {
         if (level.isClientSide()) {
             MonitorStaticSoundHandler.tick(monitor);
-        }
-        else {
+        } else {
             GlobalPos linked = monitor.getLinkedPos();
             if (linked != null && linked.dimension() == level.dimension() && !level.isLoaded(linked.pos())) {
                 return;

@@ -43,15 +43,12 @@ public abstract class BambooStalkBlockMixin extends Block implements CropWaxing.
     }
 
     @Override public boolean canBeWaxed(BlockGetter level, BlockPos pos, BlockState state) {
-        return !level.getBlockState(pos.above()).is(this);
+        return CropWaxing.isTopOfStack(level, pos, this);
     }
 
     @ModifyReturnValue(method = "updateShape", at = @At("RETURN"))
     private BlockState calcium$clearWaxWhenNoLongerTop(BlockState original, BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction directionToNeighbour, BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {
-        if (directionToNeighbour == Direction.UP && neighbourState.is(this) && original.is(this) && original.getValue(WAXED)) {
-            return original.setValue(WAXED, false);
-        }
-        return original;
+        return CropWaxing.clearWaxWhenCovered(original, this, directionToNeighbour, neighbourState);
     }
 
     @Inject(method = "isRandomlyTicking", at = @At("HEAD"), cancellable = true)
@@ -82,8 +79,7 @@ public abstract class BambooStalkBlockMixin extends Block implements CropWaxing.
         }
     }
 
-    @Unique
-    private boolean calcium$isTopWaxed(BlockGetter level, BlockPos pos) {
+    @Unique private boolean calcium$isTopWaxed(BlockGetter level, BlockPos pos) {
         BlockState top = level.getBlockState(pos.above(this.getHeightAboveUpToMax(level, pos)));
         return top.is(this) && top.getValue(WAXED);
     }

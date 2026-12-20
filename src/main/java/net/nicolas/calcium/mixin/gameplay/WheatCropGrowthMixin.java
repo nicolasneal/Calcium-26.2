@@ -99,13 +99,11 @@ public abstract class WheatCropGrowthMixin extends VegetationBlock {
         }
     }
 
-    @Unique
-    private static boolean calcium$isUpper(BlockState state) {
+    @Unique private static boolean calcium$isUpper(BlockState state) {
         return state.is(Blocks.WHEAT) && state.getValue(HALF) == DoubleBlockHalf.UPPER;
     }
 
-    @Unique
-    private static boolean calcium$lacksRoom(BlockGetter level, BlockPos pos, BlockState state) {
+    @Unique private static boolean calcium$lacksRoom(BlockGetter level, BlockPos pos, BlockState state) {
         if (!state.is(Blocks.WHEAT) || state.getValue(CropBlock.AGE) < UPPER_MIN_AGE - 1) {
             return false;
         }
@@ -113,8 +111,7 @@ public abstract class WheatCropGrowthMixin extends VegetationBlock {
         return !above.isAir() && !calcium$isUpper(above);
     }
 
-    @Unique
-    private static void calcium$syncUpper(Level level, BlockPos pos) {
+    @Unique private static void calcium$syncUpper(Level level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
         if (!state.is(Blocks.WHEAT) || state.getValue(CropBlock.AGE) < UPPER_MIN_AGE) {
             return;

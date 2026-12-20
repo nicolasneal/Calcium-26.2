@@ -1,21 +1,4 @@
 {
-  "values": [
-    "calcium:brushland",
-    "calcium:savanna",
-    "calcium:thicket",
-    "calcium:jungle",
-    "calcium:bamboo_jungle",
-    "calcium:badlands",
-    "calcium:desert",
-    "calcium:oasis",
-    "calcium:veld",
-    "calcium:dry_forest",
-    "calcium:dunes",
-    "calcium:hamada",
-    "calcium:mesa",
-    "calcium:desert_peaks",
-    "calcium:torrid_peaks",
-    "calcium:mangrove_swamp",
-    "calcium:coral_reef"
-  ]
+  "replace": true,
+  "values": []
 }

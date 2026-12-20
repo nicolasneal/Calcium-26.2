@@ -13,17 +13,17 @@ public class FlatPlantBlock extends GenericPlantBlock {
 
     private static final VoxelShape SHAPE = Block.box(1.0, 0.0, 1.0, 15.0, 5.0, 15.0);
 
-    public FlatPlantBlock(Properties settings) {
-        super(settings);
+    public FlatPlantBlock(Properties properties) {
+        super(properties);
     }
 
-    @Override protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+    @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE.move(state.getOffset(pos));
     }
 
-    @Override protected boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
+    @Override protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         BlockPos floorPos = pos.below();
-        BlockState floorState = world.getBlockState(floorPos);
+        BlockState floorState = level.getBlockState(floorPos);
         return floorState.is(ModTags.NETHER_PLANT_PLACEMENT);
     }
 

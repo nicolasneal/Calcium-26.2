@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "minecraft:crafting/ladder"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_wooden_rod": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcium:wooden_rod"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_wooden_rod"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:crafting/ladder"
+    ]
+  }
+}

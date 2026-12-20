@@ -42,8 +42,7 @@ public abstract class IronBarsBlockMixin extends Block implements LiquidBlockCon
         super(properties);
     }
 
-    @Unique
-    private boolean calcium$isIronBars() {
+    @Unique private boolean calcium$isIronBars() {
         return (Object) this == Blocks.IRON_BARS;
     }
 

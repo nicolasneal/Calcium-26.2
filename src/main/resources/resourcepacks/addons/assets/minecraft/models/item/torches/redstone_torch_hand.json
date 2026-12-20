@@ -2,6 +2,7 @@
   "ambientocclusion": false,
   "texture_size": [8, 8],
   "textures": {
+    "particle": "#torch",
     "torch": "item/torches/redstone_torch_hand"
   },
   "elements": [

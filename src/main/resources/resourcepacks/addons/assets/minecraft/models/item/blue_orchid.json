@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/blue_orchid"
+    "layer0": "minecraft:item/plants/blue_orchid_stem",
+    "layer1": "minecraft:item/plants/blue_orchid_flower"
   }
 }

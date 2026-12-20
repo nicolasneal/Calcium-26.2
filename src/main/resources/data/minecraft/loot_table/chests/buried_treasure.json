@@ -165,7 +165,7 @@
               "type": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cooked_cod"
+          "name": "calcium:cooked_fish"
         },
         {
           "type": "minecraft:item",
@@ -180,7 +180,7 @@
               "type": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:cooked_salmon"
+          "name": "calcium:cooked_fish"
         }
       ],
       "rolls": 2.0

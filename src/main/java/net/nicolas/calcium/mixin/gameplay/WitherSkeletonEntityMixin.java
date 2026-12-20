@@ -12,12 +12,11 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(WitherSkeleton.class)
-public class WitherSkeletonEntityMixin {
+public abstract class WitherSkeletonEntityMixin {
 
     @Inject(method = "populateDefaultEquipmentSlots", at = @At("TAIL"))
-    private void equipGoldSword(RandomSource random, DifficultyInstance localDifficulty, CallbackInfo ci) {
-        WitherSkeleton self = (WitherSkeleton) (Object) this;
-        self.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.GOLDEN_SWORD));
+    private void calcium$equipGoldSword(RandomSource random, DifficultyInstance localDifficulty, CallbackInfo ci) {
+        ((WitherSkeleton) (Object) this).setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.GOLDEN_SWORD));
     }
 
 }

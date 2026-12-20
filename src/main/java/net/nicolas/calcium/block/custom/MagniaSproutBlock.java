@@ -40,27 +40,27 @@ public class MagniaSproutBlock extends Block implements SimpleWaterloggedBlock {
         SHAPES.put(Direction.EAST, Block.box(0.0, 1.0, 1.0, 15.0, 15.0, 15.0));
     }
 
-    public MagniaSproutBlock(Properties settings) {
-        super(settings);
+    public MagniaSproutBlock(Properties properties) {
+        super(properties);
         this.registerDefaultState(this.defaultBlockState().setValue(FACING, Direction.UP).setValue(BlockStateProperties.WATERLOGGED, false));
     }
 
-    @Override protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+    @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPES.get(state.getValue(FACING)).move(state.getOffset(pos));
     }
 
-    @Override protected boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
+    @Override protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         Direction facing = state.getValue(FACING);
         BlockPos supportPos = pos.relative(facing.getOpposite());
-        return world.getBlockState(supportPos).isFaceSturdy(world, supportPos, facing);
+        return level.getBlockState(supportPos).isFaceSturdy(level, supportPos, facing);
     }
 
-    @Override protected BlockState updateShape(BlockState state, LevelReader world, ScheduledTickAccess tickView, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
-        WaterloggingHelper.scheduleWaterTick(tickView, world, pos, state);
-        if (direction == state.getValue(FACING).getOpposite() && !this.canSurvive(state, world, pos)) {
+    @Override protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {
+        WaterloggingHelper.scheduleWaterTick(ticks, level, pos, state);
+        if (direction == state.getValue(FACING).getOpposite() && !this.canSurvive(state, level, pos)) {
             return Blocks.AIR.defaultBlockState();
         }
-        return super.updateShape(state, world, tickView, pos, direction, neighborPos, neighborState, random);
+        return super.updateShape(state, level, ticks, pos, direction, neighbourPos, neighbourState, random);
     }
 
     @Override public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {

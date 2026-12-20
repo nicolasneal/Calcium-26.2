@@ -1,8 +1,9 @@
 {
   "textures": {
+    "particle": "#furnace_front",
     "minecart": "block/minecart/minecart",
-    "2": "block/hopper_inside",
-    "3": "block/hopper_top",
+    "hopper_inside": "block/hopper_inside",
+    "hopper_top": "block/hopper_top",
     "furnace_front": "block/hopper_outside"
   },
   "elements": [
@@ -15,7 +16,7 @@
         "east": {"uv": [14, 0, 16, 6], "texture": "#furnace_front"},
         "south": {"uv": [0, 0, 16, 6], "texture": "#furnace_front"},
         "west": {"uv": [0, 0, 2, 6], "texture": "#furnace_front"},
-        "up": {"uv": [0, 0, 16, 2], "texture": "#3"}
+        "up": {"uv": [0, 0, 16, 2], "texture": "#hopper_top"}
       }
     },
     {
@@ -27,7 +28,7 @@
         "east": {"uv": [0, 0, 2, 6], "texture": "#furnace_front"},
         "south": {"uv": [0, 0, 16, 6], "texture": "#furnace_front"},
         "west": {"uv": [0, 0, 2, 6], "texture": "#furnace_front"},
-        "up": {"uv": [0, 14, 16, 16], "texture": "#3"}
+        "up": {"uv": [0, 14, 16, 16], "texture": "#hopper_top"}
       }
     },
     {
@@ -38,7 +39,7 @@
       "faces": {
         "east": {"uv": [2, 0, 14, 6], "texture": "#furnace_front"},
         "west": {"uv": [2, 0, 14, 6], "texture": "#furnace_front"},
-        "up": {"uv": [2, 0, 14, 2], "rotation": 270, "texture": "#3"}
+        "up": {"uv": [2, 0, 14, 2], "rotation": 270, "texture": "#hopper_top"}
       }
     },
     {
@@ -47,7 +48,7 @@
       "to": [12.5, 8.8, 12.5],
       "rotation": {"angle": 0, "axis": "y", "origin": [8, 12.875, 13.25]},
       "faces": {
-        "up": {"uv": [2, 2, 14, 14], "rotation": 90, "texture": "#2"}
+        "up": {"uv": [2, 2, 14, 14], "rotation": 90, "texture": "#hopper_inside"}
       }
     },
     {
@@ -58,7 +59,7 @@
       "faces": {
         "east": {"uv": [2, 0, 14, 6], "texture": "#furnace_front"},
         "west": {"uv": [2, 0, 14, 6], "texture": "#furnace_front"},
-        "up": {"uv": [2, 14, 14, 16], "rotation": 270, "texture": "#3"}
+        "up": {"uv": [2, 14, 14, 16], "rotation": 270, "texture": "#hopper_top"}
       }
     },
     {

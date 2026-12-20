@@ -28,7 +28,7 @@ public abstract class CaveVinesBlockMixin extends GrowingPlantHeadBlock implemen
     }
 
     @Inject(method = "<init>", at = @At("TAIL"))
-    private void calcium$fixWaxedDefault(BlockBehaviour.Properties properties, CallbackInfo ci) {
+    private void calcium$addWaxedDefault(BlockBehaviour.Properties properties, CallbackInfo ci) {
         this.registerDefaultState(this.defaultBlockState().setValue(WAXED, false));
     }
 

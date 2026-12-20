@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:cache",
-  "input": {
-    "type": "calcium:archipelago",
-    "input": "calcium:mainland",
-    "mask": true
-  }
-}

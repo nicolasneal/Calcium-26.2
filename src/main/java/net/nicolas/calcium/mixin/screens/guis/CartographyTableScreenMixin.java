@@ -38,8 +38,7 @@ public abstract class CartographyTableScreenMixin extends AbstractContainerScree
         } else if (path.contains("duplicated_map")) {
             if (x == this.leftPos + 83) {
                 instance.blitSprite(pipeline, texture, this.leftPos + 80, this.topPos + 10, width, height);
-            }
-            else {
+            } else {
                 instance.blitSprite(pipeline, texture, this.leftPos + 64, this.topPos + 26, width, height);
             }
         } else if (path.contains("map")) { // Standard map background
@@ -55,16 +54,13 @@ public abstract class CartographyTableScreenMixin extends AbstractContainerScree
     private void calcium$redirectMapContent(CartographyTableScreen instance, GuiGraphicsExtractor context, MapId mapId, MapItemSavedData mapState, int x, int y, float scale) {
         if (scale == 0.226F) {
             this.extractMap(context, mapId, mapState, this.leftPos + 82, this.topPos + 28, scale);
-        }
-        else if (scale == 0.34F) {
+        } else if (scale == 0.34F) {
             if (y == this.topPos + 16) {
                 this.extractMap(context, mapId, mapState, this.leftPos + 83, this.topPos + 13, scale);
-            }
-            else {
+            } else {
                 this.extractMap(context, mapId, mapState, this.leftPos + 67, this.topPos + 29, scale);
             }
-        }
-        else {
+        } else {
             this.extractMap(context, mapId, mapState, this.leftPos + 68, this.topPos + 14, scale);
         }
     }

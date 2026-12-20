@@ -5,8 +5,8 @@
   "effects": {
     "water_color": "#66BDE2",
     "grass_color": "#B6DB61",
-    "dirt_color": "#D6926B",
-    "foliage_color": "#B6DB61",
+    "dirt_color": "#BA8566",
+    "foliage_color": "#A9D65C",
     "dry_foliage_color": "#A17148"
   },
   "carvers": [
@@ -17,8 +17,7 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_underground"
     ],
     [
       "minecraft:amethyst_geode"
@@ -63,13 +62,11 @@
       "minecraft:spring_lava"
     ],
     [
-      "calcium:carpets/grass_dense",
+      "calcium:trees/cherry_grove",
+      "calcium:carpets/grass_sparse",
       "calcium:patches/bush_sparse",
-      "minecraft:glow_lichen",
-      "minecraft:patch_grass_plain",
       "minecraft:flower_cherry",
-      "minecraft:trees_cherry",
-      "minecraft:seagrass_river"
+      "minecraft:glow_lichen"
     ],
     [
       "minecraft:freeze_top_layer"
