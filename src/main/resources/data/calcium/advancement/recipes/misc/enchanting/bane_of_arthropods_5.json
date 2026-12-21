@@ -1,30 +1,38 @@
 {
   "criteria": {
-    "has_echo_shard": {
+    "has_enchanted_book": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:echo_shard"
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "minecraft:bane_of_arthropods",
+                  "levels": {
+                    "min": 4
+                  }
+                }
+              ]
+            }
           }
         ]
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "has_honeycomb": {
+    "has_enchanted_item": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:honeycomb"
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
-    "has_netherite_scrap": {
-      "conditions": {
-        "items": [
-          {
-            "items": "minecraft:netherite_scrap"
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "minecraft:bane_of_arthropods",
+                  "levels": {
+                    "min": 4
+                  }
+                }
+              ]
+            }
           }
         ]
       },
@@ -41,9 +49,8 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_honeycomb",
-      "has_netherite_scrap",
-      "has_echo_shard"
+      "has_enchanted_item",
+      "has_enchanted_book"
     ]
   ],
   "rewards": {

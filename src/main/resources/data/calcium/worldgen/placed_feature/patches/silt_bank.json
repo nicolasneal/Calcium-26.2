@@ -1,0 +1,49 @@
+{
+  "feature": "calcium:patches/silt_bank",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 16
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "minecraft:offset",
+      "x": 0,
+      "y": -1,
+      "z": 0
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:all_of",
+        "predicates": [
+          {
+            "type": "minecraft:matching_fluids",
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:not",
+            "predicate": {
+              "type": "minecraft:volume_match",
+              "min": [-1, 0, -1],
+              "max": [1, 0, 1],
+              "match": {
+                "type": "minecraft:matching_fluids",
+                "fluids": "minecraft:water"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

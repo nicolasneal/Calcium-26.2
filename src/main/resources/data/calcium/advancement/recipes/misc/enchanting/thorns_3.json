@@ -1,10 +1,38 @@
 {
   "criteria": {
-    "has_cactus_flower": {
+    "has_enchanted_book": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:cactus_flower"
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "minecraft:thorns",
+                  "levels": {
+                    "min": 2
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_enchanted_item": {
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "minecraft:thorns",
+                  "levels": {
+                    "min": 2
+                  }
+                }
+              ]
+            }
           }
         ]
       },
@@ -15,24 +43,14 @@
         "recipes": "calcium:enchanting/thorns_3"
       },
       "trigger": "minecraft:recipe_unlocked"
-    },
-    "has_wither_rose": {
-      "conditions": {
-        "items": [
-          {
-            "items": "minecraft:wither_rose"
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
     }
   },
   "parent": "minecraft:recipes/root",
   "requirements": [
     [
       "has_the_recipe",
-      "has_cactus_flower",
-      "has_wither_rose"
+      "has_enchanted_item",
+      "has_enchanted_book"
     ]
   ],
   "rewards": {

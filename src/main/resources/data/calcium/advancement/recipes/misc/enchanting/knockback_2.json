@@ -1,10 +1,38 @@
 {
   "criteria": {
-    "has_ender_pearl": {
+    "has_enchanted_book": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:ender_pearl"
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "minecraft:knockback",
+                  "levels": {
+                    "min": 1
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_enchanted_item": {
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "minecraft:knockback",
+                  "levels": {
+                    "min": 1
+                  }
+                }
+              ]
+            }
           }
         ]
       },
@@ -15,24 +43,14 @@
         "recipes": "calcium:enchanting/knockback_2"
       },
       "trigger": "minecraft:recipe_unlocked"
-    },
-    "has_wind_charge": {
-      "conditions": {
-        "items": [
-          {
-            "items": "minecraft:wind_charge"
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
     }
   },
   "parent": "minecraft:recipes/root",
   "requirements": [
     [
       "has_the_recipe",
-      "has_wind_charge",
-      "has_ender_pearl"
+      "has_enchanted_item",
+      "has_enchanted_book"
     ]
   ],
   "rewards": {

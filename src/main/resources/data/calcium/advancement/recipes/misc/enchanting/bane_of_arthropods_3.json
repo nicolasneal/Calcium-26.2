@@ -1,20 +1,38 @@
 {
   "criteria": {
-    "has_honeycomb": {
+    "has_enchanted_book": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:honeycomb"
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "minecraft:bane_of_arthropods",
+                  "levels": {
+                    "min": 2
+                  }
+                }
+              ]
+            }
           }
         ]
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "has_prismarine_shard": {
+    "has_enchanted_item": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:prismarine_shard"
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "minecraft:bane_of_arthropods",
+                  "levels": {
+                    "min": 2
+                  }
+                }
+              ]
+            }
           }
         ]
       },
@@ -31,8 +49,8 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_prismarine_shard",
-      "has_honeycomb"
+      "has_enchanted_item",
+      "has_enchanted_book"
     ]
   ],
   "rewards": {

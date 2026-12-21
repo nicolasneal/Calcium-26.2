@@ -4,7 +4,7 @@
   "has_precipitation": true,
   "effects": {
     "water_color": "#5DA4B9",
-    "grass_color": "#AFC968",
+    "grass_color": "#ACC761",
     "dirt_color": "#BE9E6A",
     "foliage_color": "#84AE35",
     "dry_foliage_color": "#A17F52"
@@ -49,9 +49,10 @@
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
       "minecraft:underwater_magma",
-      "calcium:disks/silt",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "calcium:patches/silt_bank",
+      "calcium:patches/silt_river",
+      "calcium:patches/gravel_river",
+      "calcium:patches/clay_river"
     ],
     [],
     [

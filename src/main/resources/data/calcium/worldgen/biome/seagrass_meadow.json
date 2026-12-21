@@ -3,7 +3,7 @@
   "downfall": 0.5,
   "has_precipitation": true,
   "effects": {
-    "water_color": "#358AA9",
+    "water_color": "#3498AE",
     "grass_color": "#8EB971",
     "dirt_color": "#BE885E",
     "foliage_color": "#71A74E",
@@ -68,7 +68,7 @@
   "attributes": {
     "minecraft:visual/fog_color": "#8CBDE2",
     "minecraft:visual/sky_color": "#4794D3",
-    "minecraft:visual/water_fog_color": "#246075",
+    "minecraft:visual/water_fog_color": "#236D7B",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
         "spawn_costs": {},

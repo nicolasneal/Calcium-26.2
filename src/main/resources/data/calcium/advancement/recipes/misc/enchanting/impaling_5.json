@@ -1,30 +1,38 @@
 {
   "criteria": {
-    "has_echo_shard": {
+    "has_enchanted_book": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:echo_shard"
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "minecraft:impaling",
+                  "levels": {
+                    "min": 4
+                  }
+                }
+              ]
+            }
           }
         ]
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "has_netherite_scrap": {
+    "has_enchanted_item": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:netherite_scrap"
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
-    "has_prismarine_crystals": {
-      "conditions": {
-        "items": [
-          {
-            "items": "minecraft:prismarine_crystals"
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "minecraft:impaling",
+                  "levels": {
+                    "min": 4
+                  }
+                }
+              ]
+            }
           }
         ]
       },
@@ -41,9 +49,8 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_prismarine_crystals",
-      "has_netherite_scrap",
-      "has_echo_shard"
+      "has_enchanted_item",
+      "has_enchanted_book"
     ]
   ],
   "rewards": {

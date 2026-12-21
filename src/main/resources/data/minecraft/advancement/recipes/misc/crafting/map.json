@@ -1,10 +1,10 @@
 {
   "criteria": {
-    "has_compass": {
+    "has_paper": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:compass"
+            "items": "minecraft:paper"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_compass"
+      "has_paper"
     ]
   ],
   "rewards": {

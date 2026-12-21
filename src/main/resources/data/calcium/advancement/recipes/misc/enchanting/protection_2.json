@@ -1,10 +1,38 @@
 {
   "criteria": {
-    "has_armadillo_scute": {
+    "has_enchanted_book": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:armadillo_scute"
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "minecraft:protection",
+                  "levels": {
+                    "min": 1
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_enchanted_item": {
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "minecraft:protection",
+                  "levels": {
+                    "min": 1
+                  }
+                }
+              ]
+            }
           }
         ]
       },
@@ -15,24 +43,14 @@
         "recipes": "calcium:enchanting/protection_2"
       },
       "trigger": "minecraft:recipe_unlocked"
-    },
-    "has_turtle_scute": {
-      "conditions": {
-        "items": [
-          {
-            "items": "minecraft:turtle_scute"
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
     }
   },
   "parent": "minecraft:recipes/root",
   "requirements": [
     [
       "has_the_recipe",
-      "has_turtle_scute",
-      "has_armadillo_scute"
+      "has_enchanted_item",
+      "has_enchanted_book"
     ]
   ],
   "rewards": {

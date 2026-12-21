@@ -1,20 +1,38 @@
 {
   "criteria": {
-    "has_redstone": {
+    "has_enchanted_book": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:redstone"
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "minecraft:quick_charge",
+                  "levels": {
+                    "min": 1
+                  }
+                }
+              ]
+            }
           }
         ]
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "has_string": {
+    "has_enchanted_item": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:string"
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "minecraft:quick_charge",
+                  "levels": {
+                    "min": 1
+                  }
+                }
+              ]
+            }
           }
         ]
       },
@@ -31,8 +49,8 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_string",
-      "has_redstone"
+      "has_enchanted_item",
+      "has_enchanted_book"
     ]
   ],
   "rewards": {

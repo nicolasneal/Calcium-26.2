@@ -1,20 +1,38 @@
 {
   "criteria": {
-    "has_diamond": {
+    "has_enchanted_book": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:diamond"
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "minecraft:density",
+                  "levels": {
+                    "min": 3
+                  }
+                }
+              ]
+            }
           }
         ]
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "has_netherite_ingot": {
+    "has_enchanted_item": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:netherite_ingot"
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "minecraft:density",
+                  "levels": {
+                    "min": 3
+                  }
+                }
+              ]
+            }
           }
         ]
       },
@@ -31,8 +49,8 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_diamond",
-      "has_netherite_ingot"
+      "has_enchanted_item",
+      "has_enchanted_book"
     ]
   ],
   "rewards": {

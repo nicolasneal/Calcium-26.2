@@ -1,20 +1,38 @@
 {
   "criteria": {
-    "has_dolphin_fin": {
+    "has_enchanted_book": {
       "conditions": {
         "items": [
           {
-            "items": "calcium:dolphin_fin"
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "minecraft:respiration",
+                  "levels": {
+                    "min": 2
+                  }
+                }
+              ]
+            }
           }
         ]
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "has_nautilus_shell": {
+    "has_enchanted_item": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:nautilus_shell"
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "minecraft:respiration",
+                  "levels": {
+                    "min": 2
+                  }
+                }
+              ]
+            }
           }
         ]
       },
@@ -31,8 +49,8 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_dolphin_fin",
-      "has_nautilus_shell"
+      "has_enchanted_item",
+      "has_enchanted_book"
     ]
   ],
   "rewards": {

@@ -1,20 +1,38 @@
 {
   "criteria": {
-    "has_blaze_powder": {
+    "has_enchanted_book": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:blaze_powder"
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "minecraft:fire_aspect",
+                  "levels": {
+                    "min": 1
+                  }
+                }
+              ]
+            }
           }
         ]
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "has_ghast_tear": {
+    "has_enchanted_item": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:ghast_tear"
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "minecraft:fire_aspect",
+                  "levels": {
+                    "min": 1
+                  }
+                }
+              ]
+            }
           }
         ]
       },
@@ -31,8 +49,8 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_blaze_powder",
-      "has_ghast_tear"
+      "has_enchanted_item",
+      "has_enchanted_book"
     ]
   ],
   "rewards": {

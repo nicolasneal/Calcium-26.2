@@ -3,11 +3,11 @@
   "downfall": 0.8,
   "has_precipitation": true,
   "effects": {
-    "water_color": "#4B95BC",
-    "grass_color": "#8BC05B",
-    "dirt_color": "#BE885E",
-    "foliage_color": "#81AC48",
-    "dry_foliage_color": "#A36D46"
+    "water_color": "#4B7C99",
+    "grass_color": "#9DBD57",
+    "dirt_color": "#AD8B5A",
+    "foliage_color": "#7CA440",
+    "dry_foliage_color": "#A07251"
   },
   "carvers": [
     "minecraft:cave",
@@ -49,9 +49,10 @@
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
       "minecraft:underwater_magma",
-      "calcium:disks/silt",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "calcium:patches/silt_bank",
+      "calcium:patches/silt_river",
+      "calcium:patches/gravel_river",
+      "calcium:patches/clay_river"
     ],
     [],
     [
@@ -59,14 +60,17 @@
       "minecraft:spring_lava"
     ],
     [
-      "minecraft:trees_birch_and_oak_leaf_litter",
+      "calcium:trees/woodland",
       "calcium:carpets/grass_dense",
-      "calcium:patches/clovers",
+      "calcium:carpets/tall_grass",
+      "calcium:patches/dry_grass",
       "calcium:patches/bush_sparse",
-      "calcium:patches/barley",
-      "minecraft:forest_flowers",
+      "calcium:patches/lily_of_the_valley_noise",
+      "calcium:patches/portobello",
       "calcium:patches/wild_crop",
+      "minecraft:patch_sugar_cane",
       "calcium:patches/firefly_bush_river_sparse",
+      "calcium:patches/reeds",
       "calcium:patches/seagrass_river",
       "minecraft:glow_lichen"
     ],
@@ -82,9 +86,9 @@
         "sound": "minecraft:music.overworld.forest"
       }
     },
-    "minecraft:visual/fog_color": "#A4CFF0",
-    "minecraft:visual/sky_color": "#6BA9E5",
-    "minecraft:visual/water_fog_color": "#296181",
+    "minecraft:visual/fog_color": "#AAD5E8",
+    "minecraft:visual/sky_color": "#74BED9",
+    "minecraft:visual/water_fog_color": "#32657C",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
         "spawn_costs": {},

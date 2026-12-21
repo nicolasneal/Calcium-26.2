@@ -228,7 +228,8 @@
         "biome_is": [
           "minecraft:savanna",
           "calcium:savanna",
-          "calcium:shrubland"
+          "calcium:shrubland",
+          "calcium:woodland"
         ]
       },
       "then_run": {

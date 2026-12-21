@@ -1,20 +1,38 @@
 {
   "criteria": {
-    "has_echo_shard": {
+    "has_enchanted_book": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:echo_shard"
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "minecraft:swift_sneak",
+                  "levels": {
+                    "min": 2
+                  }
+                }
+              ]
+            }
           }
         ]
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "has_ender_pearl": {
+    "has_enchanted_item": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:ender_pearl"
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "minecraft:swift_sneak",
+                  "levels": {
+                    "min": 2
+                  }
+                }
+              ]
+            }
           }
         ]
       },
@@ -25,25 +43,14 @@
         "recipes": "calcium:enchanting/swift_sneak_3"
       },
       "trigger": "minecraft:recipe_unlocked"
-    },
-    "has_warden_heart": {
-      "conditions": {
-        "items": [
-          {
-            "items": "calcium:warden_heart"
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
     }
   },
   "parent": "minecraft:recipes/root",
   "requirements": [
     [
       "has_the_recipe",
-      "has_echo_shard",
-      "has_ender_pearl",
-      "has_warden_heart"
+      "has_enchanted_item",
+      "has_enchanted_book"
     ]
   ],
   "rewards": {

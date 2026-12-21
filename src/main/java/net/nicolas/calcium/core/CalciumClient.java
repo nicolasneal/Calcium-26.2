@@ -236,7 +236,8 @@ public class CalciumClient implements ClientModInitializer {
             Blocks.PEONY,
             ModBlocks.PONTEDERIA,
             ModBlocks.HIBISCUS,
-            ModBlocks.POKER
+            ModBlocks.POKER,
+            ModBlocks.LAVENDER
         );
 
         BlockTintSource dirtTint = ModBlockTintSources.dirt();

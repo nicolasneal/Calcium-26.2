@@ -4,8 +4,8 @@
   "has_precipitation": true,
   "effects": {
     "water_color": "#4B95BC",
-    "grass_color": "#79C05B",
-    "dirt_color": "#BE885E",
+    "grass_color": "#7CC05B",
+    "dirt_color": "#B6845E",
     "foliage_color": "#63AD41",
     "dry_foliage_color": "#A36D46"
   },
@@ -49,9 +49,10 @@
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
       "minecraft:underwater_magma",
-      "calcium:disks/silt",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "calcium:patches/silt_bank",
+      "calcium:patches/silt_river",
+      "calcium:patches/gravel_river",
+      "calcium:patches/clay_river"
     ],
     [],
     [
@@ -59,14 +60,16 @@
       "minecraft:spring_lava"
     ],
     [
-      "minecraft:trees_birch_and_oak_leaf_litter",
+      "calcium:trees/oak_forest",
       "calcium:carpets/grass_dense",
+      "calcium:carpets/tall_grass",
       "calcium:patches/clovers",
       "calcium:patches/bush_sparse",
-      "calcium:patches/barley",
-      "minecraft:forest_flowers",
+      "calcium:patches/rose_bush",
       "calcium:patches/wild_crop",
+      "minecraft:patch_sugar_cane",
       "calcium:patches/firefly_bush_river_sparse",
+      "calcium:patches/reeds",
       "calcium:patches/seagrass_river",
       "minecraft:glow_lichen"
     ],

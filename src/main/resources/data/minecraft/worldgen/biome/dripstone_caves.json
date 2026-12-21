@@ -51,8 +51,8 @@
       "minecraft:ore_copper_large",
       "minecraft:underwater_magma",
       "calcium:disks/silt",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "calcium:patches/gravel_river",
+      "calcium:patches/clay_river"
     ],
     [
       "minecraft:dripstone_cluster",

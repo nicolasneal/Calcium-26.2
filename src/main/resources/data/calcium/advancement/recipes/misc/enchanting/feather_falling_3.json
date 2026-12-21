@@ -1,20 +1,38 @@
 {
   "criteria": {
-    "has_ghast_tentacle": {
+    "has_enchanted_book": {
       "conditions": {
         "items": [
           {
-            "items": "calcium:ghast_tentacle"
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "minecraft:feather_falling",
+                  "levels": {
+                    "min": 2
+                  }
+                }
+              ]
+            }
           }
         ]
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "has_pixie_dust": {
+    "has_enchanted_item": {
       "conditions": {
         "items": [
           {
-            "items": "calcium:pixie_dust"
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "minecraft:feather_falling",
+                  "levels": {
+                    "min": 2
+                  }
+                }
+              ]
+            }
           }
         ]
       },
@@ -31,8 +49,8 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_pixie_dust",
-      "has_ghast_tentacle"
+      "has_enchanted_item",
+      "has_enchanted_book"
     ]
   ],
   "rewards": {

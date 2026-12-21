@@ -49,9 +49,10 @@
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
       "minecraft:underwater_magma",
-      "calcium:disks/silt",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "calcium:patches/silt_bank",
+      "calcium:patches/silt_river",
+      "calcium:patches/gravel_river",
+      "calcium:patches/clay_river"
     ],
     [],
     [
@@ -59,12 +60,11 @@
       "minecraft:spring_lava"
     ],
     [
-      "calcium:carpets/grass_dense",
-      "calcium:patches/tall_grass",
       "minecraft:pale_garden_vegetation",
       "minecraft:pale_moss_patch",
-      "minecraft:pale_garden_flowers",
-      "minecraft:flower_pale_garden",
+      "calcium:carpets/grass_dense",
+      "calcium:patches/tall_grass",
+      "calcium:patches/eyeblossom",
       "calcium:patches/reeds",
       "calcium:patches/seagrass_river",
       "minecraft:glow_lichen"

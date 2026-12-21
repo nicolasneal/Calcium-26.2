@@ -53,8 +53,8 @@
       "minecraft:ice_cave_ore_andesite_upper",
       "minecraft:ice_cave_ore_andesite_lower",
       "minecraft:disk_sand",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "calcium:patches/gravel_river",
+      "calcium:patches/clay_river"
     ],
     [
       "minecraft:snow_layers",

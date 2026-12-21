@@ -13,6 +13,7 @@
     "accessors.CropBlockInvoker",
     "accessors.FireBlockInvoker",
     "accessors.FoliagePlacerTypeInvoker",
+    "accessors.ItemEntityAccessor",
     "accessors.LivingEntityInvoker",
     "accessors.MaterialRuleContextAccessor",
     "accessors.MonumentBuildingAccessor",

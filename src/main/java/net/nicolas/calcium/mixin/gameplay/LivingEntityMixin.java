@@ -8,6 +8,10 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.nicolas.calcium.mixin.accessors.ItemEntityAccessor;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -40,6 +44,14 @@ public abstract class LivingEntityMixin {
     private void calcium$extinguishOnFireResistance(final MobEffectInstance effect, final @Nullable Entity source, final CallbackInfo ci) {
         if (effect.is(MobEffects.FIRE_RESISTANCE)) {
             ((LivingEntity) (Object) this).clearFire();
+        }
+    }
+
+    @Inject(method = "createItemStackToDrop", at = @At("RETURN"))
+    private void calcium$extendPlayerDeathDrops(final ItemStack itemStack, final boolean randomly, final boolean thrownFromHand, final CallbackInfoReturnable<ItemEntity> cir) {
+        LivingEntity self = (LivingEntity) (Object) this;
+        if (self instanceof Player && self.isDeadOrDying() && cir.getReturnValue() != null) {
+            ((ItemEntityAccessor) cir.getReturnValue()).calcium$setAge(-30000);
         }
     }
 

@@ -3,7 +3,7 @@
   "downfall": 0.5,
   "has_precipitation": true,
   "effects": {
-    "water_color": "#438BB9",
+    "water_color": "#4299BE",
     "grass_color": "#8EB971",
     "dirt_color": "#BE885E",
     "foliage_color": "#71A74E",
@@ -48,10 +48,7 @@
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
-      "minecraft:underwater_magma",
-      "calcium:disks/silt",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
+      "minecraft:underwater_magma"
     ],
     [],
     [],
@@ -65,7 +62,7 @@
   "attributes": {
     "minecraft:visual/fog_color": "#9BC8E4",
     "minecraft:visual/sky_color": "#60A8D5",
-    "minecraft:visual/water_fog_color": "#2D6081",
+    "minecraft:visual/water_fog_color": "#2C6882",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
         "spawn_costs": {},

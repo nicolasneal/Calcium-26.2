@@ -1,20 +1,38 @@
 {
   "criteria": {
-    "has_pixie_dust": {
+    "has_enchanted_book": {
       "conditions": {
         "items": [
           {
-            "items": "calcium:pixie_dust"
+            "predicates": {
+              "minecraft:stored_enchantments": [
+                {
+                  "enchantments": "minecraft:quick_charge",
+                  "levels": {
+                    "min": 2
+                  }
+                }
+              ]
+            }
           }
         ]
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "has_redstone": {
+    "has_enchanted_item": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:redstone"
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "minecraft:quick_charge",
+                  "levels": {
+                    "min": 2
+                  }
+                }
+              ]
+            }
           }
         ]
       },
@@ -31,8 +49,8 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_redstone",
-      "has_pixie_dust"
+      "has_enchanted_item",
+      "has_enchanted_book"
     ]
   ],
   "rewards": {

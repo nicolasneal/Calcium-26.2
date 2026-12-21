@@ -51,8 +51,9 @@
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
       "minecraft:underwater_magma",
-      "calcium:disks/silt",
-      "minecraft:disk_clay"
+      "calcium:patches/silt_bank",
+      "calcium:patches/silt_river",
+      "calcium:patches/clay_river"
     ],
     [],
     [

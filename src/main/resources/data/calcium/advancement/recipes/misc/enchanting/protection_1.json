@@ -6,11 +6,11 @@
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "has_turtle_scute": {
+    "has_armadillo_scute": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:turtle_scute"
+            "items": "minecraft:armadillo_scute"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_turtle_scute"
+      "has_armadillo_scute"
     ]
   ],
   "rewards": {

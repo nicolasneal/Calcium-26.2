@@ -14,46 +14,38 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.Vec3;
 import net.nicolas.calcium.block.ModBlocks;
 import net.nicolas.calcium.block.WheatHalves;
+import net.nicolas.calcium.core.network.ModNetworking;
+import net.nicolas.calcium.core.particle.ModParticleTypes;
+import net.nicolas.calcium.core.recipe.ModRecipes;
 import net.nicolas.calcium.entity.ModAttributes;
 import net.nicolas.calcium.entity.ModEntities;
-import net.nicolas.calcium.core.particle.ModParticleTypes;
 import net.nicolas.calcium.event.BoatChestConversion;
-import net.nicolas.calcium.event.MinecartBlockConversion;
 import net.nicolas.calcium.event.Cracking;
 import net.nicolas.calcium.event.CropWaxing;
-import net.nicolas.calcium.item.ModCompostables;
-import net.nicolas.calcium.item.ModFuels;
-import net.nicolas.calcium.item.ModItems;
-import net.nicolas.calcium.item.ModOrder;
-import net.nicolas.calcium.item.ModStacks;
+import net.nicolas.calcium.event.MinecartBlockConversion;
+import net.nicolas.calcium.item.*;
 import net.nicolas.calcium.item.custom.WrenchItem;
-import net.nicolas.calcium.mixin.accessors.BlockStateBaseAccessor;
-import net.nicolas.calcium.mixin.accessors.CauldronDispatcherAccessor;
-import net.nicolas.calcium.mixin.accessors.CauldronInteractionsAccessor;
-import net.nicolas.calcium.mixin.accessors.FireBlockInvoker;
-import net.nicolas.calcium.mixin.accessors.PoiTypesAccessor;
-import net.nicolas.calcium.core.network.ModNetworking;
-import net.nicolas.calcium.core.recipe.ModRecipes;
+import net.nicolas.calcium.mixin.accessors.*;
 import net.nicolas.calcium.screen.beacon.CustomBeaconScreenHandler;
 import net.nicolas.calcium.screen.enchanting.CustomEnchantingScreenHandler;
 import net.nicolas.calcium.screen.oven.OvenScreenHandler;
@@ -64,7 +56,6 @@ import net.nicolas.calcium.worldgen.ModDensityFunctions;
 import net.nicolas.calcium.worldgen.ModFeatures;
 import net.nicolas.calcium.worldgen.ModPlacements;
 import net.nicolas.calcium.worldgen.ModTrees;
-
 import java.util.Map;
 
     // This class, as I understand it, it the mod's main class that initializes all other classes. It's content can be
@@ -115,11 +106,11 @@ public class Calcium implements ModInitializer {
         // Resource Pack Initialization
 
         FabricLoader.getInstance().getModContainer("calcium").ifPresent(container -> {
-            registerPack(container, "stone", "§lAlternative Stone §r§7[1.0.0]", ResourcePackActivationType.DEFAULT_ENABLED);
+            registerPack(container, "addons", "§lNicolas's Add-Ons §r§7[2.2.1]", ResourcePackActivationType.ALWAYS_ENABLED);
             registerPack(container, "cubic", "§l3D Sun & Moon §r§7[1.0.0]", ResourcePackActivationType.DEFAULT_ENABLED);
             registerPack(container, "bushy", "§lBushy Leaves §r§7[1.0.0]", ResourcePackActivationType.DEFAULT_ENABLED);
+            registerPack(container, "stone", "§lAlternative Stone §r§7[1.0.0]", ResourcePackActivationType.DEFAULT_ENABLED);
             registerPack(container, "overlays", "§lBlock Overlays §r§7[2.1.1]", ResourcePackActivationType.DEFAULT_ENABLED);
-            registerPack(container, "addons", "§lNicolas's Add-Ons §r§7[2.2.1]", ResourcePackActivationType.ALWAYS_ENABLED);
         });
 
         // Cauldron Behavior
