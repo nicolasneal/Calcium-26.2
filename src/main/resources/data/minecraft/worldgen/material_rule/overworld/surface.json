@@ -5,20 +5,112 @@
       "type": "minecraft:condition",
       "if_true": {
         "type": "minecraft:biome",
+        "biome_is": "calcium:frigid_shore"
+      },
+      "then_run": {
+        "type": "minecraft:sequence",
+        "sequence": [
+          {
+            "type": "minecraft:condition",
+            "if_true": "minecraft:on_ceiling",
+            "then_run": {
+              "type": "minecraft:block",
+              "result_state": "minecraft:stone"
+            }
+          },
+          {
+            "type": "minecraft:condition",
+            "if_true": {
+              "type": "minecraft:stone_depth",
+              "add_surface_depth": false,
+              "offset": 3,
+              "secondary_depth_range": 0,
+              "surface_type": "floor"
+            },
+            "then_run": {
+              "type": "minecraft:sequence",
+              "sequence": [
+                {
+                  "type": "minecraft:condition",
+                  "if_true": "minecraft:not_underwater",
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:noise_threshold",
+                      "max_threshold": 1.7976931348623157E308,
+                      "min_threshold": 0.25,
+                      "noise": "calcium:stone"
+                    },
+                    "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": "minecraft:packed_ice"
+                    }
+                  }
+                },
+                {
+                  "type": "minecraft:block",
+                  "result_state": "minecraft:stone"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:biome",
         "biome_is": [
-          "calcium:frigid_shore",
+          "calcium:steppe",
+          "calcium:plateau",
+          "calcium:moorland",
+          "calcium:bitter_shore",
+          "calcium:cold_shore"
+        ]
+      },
+      "then_run": {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:stone_depth",
+          "add_surface_depth": false,
+          "offset": 3,
+          "secondary_depth_range": 0,
+          "surface_type": "floor"
+        },
+        "then_run": {
+          "type": "minecraft:condition",
+          "if_true": "minecraft:not_underwater",
+          "then_run": {
+            "type": "minecraft:condition",
+            "if_true": {
+              "type": "minecraft:noise_threshold",
+              "max_threshold": 1.7976931348623157E308,
+              "min_threshold": 0.25,
+              "noise": "calcium:stone"
+            },
+            "then_run": {
+              "type": "minecraft:block",
+              "result_state": "minecraft:stone"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:biome",
+        "biome_is": [
           "calcium:bitter_shore",
           "calcium:cold_shore",
           "calcium:frigid_shoal",
           "calcium:bitter_shoal",
           "calcium:cold_shoal",
-          "calcium:frigid_kelp_forest",
           "calcium:frigid_marine_lawn",
           "calcium:frigid_rocky_flats",
-          "calcium:bitter_kelp_forest",
           "calcium:bitter_marine_lawn",
           "calcium:bitter_rocky_flats",
-          "calcium:cold_kelp_forest",
           "calcium:cold_marine_lawn",
           "calcium:cold_rocky_flats",
           "calcium:frigid_abyssal_garden",
@@ -72,7 +164,13 @@
       "type": "minecraft:condition",
       "if_true": {
         "type": "minecraft:biome",
-        "biome_is": "calcium:seagrass_meadow"
+        "biome_is": [
+        "calcium:seagrass_meadow",
+        "calcium:frigid_kelp_forest",
+        "calcium:bitter_kelp_forest",
+        "calcium:cold_kelp_forest",
+        "calcium:kelp_forest"
+      ]
       },
       "then_run": "calcium:overworld/seagrass_meadow"
     },
@@ -84,7 +182,6 @@
           "calcium:marine_lawn",
           "calcium:shoal",
           "calcium:sea_stacks",
-          "calcium:kelp_forest",
           "calcium:rocky_flats"
         ]
       },
@@ -236,8 +333,92 @@
       "type": "minecraft:condition",
       "if_true": {
         "type": "minecraft:biome",
+        "biome_is": "calcium:tundra"
+      },
+      "then_run": {
+        "type": "minecraft:sequence",
+        "sequence": [
+          {
+            "type": "minecraft:condition",
+            "if_true": {
+              "type": "minecraft:stone_depth",
+              "add_surface_depth": false,
+              "offset": 3,
+              "secondary_depth_range": 0,
+              "surface_type": "floor"
+            },
+            "then_run": {
+              "type": "minecraft:condition",
+              "if_true": "minecraft:not_underwater",
+              "then_run": {
+                "type": "minecraft:condition",
+                "if_true": {
+                  "type": "minecraft:noise_threshold",
+                  "max_threshold": 1.7976931348623157E308,
+                  "min_threshold": 0.25,
+                  "noise": "calcium:stone"
+                },
+                "then_run": {
+                  "type": "minecraft:block",
+                  "result_state": "minecraft:packed_ice"
+                }
+              }
+            }
+          },
+          {
+            "type": "minecraft:condition",
+            "if_true": "minecraft:on_floor",
+            "then_run": "minecraft:overworld/powder_snow_surface"
+          },
+          {
+            "type": "minecraft:condition",
+            "if_true": {
+              "type": "minecraft:stone_depth",
+              "add_surface_depth": false,
+              "offset": 3,
+              "secondary_depth_range": 0,
+              "surface_type": "floor"
+            },
+            "then_run": "minecraft:overworld/powder_snow_under_surface"
+          },
+          {
+            "type": "minecraft:condition",
+            "if_true": "minecraft:on_floor",
+            "then_run": {
+              "type": "minecraft:block",
+              "result_state": "minecraft:snow_block"
+            }
+          },
+          {
+            "type": "minecraft:condition",
+            "if_true": "minecraft:under_floor",
+            "then_run": {
+              "type": "minecraft:block",
+              "result_state": "minecraft:snow_block"
+            }
+          },
+          {
+            "type": "minecraft:condition",
+            "if_true": {
+              "type": "minecraft:stone_depth",
+              "add_surface_depth": true,
+              "offset": 12,
+              "secondary_depth_range": 0,
+              "surface_type": "floor"
+            },
+            "then_run": {
+              "type": "minecraft:block",
+              "result_state": "minecraft:packed_ice"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:biome",
         "biome_is": [
-          "calcium:tundra",
           "calcium:ice_spikes",
           "minecraft:ice_spikes"
         ]
@@ -473,43 +654,6 @@
             }
           }
         ]
-      }
-    },
-    {
-      "type": "minecraft:condition",
-      "if_true": {
-        "type": "minecraft:biome",
-        "biome_is": [
-          "calcium:steppe",
-          "calcium:plateau"
-        ]
-      },
-      "then_run": {
-        "type": "minecraft:condition",
-        "if_true": {
-          "type": "minecraft:stone_depth",
-          "add_surface_depth": false,
-          "offset": 3,
-          "secondary_depth_range": 0,
-          "surface_type": "floor"
-        },
-        "then_run": {
-          "type": "minecraft:condition",
-          "if_true": "minecraft:not_underwater",
-          "then_run": {
-            "type": "minecraft:condition",
-            "if_true": {
-              "type": "minecraft:noise_threshold",
-              "max_threshold": 1.7976931348623157E308,
-              "min_threshold": 0.25,
-              "noise": "calcium:stone"
-            },
-            "then_run": {
-              "type": "minecraft:block",
-              "result_state": "minecraft:stone"
-            }
-          }
-        }
       }
     },
     {

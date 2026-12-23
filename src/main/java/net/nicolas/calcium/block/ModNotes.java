@@ -38,12 +38,10 @@ public final class ModNotes {
     }
 
     private static void putCopperState(WeatheringCopperCollection.ByState<Block> state) {
-
         BLOCK_INSTRUMENT.put(state.unaffected(), NoteBlockInstrument.TRUMPET);
         BLOCK_INSTRUMENT.put(state.exposed(), NoteBlockInstrument.TRUMPET_EXPOSED);
         BLOCK_INSTRUMENT.put(state.weathered(), NoteBlockInstrument.TRUMPET_WEATHERED);
         BLOCK_INSTRUMENT.put(state.oxidized(), NoteBlockInstrument.TRUMPET_OXIDIZED);
-
     }
 
     private ModNotes() {}

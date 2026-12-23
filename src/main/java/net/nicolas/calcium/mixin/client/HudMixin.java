@@ -1,9 +1,8 @@
 package net.nicolas.calcium.mixin.client;
 
-import net.minecraft.client.gui.GuiPipeline;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.components.PlayerTabOverlay;
 import net.minecraft.client.gui.screens.LevelLoadingScreen;
@@ -15,8 +14,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.nicolas.calcium.core.client.HudModeAccess;
 import net.nicolas.calcium.core.client.viewfinder.ViewfinderController;
-import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -36,6 +35,8 @@ public abstract class HudMixin implements HudModeAccess {
 
     @Shadow private void extractChat(GuiGraphicsExtractor graphics) {}
 
+    @Shadow private void extractCameraOverlays(GuiGraphicsExtractor graphics) {}
+
     @Shadow @Final private PlayerTabOverlay tabList;
 
     @Unique private static final int NORMAL_MODE = 0;
@@ -44,7 +45,7 @@ public abstract class HudMixin implements HudModeAccess {
     @Unique private int calcium$hudMode;
 
     @Override public boolean calcium$isHandMode() {
-        return calcium$hudMode == HAND_MODE;
+        return this.calcium$hudMode == HAND_MODE;
     }
 
     @ModifyConstant(method = "extractSleepOverlay", constant = @Constant(floatValue = 220.0F))
@@ -54,24 +55,25 @@ public abstract class HudMixin implements HudModeAccess {
 
     @Inject(method = "toggle", at = @At("HEAD"), cancellable = true)
     private void calcium$cycleHudModes(CallbackInfo ci) {
-        calcium$hudMode = (calcium$hudMode + 1) % MODE_COUNT;
-        isHidden = calcium$hudMode != NORMAL_MODE;
+        this.calcium$hudMode = (this.calcium$hudMode + 1) % MODE_COUNT;
+        this.isHidden = this.calcium$hudMode != NORMAL_MODE;
         ci.cancel();
     }
 
     @Inject(method = "isHidden", at = @At("HEAD"), cancellable = true)
     private void calcium$showDebugInHandMode(CallbackInfoReturnable<Boolean> cir) {
-        if (calcium$hudMode == HAND_MODE) {
+        if (this.calcium$hudMode == HAND_MODE) {
             cir.setReturnValue(false);
         }
     }
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
     private void calcium$showHandInHandMode(GuiGraphicsExtractor graphics, CallbackInfo ci) {
-        if (calcium$hudMode == HAND_MODE) {
+        if (this.calcium$hudMode == HAND_MODE) {
             Minecraft minecraft = Minecraft.getInstance();
             minecraft.gameRenderer.gameRenderState().guiRenderState.isHudHidden = false;
             if (!(minecraft.gui.screen() instanceof LevelLoadingScreen)) {
+                this.extractCameraOverlays(graphics);
                 graphics.nextStratum();
                 this.extractHotbarAndDecorations(graphics);
                 this.extractChat(graphics);

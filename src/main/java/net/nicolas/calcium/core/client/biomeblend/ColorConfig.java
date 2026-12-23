@@ -1,10 +1,10 @@
 package net.nicolas.calcium.core.client.biomeblend;
 
-import net.nicolas.calcium.core.client.biomeblend.BiomeBlendSettings;
 import net.nicolas.calcium.core.client.biomeblend.cache.CacheConfig;
 
 public final class ColorConfig {
-    public static final ColorConfig[] blendConfigs = new ColorConfig[]{
+
+    public static final ColorConfig[] BLEND_CONFIGS = new ColorConfig[]{
         new ColorConfig(0, 4, 0, 0),
         new ColorConfig(1, 4, 0, 0),
         new ColorConfig(2, 3, 1, 0),
@@ -42,10 +42,10 @@ public final class ColorConfig {
     public static ColorConfig getCurrentConfig() {
         int blendRadius = BiomeBlendSettings.getBlendRadiusSetting();
         ColorConfig result;
-        if (blendRadius >= 0 && blendRadius < blendConfigs.length) {
-            result = blendConfigs[blendRadius];
+        if (blendRadius >= 0 && blendRadius < BLEND_CONFIGS.length) {
+            result = BLEND_CONFIGS[blendRadius];
         } else {
-            result = blendConfigs[blendConfigs.length - 1];
+            result = BLEND_CONFIGS[BLEND_CONFIGS.length - 1];
         }
 
         return result;

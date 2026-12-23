@@ -27,11 +27,12 @@ public class ViewfinderModel extends Model<ViewfinderModel.Aim> {
     }
 
     public record Aim(float legYaw, float pivotXRot) {
+
         public static final Aim ZERO = new Aim(0.0F, 0.0F);
+
     }
 
     public static LayerDefinition createLayer() {
-
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
 
@@ -42,7 +43,6 @@ public class ViewfinderModel extends Model<ViewfinderModel.Aim> {
         root.addOrReplaceChild("base", CubeListBuilder.create().texOffs(0, 0).addBox(-7.0F, 6.0F, -7.0F, 14.0F, 2.0F, 14.0F), PartPose.ZERO);
 
         return LayerDefinition.create(mesh, 64, 64);
-
     }
 
 }

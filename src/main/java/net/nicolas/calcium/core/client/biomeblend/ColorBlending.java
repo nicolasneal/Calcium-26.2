@@ -5,9 +5,11 @@ import net.nicolas.calcium.core.client.biomeblend.util.Array2c;
 import net.nicolas.calcium.core.client.biomeblend.util.Array3c;
 import net.nicolas.calcium.core.client.biomeblend.util.Array3i;
 import net.nicolas.calcium.core.client.biomeblend.util.Color;
+
 import java.util.Arrays;
 
 public final class ColorBlending {
+
     private static int getSampleContribution(ColorConfig blendConfig, int blockMin, int blockMax, int sample) {
         int sampleMin = blendConfig.getBlockFromSample(sample);
         int sampleMax = sampleMin + blendConfig.sampleSize;
@@ -24,7 +26,7 @@ public final class ColorBlending {
 
         for (int x = 0; x < context.sampleCountX; x++) {
             int color = context.samples[srcIndex];
-            Color.sRGBByteToOKLabs(color, context.lineSamples, dstIndex);
+            Color.srgbToOkLab(color, context.lineSamples, dstIndex);
             srcIndex++;
             dstIndex += 3;
         }
@@ -238,7 +240,7 @@ public final class ColorBlending {
                     float filteredR = filterMultiplier * colorR;
                     float filteredG = filterMultiplier * colorG;
                     float filteredB = filterMultiplier * colorB;
-                    output[outputIndex] = Color.OKLabsTosRGBAInt(filteredR, filteredG, filteredB);
+                    output[outputIndex] = Color.okLabToRGBA(filteredR, filteredG, filteredB);
                     colorR -= colorGenContext.planeBuffer[lowerSampleIndex];
                     colorG -= colorGenContext.planeBuffer[lowerSampleIndex + 1];
                     colorB -= colorGenContext.planeBuffer[lowerSampleIndex + 2];

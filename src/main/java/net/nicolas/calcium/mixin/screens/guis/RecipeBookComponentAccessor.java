@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(RecipeBookComponent.class)
 public interface RecipeBookComponentAccessor {
 
-    @Accessor("ghostSlots") GhostSlots calcium$getGhostSlots();
+    @Accessor("ghostSlots")
+    GhostSlots calcium$getGhostSlots();
 
 }

@@ -1,21 +1,15 @@
 package net.nicolas.calcium.core.client.biomeblend.cache;
 
-import net.nicolas.calcium.core.client.biomeblend.ColorConfig;
-import net.nicolas.calcium.core.client.biomeblend.util.Util;
 import it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
-import it.unimi.dsi.fastutil.objects.ObjectIterator;
+import net.nicolas.calcium.core.client.biomeblend.ColorConfig;
+import net.nicolas.calcium.core.client.biomeblend.util.Util;
+
 import java.util.Stack;
 import java.util.concurrent.locks.ReentrantLock;
 
 public final class SliceCache {
-    public static final long INVALID_KEY = -1L;
-    private static final int KEY_X_POS_BITS = 23;
-    private static final int KEY_Z_POS_BITS = 23;
-    private static final int KEY_Y_POS_BITS = 7;
-    private static final int KEY_H_POS_BITS = 46;
-    private static final int KEY_POS_BITS = 53;
-    private static final int KEY_COLOR_TYPE_BITS = 11;
+
     public final ColorConfig colorConfig;
     public final CacheConfig cacheConfig;
     private final ReentrantLock lock = new ReentrantLock();
@@ -23,14 +17,14 @@ public final class SliceCache {
     private final Long2ObjectLinkedOpenHashMap<Slice> solidSliceHash;
     private final Stack<Slice> freeBlockSlices = new Stack<>();
     private final Stack<Slice> freeSolidSlices = new Stack<>();
-    private final Long2ObjectOpenHashMap<Slice> invalidationHash = new Long2ObjectOpenHashMap();
+    private final Long2ObjectOpenHashMap<Slice> invalidationHash = new Long2ObjectOpenHashMap<>();
     private long genTick = 0L;
 
     public SliceCache(ColorConfig colorConfig, CacheConfig cacheConfig, int blockSliceCount, int solidSliceCount) {
         this.colorConfig = colorConfig;
         this.cacheConfig = cacheConfig;
-        this.blockSliceHash = new Long2ObjectLinkedOpenHashMap(blockSliceCount);
-        this.solidSliceHash = new Long2ObjectLinkedOpenHashMap(solidSliceCount);
+        this.blockSliceHash = new Long2ObjectLinkedOpenHashMap<>(blockSliceCount);
+        this.solidSliceHash = new Long2ObjectLinkedOpenHashMap<>(solidSliceCount);
         this.allocSlices(this.freeBlockSlices, blockSliceCount, false);
         this.allocSlices(this.freeSolidSlices, solidSliceCount, true);
     }
@@ -118,18 +112,12 @@ public final class SliceCache {
 
     public void destroy() {
         this.lock.lock();
-        ObjectIterator var1 = this.blockSliceHash.values().iterator();
-
-        while (var1.hasNext()) {
-            Slice slice = (Slice)var1.next();
+        for (Slice slice : this.blockSliceHash.values()) {
             slice.markAsInvalid();
             this.lockedReleaseSlice(slice);
         }
 
-        var1 = this.solidSliceHash.values().iterator();
-
-        while (var1.hasNext()) {
-            Slice slice = (Slice)var1.next();
+        for (Slice slice : this.solidSliceHash.values()) {
             slice.markAsInvalid();
             this.lockedReleaseSlice(slice);
         }
@@ -148,7 +136,7 @@ public final class SliceCache {
 
     private void lockedInvalidateSlices(int sliceX, int sliceZ) {
         long invalidationKey = getInvalidationKey(sliceX, sliceZ);
-        Slice first = (Slice)this.invalidationHash.get(invalidationKey);
+        Slice first = this.invalidationHash.get(invalidationKey);
         Slice current = first;
 
         while (current != null) {
@@ -165,7 +153,7 @@ public final class SliceCache {
             for (int z = minZ; z < maxZ; z++) {
                 for (int y = minY; y < maxY; y++) {
                     for (int x = minX; x < maxX; x++) {
-                        slice.setColor(x, y, z, 0);
+                        slice.clearColor(x, y, z);
                     }
                 }
             }
@@ -188,7 +176,7 @@ public final class SliceCache {
         int inSliceMaxX = maxX - sliceSampleMinX;
         int inSliceMaxZ = maxZ - sliceSampleMinZ;
         long invalidationKey = getInvalidationKey(sliceX, sliceZ);
-        Slice first = (Slice)this.invalidationHash.get(invalidationKey);
+        Slice first = this.invalidationHash.get(invalidationKey);
         Slice current = first;
 
         while (current != null) {
@@ -272,7 +260,7 @@ public final class SliceCache {
 
     private void lockedAddToInvalidationHash(Slice slice) {
         long invalidationKey = slice.getInvalidationKey();
-        Slice parent = (Slice)this.invalidationHash.get(invalidationKey);
+        Slice parent = this.invalidationHash.get(invalidationKey);
         if (parent != null) {
             parent.linkInsert(slice);
         } else {
@@ -307,9 +295,9 @@ public final class SliceCache {
     }
 
     private Slice lockedGetSlice(long key) {
-        Slice result = (Slice)this.blockSliceHash.getAndMoveToFirst(key);
+        Slice result = this.blockSliceHash.getAndMoveToFirst(key);
         if (result == null) {
-            result = (Slice)this.solidSliceHash.getAndMoveToFirst(key);
+            result = this.solidSliceHash.getAndMoveToFirst(key);
         }
 
         if (result != null) {
@@ -350,7 +338,7 @@ public final class SliceCache {
         int hashSize = hash.size();
 
         for (int index = 0; index < hashSize; index++) {
-            Slice slice = (Slice)hash.removeLast();
+            Slice slice = hash.removeLast();
             if (slice.getReferenceCount() == 1) {
                 result = slice;
                 break;

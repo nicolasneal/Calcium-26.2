@@ -34,7 +34,6 @@ public final class CalciumOctaveNoise {
     }
 
     public float sample(double x, double z) {
-
         double scale = this.baseScale;
         double sum = 0.0;
 

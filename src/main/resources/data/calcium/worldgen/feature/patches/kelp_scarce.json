@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:block_column",
+  "allowed_placement": {
+    "type": "minecraft:all_of",
+    "predicates": [
+      {
+        "type": "minecraft:matching_blocks",
+        "blocks": "minecraft:water"
+      },
+      {
+        "type": "minecraft:matching_blocks",
+        "blocks": "minecraft:water",
+        "offset": [0, 1, 0]
+      }
+    ]
+  },
+  "direction": "up",
+  "layers": [
+    {
+      "height": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 0,
+        "max_inclusive": 9
+      },
+      "provider": {
+        "id": "minecraft:kelp_plant"
+      }
+    },
+    {
+      "height": 1,
+      "provider": {
+        "id": "minecraft:kelp",
+        "properties": {
+          "age": "25"
+        }
+      }
+    }
+  ],
+  "prioritize_tip": true
+}

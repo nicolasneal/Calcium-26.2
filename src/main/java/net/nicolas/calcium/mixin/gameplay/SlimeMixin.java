@@ -17,7 +17,7 @@ public abstract class SlimeMixin {
     @Unique private static ParticleOptions calcium$slimeBlockParticle;
 
     @Inject(method = "getParticleType", at = @At("HEAD"), cancellable = true)
-    private void calcium$useSlimeBlockParticle(final CallbackInfoReturnable<ParticleOptions> cir) {
+    private void calcium$useSlimeBlockParticle(CallbackInfoReturnable<ParticleOptions> cir) {
         if (calcium$slimeBlockParticle == null) {
             calcium$slimeBlockParticle = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SLIME_BLOCK.defaultBlockState());
         }

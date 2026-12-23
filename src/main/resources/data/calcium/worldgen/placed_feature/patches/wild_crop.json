@@ -39,7 +39,10 @@
             "type": "minecraft:block_predicate_filter",
             "predicate": {
               "type": "minecraft:matching_blocks",
-              "blocks": "minecraft:air"
+              "blocks": [
+                "minecraft:air",
+                "minecraft:snow"
+              ]
             }
           }
         ]
@@ -81,7 +84,10 @@
             "type": "minecraft:block_predicate_filter",
             "predicate": {
               "type": "minecraft:matching_blocks",
-              "blocks": "minecraft:air"
+              "blocks": [
+                "minecraft:air",
+                "minecraft:snow"
+              ]
             }
           }
         ]
@@ -123,7 +129,10 @@
             "type": "minecraft:block_predicate_filter",
             "predicate": {
               "type": "minecraft:matching_blocks",
-              "blocks": "minecraft:air"
+              "blocks": [
+                "minecraft:air",
+                "minecraft:snow"
+              ]
             }
           }
         ]
@@ -165,7 +174,10 @@
             "type": "minecraft:block_predicate_filter",
             "predicate": {
               "type": "minecraft:matching_blocks",
-              "blocks": "minecraft:air"
+              "blocks": [
+                "minecraft:air",
+                "minecraft:snow"
+              ]
             }
           }
         ]

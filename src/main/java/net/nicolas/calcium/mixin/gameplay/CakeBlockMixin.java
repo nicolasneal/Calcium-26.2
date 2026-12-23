@@ -57,13 +57,13 @@ public abstract class CakeBlockMixin {
     }
 
     @Inject(method = "useItemOn", at = @At("HEAD"), cancellable = true)
-    private void calcium$useCandleOnChocolateCake(ItemStack itemStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
-        if ((Object) this == ModBlocks.CHOCOLATE_CAKE && itemStack.is(ItemTags.CANDLES) && state.getValue(CakeBlock.BITES) == 0 && Block.byItem(itemStack.getItem()) instanceof CandleBlock candleBlock) {
-            itemStack.consume(1, player);
+    private void calcium$useCandleOnChocolateCake(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
+        if ((Object) this == ModBlocks.CHOCOLATE_CAKE && stack.is(ItemTags.CANDLES) && state.getValue(CakeBlock.BITES) == 0 && Block.byItem(stack.getItem()) instanceof CandleBlock candleBlock) {
+            stack.consume(1, player);
             level.playSound(null, pos, SoundEvents.CAKE_ADD_CANDLE, SoundSource.BLOCKS, 1.0F, 1.0F);
             level.setBlockAndUpdate(pos, CandleChocolateCakeBlock.byCandle(candleBlock));
             level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
-            player.awardStat(Stats.ITEM_USED.get(itemStack.getItem()));
+            player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
             cir.setReturnValue(InteractionResult.SUCCESS);
         }
     }

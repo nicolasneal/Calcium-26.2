@@ -3,6 +3,7 @@ package net.nicolas.calcium.worldgen.density;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import it.unimi.dsi.fastutil.longs.LongHeapPriorityQueue;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Interval;
 import net.minecraft.world.level.levelgen.densityfunction.DensityBuffer;
@@ -13,15 +14,13 @@ import net.minecraft.world.level.levelgen.densityfunction.DfRewriteRule;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 import net.minecraft.world.level.levelgen.densityfunction.op.CacheFunction;
 
-import it.unimi.dsi.fastutil.longs.LongHeapPriorityQueue;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.IntPredicate;
 
-public record RiverNetworkFunction(DensityFunction input, DensityFunction continents, DensityFunction height, DensityFunction rainfall, Shape shape) implements DensityFunction {
+public record RiverNetworkFunction(DensityFunction input, DensityFunction continents, DensityFunction height, DensityFunction rainfall, DensityFunction temperature, Shape shape) implements DensityFunction {
 
     public static final float WATER = -1000.0F;
     public static final float CARVED_AIR = -3000.0F;
@@ -35,6 +34,7 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
         DensityFunction.CODEC.fieldOf("continents").forGetter(RiverNetworkFunction::continents),
         DensityFunction.CODEC.fieldOf("height").forGetter(RiverNetworkFunction::height),
         DensityFunction.CODEC.fieldOf("rainfall").forGetter(RiverNetworkFunction::rainfall),
+        DensityFunction.CODEC.fieldOf("temperature").forGetter(RiverNetworkFunction::temperature),
         Shape.CODEC.fieldOf("shape").forGetter(RiverNetworkFunction::shape)
     ).apply(instance, RiverNetworkFunction::new));
 
@@ -58,12 +58,13 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
         DensityFunction shore = uncached(true).rewrite(this.continents);
         ShoreDistanceFunction.Sampler coast = shore instanceof ShoreDistanceFunction function && function.compileSampler(context) instanceof ShoreDistanceFunction.Sampler sampler ? sampler : null;
         DensitySampler terrain = this.input.compileSampler(context);
-        Network network = new Network(salt, this.shape, coast, coarse.rewrite(this.continents).compileSampler(context), coarse.rewrite(this.height).compileSampler(context), uncached(true).rewrite(this.height).compileSampler(context), coarse.rewrite(this.rainfall).compileSampler(context), terrain);
+        Network network = new Network(salt, this.shape, coast, coarse.rewrite(this.continents).compileSampler(context), coarse.rewrite(this.height).compileSampler(context), uncached(true).rewrite(this.height).compileSampler(context), coarse.rewrite(this.rainfall).compileSampler(context), coarse.rewrite(this.temperature).compileSampler(context), terrain);
         return new Sampler(terrain, network);
     }
 
     private static DfRewriteRule uncached(boolean keepShore) {
         return new DfRewriteRule() {
+
             @Override public DensityFunction rewrite(DensityFunction function) {
                 DensityFunction inlined = DfRewriteRule.INLINE_REFERENCE.rewrite(function);
                 if (!keepShore && inlined instanceof ShoreDistanceFunction shore) {
@@ -74,12 +75,13 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
                 }
                 return inlined.rewriteChildren(this);
             }
+
         };
     }
 
     @Override public DensityFunction rewriteChildren(DfRewriteRule rule) {
         DensityFunction rewritten = rule.rewrite(this.input);
-        return rewritten == this.input ? this : new RiverNetworkFunction(rewritten, this.continents, this.height, this.rainfall, this.shape);
+        return rewritten == this.input ? this : new RiverNetworkFunction(rewritten, this.continents, this.height, this.rainfall, this.temperature, this.shape);
     }
 
     @Override public Interval range() {
@@ -398,9 +400,10 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
         private static final float WIDE_FROM = 6.0F;
         private static final float WIDE_RATE = 0.25F;
         private static final float WIDE_DEPTH = 3.0F;
-        private static final float ESTUARY = 128.0F;
-        private static final float ESTUARY_OPEN = 32.0F;
-        private static final float ESTUARY_CLOSE = 28.0F;
+        private static final float ESTUARY = 88.0F;
+        private static final int SQUARE_PROBE = 48;
+        private static final float ESTUARY_OPEN = 20.0F;
+        private static final float ESTUARY_CLOSE = 12.0F;
         private static final float WIDEST = 1.8F;
         private static final float STEADY_FROM = 2.0F;
         private static final float STEADY_TO = 5.0F;
@@ -443,14 +446,14 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
         private final Terrain terrain;
         private final DensitySampler solid;
 
-        private Network(long salt, Shape shape, ShoreDistanceFunction.Sampler coast, DensitySampler continents, DensitySampler height, DensitySampler ground, DensitySampler rainfall, DensitySampler solid) {
+        private Network(long salt, Shape shape, ShoreDistanceFunction.Sampler coast, DensitySampler continents, DensitySampler height, DensitySampler ground, DensitySampler rainfall, DensitySampler temperature, DensitySampler solid) {
             this.salt = salt;
             this.shape = shape;
             this.coast = coast;
             this.continents = continents;
             this.height = height;
             this.ground = ground;
-            this.terrain = new Terrain(this, rainfall);
+            this.terrain = new Terrain(this, rainfall, temperature);
             this.solid = solid;
         }
 
@@ -909,6 +912,9 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
                         pointsX[i] = placeX[through[i]];
                         pointsZ[i] = placeZ[through[i]];
                     }
+                    if (parent[next] < 0) {
+                        this.square(baseX, baseZ, pointsX, pointsZ);
+                    }
                     float fromWidth = this.width(flow[node]);
                     float toWidth = river[next] && main[next] != node ? fromWidth : this.width(flow[next]);
                     float[] start = this.bend(baseX, baseZ, pointsX[1], pointsZ[1]);
@@ -940,7 +946,7 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
                                 int worldZ = (int) Math.floor(baseZ + point[1]);
                                 boolean land = this.continents.sampleValue(SamplerContext.builder().build(), worldX, 0, worldZ) >= ShoreDistanceFunction.WATERLINE;
                                 float away = land ? 0.0F : this.coast.distance(worldX, worldZ);
-                                if (offshore >= ESTUARY_OPEN && away < ESTUARY_CLOSE) {
+                                if (offshore >= ESTUARY_OPEN && away < offshore - ESTUARY_CLOSE) {
                                     break;
                                 }
                                 offshore = Math.max(offshore, away);
@@ -976,6 +982,28 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
                 }
             }
             return new Plan(packed, near, reached ? far : null);
+        }
+
+        private void square(float baseX, float baseZ, float[] pointsX, float[] pointsZ) {
+            float[] mouth = this.bend(baseX, baseZ, pointsX[2], pointsZ[2]);
+            int worldX = (int) Math.floor(baseX + mouth[0]);
+            int worldZ = (int) Math.floor(baseZ + mouth[1]);
+            SamplerContext context = SamplerContext.builder().build();
+            float seaX = this.continents.sampleValue(context, worldX - SQUARE_PROBE, 0, worldZ) - this.continents.sampleValue(context, worldX + SQUARE_PROBE, 0, worldZ);
+            float seaZ = this.continents.sampleValue(context, worldX, 0, worldZ - SQUARE_PROBE) - this.continents.sampleValue(context, worldX, 0, worldZ + SQUARE_PROBE);
+            float steep = (float) Math.hypot(seaX, seaZ);
+            float runX = pointsX[2] - pointsX[1];
+            float runZ = pointsZ[2] - pointsZ[1];
+            float length = (float) Math.hypot(runX, runZ);
+            if (steep <= 0.0F || seaX * runX + seaZ * runZ <= 0.0F) {
+                return;
+            }
+            float stepX = seaX / steep * length;
+            float stepZ = seaZ / steep * length;
+            pointsX[2] = pointsX[1] + stepX;
+            pointsZ[2] = pointsZ[1] + stepZ;
+            pointsX[3] = pointsX[2] + stepX;
+            pointsZ[3] = pointsZ[2] + stepZ;
         }
 
         private float[] bend(float baseX, float baseZ, float x, float z) {
@@ -1247,12 +1275,16 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
 
         private static final int BLOCK = Network.BLOCK;
         private static final int LIMIT = 4096;
+        private static final float EXTREME = 0.9995F;
+        private static final float IMPASSABLE = 10000.0F;
 
         private final ConcurrentHashMap<Long, float[]> blocks = new ConcurrentHashMap<>();
         private final Network network;
         private final DensitySampler rainfall;
+        private final DensitySampler temperature;
 
-        private Terrain(Network network, DensitySampler rainfall) {
+        private Terrain(Network network, DensitySampler rainfall, DensitySampler temperature) {
+            this.temperature = temperature;
             this.network = network;
             this.rainfall = rainfall;
         }
@@ -1299,7 +1331,8 @@ public record RiverNetworkFunction(DensityFunction input, DensityFunction contin
                         continue;
                     }
                     int index = (z * BLOCK + x) * 2;
-                    block[index] = this.network.surface(context, this.network.height, sampleX, sampleZ);
+                    boolean extreme = Math.abs(this.temperature.sampleValue(context, sampleX, 0, sampleZ)) > EXTREME;
+                    block[index] = extreme ? IMPASSABLE : this.network.surface(context, this.network.height, sampleX, sampleZ);
                     block[index + 1] = this.rainfall.sampleValue(context, sampleX, 0, sampleZ);
                 }
             }

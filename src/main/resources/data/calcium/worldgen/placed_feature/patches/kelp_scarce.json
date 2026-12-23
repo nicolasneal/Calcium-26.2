@@ -1,5 +1,5 @@
 {
-  "feature": "minecraft:kelp",
+  "feature": "calcium:patches/kelp_scarce",
   "placement": [
     {
       "type": "minecraft:rarity_filter",

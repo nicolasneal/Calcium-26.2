@@ -1,12 +1,15 @@
 package net.nicolas.calcium.core.client.biomeblend.cache;
 
-import net.nicolas.calcium.core.client.biomeblend.ColorSource;
-import net.nicolas.calcium.core.client.biomeblend.compat.CustomColorResolver;
-import java.util.Arrays;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.world.level.ColorResolver;
+import net.nicolas.calcium.core.client.biomeblend.ColorSource;
+import net.nicolas.calcium.core.client.biomeblend.ColorType;
+import net.nicolas.calcium.core.client.biomeblend.compat.CustomColorResolver;
+
+import java.util.Arrays;
 
 public final class LocalCache {
+
     public static final Slice SENTINEL = new Slice(null, 0, 0, true);
     public ColorResolver lastColorResolver = null;
     public int lastColorType = 0;
@@ -21,11 +24,11 @@ public final class LocalCache {
         if (colorResolver == this.lastColorResolver) {
             result = this.lastColorType;
         } else if (colorResolver == BiomeColors.GRASS_COLOR_RESOLVER) {
-            result = 0;
+            result = ColorType.GRASS;
         } else if (colorResolver == BiomeColors.WATER_COLOR_RESOLVER) {
-            result = 1;
+            result = ColorType.WATER;
         } else if (colorResolver == BiomeColors.FOLIAGE_COLOR_RESOLVER) {
-            result = 2;
+            result = ColorType.FOLIAGE;
         } else {
             result = CustomColorResolver.getColorType(colorResolver);
             this.ensureColorTypeSupport(result);

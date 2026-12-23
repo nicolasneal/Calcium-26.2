@@ -63,6 +63,8 @@
     ],
     [
       "minecraft:trees_windswept_hills",
+      "calcium:patches/partial_snow",
+      "calcium:patches/partial_snow_leaves",
       "calcium:patches/bush_sparse",
       "calcium:patches/seagrass_river",
       "minecraft:glow_lichen"

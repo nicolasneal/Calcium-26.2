@@ -3,12 +3,12 @@ package net.nicolas.calcium.screen.beacon;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.CommonComponents;
@@ -19,6 +19,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.level.block.entity.BeaconBlockEntity;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -125,11 +126,14 @@ public class CustomBeaconScreen extends AbstractContainerScreen<CustomBeaconScre
 
     @Environment(EnvType.CLIENT)
     interface BeaconButtonWidget {
+
         void tick(int level);
+
     }
 
     @Environment(EnvType.CLIENT)
     abstract static class BaseButtonWidget extends AbstractButton implements BeaconButtonWidget {
+
         protected boolean disabled;
 
         protected BaseButtonWidget(int x, int y) {
@@ -156,6 +160,7 @@ public class CustomBeaconScreen extends AbstractContainerScreen<CustomBeaconScre
         }
 
         public abstract void onPress();
+
         protected abstract void extractExtra(GuiGraphicsExtractor graphics);
 
         @Override public void updateWidgetNarration(NarrationElementOutput builder) {
@@ -164,7 +169,9 @@ public class CustomBeaconScreen extends AbstractContainerScreen<CustomBeaconScre
 
     }
 
-    @Environment(EnvType.CLIENT) class EffectButtonWidget extends BaseButtonWidget {
+    @Environment(EnvType.CLIENT)
+    class EffectButtonWidget extends BaseButtonWidget {
+
         private final boolean primary;
         protected final int level;
         private Holder<MobEffect> effect;
@@ -212,7 +219,9 @@ public class CustomBeaconScreen extends AbstractContainerScreen<CustomBeaconScre
 
     }
 
-    @Environment(EnvType.CLIENT) class UpgradeButtonWidget extends EffectButtonWidget {
+    @Environment(EnvType.CLIENT)
+    class UpgradeButtonWidget extends EffectButtonWidget {
+
         public UpgradeButtonWidget(int x, int y, Holder<MobEffect> effect) {
             super(x, y, effect, false, 3);
         }

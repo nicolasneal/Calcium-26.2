@@ -1,16 +1,17 @@
 package net.nicolas.calcium.core.client.biomeblend.sodium;
 
+import net.caffeinemc.mods.sodium.client.world.biome.LevelBiomeSlice;
+import net.minecraft.world.level.ColorResolver;
 import net.nicolas.calcium.core.client.biomeblend.ColorConfig;
 import net.nicolas.calcium.core.client.biomeblend.ColorGen;
 import net.nicolas.calcium.core.client.biomeblend.ColorGenContext;
-import net.caffeinemc.mods.sodium.client.world.biome.LevelBiomeSlice;
-import net.minecraft.world.level.ColorResolver;
 
 public final class SodiumColorGen {
-    private static final ThreadLocal<ColorGenContext> threadLocalContext = new ThreadLocal<>();
+
+    private static final ThreadLocal<ColorGenContext> THREAD_LOCAL_CONTEXT = new ThreadLocal<>();
 
     private static ColorGenContext acquireContext(ColorConfig config) {
-        ColorGenContext result = threadLocalContext.get();
+        ColorGenContext result = THREAD_LOCAL_CONTEXT.get();
         if (result == null || result.blendConfig != config) {
             result = new ColorGenContext(config);
         }
@@ -19,7 +20,7 @@ public final class SodiumColorGen {
     }
 
     public static void endChunkGen(ColorGenContext context) {
-        threadLocalContext.set(context);
+        THREAD_LOCAL_CONTEXT.set(context);
     }
 
     public static ColorGenContext gatherColors(

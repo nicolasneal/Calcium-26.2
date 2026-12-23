@@ -1,6 +1,5 @@
 package net.nicolas.calcium.core.client.environment;
 
-
 public final class HighAltitude {
 
     private static final double FADE_START_Y = 384.0;

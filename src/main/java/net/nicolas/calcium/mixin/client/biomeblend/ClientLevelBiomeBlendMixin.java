@@ -1,17 +1,16 @@
 package net.nicolas.calcium.mixin.client.biomeblend;
 
-import net.nicolas.calcium.core.client.biomeblend.ColorConfig;
-import net.nicolas.calcium.core.client.biomeblend.ColorSource;
-import net.nicolas.calcium.core.client.biomeblend.cache.LocalCache;
-import net.nicolas.calcium.core.client.biomeblend.cache.Slice;
-import net.nicolas.calcium.core.client.biomeblend.util.Util;
 import it.unimi.dsi.fastutil.objects.Object2ObjectArrayMap;
-import java.util.concurrent.locks.ReentrantLock;
 import net.minecraft.client.color.block.BlockTintCache;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.ColorResolver;
+import net.nicolas.calcium.core.client.biomeblend.ColorConfig;
+import net.nicolas.calcium.core.client.biomeblend.ColorSource;
+import net.nicolas.calcium.core.client.biomeblend.cache.LocalCache;
+import net.nicolas.calcium.core.client.biomeblend.cache.Slice;
+import net.nicolas.calcium.core.client.biomeblend.util.Util;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
@@ -20,16 +19,16 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.concurrent.locks.ReentrantLock;
+
 @Mixin(value = ClientLevel.class, priority = 500)
 public abstract class ClientLevelBiomeBlendMixin {
+
     @Shadow private Object2ObjectArrayMap<ColorResolver, BlockTintCache> tintCaches;
 
-    @Unique
-    private ThreadLocal<LocalCache> calcium$threadLocalCache;
-    @Unique
-    private ReentrantLock calcium$initLock;
-    @Unique
-    private volatile ColorSource calcium$colorSource;
+    @Unique private ThreadLocal<LocalCache> calcium$threadLocalCache;
+    @Unique private ReentrantLock calcium$initLock;
+    @Unique private volatile ColorSource calcium$colorSource;
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void calcium$onInit(CallbackInfo ci) {
@@ -38,7 +37,7 @@ public abstract class ClientLevelBiomeBlendMixin {
     }
 
     @Inject(method = "clearTintCaches", at = @At("HEAD"))
-    public void calcium$onClearTintCaches(CallbackInfo ci) {
+    private void calcium$onClearTintCaches(CallbackInfo ci) {
         ColorSource colorSource = this.calcium$colorSource;
         if (colorSource != null) {
             colorSource.destroy();
@@ -48,7 +47,7 @@ public abstract class ClientLevelBiomeBlendMixin {
     }
 
     @Inject(method = "onChunkLoaded", at = @At("HEAD"))
-    public void calcium$onOnChunkLoaded(ChunkPos chunkPos, CallbackInfo ci) {
+    private void calcium$onChunkLoaded(ChunkPos chunkPos, CallbackInfo ci) {
         ColorSource colorSource = this.calcium$colorSource;
         if (colorSource != null) {
             int chunkX = chunkPos.x();
@@ -57,8 +56,7 @@ public abstract class ClientLevelBiomeBlendMixin {
         }
     }
 
-    @Unique
-    private ColorSource calcium$getColorSource() {
+    @Unique private ColorSource calcium$getColorSource() {
         ColorSource result = this.calcium$colorSource;
         if (result == null) {
             this.calcium$initLock.lock();

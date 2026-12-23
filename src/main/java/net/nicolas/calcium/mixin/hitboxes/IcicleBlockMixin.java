@@ -15,9 +15,9 @@ import org.spongepowered.asm.mixin.Unique;
 @Mixin(IcicleBlock.class)
 public abstract class IcicleBlockMixin extends Block {
 
-    @Unique private static final VoxelShape CALCIUM_SHAPE_FULL = Block.column(8.0, 0.0, 16.0);
-    @Unique private static final VoxelShape CALCIUM_SHAPE_TIP_UP = Block.column(8.0, 0.0, 13.0);
-    @Unique private static final VoxelShape CALCIUM_SHAPE_TIP_DOWN = Block.column(8.0, 3.0, 16.0);
+    @Unique private static final VoxelShape SHAPE_FULL = Block.column(8.0, 0.0, 16.0);
+    @Unique private static final VoxelShape SHAPE_TIP_UP = Block.column(8.0, 0.0, 13.0);
+    @Unique private static final VoxelShape SHAPE_TIP_DOWN = Block.column(8.0, 3.0, 16.0);
 
     public IcicleBlockMixin(Properties properties) {
         super(properties);
@@ -25,8 +25,8 @@ public abstract class IcicleBlockMixin extends Block {
 
     @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         VoxelShape shape = switch (state.getValue(SpeleothemBlock.THICKNESS)) {
-            case TIP_MERGE, FRUSTUM, MIDDLE, BASE -> CALCIUM_SHAPE_FULL;
-            case TIP -> state.getValue(SpeleothemBlock.TIP_DIRECTION) == Direction.DOWN ? CALCIUM_SHAPE_TIP_DOWN : CALCIUM_SHAPE_TIP_UP;
+            case TIP_MERGE, FRUSTUM, MIDDLE, BASE -> SHAPE_FULL;
+            case TIP -> state.getValue(SpeleothemBlock.TIP_DIRECTION) == Direction.DOWN ? SHAPE_TIP_DOWN : SHAPE_TIP_UP;
         };
         return shape.move(state.getOffset(pos));
     }

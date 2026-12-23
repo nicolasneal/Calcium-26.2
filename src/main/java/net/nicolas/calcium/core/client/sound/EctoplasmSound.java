@@ -13,6 +13,7 @@ import net.nicolas.calcium.block.ModBlocks;
 
 @Environment(EnvType.CLIENT)
 public class EctoplasmSound extends AbstractTickableSoundInstance {
+
     private final LocalPlayer player;
     private int transitionTimer;
 

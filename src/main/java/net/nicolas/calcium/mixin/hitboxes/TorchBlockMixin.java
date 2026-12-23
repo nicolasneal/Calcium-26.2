@@ -14,14 +14,14 @@ import org.spongepowered.asm.mixin.Unique;
 @Mixin({TorchBlock.class, RedstoneTorchBlock.class})
 public abstract class TorchBlockMixin extends Block {
 
-    @Unique private static final VoxelShape CALCIUM_SHAPE = Block.column(4.0, 0.0, 11.0);
+    @Unique private static final VoxelShape SHAPE = Block.column(4.0, 0.0, 11.0);
 
     public TorchBlockMixin(Properties properties) {
         super(properties);
     }
 
     @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return CALCIUM_SHAPE;
+        return SHAPE;
     }
 
 }

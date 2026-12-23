@@ -1,9 +1,9 @@
 package net.nicolas.calcium.screen.sniffer;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.social.EntityPortraitWidget;
-import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.animal.sniffer.Sniffer;
@@ -14,11 +14,9 @@ public class SnifferInventoryScreen extends AbstractContainerScreen<SnifferInven
     private static final Identifier BACKGROUND = Identifier.withDefaultNamespace("textures/gui/container/horse.png");
     private static final Identifier CHEST_SLOTS_SPRITE = Identifier.withDefaultNamespace("container/horse/chest_slots");
 
-
     public SnifferInventoryScreen(SnifferInventoryScreenHandler menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
     }
-
 
     @Override public void extractBackground(GuiGraphicsExtractor graphics) {
         super.extractBackground(graphics);

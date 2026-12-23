@@ -25,10 +25,10 @@ public abstract class GhostSlotsMixin {
     }
 
     @Redirect(method = "lambda$extractRenderState$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fakeItem(Lnet/minecraft/world/item/ItemStack;II)V"))
-    private void calcium$decorateQuantityGhostSlot(GuiGraphicsExtractor graphics, ItemStack itemStack, int x, int y, @Local(argsOnly = true, name = "slot") Slot slot, @Local(argsOnly = true, name = "minecraft") Minecraft minecraft) {
-        graphics.fakeItem(itemStack, x, y);
+    private void calcium$decorateQuantityGhostSlot(GuiGraphicsExtractor graphics, ItemStack stack, int x, int y, @Local(argsOnly = true, name = "slot") Slot slot, @Local(argsOnly = true, name = "minecraft") Minecraft minecraft) {
+        graphics.fakeItem(stack, x, y);
         if (slot instanceof CustomSlot customSlot && customSlot.showsGhostQuantity()) {
-            graphics.itemDecorations(minecraft.font, itemStack, x, y);
+            graphics.itemDecorations(minecraft.font, stack, x, y);
         }
     }
 

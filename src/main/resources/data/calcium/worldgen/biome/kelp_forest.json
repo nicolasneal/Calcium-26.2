@@ -3,7 +3,7 @@
   "downfall": 0.5,
   "has_precipitation": true,
   "effects": {
-    "water_color": "#4299BE",
+    "water_color": "#34A2AE",
     "grass_color": "#8EB971",
     "dirt_color": "#BE885E",
     "foliage_color": "#71A74E",
@@ -53,8 +53,11 @@
     [],
     [],
     [
+      "calcium:patches/kelp_dense",
       "minecraft:seagrass_warm",
       "minecraft:kelp_warm",
+      "calcium:patches/seagrass",
+      "calcium:patches/tall_seagrass",
       "minecraft:glow_lichen"
     ],
     [
@@ -62,9 +65,9 @@
     ]
   ],
   "attributes": {
-    "minecraft:visual/fog_color": "#9BC8E4",
-    "minecraft:visual/sky_color": "#60A8D5",
-    "minecraft:visual/water_fog_color": "#2C6882",
+    "minecraft:visual/fog_color": "#8CBDE2",
+    "minecraft:visual/sky_color": "#4794D3",
+    "minecraft:visual/water_fog_color": "#23737B",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
         "spawn_costs": {},
@@ -146,7 +149,7 @@
                 "min_inclusive": 3,
                 "max_inclusive": 6
               },
-              "weight": 10
+              "weight": 3
             }
           ],
           "water_creature": [
@@ -157,7 +160,7 @@
                 "min_inclusive": 1,
                 "max_inclusive": 3
               },
-              "weight": 20
+              "weight": 2
             },
             {
               "type": "minecraft:squid",
@@ -180,7 +183,7 @@
             {
               "type": "minecraft:nautilus",
               "count": 1,
-              "weight": 5
+              "weight": 1
             },
             {
               "type": "calcium:sunfish",
@@ -189,7 +192,7 @@
                 "min_inclusive": 1,
                 "max_inclusive": 2
               },
-              "weight": 5
+              "weight": 2
             }
           ]
         }

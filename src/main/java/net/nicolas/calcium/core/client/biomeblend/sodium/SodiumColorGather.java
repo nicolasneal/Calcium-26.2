@@ -1,16 +1,17 @@
 package net.nicolas.calcium.core.client.biomeblend.sodium;
 
+import net.caffeinemc.mods.sodium.client.world.biome.LevelBiomeSlice;
+import net.minecraft.world.level.ColorResolver;
+import net.minecraft.world.level.biome.Biome;
 import net.nicolas.calcium.core.client.biomeblend.ColorConfig;
 import net.nicolas.calcium.core.client.biomeblend.ColorGather;
 import net.nicolas.calcium.core.client.biomeblend.ColorGenContext;
 import net.nicolas.calcium.core.client.biomeblend.util.Array3i;
-import net.caffeinemc.mods.sodium.client.world.biome.LevelBiomeSlice;
-import net.minecraft.world.level.ColorResolver;
-import net.minecraft.world.level.biome.Biome;
 
 public final class SodiumColorGather {
+
     private static int getColor(LevelBiomeSlice source, ColorResolver resolver, int x, int y, int z) {
-        Biome biome = (Biome)source.getBiome(x, y, z).value();
+        Biome biome = source.getBiome(x, y, z).value();
         return resolver.getColor(biome, x, z);
     }
 

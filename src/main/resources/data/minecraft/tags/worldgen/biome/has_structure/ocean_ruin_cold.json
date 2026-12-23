@@ -9,15 +9,6 @@
     "calcium:bitter_rocky_flats",
     "calcium:cold_kelp_forest",
     "calcium:cold_marine_lawn",
-    "calcium:cold_rocky_flats",
-    "calcium:frigid_abyssal_garden",
-    "calcium:frigid_hadal_basin",
-    "calcium:frigid_deepwater_rubble",
-    "calcium:bitter_abyssal_garden",
-    "calcium:bitter_hadal_basin",
-    "calcium:bitter_deepwater_rubble",
-    "calcium:abyssal_garden",
-    "calcium:hadal_basin",
-    "calcium:deepwater_rubble"
+    "calcium:cold_rocky_flats"
   ]
 }

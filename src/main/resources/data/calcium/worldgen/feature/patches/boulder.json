@@ -1,0 +1,12 @@
+{
+  "type": "calcium:mossy_boulder",
+  "min_size": [4, 2, 4],
+  "max_size": [6, 2, 6],
+  "base_state": {
+    "id": "minecraft:stone"
+  },
+  "ground_replace_chance": 0.8,
+  "ground_state": {
+    "id": "minecraft:stone"
+  }
+}

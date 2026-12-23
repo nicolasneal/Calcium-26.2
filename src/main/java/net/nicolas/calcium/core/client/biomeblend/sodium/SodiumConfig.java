@@ -4,7 +4,8 @@ import net.nicolas.calcium.core.client.biomeblend.BiomeBlendSettings;
 import net.nicolas.calcium.core.client.biomeblend.ColorConfig;
 
 public class SodiumConfig {
-    public static final ColorConfig[] configs = new ColorConfig[]{
+
+    public static final ColorConfig[] CONFIGS = new ColorConfig[]{
         new ColorConfig(0, 4, 0, 0),
         new ColorConfig(1, 4, 0, 0),
         new ColorConfig(2, 3, 1, 0),
@@ -25,10 +26,10 @@ public class SodiumConfig {
     public static ColorConfig getCurrentConfig() {
         int blendRadius = BiomeBlendSettings.getBlendRadiusSetting();
         ColorConfig result;
-        if (blendRadius >= 0 && blendRadius < configs.length) {
-            result = configs[blendRadius];
+        if (blendRadius >= 0 && blendRadius < CONFIGS.length) {
+            result = CONFIGS[blendRadius];
         } else {
-            result = configs[configs.length - 1];
+            result = CONFIGS[CONFIGS.length - 1];
         }
 
         return result;

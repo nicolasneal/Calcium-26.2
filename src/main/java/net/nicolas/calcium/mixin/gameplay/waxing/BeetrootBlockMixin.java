@@ -1,7 +1,7 @@
 package net.nicolas.calcium.mixin.gameplay.waxing;
 
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BeetrootBlock;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;

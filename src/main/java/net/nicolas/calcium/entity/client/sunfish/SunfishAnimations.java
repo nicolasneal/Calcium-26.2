@@ -1,10 +1,10 @@
 package net.nicolas.calcium.entity.client.sunfish;
 
-import net.minecraft.client.animation.AnimationChannel;
 import net.minecraft.client.animation.AnimationChannel.Interpolations;
 import net.minecraft.client.animation.AnimationChannel.Targets;
-import net.minecraft.client.animation.AnimationDefinition;
+import net.minecraft.client.animation.AnimationChannel;
 import net.minecraft.client.animation.AnimationDefinition.Builder;
+import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.animation.Keyframe;
 import net.minecraft.client.animation.KeyframeAnimations;
 

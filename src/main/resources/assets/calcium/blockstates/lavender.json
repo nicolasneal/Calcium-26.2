@@ -1,10 +1,12 @@
 {
   "variants": {
-    "half=lower": {
-      "model": "calcium:block/lavender_bottom"
-    },
-    "half=upper": {
-      "model": "calcium:block/lavender_top"
-    }
+    "half=lower": [
+      { "model": "calcium:block/lavender_bottom1" },
+      { "model": "calcium:block/lavender_bottom2" }
+    ],
+    "half=upper": [
+      { "model": "calcium:block/lavender_top1" },
+      { "model": "calcium:block/lavender_top2" }
+    ]
   }
 }

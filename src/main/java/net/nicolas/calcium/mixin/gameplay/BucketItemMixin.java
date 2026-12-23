@@ -11,11 +11,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FlowingFluid;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.nicolas.calcium.block.ModBlocks;
+import net.nicolas.calcium.item.custom.EctoplasmBucketItem;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -31,7 +32,8 @@ public abstract class BucketItemMixin {
 
     @Shadow @Final protected Fluid content;
 
-    @Invoker("playEmptySound") abstract void calcium$playEmptySound(@Nullable LivingEntity user, LevelAccessor level, BlockPos pos);
+    @Invoker("playEmptySound")
+    abstract void calcium$playEmptySound(@Nullable LivingEntity user, LevelAccessor level, BlockPos pos);
 
     @Redirect(method = "use", at = @At(value = "FIELD", target = "Lnet/minecraft/world/level/material/Fluids;WATER:Lnet/minecraft/world/level/material/FlowingFluid;"))
     private FlowingFluid calcium$targetClickedLiquidContainer() {
@@ -39,25 +41,8 @@ public abstract class BucketItemMixin {
     }
 
     @Inject(method = "emptyContents", at = @At("HEAD"), cancellable = true)
-    private void calcium$placeNonWaterLiquid(@Nullable LivingEntity user, Level level, BlockPos pos, @Nullable BlockHitResult hitResult, CallbackInfoReturnable<Boolean> cir) {
-
-        if (this.content == Fluids.WATER || !(this.content instanceof FlowingFluid flowingFluid)) {
-            return;
-        }
-
-        BlockState blockState = level.getBlockState(pos);
-        if (blockState.getBlock() instanceof LiquidBlockContainer container
-            && container.canPlaceLiquid(user, level, pos, blockState, flowingFluid.getSource())
-            && container.placeLiquid(level, pos, blockState, flowingFluid.getSource())) {
-            this.calcium$playEmptySound(user, level, pos);
-            cir.setReturnValue(true);
-        }
-
-    }
-
-    @Inject(method = "emptyContents", at = @At("HEAD"), cancellable = true)
     private void calcium$evaporateEctoplasm(LivingEntity user, Level level, BlockPos pos, BlockHitResult hitResult, CallbackInfoReturnable<Boolean> cir) {
-        if (this.content != ModBlocks.ECTOPLASM_FLUID || (level.dimension() != Level.OVERWORLD && level.dimension() != Level.END)) {
+        if (this.content != ModBlocks.ECTOPLASM_FLUID || !EctoplasmBucketItem.evaporatesIn(level)) {
             return;
         }
         Player player = user instanceof Player p ? p : null;
@@ -66,6 +51,21 @@ public abstract class BucketItemMixin {
             level.addParticle(ParticleTypes.SOUL, pos.getX() + level.getRandom().nextDouble(), pos.getY() + level.getRandom().nextDouble(), pos.getZ() + level.getRandom().nextDouble(), 0.0, 0.0, 0.0);
         }
         cir.setReturnValue(true);
+    }
+
+    @Inject(method = "emptyContents", at = @At("HEAD"), cancellable = true)
+    private void calcium$placeNonWaterLiquid(@Nullable LivingEntity user, Level level, BlockPos pos, @Nullable BlockHitResult hitResult, CallbackInfoReturnable<Boolean> cir) {
+        if (this.content == Fluids.WATER || !(this.content instanceof FlowingFluid flowingFluid)) {
+            return;
+        }
+
+        BlockState state = level.getBlockState(pos);
+        if (state.getBlock() instanceof LiquidBlockContainer container
+            && container.canPlaceLiquid(user, level, pos, state, flowingFluid.getSource())
+            && container.placeLiquid(level, pos, state, flowingFluid.getSource())) {
+            this.calcium$playEmptySound(user, level, pos);
+            cir.setReturnValue(true);
+        }
     }
 
 }

@@ -1,7 +1,6 @@
 package net.nicolas.calcium.mixin.worldgen;
 
 import com.llamalad7.mixinextras.sugar.Local;
-import net.nicolas.calcium.worldgen.density.ShoreDistanceFunction;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.CarvingMask;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -11,6 +10,7 @@ import net.minecraft.world.level.levelgen.NoiseRouter;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.densityfunction.DensitySampler;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
+import net.nicolas.calcium.worldgen.density.ShoreDistanceFunction;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;

@@ -50,10 +50,7 @@
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
-      "minecraft:underwater_magma",
-      "calcium:patches/silt_river",
-      "calcium:patches/gravel_river",
-      "calcium:patches/clay_river"
+      "minecraft:underwater_magma"
     ],
     [],
     [
@@ -63,7 +60,6 @@
     [
       "minecraft:patch_dry_grass_desert",
       "minecraft:patch_dead_bush_2",
-      "minecraft:patch_cactus_desert",
       "minecraft:glow_lichen"
     ],
     [
@@ -78,12 +74,12 @@
         "sound": "minecraft:music.overworld.desert"
       }
     },
-    "minecraft:visual/cloud_color": "#DBE6E2D5",
-    "minecraft:visual/fog_color": "#F2EFE1",
+    "minecraft:visual/cloud_color": "#00FFF9EB",
+    "minecraft:visual/fog_color": "#D5D3C4",
     "minecraft:visual/fog_end_distance": 384,
     "minecraft:visual/fog_start_distance": -32,
-    "minecraft:visual/sky_color": "#A4D3ED",
-    "minecraft:visual/sky_light_color": "#FFFBEC",
+    "minecraft:visual/sky_color": "#BEDFEE",
+    "minecraft:visual/sky_light_color": "#FFF6E6",
     "minecraft:visual/water_fog_color": "#42646B",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {

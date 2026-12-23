@@ -15,7 +15,6 @@ import net.nicolas.calcium.mixin.accessors.AttributeSupplierInvoker;
 public class ModAttributes {
 
     public static void initialize() {
-
         // HITPOINTS
 
         setHealth(EntityTypes.ALLAY, 10.0);
@@ -119,7 +118,6 @@ public class ModAttributes {
         // MODEL SCALE
 
         setAttribute(EntityTypes.HUSK, Attributes.SCALE, 0.9390);
-
     }
 
     private static void setHealth(EntityType<? extends LivingEntity> type, double health) {
@@ -127,7 +125,7 @@ public class ModAttributes {
     }
 
     private static void setAttribute(EntityType<? extends LivingEntity> type, Holder<Attribute> attribute, double value) {
-        ((AttributeInstanceAccessor) ((AttributeSupplierInvoker) DefaultAttributes.getSupplier(type)).calcium$getAttributeInstance(attribute)).setBaseValue(value);
+        ((AttributeInstanceAccessor) ((AttributeSupplierInvoker) DefaultAttributes.getSupplier(type)).calcium$getAttributeInstance(attribute)).calcium$setBaseValue(value);
     }
 
 }

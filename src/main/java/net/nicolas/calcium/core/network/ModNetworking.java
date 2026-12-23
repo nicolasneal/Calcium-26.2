@@ -10,8 +10,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 import net.nicolas.calcium.block.entity.MonitorBlockEntity;
-import net.nicolas.calcium.screen.ExtraSlotsAccess;
 import net.nicolas.calcium.block.entity.ViewfinderBlockEntity;
+import net.nicolas.calcium.core.util.InventorySorter;
+import net.nicolas.calcium.screen.ExtraSlotsAccess;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class ModNetworking {
 
@@ -21,6 +25,9 @@ public class ModNetworking {
         PayloadTypeRegistry.serverboundPlay().register(RotateExtraSlotsPayload.TYPE, RotateExtraSlotsPayload.STREAM_CODEC);
         ServerPlayNetworking.registerGlobalReceiver(RotateExtraSlotsPayload.TYPE, (payload, context) -> rotateExtraSlots(context.player()));
 
+        PayloadTypeRegistry.serverboundPlay().register(SortInventoryPayload.TYPE, SortInventoryPayload.STREAM_CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(SortInventoryPayload.TYPE, (payload, context) -> InventorySorter.sort(context.player(), payload.containerId(), payload.hoveredSlot()));
+
         PayloadTypeRegistry.serverboundPlay().register(SetViewfinderOrientationPayload.TYPE, SetViewfinderOrientationPayload.STREAM_CODEC);
         ServerPlayNetworking.registerGlobalReceiver(SetViewfinderOrientationPayload.TYPE, (payload, context) -> setViewfinderOrientation(context.player(), payload));
 
@@ -28,7 +35,6 @@ public class ModNetworking {
     }
 
     private static void setViewfinderOrientation(ServerPlayer player, SetViewfinderOrientationPayload payload) {
-
         if (!Float.isFinite(payload.yaw()) || !Float.isFinite(payload.pitch()) || !Float.isFinite(payload.zoom())) {
             return;
         }
@@ -52,20 +58,25 @@ public class ModNetworking {
         if (player.level().getBlockEntity(payload.pos()) instanceof ViewfinderBlockEntity viewfinder) {
             viewfinder.setAim(payload.yaw(), Math.clamp(payload.pitch(), -90.0F, 90.0F), Math.clamp(payload.zoom(), 1.0F, 10.0F));
         }
-
     }
 
     private static void rotateExtraSlots(ServerPlayer player) {
         Container extraSlots = ((ExtraSlotsAccess) player).calcium$getExtraSlots();
         Inventory inventory = player.getInventory();
-        ItemStack offhand = inventory.getItem(Inventory.SLOT_OFFHAND);
-        ItemStack slot0 = extraSlots.getItem(0);
-        ItemStack slot1 = extraSlots.getItem(1);
-        ItemStack slot2 = extraSlots.getItem(2);
-        inventory.setItem(Inventory.SLOT_OFFHAND, slot2);
-        extraSlots.setItem(0, offhand);
-        extraSlots.setItem(1, slot0);
-        extraSlots.setItem(2, slot1);
+        List<ItemStack> stacks = new ArrayList<>();
+        stacks.add(inventory.getItem(Inventory.SLOT_OFFHAND));
+        for (int i = 0; i < 3; i++) {
+            stacks.add(extraSlots.getItem(i));
+        }
+        stacks.removeIf(ItemStack::isEmpty);
+        if (stacks.isEmpty()) {
+            return;
+        }
+        stacks.addFirst(stacks.removeLast());
+        inventory.setItem(Inventory.SLOT_OFFHAND, stacks.get(0));
+        for (int i = 0; i < 3; i++) {
+            extraSlots.setItem(i, i + 1 < stacks.size() ? stacks.get(i + 1) : ItemStack.EMPTY);
+        }
     }
 
 }

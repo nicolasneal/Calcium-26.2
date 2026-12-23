@@ -153,33 +153,28 @@ public class Cracking {
         .build();
 
     public static void registerEvents() {
+        UseBlockCallback.EVENT.register((playerEntity, level, hand, hitResult) -> {
+            BlockPos pos = hitResult.getBlockPos();
+            BlockState state = level.getBlockState(pos);
+            ItemStack stack = playerEntity.getItemInHand(hand);
 
-        UseBlockCallback.EVENT.register((playerEntity, world, hand, hitResult) -> {
-
-            BlockPos blockPos = hitResult.getBlockPos();
-            BlockState blockState = world.getBlockState(blockPos);
-            ItemStack itemStack = playerEntity.getItemInHand(hand);
-
-            if (itemStack.is(ItemTags.PICKAXES) && !playerEntity.isSpectator() && playerEntity.mayBuild()) {
-                Optional<BlockState> crackedState = getCrackedState(blockState);
+            if (stack.is(ItemTags.PICKAXES) && !playerEntity.isSpectator() && playerEntity.mayBuild()) {
+                Optional<BlockState> crackedState = getCrackedState(state);
                 if (crackedState.isPresent()) {
-                    if (!world.isClientSide()) {
-                        world.setBlock(blockPos, crackedState.get(), Block.UPDATE_ALL);
-                        itemStack.hurtAndBreak(1, playerEntity, hand);
-                        spawnCrackParticles((ServerLevel) world, blockPos, blockState);
+                    if (!level.isClientSide()) {
+                        level.setBlock(pos, crackedState.get(), Block.UPDATE_ALL);
+                        stack.hurtAndBreak(1, playerEntity, hand);
+                        spawnCrackParticles((ServerLevel) level, pos, state);
                     }
-                    world.playSound(null, blockPos, SoundEvents.TURTLE_EGG_CRACK, SoundSource.BLOCKS, 1.0F, 1.0F);
+                    level.playSound(null, pos, SoundEvents.TURTLE_EGG_CRACK, SoundSource.BLOCKS, 1.0F, 1.0F);
                     return InteractionResult.SUCCESS;
                 }
             }
             return InteractionResult.PASS;
-
         });
-
     }
 
     private static void spawnCrackParticles(ServerLevel level, BlockPos pos, BlockState state) {
-
         List<AABB> boxes = state.getShape(level, pos).toAabbs();
         if (boxes.isEmpty()) {
             boxes = List.of(new AABB(0.0, 0.0, 0.0, 1.0, 1.0, 1.0));
@@ -193,11 +188,9 @@ public class Cracking {
             double z = pos.getZ() + Mth.lerp(level.getRandom().nextDouble(), box.minZ, box.maxZ);
             level.sendParticles(particle, x, y, z, 1, 0.0, 0.0, 0.0, 0.1);
         }
-
     }
 
     private static AABB pickWeightedBox(List<AABB> boxes, RandomSource random) {
-
         if (boxes.size() == 1) {
             return boxes.getFirst();
         }
@@ -216,11 +209,9 @@ public class Cracking {
         }
 
         return boxes.getLast();
-
     }
 
     private static Optional<BlockState> getCrackedState(BlockState originalState) {
-
         Block targetBlock = CRACKED_BLOCKS.get(originalState.getBlock());
 
         if (targetBlock == null) {
@@ -236,7 +227,6 @@ public class Cracking {
         }
 
         return Optional.of(newState);
-
     }
 
     private static <T extends Comparable<T>> BlockState copyProperty(BlockState source, BlockState target, Property<T> property) {

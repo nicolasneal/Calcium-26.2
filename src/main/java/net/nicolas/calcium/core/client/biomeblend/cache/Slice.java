@@ -1,11 +1,12 @@
 package net.nicolas.calcium.core.client.biomeblend.cache;
 
 import net.nicolas.calcium.core.client.biomeblend.util.Array3i;
+
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public final class Slice {
-    public static final int INVALID_COLOR = 0;
+
     public final int[] blockColors;
     public int solidColor;
     public long key;
@@ -60,13 +61,8 @@ public final class Slice {
         return result;
     }
 
-    public void setColor(int x, int y, int z, int color) {
-        if (this.isSolid()) {
-            this.solidColor = color;
-        } else {
-            int index = Array3i.getArrayIndex(this.dimH, this.dimV, x, y, z);
-            this.blockColors[index] = 0;
-        }
+    public void clearColor(int x, int y, int z) {
+        this.blockColors[Array3i.getArrayIndex(this.dimH, this.dimV, x, y, z)] = 0;
     }
 
     public int getReferenceCount() {

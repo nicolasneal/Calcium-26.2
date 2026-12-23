@@ -1,0 +1,55 @@
+{
+  "feature": {
+    "type": "minecraft:simple_block",
+    "to_place": {
+      "id": "minecraft:snow"
+    }
+  },
+  "placement": [
+    {
+      "type": "calcium:every_column"
+    },
+    {
+      "type": "calcium:noise",
+      "scale": 48,
+      "min_chance": 0.0,
+      "max_chance": 1.0,
+      "low_threshold": 0.1,
+      "high_threshold": 0.2,
+      "exponent": 1.0,
+      "seed": 4001,
+      "cold_temperature": -0.75,
+      "warm_temperature": -0.5,
+      "temperature_shift": 1.2,
+      "temperature_exponent": 2.0,
+      "cutoff": true
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "MOTION_BLOCKING_NO_LEAVES"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:all_of",
+        "predicates": [
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:air",
+              "minecraft:short_grass",
+              "minecraft:fern"
+            ]
+          },
+          {
+            "type": "minecraft:would_survive",
+            "state": "minecraft:snow"
+          }
+        ]
+      }
+    }
+  ]
+}

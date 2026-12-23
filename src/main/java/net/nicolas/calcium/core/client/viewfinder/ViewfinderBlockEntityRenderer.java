@@ -16,9 +16,9 @@ import net.minecraft.world.level.block.DirectionalBlock;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import net.nicolas.calcium.block.entity.ViewfinderBlockEntity;
-import org.jspecify.annotations.Nullable;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
+import org.jspecify.annotations.Nullable;
 
 public class ViewfinderBlockEntityRenderer implements BlockEntityRenderer<ViewfinderBlockEntity, ViewfinderRenderState> {
 
@@ -47,7 +47,6 @@ public class ViewfinderBlockEntityRenderer implements BlockEntityRenderer<Viewfi
     }
 
     @Override public void submit(ViewfinderRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
-
         if (state.hiddenFromLocalViewer) {
             return;
         }
@@ -72,7 +71,6 @@ public class ViewfinderBlockEntityRenderer implements BlockEntityRenderer<Viewfi
             submitNodeCollector.submitCrumblingOverlay(this.model, aim, poseStack, this.model.renderType(TEXTURE), state.lightCoords, OverlayTexture.NO_OVERLAY, 0, state.breakProgress);
         }
         poseStack.popPose();
-
     }
 
 }

@@ -9,6 +9,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(ClientInput.class)
 public interface ClientInputAccessor {
 
-    @Accessor("moveVector") @Mutable void setMoveVector(Vec2 moveVector);
+    @Accessor("moveVector")
+    @Mutable void setMoveVector(Vec2 moveVector);
 
 }

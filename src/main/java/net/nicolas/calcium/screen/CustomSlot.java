@@ -27,23 +27,23 @@ public class CustomSlot extends Slot implements TooltipSlot {
     }
 
     @Override public boolean mayPlace(ItemStack stack) {
-        return switch (itemMode) {
+        return switch (this.itemMode) {
             case ALL -> true;
-            case FIXED -> stack.getItem() == fixedItem;
-            case TAG -> stack.is(allowedTag);
+            case FIXED -> stack.getItem() == this.fixedItem;
+            case TAG -> stack.is(this.allowedTag);
         };
     }
 
     @Override public int getMaxStackSize(ItemStack stack) {
-        return (stackMode == SlotConfig.StackMode.SINGLE) ? 1 : super.getMaxStackSize(stack);
+        return (this.stackMode == SlotConfig.StackMode.SINGLE) ? 1 : super.getMaxStackSize(stack);
     }
 
     @Override public Component getTooltip() {
-        return tooltip;
+        return this.tooltip;
     }
 
     public boolean showsGhostQuantity() {
-        return showGhostQuantity;
+        return this.showGhostQuantity;
     }
 
     public static class Builder {
@@ -100,7 +100,7 @@ public class CustomSlot extends Slot implements TooltipSlot {
         }
 
         public CustomSlot build() {
-            return new CustomSlot(inventory, index, x, y, section, itemMode, stackMode, fixedItem, allowedTag, tooltip, showGhostQuantity);
+            return new CustomSlot(this.inventory, this.index, this.x, this.y, this.section, this.itemMode, this.stackMode, this.fixedItem, this.allowedTag, this.tooltip, this.showGhostQuantity);
         }
 
     }

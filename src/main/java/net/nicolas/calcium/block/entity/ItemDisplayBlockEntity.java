@@ -78,8 +78,8 @@ public abstract class ItemDisplayBlockEntity extends RandomizableContainerBlockE
         this.setItem(0, stack);
     }
 
-    public InteractionResult interactWithPlayerItem(Player player, InteractionHand handIn, ItemStack stack) {
-        return this.interactWithPlayerItem(player, handIn, stack, 0);
+    public InteractionResult interactWithPlayerItem(Player player, InteractionHand hand, ItemStack stack) {
+        return this.interactWithPlayerItem(player, hand, stack, 0);
     }
 
     public InteractionResult interactWithPlayerItem(Player player, InteractionHand hand, ItemStack handItem, int slot) {
@@ -176,7 +176,7 @@ public abstract class ItemDisplayBlockEntity extends RandomizableContainerBlockE
     }
 
     @Override public int getContainerSize() {
-        return stacks.size();
+        return this.stacks.size();
     }
 
     @Override public int getMaxStackSize() {

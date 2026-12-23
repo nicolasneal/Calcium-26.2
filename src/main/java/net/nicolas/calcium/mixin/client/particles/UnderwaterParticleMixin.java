@@ -12,17 +12,18 @@ import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.nicolas.calcium.core.client.environment.UnderwaterDepth;
 import net.nicolas.calcium.core.client.particle.TranslucentParticle;
 import net.nicolas.calcium.mixin.accessors.SingleQuadParticleAccessor;
+import org.joml.Vector3fc;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import org.joml.Vector3fc;
 
 @Mixin(targets = "net.minecraft.client.particle.SuspendedParticle$UnderwaterProvider")
 public abstract class UnderwaterParticleMixin {
 
-    private static final float UNDERWATER_PARTICLE_ALPHA = 0.4F;
-    private static final float MIN_COLOR_MULTIPLIER = 0.05F;
+    @Unique private static final float UNDERWATER_PARTICLE_ALPHA = 0.4F;
+    @Unique private static final float MIN_COLOR_MULTIPLIER = 0.05F;
 
     @Inject(
         method = "createParticle(Lnet/minecraft/core/particles/SimpleParticleType;Lnet/minecraft/client/multiplayer/ClientLevel;DDDDDDLnet/minecraft/util/RandomSource;)Lnet/minecraft/client/particle/Particle;",

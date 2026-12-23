@@ -35,7 +35,7 @@ public class BoatChestConversion {
     );
 
     public static void registerEvents() {
-        UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
+        UseEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
             ItemStack stack = player.getItemInHand(hand);
             Block copperChest = stack.getItem() instanceof BlockItem item && item.getBlock() instanceof CopperChestBlock block ? block : null;
             if (!stack.is(Items.CHEST) && copperChest == null || player.isSpectator() || !(entity instanceof AbstractBoat boat) || boat instanceof AbstractChestBoat || boat.getPassengers().size() > 1) {
@@ -47,12 +47,12 @@ public class BoatChestConversion {
                 return InteractionResult.PASS;
             }
 
-            if (world instanceof ServerLevel level && chestType.create(level, EntitySpawnReason.CONVERSION) instanceof AbstractChestBoat chestBoat) {
+            if (level instanceof ServerLevel serverLevel && chestType.create(serverLevel, EntitySpawnReason.CONVERSION) instanceof AbstractChestBoat chestBoat) {
                 if (copperChest != null) {
                     chestBoat.setAttached(BOAT_CHEST, copperChest);
                 }
-                convert(level, boat, chestBoat);
-                level.playSound(null, boat.blockPosition(), SoundEvents.LLAMA_CHEST, SoundSource.BLOCKS, 1.0F, 1.0F);
+                convert(serverLevel, boat, chestBoat);
+                serverLevel.playSound(null, boat.blockPosition(), SoundEvents.LLAMA_CHEST, SoundSource.BLOCKS, 1.0F, 1.0F);
                 if (!player.getAbilities().instabuild) {
                     stack.consume(1, player);
                 }

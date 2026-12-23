@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "calcium:block/lavender_top"
+    "layer0": "calcium:block/plants/lavender_top1"
   }
 }

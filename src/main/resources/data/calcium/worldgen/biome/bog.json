@@ -1,5 +1,5 @@
 {
-  "temperature": 0.8,
+  "temperature": 0.0,
   "downfall": 0.9,
   "has_precipitation": true,
   "effects": {
@@ -61,6 +61,8 @@
     ],
     [
       "minecraft:trees_swamp",
+      "calcium:patches/partial_snow",
+      "calcium:patches/partial_snow_leaves",
       "calcium:carpets/grass_dense",
       "minecraft:patch_dead_bush",
       "calcium:patches/bush_sparse",

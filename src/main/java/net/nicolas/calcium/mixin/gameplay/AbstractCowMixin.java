@@ -46,8 +46,8 @@ public abstract class AbstractCowMixin extends Animal {
 
     @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
     private void calcium$gateMilking(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
-        ItemStack itemStack = player.getItemInHand(hand);
-        if (!itemStack.is(Items.BUCKET) || this.isBaby()) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!stack.is(Items.BUCKET) || this.isBaby()) {
             return;
         }
         if (this.calcium$milkCooldown > 0) {

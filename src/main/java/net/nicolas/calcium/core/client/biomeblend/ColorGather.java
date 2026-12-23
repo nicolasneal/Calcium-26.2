@@ -1,36 +1,32 @@
 package net.nicolas.calcium.core.client.biomeblend;
 
+import net.minecraft.core.BlockPos.MutableBlockPos;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.world.level.ColorResolver;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
 import net.nicolas.calcium.core.client.biomeblend.cache.Slice;
 import net.nicolas.calcium.core.client.biomeblend.cache.SliceCache;
 import net.nicolas.calcium.core.client.biomeblend.util.Array3i;
 import net.nicolas.calcium.core.client.biomeblend.util.Color;
 import net.nicolas.calcium.core.client.biomeblend.util.Random;
 import net.nicolas.calcium.core.client.biomeblend.util.Util;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
-import net.minecraft.core.BlockPos.MutableBlockPos;
-import net.minecraft.world.level.ColorResolver;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.Biome;
 
 public final class ColorGather {
-    public static final int SAMPLE_SEED_X = 1664525;
-    public static final int SAMPLE_SEED_Y = 214013;
-    public static final int SAMPLE_SEED_Z = 16807;
-    private static final int INVALID_COLOR = 0;
 
-    public static Biome getBiomeForBlock(Level world, BlockPos blockPosition) {
+    public static Biome getBiomeForBlock(Level level, BlockPos pos) {
         Biome result = null;
-        Holder<Biome> biomeHolder = world.getBiome(blockPosition);
+        Holder<Biome> biomeHolder = level.getBiome(pos);
         if (biomeHolder.isBound()) {
-            result = (Biome)biomeHolder.value();
+            result = biomeHolder.value();
         }
 
         return result;
     }
 
-    public static int getColorForBlock(Level world, BlockPos blockPos, float posX, float posZ, ColorResolver colorResolver) {
-        Biome biome = getBiomeForBlock(world, blockPos);
+    public static int getColorForBlock(Level level, BlockPos pos, float posX, float posZ, ColorResolver colorResolver) {
+        Biome biome = getBiomeForBlock(level, pos);
         int result;
         if (biome != null) {
             result = colorResolver.getColor(biome, posX, posZ);
@@ -47,7 +43,7 @@ public final class ColorGather {
         return min + offset;
     }
 
-    private static void gatherColorsInSlice(Level world, ColorResolver resolver, ColorGenContext context, Slice slice, int sliceX, int sliceY, int sliceZ) {
+    private static void gatherColorsInSlice(Level level, ColorResolver resolver, ColorGenContext context, Slice slice, int sliceX, int sliceY, int sliceZ) {
         ColorConfig blendConfig = context.blendConfig;
         int sliceSampleMinX = blendConfig.getSampleFromSlice(sliceX);
         int sliceSampleMinY = blendConfig.getSampleFromSlice(sliceY);
@@ -89,7 +85,7 @@ public final class ColorGather {
                         int blockY = getRandomSamplePosition(sampleBlockY, blendConfig.sampleSizeLog2, 214013);
                         int blockZ = getRandomSamplePosition(sampleBlockZ, blendConfig.sampleSizeLog2, 16807);
                         blockPos.set(blockX, blockY, blockZ);
-                        cachedColor = getColorForBlock(world, blockPos, blockX, blockZ, resolver);
+                        cachedColor = getColorForBlock(level, blockPos, blockX, blockZ, resolver);
                         slice.blockColors[sliceIndex] = cachedColor;
                     }
 
@@ -99,12 +95,12 @@ public final class ColorGather {
         }
     }
 
-    public static void gatherColors(Level world, ColorResolver colorResolver, int colorType, SliceCache cache, ColorGenContext context) {
+    public static void gatherColors(Level level, ColorResolver colorResolver, int colorType, SliceCache cache, ColorGenContext context) {
         for (int sliceZ = context.sliceMinZ; sliceZ < context.sliceMaxZ; sliceZ++) {
             for (int sliceY = context.sliceMinY; sliceY < context.sliceMaxY; sliceY++) {
                 for (int sliceX = context.sliceMinX; sliceX < context.sliceMaxX; sliceX++) {
                     Slice slice = cache.getSlice(sliceX, sliceY, sliceZ, colorType, true, false);
-                    gatherColorsInSlice(world, colorResolver, context, slice, sliceX, sliceY, sliceZ);
+                    gatherColorsInSlice(level, colorResolver, context, slice, sliceX, sliceY, sliceZ);
                     cache.releaseSlice(slice);
                 }
             }

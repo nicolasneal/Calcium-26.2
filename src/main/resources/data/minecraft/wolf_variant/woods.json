@@ -16,6 +16,7 @@
         "biomes": [
           "minecraft:forest",
           "calcium:oak_forest",
+          "calcium:flower_forest",
           "calcium:birch_forest",
           "calcium:woodland",
           "calcium:rainforest"

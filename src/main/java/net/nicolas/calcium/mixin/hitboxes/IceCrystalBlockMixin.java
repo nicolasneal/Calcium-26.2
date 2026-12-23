@@ -18,14 +18,14 @@ import java.util.Map;
 @Mixin(IceCrystalBlock.class)
 public abstract class IceCrystalBlockMixin extends Block {
 
-    @Unique private static final Map<Direction, VoxelShape> CALCIUM_SHAPES = Shapes.rotateAll(Block.boxZ(14.0, 1.0, 16.0));
+    @Unique private static final Map<Direction, VoxelShape> SHAPES = Shapes.rotateAll(Block.boxZ(14.0, 1.0, 16.0));
 
     public IceCrystalBlockMixin(Properties properties) {
         super(properties);
     }
 
     @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return CALCIUM_SHAPES.get(state.getValue(AbstractCrystalClusterBlock.FACING));
+        return SHAPES.get(state.getValue(AbstractCrystalClusterBlock.FACING));
     }
 
 }

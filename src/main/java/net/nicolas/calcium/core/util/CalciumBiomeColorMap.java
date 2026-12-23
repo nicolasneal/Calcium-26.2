@@ -15,12 +15,12 @@ public final class CalciumBiomeColorMap {
     }
 
     public void put(BiomeSpecialEffects effects, int color) {
-        colors.put(effects, color);
+        this.colors.put(effects, color);
     }
 
     public int get(BiomeSpecialEffects effects) {
-        Integer color = colors.get(effects);
-        return color != null ? color : defaultColor;
+        Integer color = this.colors.get(effects);
+        return color != null ? color : this.defaultColor;
     }
 
 }

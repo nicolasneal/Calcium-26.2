@@ -1,7 +1,10 @@
 package net.nicolas.calcium.mixin.gameplay.logging.waterlogging;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -50,15 +53,25 @@ public abstract class FlowerPotBlockMixin extends Block implements SimpleWaterlo
     }
 
     @Inject(method = "useItemOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;setBlockAndUpdate(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Z"), cancellable = true)
-    private void calcium$restrictUnderwaterPlanting(ItemStack itemStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
-        if (state.getValue(BlockStateProperties.WATERLOGGED) && !itemStack.is(ModTags.UNDERWATER_PLANTABLE)) {
+    private void calcium$restrictUnderwaterPlanting(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
+        if (state.getValue(BlockStateProperties.WATERLOGGED) && !stack.is(ModTags.UNDERWATER_PLANTABLE)) {
             cir.setReturnValue(InteractionResult.TRY_WITH_EMPTY_HAND);
         }
     }
 
-    @Override protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction directionToNeighbour, BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {
+    @WrapOperation(method = {"useItemOn", "useWithoutItem"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;setBlockAndUpdate(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Z"))
+    private boolean calcium$keepWaterOnUse(Level level, BlockPos pos, BlockState state, Operation<Boolean> original) {
+        return original.call(level, pos, WaterloggingHelper.withWaterlogged(state, level, pos));
+    }
+
+    @WrapOperation(method = "randomTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;setBlockAndUpdate(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Z"))
+    private boolean calcium$keepWaterOnRandomTick(ServerLevel level, BlockPos pos, BlockState state, Operation<Boolean> original) {
+        return original.call(level, pos, WaterloggingHelper.withWaterlogged(state, level, pos));
+    }
+
+    @Inject(method = "updateShape", at = @At("HEAD"))
+    private void calcium$scheduleWaterTick(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction directionToNeighbour, BlockPos neighbourPos, BlockState neighbourState, RandomSource random, CallbackInfoReturnable<BlockState> cir) {
         WaterloggingHelper.scheduleWaterTick(ticks, level, pos, state);
-        return super.updateShape(state, level, ticks, pos, directionToNeighbour, neighbourPos, neighbourState, random);
     }
 
     @Override protected FluidState getFluidState(BlockState state) {

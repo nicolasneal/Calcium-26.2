@@ -31,6 +31,7 @@ public class MagniaSproutBlock extends Block implements SimpleWaterloggedBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
 
     private static final Map<Direction, VoxelShape> SHAPES = new EnumMap<>(Direction.class);
+
     static {
         SHAPES.put(Direction.UP, Block.box(1.0, 0.0, 1.0, 15.0, 15.0, 15.0));
         SHAPES.put(Direction.DOWN, Block.box(1.0, 1.0, 1.0, 15.0, 16.0, 15.0));

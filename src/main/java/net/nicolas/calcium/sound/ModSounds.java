@@ -5,7 +5,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
-import net.nicolas.calcium.mixin.accessors.AbstractBlockAccessor;
+import net.nicolas.calcium.mixin.accessors.BlockBehaviourAccessor;
 
 import java.util.Optional;
 
@@ -14,7 +14,6 @@ import java.util.Optional;
 public class ModSounds {
 
     public static void initialize() {
-
         setSoundGroup(Blocks.BRICKS, BlockSoundSets.NETHER_BRICKS);
         setSoundGroup(Blocks.BRICK_STAIRS, BlockSoundSets.NETHER_BRICKS);
         setSoundGroup(Blocks.BRICK_SLAB, BlockSoundSets.NETHER_BRICKS);
@@ -162,7 +161,7 @@ public class ModSounds {
     }
 
     private static void setSoundGroup(Block block, ResourceKey<BlockSoundSet> sounds) {
-        ((AbstractBlockAccessor) block).setBlockSoundSet(Optional.of(sounds));
+        ((BlockBehaviourAccessor) block).setBlockSoundSet(Optional.of(sounds));
     }
 
 }

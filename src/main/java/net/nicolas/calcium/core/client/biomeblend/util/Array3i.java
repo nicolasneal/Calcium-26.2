@@ -1,7 +1,6 @@
 package net.nicolas.calcium.core.client.biomeblend.util;
 
 public final class Array3i {
-    public static final int ELEMENT_SIZE = 1;
 
     public static void fill(int value, int[] output, int arrayDimX, int arrayDimY, int minX, int minY, int minZ, int dimX, int dimY, int dimZ) {
         int strideX = getStrideX();

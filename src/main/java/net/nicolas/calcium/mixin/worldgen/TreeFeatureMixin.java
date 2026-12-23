@@ -20,22 +20,20 @@ import java.util.Set;
 @Mixin(TreeFeature.class)
 public abstract class TreeFeatureMixin {
 
-    @Unique private static final BlockState CALCIUM_SNOW = Blocks.SNOW.defaultBlockState();
+    @Unique private static final BlockState SNOW_LAYER = Blocks.SNOW.defaultBlockState();
 
     @Inject(method = "place", at = @At("RETURN"))
     private void calcium$snowOnLeaves(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin, CallbackInfoReturnable<Boolean> cir, @Local(name = "foliage") Set<BlockPos> foliage) {
-
         if (!(level instanceof WorldGenRegion)) {
             return;
         }
 
         for (BlockPos leafPos : foliage) {
             BlockPos abovePos = leafPos.above();
-            if (level.isEmptyBlock(abovePos) && CALCIUM_SNOW.canSurvive(level, abovePos) && level.getBiome(abovePos).value().shouldSnow(level, abovePos)) {
-                level.setBlock(abovePos, CALCIUM_SNOW, 19);
+            if (level.isEmptyBlock(abovePos) && SNOW_LAYER.canSurvive(level, abovePos) && level.getBiome(abovePos).value().shouldSnow(level, abovePos)) {
+                level.setBlock(abovePos, SNOW_LAYER, 19);
             }
         }
-
     }
 
 }

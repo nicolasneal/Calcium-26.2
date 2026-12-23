@@ -1,12 +1,11 @@
 package net.nicolas.calcium.mixin.worldgen;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import net.nicolas.calcium.mixin.accessors.MaterialRuleContextAccessor;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.ChunkTerrainBuilder;
 import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.levelgen.material.MaterialRuleContext;
+import net.nicolas.calcium.mixin.accessors.MaterialRuleContextAccessor;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;

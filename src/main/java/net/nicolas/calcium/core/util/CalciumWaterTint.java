@@ -48,7 +48,6 @@ public final class CalciumWaterTint {
     }
 
     private static float[] generateTable(Random random) {
-
         double[] sum = new double[SIZE * SIZE];
         double amplitude = 1.0;
 
@@ -81,7 +80,6 @@ public final class CalciumWaterTint {
     }
 
     private static void addOctave(double[] sum, int cells, double amplitude, Random random) {
-
         double[] lattice = new double[cells * cells];
 
         for (int i = 0; i < lattice.length; i++) {

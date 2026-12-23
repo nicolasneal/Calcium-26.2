@@ -9,7 +9,11 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.entity.state.SnifferRenderState;
 import net.minecraft.resources.Identifier;
 
@@ -111,8 +115,8 @@ public class SnifferChestModel extends EntityModel<SnifferRenderState> {
         super(root);
         ModelPart bone = root.getChild("bone");
         this.body = bone.getChild("body");
-        this.rightChest = body.getChild("right_chest");
-        this.leftChest = body.getChild("left_chest");
+        this.rightChest = this.body.getChild("right_chest");
+        this.leftChest = this.body.getChild("left_chest");
         this.walkAnimation = WALK_BODY.bake(root);
         this.searchAnimation = SEARCH_BODY.bake(root);
         this.digAnimation = DIG_BODY.bake(root);

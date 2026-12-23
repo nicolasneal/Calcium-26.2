@@ -2,7 +2,7 @@
   "type": "calcium:biome_weirdness",
   "input": "minecraft:overworld/ridges",
   "selector": "minecraft:overworld/continents",
-  "ocean_below": -0.183,
+  "ocean_below": -0.1785,
   "land": {
     "cell_size": 192.0,
     "jitter": 0.9,

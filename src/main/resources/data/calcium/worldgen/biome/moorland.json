@@ -3,11 +3,11 @@
   "downfall": 0.4,
   "has_precipitation": true,
   "effects": {
-    "water_color": "#4B95BC",
-    "grass_color": "#93C259",
-    "dirt_color": "#BE885E",
-    "foliage_color": "#76B231",
-    "dry_foliage_color": "#A37546"
+    "water_color": "#678B9E",
+    "grass_color": "#96AD84",
+    "dirt_color": "#A4886A",
+    "foliage_color": "#8FAA81",
+    "dry_foliage_color": "#997E62"
   },
   "carvers": [
     "minecraft:cave",
@@ -60,21 +60,22 @@
       "minecraft:spring_lava"
     ],
     [
-      "calcium:trees/meadow_noise",
-      "calcium:trees/meadow_river",
-      "calcium:carpets/grass_dense",
-      "calcium:carpets/tall_grass",
-      "calcium:patches/clovers",
-      "minecraft:flower_meadow",
-      "calcium:patches/bush_dense",
-      "calcium:patches/wild_crop",
-      "minecraft:patch_sugar_cane",
+      "calcium:trees/moorland_noise",
+      "calcium:trees/moorland_river",
+      "calcium:patches/boulder",
+      "calcium:patches/partial_snow",
+      "calcium:patches/partial_snow_leaves",
+      "calcium:carpets/grass_scarce",
+      "calcium:patches/bush_sparse",
+      "calcium:patches/portobello",
       "calcium:patches/firefly_bush_river_sparse",
       "calcium:patches/reeds",
       "calcium:patches/seagrass_river",
       "minecraft:glow_lichen"
     ],
-    []
+    [
+      "minecraft:freeze_top_layer"
+    ]
   ],
   "attributes": {
     "minecraft:audio/background_music": {
@@ -84,9 +85,9 @@
         "sound": "minecraft:music.overworld.forest"
       }
     },
-    "minecraft:visual/fog_color": "#A4D6F0",
-    "minecraft:visual/sky_color": "#6BB6E5",
-    "minecraft:visual/water_fog_color": "#296181",
+    "minecraft:visual/fog_color": "#B0C5D7",
+    "minecraft:visual/sky_color": "#83A4C1",
+    "minecraft:visual/water_fog_color": "#4A6777",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
         "spawn_costs": {},

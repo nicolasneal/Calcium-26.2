@@ -29,6 +29,7 @@ public class ModBiomes {
     public static final ResourceKey<Biome> SUNFLOWER_FIELDS = register("sunflower_fields");
     public static final ResourceKey<Biome> LAVENDER_FIELDS = register("lavender_fields");
     public static final ResourceKey<Biome> OAK_FOREST = register("oak_forest");
+    public static final ResourceKey<Biome> FLOWER_FOREST = register("flower_forest");
     public static final ResourceKey<Biome> BIRCH_FOREST = register("birch_forest");
     public static final ResourceKey<Biome> ROOFED_FOREST = register("roofed_forest");
     public static final ResourceKey<Biome> PALE_GARDEN = register("pale_garden");
@@ -68,7 +69,6 @@ public class ModBiomes {
     public static final ResourceKey<Biome> COLD_SHORE = register("cold_shore");
     public static final ResourceKey<Biome> BEACH = register("beach");
 
-
     // Water Biomes
 
     public static final ResourceKey<Biome> FRIGID_SHOAL = register("frigid_shoal");
@@ -102,7 +102,7 @@ public class ModBiomes {
     public static final ResourceKey<Biome> HADAL_BASIN = register("hadal_basin");
     public static final ResourceKey<Biome> DEEPWATER_RUBBLE = register("deepwater_rubble");
 
-    private static ResourceKey<Biome> register(final String name) {
+    private static ResourceKey<Biome> register(String name) {
         return ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(MOD_ID, name));
     }
 

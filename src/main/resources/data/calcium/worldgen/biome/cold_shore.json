@@ -4,9 +4,9 @@
   "has_precipitation": true,
   "effects": {
     "water_color": "#4B95BC",
-    "grass_color": "#E4CE9F",
-    "dirt_color": "#CFA87C",
-    "foliage_color": "#77AB2F",
+    "grass_color": "#B2B59F",
+    "dirt_color": "#AC9B8A",
+    "foliage_color": "#8FAA81",
     "dry_foliage_color": "#A37546"
   },
   "carvers": [
@@ -59,8 +59,9 @@
       "minecraft:spring_lava"
     ],
     [
+      "calcium:patches/partial_snow",
+      "calcium:patches/partial_snow_leaves",
       "calcium:patches/bush_sparse",
-      "calcium:patches/sea_oats",
       "minecraft:patch_dry_grass_desert",
       "minecraft:patch_sugar_cane",
       "calcium:patches/firefly_bush_river_sparse",
@@ -70,8 +71,8 @@
     []
   ],
   "attributes": {
-    "minecraft:visual/fog_color": "#A4CFF0",
-    "minecraft:visual/sky_color": "#6BA9E5",
+    "minecraft:visual/fog_color": "#B0C5D7",
+    "minecraft:visual/sky_color": "#83A4C1",
     "minecraft:visual/water_fog_color": "#296181",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {

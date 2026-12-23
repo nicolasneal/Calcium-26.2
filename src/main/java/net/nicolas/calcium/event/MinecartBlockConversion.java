@@ -32,7 +32,7 @@ public class MinecartBlockConversion {
     );
 
     public static void registerEvents() {
-        UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
+        UseEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
             if (player.isSpectator() || entity.getType() != EntityTypes.MINECART || !(entity instanceof AbstractMinecart minecart) || minecart.isVehicle()) {
                 return InteractionResult.PASS;
             }
@@ -46,7 +46,7 @@ public class MinecartBlockConversion {
                 return InteractionResult.PASS;
             }
 
-            if (world instanceof ServerLevel level && conversion.type().create(level, EntitySpawnReason.CONVERSION) instanceof AbstractMinecart converted) {
+            if (level instanceof ServerLevel serverLevel && conversion.type().create(serverLevel, EntitySpawnReason.CONVERSION) instanceof AbstractMinecart converted) {
                 converted.snapTo(minecart.getX(), minecart.getY(), minecart.getZ(), minecart.getYRot(), minecart.getXRot());
                 converted.setDeltaMovement(minecart.getDeltaMovement());
                 converted.setCustomName(minecart.getCustomName());
@@ -55,8 +55,8 @@ public class MinecartBlockConversion {
                     converted.setCustomDisplayBlockState(Optional.of(copperChest.defaultBlockState()));
                 }
                 minecart.discard();
-                level.addFreshEntity(converted);
-                level.playSound(null, converted.blockPosition(), SoundEvents.LLAMA_CHEST, SoundSource.BLOCKS, 1.0F, 1.0F);
+                serverLevel.addFreshEntity(converted);
+                serverLevel.playSound(null, converted.blockPosition(), SoundEvents.LLAMA_CHEST, SoundSource.BLOCKS, 1.0F, 1.0F);
                 if (!player.getAbilities().instabuild) {
                     stack.consume(1, player);
                 }

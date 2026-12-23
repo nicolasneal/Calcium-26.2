@@ -30,7 +30,6 @@ public class ModFuels {
     )).toList();
 
     public static void initialize() {
-
         DefaultItemComponentEvents.MODIFY.register(context -> context.modify(item -> true, (builder, item) -> {
             Holder<Item> holder = BuiltInRegistries.ITEM.wrapAsHolder(item);
             if (holder.is(ItemTags.NON_FLAMMABLE_WOOD)) {
@@ -43,7 +42,6 @@ public class ModFuels {
                 }
             }
         }));
-
     }
 
 }

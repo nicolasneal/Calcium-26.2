@@ -2,7 +2,6 @@ package net.nicolas.calcium.worldgen;
 
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-
 import org.jspecify.annotations.Nullable;
 
 public record TreeShape(float crownShift, int radiusDelta, float density, float taper, @Nullable Direction heavySide, @Nullable Direction lean, float leanAt, @Nullable Direction secondTop) {

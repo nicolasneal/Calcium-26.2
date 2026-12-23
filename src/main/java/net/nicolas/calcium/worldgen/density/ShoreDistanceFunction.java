@@ -24,7 +24,7 @@ public record ShoreDistanceFunction(DensityFunction input, Width coastWidth, Wid
     private static final Identifier SALT_ID = Identifier.fromNamespaceAndPath("calcium", "shore_distance");
 
     public static final float WATERLINE = -0.155F;
-    public static final float SHORE_EDGE = -0.183F;
+    public static final float SHORE_EDGE = -0.1785F;
     public static final float COAST_EDGE = -0.1F;
     public static final float SHELF_EDGE = -0.37F;
     public static final float DEPTHS_EDGE = -0.625F;
@@ -50,6 +50,7 @@ public record ShoreDistanceFunction(DensityFunction input, Width coastWidth, Wid
     ).apply(instance, ShoreDistanceFunction::new));
 
     private record Key(ShoreDistanceFunction function, long salt) {
+
     }
 
     public record Roughness(float scale, float strength) {
@@ -201,6 +202,7 @@ public record ShoreDistanceFunction(DensityFunction input, Width coastWidth, Wid
     }
 
     private record Field(float[] segments, boolean[] dry) {
+
     }
 
     private static final class Tile {

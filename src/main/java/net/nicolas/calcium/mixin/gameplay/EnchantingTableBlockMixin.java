@@ -28,7 +28,6 @@ public abstract class EnchantingTableBlockMixin {
             MenuProvider factory = new SimpleMenuProvider((syncId, inv, player) -> new CustomEnchantingScreenHandler(syncId, inv, (EnchantingTableLapisStorage) tableEntity), displayName);
             cir.setReturnValue(factory);
         }
-
     }
 
 }

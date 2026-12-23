@@ -12,10 +12,13 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(GhostSlots.class)
 public interface GhostSlotsAccessor {
 
-    @Invoker("setInput") void calcium$setInput(Slot slot, ContextMap context, SlotDisplay contents);
+    @Invoker("setInput")
+    void calcium$setInput(Slot slot, ContextMap context, SlotDisplay contents);
 
-    @Invoker("setResult") void calcium$setResult(Slot slot, ContextMap context, SlotDisplay contents);
+    @Invoker("setResult")
+    void calcium$setResult(Slot slot, ContextMap context, SlotDisplay contents);
 
-    @Accessor("ingredients") Reference2ObjectMap<Slot, ?> calcium$getIngredients();
+    @Accessor("ingredients")
+    Reference2ObjectMap<Slot, ?> calcium$getIngredients();
 
 }

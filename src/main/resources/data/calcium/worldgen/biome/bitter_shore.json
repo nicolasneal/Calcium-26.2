@@ -60,7 +60,6 @@
     ],
     [
       "calcium:patches/bush_sparse",
-      "calcium:patches/sea_oats",
       "minecraft:patch_dry_grass_desert",
       "minecraft:patch_sugar_cane",
       "calcium:patches/firefly_bush_river_sparse",
@@ -72,8 +71,8 @@
     ]
   ],
   "attributes": {
-    "minecraft:visual/fog_color": "#A4CFF0",
-    "minecraft:visual/sky_color": "#6BA9E5",
+    "minecraft:visual/fog_color": "#C6D6ED",
+    "minecraft:visual/sky_color": "#A5BEE3",
     "minecraft:visual/water_fog_color": "#296181",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {

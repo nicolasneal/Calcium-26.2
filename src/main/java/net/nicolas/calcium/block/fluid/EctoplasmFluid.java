@@ -31,6 +31,7 @@ import net.nicolas.calcium.block.ModBlocks;
 import net.nicolas.calcium.core.particle.ModParticleTypes;
 import net.nicolas.calcium.sound.ModSoundGroups;
 import org.jspecify.annotations.Nullable;
+
 import java.util.Optional;
 
 public class EctoplasmFluid extends FlowingFluid {
@@ -50,7 +51,7 @@ public class EctoplasmFluid extends FlowingFluid {
     }
 
     @Override protected void beforeDestroyingBlock(LevelAccessor level, BlockPos pos, BlockState state) {
-        final BlockEntity blockEntity = state.hasBlockEntity() ? level.getBlockEntity(pos) : null;
+        BlockEntity blockEntity = state.hasBlockEntity() ? level.getBlockEntity(pos) : null;
         Block.dropResources(state, level, pos, blockEntity);
     }
 
@@ -80,10 +81,10 @@ public class EctoplasmFluid extends FlowingFluid {
         }
 
         for (Direction direction : SOLIDIFIED_DIRECTIONS) {
-            BlockPos neighborPos = pos.relative(direction);
-            Block result = solidFor(level.getBlockState(neighborPos));
+            BlockPos neighbourPos = pos.relative(direction);
+            Block result = solidFor(level.getBlockState(neighbourPos));
             if (result != null) {
-                solidify(level, neighborPos, result);
+                solidify(level, neighbourPos, result);
             }
         }
         return false;
@@ -123,7 +124,6 @@ public class EctoplasmFluid extends FlowingFluid {
     }
 
     @Override public void animateTick(Level level, BlockPos pos, FluidState state, RandomSource random) {
-
         if (random.nextInt(600) == 0) {
             level.playLocalSound(pos, ModSoundGroups.ECTOPLASM_AMBIENT, SoundSource.BLOCKS, 0.3F, 1.0F, false);
         }

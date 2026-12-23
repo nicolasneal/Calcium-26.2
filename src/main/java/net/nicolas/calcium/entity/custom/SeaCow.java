@@ -103,13 +103,13 @@ public class SeaCow extends Animal {
     }
 
     @Override public InteractionResult mobInteract(Player player, InteractionHand hand) {
-        ItemStack itemStack = player.getItemInHand(hand);
-        if (!this.isBaby() && itemStack.is(Items.BUCKET) && this.isInWater()) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!this.isBaby() && stack.is(Items.BUCKET) && this.isInWater()) {
             if (this.milkCooldown > 0) {
                 return InteractionResult.PASS;
             }
             player.playSound(ModSoundGroups.SEA_COW_MILK, 1.0F, 1.0F);
-            ItemStack milkBucket = ItemUtils.createFilledResult(itemStack, player, Items.MILK_BUCKET.getDefaultInstance());
+            ItemStack milkBucket = ItemUtils.createFilledResult(stack, player, Items.MILK_BUCKET.getDefaultInstance());
             player.setItemInHand(hand, milkBucket);
             this.setPersistenceRequired();
             this.milkCooldown = MilkingHelper.MILK_COOLDOWN_TICKS;

@@ -3,6 +3,7 @@ package net.nicolas.calcium.core.recipe;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,7 +12,6 @@ public final class RecipeMatching {
     private RecipeMatching() {}
 
     public static boolean matchesIngredients(NonNullList<Ingredient> ingredients, List<ItemStack> inputs) {
-
         List<ItemStack> remaining = new ArrayList<>(inputs);
         remaining.removeIf(ItemStack::isEmpty);
 
@@ -34,7 +34,6 @@ public final class RecipeMatching {
         }
 
         return true;
-
     }
 
 }

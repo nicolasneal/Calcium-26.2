@@ -25,7 +25,6 @@ public abstract class CampfireBlockMixin {
 
     @Inject(method = "useItemOn", at = @At("HEAD"), cancellable = true)
     private void calcium$lightWithStick(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
-
         if (state.getValue(CampfireBlock.LIT) || state.getValue(CampfireBlock.WATERLOGGED)) {
             return;
         }
@@ -43,9 +42,7 @@ public abstract class CampfireBlockMixin {
             }
 
             cir.setReturnValue(InteractionResult.SUCCESS);
-
         }
-
     }
 
     @ModifyReturnValue(method = "getStateForPlacement(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/level/block/state/BlockState;", at = @At("RETURN"))

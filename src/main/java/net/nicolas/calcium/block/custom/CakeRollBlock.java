@@ -3,6 +3,7 @@ package net.nicolas.calcium.block.custom;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -66,7 +67,7 @@ public class CakeRollBlock extends CakeBlock {
     }
 
     // Unlike vanilla cake, placing a candle on top does nothing special (no CandleCakeBlock equivalent).
-    @Override protected InteractionResult useItemOn(ItemStack itemStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+    @Override protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
@@ -86,6 +87,7 @@ public class CakeRollBlock extends CakeBlock {
         if (!player.canEat(false)) {
             return InteractionResult.PASS;
         }
+        player.awardStat(Stats.EAT_CAKE_SLICE);
         player.getFoodData().eat(2, 0.1F);
         player.spawnItemParticles(new ItemStack(this), 16);
         level.playSound(null, pos, ModSoundGroups.CAKE_ROLL_EAT, SoundSource.PLAYERS, 1.0F, Mth.randomBetween(player.getRandom(), 0.9F, 1.1F));

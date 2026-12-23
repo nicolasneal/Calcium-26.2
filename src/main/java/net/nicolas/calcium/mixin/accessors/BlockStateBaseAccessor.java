@@ -9,8 +9,10 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(BlockBehaviour.BlockStateBase.class)
 public interface BlockStateBaseAccessor {
 
-    @Accessor("offsetFunction") @Mutable void setOffsetFunction(BlockBehaviour.OffsetFunction offsetFunction);
+    @Accessor("offsetFunction")
+    @Mutable void setOffsetFunction(BlockBehaviour.OffsetFunction offsetFunction);
 
-    @Accessor("mapColor") @Mutable void setMapColor(MapColor mapColor);
+    @Accessor("mapColor")
+    @Mutable void setMapColor(MapColor mapColor);
 
 }

@@ -24,7 +24,7 @@ public abstract class BoneMealItemMixin {
     private void calcium$spreadAlgalSand(UseOnContext context, CallbackInfoReturnable<InteractionResult> cir) {
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
-        if (!level.getBlockState(pos).is(Blocks.SAND) || !level.getFluidState(pos.above()).is(FluidTags.WATER) || !hasAdjacentAlgalSand(level, pos)) {
+        if (!level.getBlockState(pos).is(Blocks.SAND) || !level.getFluidState(pos.above()).is(FluidTags.WATER) || !calcium$hasAdjacentAlgalSand(level, pos)) {
             return;
         }
 
@@ -39,7 +39,7 @@ public abstract class BoneMealItemMixin {
         cir.setReturnValue(InteractionResult.SUCCESS);
     }
 
-    @Unique private static boolean hasAdjacentAlgalSand(Level level, BlockPos pos) {
+    @Unique private static boolean calcium$hasAdjacentAlgalSand(Level level, BlockPos pos) {
         for (int x = -1; x <= 1; x++) {
             for (int z = -1; z <= 1; z++) {
                 if ((x != 0 || z != 0) && level.getBlockState(pos.offset(x, 0, z)).is(ModBlocks.ALGAL_SAND)) {

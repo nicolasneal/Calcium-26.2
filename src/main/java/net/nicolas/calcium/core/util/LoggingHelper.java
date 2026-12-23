@@ -61,7 +61,6 @@ public final class LoggingHelper {
     }
 
     public static boolean placeLiquid(LevelAccessor level, BlockPos pos, BlockState state, FluidState fluidState) {
-
         if (isLogged(state)) {
             return false;
         }
@@ -77,11 +76,9 @@ public final class LoggingHelper {
         }
 
         return true;
-
     }
 
     public static ItemStack pickupBlock(@Nullable LivingEntity user, LevelAccessor level, BlockPos pos, BlockState state) {
-
         if (state.getValue(BlockStateProperties.WATERLOGGED)) {
             return drain(user, level, pos, state.setValue(BlockStateProperties.WATERLOGGED, false), Fluids.WATER, Items.WATER_BUCKET);
         }
@@ -91,7 +88,6 @@ public final class LoggingHelper {
             case ECTOPLASM -> drain(user, level, pos, unlogged(state), ModFluids.ECTOPLASM, ModItems.ECTOPLASM_BUCKET);
             default -> ItemStack.EMPTY;
         };
-
     }
 
     private static boolean isLogged(BlockState state) {

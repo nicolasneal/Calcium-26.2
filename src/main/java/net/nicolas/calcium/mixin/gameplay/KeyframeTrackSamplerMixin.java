@@ -14,8 +14,7 @@ public abstract class KeyframeTrackSamplerMixin<T> implements SmoothSampler<T> {
 
     @Shadow public abstract T sample(long ticks);
 
-    @Override
-    public T calcium$sample(long ticks, float partialTick) {
+    @Override public T calcium$sample(long ticks, float partialTick) {
         if (partialTick <= 0.0F) {
             return this.sample(ticks);
         }

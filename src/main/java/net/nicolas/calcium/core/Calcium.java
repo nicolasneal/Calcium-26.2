@@ -3,8 +3,8 @@ package net.nicolas.calcium.core;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityType;
-import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
-import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.core.Holder;
@@ -22,7 +22,6 @@ import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
@@ -43,9 +42,19 @@ import net.nicolas.calcium.event.BoatChestConversion;
 import net.nicolas.calcium.event.Cracking;
 import net.nicolas.calcium.event.CropWaxing;
 import net.nicolas.calcium.event.MinecartBlockConversion;
-import net.nicolas.calcium.item.*;
+import net.nicolas.calcium.item.ModCompostables;
+import net.nicolas.calcium.item.ModFoods;
+import net.nicolas.calcium.item.ModFuels;
+import net.nicolas.calcium.item.ModItems;
+import net.nicolas.calcium.item.ModOrder;
+import net.nicolas.calcium.item.ModStacks;
+import net.nicolas.calcium.item.custom.EctoplasmBucketItem;
 import net.nicolas.calcium.item.custom.WrenchItem;
-import net.nicolas.calcium.mixin.accessors.*;
+import net.nicolas.calcium.mixin.accessors.BlockStateBaseAccessor;
+import net.nicolas.calcium.mixin.accessors.CauldronDispatcherAccessor;
+import net.nicolas.calcium.mixin.accessors.CauldronInteractionsAccessor;
+import net.nicolas.calcium.mixin.accessors.FireBlockInvoker;
+import net.nicolas.calcium.mixin.accessors.PoiTypesAccessor;
 import net.nicolas.calcium.screen.beacon.CustomBeaconScreenHandler;
 import net.nicolas.calcium.screen.enchanting.CustomEnchantingScreenHandler;
 import net.nicolas.calcium.screen.oven.OvenScreenHandler;
@@ -56,6 +65,7 @@ import net.nicolas.calcium.worldgen.ModDensityFunctions;
 import net.nicolas.calcium.worldgen.ModFeatures;
 import net.nicolas.calcium.worldgen.ModPlacements;
 import net.nicolas.calcium.worldgen.ModTrees;
+
 import java.util.Map;
 
     // This class, as I understand it, it the mod's main class that initializes all other classes. It's content can be
@@ -73,12 +83,12 @@ public class Calcium implements ModInitializer {
     public static final MenuType<SnifferInventoryScreenHandler> SNIFFER_INVENTORY_MENU_CHESTED = Registry.register(BuiltInRegistries.MENU, Identifier.fromNamespaceAndPath("calcium", "sniffer_inventory_chested"), new MenuType<>((containerId, inventory) -> new SnifferInventoryScreenHandler(containerId, inventory, true), FeatureFlagSet.of(FeatureFlags.VANILLA)));
 
     @Override public void onInitialize() {
-
         // Class Initialization
 
         ModItems.initialize();
         ModFuels.initialize();
         ModStacks.initialize();
+        ModFoods.initialize();
         ModBlocks.initialize();
         ModCompostables.initialize();
         ModRecipes.initialize();
@@ -106,17 +116,17 @@ public class Calcium implements ModInitializer {
         // Resource Pack Initialization
 
         FabricLoader.getInstance().getModContainer("calcium").ifPresent(container -> {
-            registerPack(container, "addons", "§lNicolas's Add-Ons §r§7[2.2.1]", ResourcePackActivationType.ALWAYS_ENABLED);
-            registerPack(container, "cubic", "§l3D Sun & Moon §r§7[1.0.0]", ResourcePackActivationType.DEFAULT_ENABLED);
-            registerPack(container, "bushy", "§lBushy Leaves §r§7[1.0.0]", ResourcePackActivationType.DEFAULT_ENABLED);
-            registerPack(container, "stone", "§lAlternative Stone §r§7[1.0.0]", ResourcePackActivationType.DEFAULT_ENABLED);
-            registerPack(container, "overlays", "§lBlock Overlays §r§7[2.1.1]", ResourcePackActivationType.DEFAULT_ENABLED);
+            registerPack(container, "addons", "§lNicolas's Add-Ons §r§7[2.2.3]", PackActivationType.ALWAYS_ENABLED);
+            registerPack(container, "cubic", "§l3D Sun & Moon §r§7[1.0.0]", PackActivationType.DEFAULT_ENABLED);
+            registerPack(container, "bushy", "§lBushy Leaves §r§7[1.0.0]", PackActivationType.DEFAULT_ENABLED);
+            registerPack(container, "stone", "§lAlternative Stone §r§7[1.0.0]", PackActivationType.DEFAULT_ENABLED);
+            registerPack(container, "overlays", "§lBlock Overlays §r§7[2.2.3]", PackActivationType.DEFAULT_ENABLED);
         });
 
         // Cauldron Behavior
 
-        ((CauldronDispatcherAccessor) (Object) CauldronInteractions.EMPTY).calcium$put(ModItems.ECTOPLASM_BUCKET, (state, world, pos, player, hand, stack) -> world.dimension() == Level.OVERWORLD ? InteractionResult.PASS : CauldronInteractionsAccessor.calcium$emptyBucket(world, pos, player, hand, stack, ModBlocks.ECTOPLASM_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3), ModSoundGroups.ECTOPLASM_BUCKET_EMPTY));
-        ((CauldronDispatcherAccessor) (Object) ModBlocks.ECTOPLASM_CAULDRON_BEHAVIOR).calcium$put(Items.BUCKET, (state, world, pos, player, hand, stack) -> CauldronInteractionsAccessor.calcium$fillBucket(state, world, pos, player, hand, stack, new ItemStack(ModItems.ECTOPLASM_BUCKET), (statex) -> true, ModSoundGroups.ECTOPLASM_BUCKET_FILL));
+        ((CauldronDispatcherAccessor) (Object) CauldronInteractions.EMPTY).calcium$put(ModItems.ECTOPLASM_BUCKET, (state, level, pos, player, hand, stack) -> EctoplasmBucketItem.evaporatesIn(level) ? InteractionResult.PASS : CauldronInteractionsAccessor.calcium$emptyBucket(level, pos, player, hand, stack, ModBlocks.ECTOPLASM_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3), ModSoundGroups.ECTOPLASM_BUCKET_EMPTY));
+        ((CauldronDispatcherAccessor) (Object) ModBlocks.ECTOPLASM_CAULDRON_BEHAVIOR).calcium$put(Items.BUCKET, (state, level, pos, player, hand, stack) -> CauldronInteractionsAccessor.calcium$fillBucket(state, level, pos, player, hand, stack, new ItemStack(ModItems.ECTOPLASM_BUCKET), (statex) -> true, ModSoundGroups.ECTOPLASM_BUCKET_FILL));
 
         // Villager POI Overwrites
 
@@ -133,7 +143,7 @@ public class Calcium implements ModInitializer {
             double z = Math.clamp(((float) (seed >> 8 & 15L) / 15.0F - 0.5) * 0.5, -0.25, 0.25);
             return new Vec3(x, 0.0, z);
         };
-        for (Block block : new Block[]{Blocks.KELP, Blocks.KELP_PLANT, Blocks.FERN, Blocks.BUSH, Blocks.DEAD_BUSH, Blocks.RED_SHRUB, Blocks.FIREFLY_BUSH, Blocks.SWEET_BERRY_BUSH, Blocks.BROWN_MUSHROOM, Blocks.RED_MUSHROOM}) {
+        for (Block block : new Block[]{Blocks.FERN, Blocks.BUSH, Blocks.DEAD_BUSH, Blocks.RED_SHRUB, Blocks.FIREFLY_BUSH, Blocks.SWEET_BERRY_BUSH, Blocks.BROWN_MUSHROOM, Blocks.RED_MUSHROOM}) {
             for (BlockState state : block.getStateDefinition().getPossibleStates()) {
                 ((BlockStateBaseAccessor) state).setOffsetFunction(xzOffset);
             }
@@ -146,7 +156,7 @@ public class Calcium implements ModInitializer {
             double z = Math.clamp(((float) (seed >> 8 & 15L) / 15.0F - 0.5) * 0.5, -0.25, 0.25);
             return new Vec3(x, y, z);
         };
-        for (Block block : new Block[]{Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.SUNFLOWER, Blocks.SEAGRASS, Blocks.TALL_SEAGRASS, ModBlocks.REEDS}) {
+        for (Block block : new Block[]{Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.SUNFLOWER, Blocks.SEAGRASS, Blocks.TALL_SEAGRASS, Blocks.KELP, Blocks.KELP_PLANT, ModBlocks.REEDS}) {
             for (BlockState state : block.getStateDefinition().getPossibleStates()) {
                 ((BlockStateBaseAccessor) state).setOffsetFunction(xyzOffset);
             }
@@ -214,8 +224,8 @@ public class Calcium implements ModInitializer {
         hangingSignType.addValidBlock(ModBlocks.WILLOW_WALL_HANGING_SIGN);
     }
 
-    private static void registerPack(ModContainer container, String name, String title, ResourcePackActivationType type) {
-        ResourceManagerHelper.registerBuiltinResourcePack(Identifier.fromNamespaceAndPath("calcium", name), container, Component.nullToEmpty(title), type);
+    private static void registerPack(ModContainer container, String name, String title, PackActivationType type) {
+        ResourceLoader.registerBuiltinPack(Identifier.fromNamespaceAndPath("calcium", name), container, Component.nullToEmpty(title), type);
     }
 
 }

@@ -16,12 +16,15 @@ public abstract class SnifferRenderStateMixin implements SnifferSaddleAccess, Sn
     @Override public ItemStack calcium$getSaddle() {
         return this.calcium$saddle;
     }
+
     @Override public void calcium$setSaddle(ItemStack stack) {
         this.calcium$saddle = stack;
     }
+
     @Override public boolean calcium$hasChest() {
         return this.calcium$hasChest;
     }
+
     @Override public void calcium$setHasChest(boolean hasChest) {
         this.calcium$hasChest = hasChest;
     }

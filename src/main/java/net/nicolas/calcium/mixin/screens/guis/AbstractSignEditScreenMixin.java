@@ -24,7 +24,6 @@ public abstract class AbstractSignEditScreenMixin extends Screen {
 
     @Inject(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", shift = At.Shift.AFTER))
     private void calcium$drawBackgroundTexture(GuiGraphicsExtractor graphics, CallbackInfo ci) {
-
         int bgWidth;
         int bgHeight;
         Identifier backgroundTexture;
@@ -43,7 +42,6 @@ public abstract class AbstractSignEditScreenMixin extends Screen {
         int y = (this.height - bgHeight) / 2;
 
         graphics.blit(GuiPipeline.TEXTURED, backgroundTexture, x, y, 0.0F, 0.0F, bgWidth, bgHeight, 128, 128);
-
     }
 
     @Redirect(method = "repositionElements", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractSignEditScreen;getSignTextYOffset()I"))

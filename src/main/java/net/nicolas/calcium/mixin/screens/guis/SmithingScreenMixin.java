@@ -1,6 +1,5 @@
 package net.nicolas.calcium.mixin.screens.guis;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.ItemCombinerScreen;
 import net.minecraft.client.gui.screens.inventory.SmithingScreen;
 import net.minecraft.network.chat.Component;
@@ -19,7 +18,6 @@ public abstract class SmithingScreenMixin extends ItemCombinerScreen<SmithingMen
     public SmithingScreenMixin(SmithingMenu handler, Inventory inventory, Component title, Identifier texture) {
         super(handler, inventory, title, texture);
     }
-
 
     @ModifyArg(method = "extractErrorIcon", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V"), index = 2)
     private int calcium$modifyErrorTextureX(int x) {

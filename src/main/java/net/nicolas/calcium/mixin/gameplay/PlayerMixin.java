@@ -1,6 +1,7 @@
 package net.nicolas.calcium.mixin.gameplay;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import net.minecraft.world.ItemStackWithSlot;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -45,8 +46,8 @@ public abstract class PlayerMixin implements ExtraSlotsAccess {
     @Inject(method = "destroyVanishingCursedItems", at = @At("TAIL"))
     private void calcium$destroyVanishingCursedExtraSlotItems(CallbackInfo ci) {
         for (int i = 0; i < this.calcium$extraSlots.getContainerSize(); i++) {
-            ItemStack itemStack = this.calcium$extraSlots.getItem(i);
-            if (!itemStack.isEmpty() && EnchantmentHelper.has(itemStack, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP)) {
+            ItemStack stack = this.calcium$extraSlots.getItem(i);
+            if (!stack.isEmpty() && EnchantmentHelper.has(stack, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP)) {
                 this.calcium$extraSlots.removeItemNoUpdate(i);
             }
         }
@@ -54,12 +55,23 @@ public abstract class PlayerMixin implements ExtraSlotsAccess {
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void calcium$saveExtraSlots(ValueOutput output, CallbackInfo ci) {
-        this.calcium$extraSlots.storeAsItemList(output.list("CalciumExtraSlots", ItemStack.CODEC));
+        ValueOutput.TypedOutputList<ItemStackWithSlot> list = output.list("CalciumExtraSlotItems", ItemStackWithSlot.CODEC);
+        for (int i = 0; i < this.calcium$extraSlots.getContainerSize(); i++) {
+            ItemStack stack = this.calcium$extraSlots.getItem(i);
+            if (!stack.isEmpty()) {
+                list.add(new ItemStackWithSlot(i, stack));
+            }
+        }
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void calcium$loadExtraSlots(ValueInput input, CallbackInfo ci) {
         this.calcium$extraSlots.fromItemList(input.listOrEmpty("CalciumExtraSlots", ItemStack.CODEC));
+        for (ItemStackWithSlot entry : input.listOrEmpty("CalciumExtraSlotItems", ItemStackWithSlot.CODEC)) {
+            if (entry.isValidInContainer(this.calcium$extraSlots.getContainerSize())) {
+                this.calcium$extraSlots.setItem(entry.slot(), entry.stack());
+            }
+        }
     }
 
 }

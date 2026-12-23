@@ -10,7 +10,6 @@ public final class CalciumTintMath {
     }
 
     public static int shiftHue(int color, float degrees) {
-
         float r = (color >> 16 & 0xFF) / 255.0F;
         float g = (color >> 8 & 0xFF) / 255.0F;
         float b = (color & 0xFF) / 255.0F;
@@ -58,7 +57,6 @@ public final class CalciumTintMath {
     }
 
     public static int shiftSaturation(int color, float amount) {
-
         int r = color >> 16 & 0xFF;
         int g = color >> 8 & 0xFF;
         int b = color & 0xFF;

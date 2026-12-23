@@ -5,14 +5,14 @@
       { "model": "minecraft:block/dirt_path", "y": 90 },
       { "model": "minecraft:block/dirt_path", "y": 180 },
       { "model": "minecraft:block/dirt_path", "y": 270 },
-      { "model": "minecraft:block/dirt_path_pebbles_1" },
-      { "model": "minecraft:block/dirt_path_pebbles_1", "y": 90 },
-      { "model": "minecraft:block/dirt_path_pebbles_1", "y": 180 },
-      { "model": "minecraft:block/dirt_path_pebbles_1", "y": 270 },
-      { "model": "minecraft:block/dirt_path_pebbles_2" },
-      { "model": "minecraft:block/dirt_path_pebbles_2", "y": 90 },
-      { "model": "minecraft:block/dirt_path_pebbles_2", "y": 180 },
-      { "model": "minecraft:block/dirt_path_pebbles_2", "y": 270 }
+      { "model": "minecraft:block/dirt_path_pebbles1" },
+      { "model": "minecraft:block/dirt_path_pebbles1", "y": 90 },
+      { "model": "minecraft:block/dirt_path_pebbles1", "y": 180 },
+      { "model": "minecraft:block/dirt_path_pebbles1", "y": 270 },
+      { "model": "minecraft:block/dirt_path_pebbles2" },
+      { "model": "minecraft:block/dirt_path_pebbles2", "y": 90 },
+      { "model": "minecraft:block/dirt_path_pebbles2", "y": 180 },
+      { "model": "minecraft:block/dirt_path_pebbles2", "y": 270 }
     ]
   }
 }

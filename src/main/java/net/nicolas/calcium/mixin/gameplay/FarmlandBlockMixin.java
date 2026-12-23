@@ -6,8 +6,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.FarmlandBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -23,11 +23,13 @@ public abstract class FarmlandBlockMixin {
 
     @Shadow public abstract void turnToBaseBlock(Entity entity, BlockState state, Level level, BlockPos pos);
 
-    @Invoker("isNearWater") private static boolean invokeIsWaterNearby(LevelReader level, BlockPos pos) {
+    @Invoker("isNearWater")
+    private static boolean invokeIsWaterNearby(LevelReader level, BlockPos pos) {
         throw new AssertionError();
     }
 
-    @Invoker("shouldMaintainFarmland") private static boolean invokeHasCrop(BlockGetter level, BlockPos pos) {
+    @Invoker("shouldMaintainFarmland")
+    private static boolean invokeHasCrop(BlockGetter level, BlockPos pos) {
         throw new AssertionError();
     }
 
@@ -37,7 +39,6 @@ public abstract class FarmlandBlockMixin {
 
     @Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)
     private void calcium$onRandomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
-
         int i = state.getValue(FarmlandBlock.MOISTURE);
 
         if (!invokeIsWaterNearby(level, pos) && !level.isRainingAt(pos.above())) {
@@ -51,7 +52,6 @@ public abstract class FarmlandBlockMixin {
         }
 
         ci.cancel();
-
     }
 
 }

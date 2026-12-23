@@ -29,12 +29,15 @@ public class GiantClamVariant {
         public int getId() {
             return this.id;
         }
+
         public int getTextColor() {
             return this.textColor;
         }
+
         public String colorName() {
             return this.name;
         }
+
         public static BaseColor byId(int id) {
             return BY_ID.apply(id);
         }
@@ -65,9 +68,11 @@ public class GiantClamVariant {
         public int getId() {
             return this.id;
         }
+
         public String patternName() {
             return this.name;
         }
+
         public static Pattern byId(int id) {
             return BY_ID.apply(id);
         }

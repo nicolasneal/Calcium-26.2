@@ -11,7 +11,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.nicolas.calcium.mixin.accessors.ItemEntityAccessor;
+import net.nicolas.calcium.entity.ExtendedLifetimeAccess;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -26,7 +26,7 @@ public abstract class LivingEntityMixin {
     @Unique private static final TagKey<EntityType<?>> IGNORES_WITHER = TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath("calcium", "ignores_wither"));
 
     @Inject(method = "canBeAffected", at = @At("HEAD"), cancellable = true)
-    private void calcium$ignoreWither(final MobEffectInstance newEffect, final CallbackInfoReturnable<Boolean> cir) {
+    private void calcium$ignoreWither(MobEffectInstance newEffect, CallbackInfoReturnable<Boolean> cir) {
         LivingEntity self = (LivingEntity) (Object) this;
         if (newEffect.is(MobEffects.WITHER) && self.is(IGNORES_WITHER)) {
             cir.setReturnValue(false);
@@ -34,24 +34,27 @@ public abstract class LivingEntityMixin {
     }
 
     @Inject(method = "igniteForTicks", at = @At("HEAD"), cancellable = true)
-    private void calcium$preventFireResistantIgnition(final int numberOfTicks, final CallbackInfo ci) {
+    private void calcium$preventFireResistantIgnition(int numberOfTicks, CallbackInfo ci) {
         if (((LivingEntity) (Object) this).hasEffect(MobEffects.FIRE_RESISTANCE)) {
             ci.cancel();
         }
     }
 
     @Inject(method = "onEffectAdded", at = @At("TAIL"))
-    private void calcium$extinguishOnFireResistance(final MobEffectInstance effect, final @Nullable Entity source, final CallbackInfo ci) {
+    private void calcium$extinguishOnFireResistance(MobEffectInstance effect, @Nullable Entity source, CallbackInfo ci) {
         if (effect.is(MobEffects.FIRE_RESISTANCE)) {
             ((LivingEntity) (Object) this).clearFire();
         }
     }
 
     @Inject(method = "createItemStackToDrop", at = @At("RETURN"))
-    private void calcium$extendPlayerDeathDrops(final ItemStack itemStack, final boolean randomly, final boolean thrownFromHand, final CallbackInfoReturnable<ItemEntity> cir) {
+    private void calcium$extendPlayerDeathDrops(ItemStack stack, boolean randomly, boolean thrownFromHand, CallbackInfoReturnable<ItemEntity> cir) {
         LivingEntity self = (LivingEntity) (Object) this;
         if (self instanceof Player && self.isDeadOrDying() && cir.getReturnValue() != null) {
-            ((ItemEntityAccessor) cir.getReturnValue()).calcium$setAge(-30000);
+            ((ExtendedLifetimeAccess) cir.getReturnValue()).calcium$extendLifetime();
+            if (randomly) {
+                cir.getReturnValue().setDeltaMovement(cir.getReturnValue().getDeltaMovement().multiply(0.4, 1.0, 0.4));
+            }
         }
     }
 

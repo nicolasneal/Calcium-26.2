@@ -1,13 +1,14 @@
 {
   "temperature": 0.0,
+  "temperature_modifier": "frozen",
   "downfall": 0.5,
   "has_precipitation": true,
   "effects": {
-    "water_color": "#4299BE",
+    "water_color": "#5BABDA",
     "grass_color": "#8EB971",
-    "dirt_color": "#BE885E",
+    "dirt_color": "#B6ACA1",
     "foliage_color": "#71A74E",
-    "dry_foliage_color": "#A17448"
+    "dry_foliage_color": "#A19279"
   },
   "carvers": [
     "minecraft:cave",
@@ -20,13 +21,17 @@
       "minecraft:lake_lava_underground"
     ],
     [
+      "minecraft:iceberg_packed",
+      "minecraft:iceberg_blue",
       "minecraft:amethyst_geode"
     ],
     [
       "minecraft:monster_room",
       "minecraft:monster_room_deep"
     ],
-    [],
+    [
+      "minecraft:blue_ice"
+    ],
     [],
     [
       "minecraft:ore_gravel",
@@ -62,9 +67,11 @@
     ]
   ],
   "attributes": {
-    "minecraft:visual/fog_color": "#9BC8E4",
-    "minecraft:visual/sky_color": "#60A8D5",
-    "minecraft:visual/water_fog_color": "#2C6882",
+    "minecraft:visual/fog_color": "#B1DAFA",
+    "minecraft:visual/fog_end_distance": 256,
+    "minecraft:visual/fog_start_distance": -32,
+    "minecraft:visual/sky_color": "#8FCDF6",
+    "minecraft:visual/water_fog_color": "#32769B",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
         "spawn_costs": {},
@@ -146,7 +153,7 @@
                 "min_inclusive": 3,
                 "max_inclusive": 6
               },
-              "weight": 10
+              "weight": 3
             }
           ],
           "water_creature": [
@@ -157,7 +164,7 @@
                 "min_inclusive": 1,
                 "max_inclusive": 3
               },
-              "weight": 20
+              "weight": 2
             },
             {
               "type": "minecraft:squid",
@@ -180,7 +187,7 @@
             {
               "type": "minecraft:nautilus",
               "count": 1,
-              "weight": 5
+              "weight": 1
             },
             {
               "type": "calcium:sunfish",
@@ -189,7 +196,7 @@
                 "min_inclusive": 1,
                 "max_inclusive": 2
               },
-              "weight": 5
+              "weight": 2
             }
           ]
         }

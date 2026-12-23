@@ -20,8 +20,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.DebugStickState;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.AbstractBedBlock;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.piston.MovingPistonBlock;
+import net.minecraft.world.level.block.piston.PistonHeadBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.ChestType;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.nicolas.calcium.sound.ModSoundGroups;
 import org.jspecify.annotations.Nullable;
@@ -38,7 +45,7 @@ public class WrenchItem extends Item {
         super(properties);
     }
 
-    @Override public boolean canDestroyBlock(ItemStack itemStack, BlockState state, Level level, BlockPos pos, LivingEntity user) {
+    @Override public boolean canDestroyBlock(ItemStack stack, BlockState state, Level level, BlockPos pos, LivingEntity user) {
         return false;
     }
 
@@ -71,8 +78,8 @@ public class WrenchItem extends Item {
     }
 
     public static void registerEvents() {
-        AttackBlockCallback.EVENT.register((player, world, hand, pos, direction) -> {
-            if (!world.isClientSide() && player instanceof ServerPlayer serverPlayer && !serverPlayer.isSpectator() && serverPlayer.getMainHandItem().getItem() instanceof WrenchItem wrench) {
+        AttackBlockCallback.EVENT.register((player, level, hand, pos, direction) -> {
+            if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer && !serverPlayer.isSpectator() && serverPlayer.getMainHandItem().getItem() instanceof WrenchItem wrench) {
                 if (serverPlayer.isWithinBlockInteractionRange(pos, 1.0)) {
                     wrench.selectProperty(serverPlayer, pos, serverPlayer.getMainHandItem(), InteractionHand.MAIN_HAND);
                 }
@@ -85,11 +92,31 @@ public class WrenchItem extends Item {
     private static void cycleValue(ServerPlayer player, BlockPos pos, BlockState state, BlockState newState, ItemStack stack, InteractionHand hand) {
         ServerLevel level = player.level();
         level.setBlock(pos, newState, 18);
+        updateOtherHalf(level, pos, state, newState);
         spawnBreakParticles(level, pos, state);
         finishUse(player, pos, stack, hand, ModSoundGroups.WRENCH_USE);
     }
 
-    private static @Nullable BlockState nextState(Level level, BlockPos pos, BlockState state, ItemStack stack, boolean backward) {
+private static void updateOtherHalf(ServerLevel level, BlockPos pos, BlockState state, BlockState newState) {
+    if (!state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)) {
+        return;
+    }
+    BlockPos otherPos = state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.LOWER ? pos.above() : pos.below();
+    BlockState other = level.getBlockState(otherPos);
+    if (!other.is(state.getBlock())) {
+        return;
+    }
+    for (Property<?> property : applicableProperties(state)) {
+        other = copyProperty(newState, other, property);
+    }
+    level.setBlock(otherPos, other, 18);
+}
+
+private static <T extends Comparable<T>> BlockState copyProperty(BlockState source, BlockState target, Property<T> property) {
+    return target.setValue(property, source.getValue(property));
+}
+
+private static @Nullable BlockState nextState(Level level, BlockPos pos, BlockState state, ItemStack stack, boolean backward) {
         List<Property<?>> properties = applicableProperties(state);
         DebugStickState wrenchState = stack.get(DataComponents.DEBUG_STICK_STATE);
         if (properties.isEmpty() || wrenchState == null) {
@@ -124,10 +151,17 @@ public class WrenchItem extends Item {
     }
 
     private static List<Property<?>> applicableProperties(BlockState state) {
-        if (state.getBlock() instanceof WallBlock && !state.getValue(WallBlock.UP)) {
+        if (state.getBlock() instanceof WallBlock && !state.getValue(WallBlock.UP) || isLinkedToNeighbor(state)) {
             return List.of();
         }
-        return state.getBlock().getStateDefinition().getProperties().stream().filter(candidate -> ALLOWED_PROPERTIES.contains(candidate.getName())).toList();
+        return state.getBlock().getStateDefinition().getProperties().stream().filter(candidate -> candidate != BlockStateProperties.DOUBLE_BLOCK_HALF && ALLOWED_PROPERTIES.contains(candidate.getName())).toList();
+    }
+
+    private static boolean isLinkedToNeighbor(BlockState state) {
+        Block block = state.getBlock();
+        return block instanceof AbstractBedBlock || block instanceof PistonHeadBlock || block instanceof MovingPistonBlock
+            || state.getOptionalValue(BlockStateProperties.EXTENDED).orElse(false)
+            || state.getOptionalValue(BlockStateProperties.CHEST_TYPE).orElse(ChestType.SINGLE) != ChestType.SINGLE;
     }
 
     private static void spawnBreakParticles(ServerLevel level, BlockPos pos, BlockState state) {

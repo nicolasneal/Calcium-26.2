@@ -1,37 +1,18 @@
 package net.nicolas.calcium.core.client.biomeblend.compat;
 
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.locks.ReentrantLock;
 import net.minecraft.world.level.ColorResolver;
+import net.nicolas.calcium.core.client.biomeblend.ColorType;
+
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public final class CustomColorResolver {
-    public static final ReentrantLock lock = new ReentrantLock();
-    public static final ConcurrentHashMap<ColorResolver, Integer> knownColorResolvers = new ConcurrentHashMap<>();
-    public static int nextColorResolverID = 3;
 
-    public static int addNewColorResolverID() {
-        return nextColorResolverID++;
-    }
-
-    public static int addNewColorResolver(ColorResolver resolver) {
-        lock.lock();
-        if (!knownColorResolvers.containsKey(resolver)) {
-            int newID = addNewColorResolverID();
-            knownColorResolvers.put(resolver, newID);
-        }
-
-        int result = knownColorResolvers.get(resolver);
-        lock.unlock();
-        return result;
-    }
+    private static final ConcurrentHashMap<ColorResolver, Integer> COLOR_TYPES = new ConcurrentHashMap<>();
+    private static final AtomicInteger NEXT_COLOR_TYPE = new AtomicInteger(ColorType.FOLIAGE + 1);
 
     public static int getColorType(ColorResolver resolver) {
-        Integer result = knownColorResolvers.get(resolver);
-        if (result == null) {
-            result = addNewColorResolver(resolver);
-        }
-
-        return result;
+        return COLOR_TYPES.computeIfAbsent(resolver, key -> NEXT_COLOR_TYPE.getAndIncrement());
     }
 
 }

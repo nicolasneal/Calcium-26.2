@@ -16,12 +16,12 @@ public final class HitboxOverhang {
 
     private HitboxOverhang() {}
 
-    public static BlockHitResult pick(Level level, ClipContext context, BlockHitResult hit) {
+    public static BlockHitResult pick(Level level, ClipContext context, BlockHitResult hitResult) {
         Vec3 from = context.getFrom();
         Vec3 to = context.getTo();
-        BlockHitResult[] best = {hit};
+        BlockHitResult[] best = {hitResult};
         LongOpenHashSet checked = new LongOpenHashSet();
-        BlockPos.MutableBlockPos neighbor = new BlockPos.MutableBlockPos();
+        BlockPos.MutableBlockPos neighbourPos = new BlockPos.MutableBlockPos();
         BlockGetter.traverseBlocks(from, to, best, (current, pos) -> {
             for (int dx = -1; dx <= 1; dx++) {
                 for (int dy = -1; dy <= 1; dy++) {
@@ -29,17 +29,17 @@ public final class HitboxOverhang {
                         if (dx == 0 && dy == 0 && dz == 0) {
                             continue;
                         }
-                        neighbor.setWithOffset(pos, dx, dy, dz);
-                        if (!checked.add(neighbor.asLong())) {
+                        neighbourPos.setWithOffset(pos, dx, dy, dz);
+                        if (!checked.add(neighbourPos.asLong())) {
                             continue;
                         }
-                        BlockState state = level.getBlockState(neighbor);
+                        BlockState state = level.getBlockState(neighbourPos);
                         if (state.isAir()) {
                             continue;
                         }
-                        VoxelShape shape = context.getBlockShape(state, level, neighbor);
+                        VoxelShape shape = context.getBlockShape(state, level, neighbourPos);
                         if (!shape.isEmpty() && exceedsBlock(shape)) {
-                            BlockHitResult candidate = level.clipWithInteractionOverride(from, to, neighbor.immutable(), shape, state);
+                            BlockHitResult candidate = level.clipWithInteractionOverride(from, to, neighbourPos.immutable(), shape, state);
                             if (candidate != null && isCloser(from, candidate, current[0])) {
                                 current[0] = candidate;
                             }

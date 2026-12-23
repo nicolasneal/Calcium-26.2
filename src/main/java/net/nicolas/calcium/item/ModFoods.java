@@ -13,7 +13,6 @@ import net.minecraft.world.food.FoodProperties;
 public class ModFoods {
 
     public static void initialize() {
-
         BuiltInRegistries.DATA_COMPONENT_INITIALIZERS.add(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("minecraft", "apple")), (builder, context, key) -> builder.set(DataComponents.FOOD, ModFoods.APPLE));
         BuiltInRegistries.DATA_COMPONENT_INITIALIZERS.add(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("minecraft", "baked_potato")), (builder, context, key) -> builder.set(DataComponents.FOOD, ModFoods.BAKED_POTATO));
         BuiltInRegistries.DATA_COMPONENT_INITIALIZERS.add(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("minecraft", "beef")), (builder, context, key) -> builder.set(DataComponents.FOOD, ModFoods.BEEF));
@@ -54,7 +53,6 @@ public class ModFoods {
         BuiltInRegistries.DATA_COMPONENT_INITIALIZERS.add(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("minecraft", "sweet_berries")), (builder, context, key) -> builder.set(DataComponents.FOOD, ModFoods.SWEET_BERRIES));
         BuiltInRegistries.DATA_COMPONENT_INITIALIZERS.add(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("minecraft", "glow_berries")), (builder, context, key) -> builder.set(DataComponents.FOOD, ModFoods.GLOW_BERRIES));
         BuiltInRegistries.DATA_COMPONENT_INITIALIZERS.add(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("minecraft", "tropical_fish")), (builder, context, key) -> builder.set(DataComponents.FOOD, ModFoods.TROPICAL_FISH));
-
     }
 
     // VANILLA OVERRIDES

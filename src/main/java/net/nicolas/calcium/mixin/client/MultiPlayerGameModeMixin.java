@@ -25,12 +25,12 @@ public abstract class MultiPlayerGameModeMixin {
     @Unique private int calcium$holdTicks;
 
     @Inject(method = "tick", at = @At("HEAD"))
-    private void calcium$trackMiningKeyHold(final CallbackInfo ci) {
+    private void calcium$trackMiningKeyHold(CallbackInfo ci) {
         this.calcium$holdTicks = this.minecraft.options.keyAttack.isDown() ? this.calcium$holdTicks + 1 : 0;
     }
 
     @Inject(method = "continueDestroyBlock", at = @At("HEAD"))
-    private void calcium$removeCreativeMiningDelay(final BlockPos pos, final Direction direction, final CallbackInfoReturnable<Boolean> cir) {
+    private void calcium$removeCreativeMiningDelay(BlockPos pos, Direction direction, CallbackInfoReturnable<Boolean> cir) {
         if (this.calcium$holdTicks >= INSTAMINE_HOLD_TICKS && this.minecraft.player.getAbilities().instabuild) {
             this.destroyDelay = 0;
         }

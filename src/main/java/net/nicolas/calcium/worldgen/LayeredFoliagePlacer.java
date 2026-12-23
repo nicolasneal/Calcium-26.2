@@ -74,6 +74,7 @@ public class LayeredFoliagePlacer extends FoliagePlacer {
     }
 
     public enum Shape implements StringRepresentable {
+
         CENTER("center"),
         PLUS("plus"),
         SQUARE("square"),
@@ -112,6 +113,7 @@ public class LayeredFoliagePlacer extends FoliagePlacer {
         @Override public String getSerializedName() {
             return this.name;
         }
+
     }
 
 }

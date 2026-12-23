@@ -4,10 +4,10 @@
   "has_precipitation": true,
   "effects": {
     "water_color": "#90D3FF",
-    "grass_color": "#BDE1C7",
-    "dirt_color": "#A88775",
-    "foliage_color": "#A4D5A1",
-    "dry_foliage_color": "#8F7A5A"
+    "grass_color": "#CEDBD1",
+    "dirt_color": "#B2A697",
+    "foliage_color": "#C0DFBE",
+    "dry_foliage_color": "#857E72"
   },
   "carvers": [
     "minecraft:cave",

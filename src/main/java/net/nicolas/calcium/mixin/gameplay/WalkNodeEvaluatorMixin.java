@@ -17,8 +17,8 @@ public abstract class WalkNodeEvaluatorMixin {
 
     @Inject(method = "getPathTypeFromState", at = @At("HEAD"), cancellable = true)
     private static void calcium$avoidEctoplasmLikeLava(BlockGetter level, BlockPos pos, CallbackInfoReturnable<PathType> cir) {
-        BlockState blockState = level.getBlockState(pos);
-        FluidState fluidState = blockState.getFluidState();
+        BlockState state = level.getBlockState(pos);
+        FluidState fluidState = state.getFluidState();
         if (fluidState.getType() == ModBlocks.ECTOPLASM_FLUID) {
             cir.setReturnValue(PathType.LAVA);
         }

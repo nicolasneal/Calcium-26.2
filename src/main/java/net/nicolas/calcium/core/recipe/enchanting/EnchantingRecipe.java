@@ -11,9 +11,9 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.PlacementInfo;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeBookCategory;
@@ -23,9 +23,10 @@ import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.level.Level;
 import net.nicolas.calcium.core.recipe.ModRecipes;
 import net.nicolas.calcium.core.recipe.RecipeMatching;
-import net.minecraft.world.level.Level;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -46,13 +47,12 @@ public class EnchantingRecipe implements Recipe<EnchantingRecipeInput> {
         this.requiredLevel = requiredLevel;
     }
 
-    @Override public boolean matches(EnchantingRecipeInput input, Level world) {
-
+    @Override public boolean matches(EnchantingRecipeInput input, Level level) {
         if (!RecipeMatching.matchesIngredients(this.ingredients, input.ingredients())) {
             return false;
         }
 
-        if (requiredEnchantment.isPresent()) {
+        if (this.requiredEnchantment.isPresent()) {
             ItemStack tablet = input.tablet();
             var componentType = tablet.is(Items.ENCHANTED_BOOK)
                 ? DataComponents.STORED_ENCHANTMENTS
@@ -61,8 +61,8 @@ public class EnchantingRecipe implements Recipe<EnchantingRecipeInput> {
             if (enchantments == null) {
                 return false;
             }
-            int currentLevel = enchantments.getLevel(requiredEnchantment.get());
-            if (currentLevel < requiredLevel) {
+            int currentLevel = enchantments.getLevel(this.requiredEnchantment.get());
+            if (currentLevel < this.requiredLevel) {
                 return false;
             }
         }
@@ -98,11 +98,9 @@ public class EnchantingRecipe implements Recipe<EnchantingRecipeInput> {
         }
 
         return true;
-
     }
 
     @Override public ItemStack assemble(EnchantingRecipeInput input) {
-
         ItemStack inputStack = input.tablet();
         ItemStack result;
 
@@ -129,11 +127,10 @@ public class EnchantingRecipe implements Recipe<EnchantingRecipeInput> {
         }
 
         ItemEnchantments.Mutable builder = new ItemEnchantments.Mutable(existingEnchantments);
-        builder.set(resultEnchantment, resultLevel);
+        builder.set(this.resultEnchantment, this.resultLevel);
         result.set(componentType, builder.toImmutable());
 
         return result;
-        
     }
 
     @Override public RecipeSerializer<? extends Recipe<EnchantingRecipeInput>> getSerializer() {
@@ -153,7 +150,6 @@ public class EnchantingRecipe implements Recipe<EnchantingRecipeInput> {
     }
 
     @Override public List<RecipeDisplay> display() {
-
         HolderSet<Item> supportedItems = this.resultEnchantment.value().getSupportedItems();
 
         SlotDisplay tabletDisplay = this.requiredEnchantment.isPresent()
@@ -168,7 +164,6 @@ public class EnchantingRecipe implements Recipe<EnchantingRecipeInput> {
             resultDisplay,
             new SlotDisplay.ItemSlotDisplay(Items.ENCHANTING_TABLE)
         ));
-
     }
 
     // Cycles through every item the enchantment supports (per its supported_items tag) plus a
@@ -177,7 +172,6 @@ public class EnchantingRecipe implements Recipe<EnchantingRecipeInput> {
     // shown unenchanted (the "no prerequisite tier" case); otherwise every entry - including the book,
     // now an Enchanted Book - carries the given enchantment/level.
     private static SlotDisplay buildEnchantedItemCycle(HolderSet<Item> supportedItems, Holder<Enchantment> enchantment, int level, boolean plainBookForm) {
-
         List<SlotDisplay> entries = new ArrayList<>();
         supportedItems.forEach(holder -> entries.add(enchantedItemDisplay(holder.value(), enchantment, level)));
 
@@ -188,11 +182,9 @@ public class EnchantingRecipe implements Recipe<EnchantingRecipeInput> {
         }
 
         return new SlotDisplay.Composite(entries);
-
     }
 
     private static SlotDisplay enchantedItemDisplay(Item item, Holder<Enchantment> enchantment, int level) {
-
         if (enchantment == null) {
             return new SlotDisplay.ItemSlotDisplay(item);
         }
@@ -204,7 +196,6 @@ public class EnchantingRecipe implements Recipe<EnchantingRecipeInput> {
         stack.set(componentType, enchantments.toImmutable());
 
         return new SlotDisplay.ItemStackSlotDisplay(ItemStackTemplate.fromStack(stack));
-
     }
 
     @Override public String group() {
@@ -236,11 +227,10 @@ public class EnchantingRecipe implements Recipe<EnchantingRecipeInput> {
         public static final RecipeSerializer<EnchantingRecipe> INSTANCE = new RecipeSerializer<>(CODEC, PACKET_CODEC);
 
         private static EnchantingRecipe read(RegistryFriendlyByteBuf buf) {
-
             int size = buf.readInt();
             NonNullList<Ingredient> ingredients = NonNullList.create();
 
-            for(int i = 0; i < size; i++) {
+            for (int i = 0; i < size; i++) {
                 ingredients.add(Ingredient.CONTENTS_STREAM_CODEC.decode(buf));
             }
 
@@ -254,7 +244,6 @@ public class EnchantingRecipe implements Recipe<EnchantingRecipeInput> {
             int reqLvl = buf.readInt();
 
             return new EnchantingRecipe(ingredients, resEnch, resLvl, reqEnch, reqLvl);
-
         }
 
         private static void write(RegistryFriendlyByteBuf buf, EnchantingRecipe recipe) {

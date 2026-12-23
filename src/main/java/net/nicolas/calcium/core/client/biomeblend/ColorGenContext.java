@@ -6,8 +6,7 @@ import net.nicolas.calcium.core.client.biomeblend.util.Array3c;
 import net.nicolas.calcium.core.client.biomeblend.util.Array3i;
 
 public final class ColorGenContext {
-    public static final int INITIAL_COLOR_BITS_EXCLUSIVE = -1;
-    public static final int INITIAL_COLOR_BITS_INCLUSIVE = 0;
+
     public final ColorConfig blendConfig;
     public int[] samples;
     public int blockMinX;

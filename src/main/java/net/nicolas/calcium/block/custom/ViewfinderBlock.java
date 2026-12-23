@@ -27,8 +27,8 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.nicolas.calcium.block.ModBlocks;
-import net.nicolas.calcium.core.util.WaterloggingHelper;
 import net.nicolas.calcium.block.entity.ViewfinderBlockEntity;
+import net.nicolas.calcium.core.util.WaterloggingHelper;
 import org.jspecify.annotations.Nullable;
 
 public class ViewfinderBlock extends DirectionalBlock implements EntityBlock, SimpleWaterloggedBlock {

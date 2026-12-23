@@ -19,15 +19,19 @@ public class GuzmaniaCropBlock extends TallCropBlock {
     @Override protected VoxelShape shapeStage0() {
         return SHAPE_STAGE_0;
     }
+
     @Override protected VoxelShape shapeStage1() {
         return SHAPE_STAGE_1;
     }
+
     @Override protected VoxelShape shapeStage2Upper() {
         return SHAPE_STAGE_2_UPPER;
     }
+
     @Override protected VoxelShape shapeStage3Lower() {
         return SHAPE_STAGE_3_LOWER;
     }
+
     @Override protected VoxelShape shapeStage3Upper() {
         return SHAPE_STAGE_3_UPPER;
     }

@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(SingleQuadParticle.class)
 public interface SingleQuadParticleAccessor {
 
-    @Accessor("alpha") @Mutable void setParticleAlpha(float alpha);
+    @Accessor("alpha")
+    @Mutable void setParticleAlpha(float alpha);
 
 }

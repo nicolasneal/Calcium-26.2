@@ -1,14 +1,13 @@
 package net.nicolas.calcium.screen.oven;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenPosition;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
-import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
-
 
 public class OvenScreen extends AbstractRecipeBookScreen<OvenScreenHandler> {
 
@@ -28,7 +27,6 @@ public class OvenScreen extends AbstractRecipeBookScreen<OvenScreenHandler> {
         return new ScreenPosition(this.leftPos + 20, this.height / 2 - 49);
     }
 
-
     @Override public void extractBackground(GuiGraphicsExtractor graphics) {
         super.extractBackground(graphics);
 
@@ -43,7 +41,6 @@ public class OvenScreen extends AbstractRecipeBookScreen<OvenScreenHandler> {
 
         int burnProgressWidth = Mth.ceil(this.menu.getBurnProgress() * 24.0F);
         graphics.blitSprite(GuiPipeline.TEXTURED, BURN_PROGRESS_SPRITE, 24, 16, 0, 0, xo + 99, yo + 34, burnProgressWidth, 16);
-
     }
 
 }

@@ -1,11 +1,12 @@
 package net.nicolas.calcium.core.client.biomeblend;
 
-import net.nicolas.calcium.core.client.biomeblend.cache.Slice;
-import net.nicolas.calcium.core.client.biomeblend.cache.SliceCache;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.level.ColorResolver;
+import net.nicolas.calcium.core.client.biomeblend.cache.Slice;
+import net.nicolas.calcium.core.client.biomeblend.cache.SliceCache;
 
 public final class ColorSource {
+
     private final ColorConfig config;
     private final ClientLevel parent;
     private final SliceCache resultCache;

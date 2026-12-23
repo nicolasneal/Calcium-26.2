@@ -38,7 +38,6 @@ public class ModCompostables {
     );
 
     public static void initialize() {
-
         DefaultItemComponentEvents.MODIFY.register(context -> context.modify(item -> true, (builder, item) -> {
             Holder<Item> holder = BuiltInRegistries.ITEM.wrapAsHolder(item);
             for (Tier tier : TIERS) {
@@ -47,7 +46,6 @@ public class ModCompostables {
                 }
             }
         }));
-
     }
 
 }

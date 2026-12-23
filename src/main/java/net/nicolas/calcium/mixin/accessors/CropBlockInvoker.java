@@ -11,11 +11,13 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(CropBlock.class)
 public interface CropBlockInvoker {
 
-    @Invoker("getGrowthSpeed") static float calcium$getGrowthSpeed(Block block, BlockGetter level, BlockPos pos) {
+    @Invoker("getGrowthSpeed")
+    static float calcium$getGrowthSpeed(Block block, BlockGetter level, BlockPos pos) {
         throw new AssertionError();
     }
 
-    @Invoker("hasSufficientLight") static boolean calcium$hasSufficientLight(LevelReader level, BlockPos pos) {
+    @Invoker("hasSufficientLight")
+    static boolean calcium$hasSufficientLight(LevelReader level, BlockPos pos) {
         throw new AssertionError();
     }
 

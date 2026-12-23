@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(CauldronInteraction.Dispatcher.class)
 public interface CauldronDispatcherAccessor {
 
-    @Invoker("put") void calcium$put(Item item, CauldronInteraction interaction);
+    @Invoker("put")
+    void calcium$put(Item item, CauldronInteraction interaction);
 
 }

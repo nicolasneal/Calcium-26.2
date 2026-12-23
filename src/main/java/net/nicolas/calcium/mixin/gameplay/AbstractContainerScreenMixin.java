@@ -1,9 +1,13 @@
 package net.nicolas.calcium.mixin.gameplay;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -11,6 +15,8 @@ import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.BundleItem;
 import net.minecraft.world.item.ItemStack;
+import net.nicolas.calcium.core.CalciumClient;
+import net.nicolas.calcium.core.network.SortInventoryPayload;
 import net.nicolas.calcium.screen.ExtraSlotsAccess;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -35,6 +41,22 @@ public abstract class AbstractContainerScreenMixin {
     @Shadow @Final protected Set<SlotWidget> quickCraftSlots;
 
     @Unique private final Set<Slot> calcium$dragSlots = new HashSet<>();
+
+    @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
+    private void calcium$sortInventory(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
+        AbstractContainerScreen<?> self = (AbstractContainerScreen<?>) (Object) this;
+        if (self instanceof CreativeModeInventoryScreen || self.isInputCaptured() || !CalciumClient.SORT_INVENTORY_KEY.matches(event) || event.repeat()) {
+            return;
+        }
+        SlotWidget hovered = this.getHoveredSlot();
+        ClientPlayNetworking.send(new SortInventoryPayload(this.menu.containerId, hovered == null ? -1 : hovered.slot().index));
+        cir.setReturnValue(true);
+    }
+
+    @ModifyExpressionValue(method = {"keyPressed", "keyReleased"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/input/KeyEvent;isSelection()Z"))
+    private boolean calcium$ignoreSpaceSelection(boolean isSelection, KeyEvent event) {
+        return isSelection && event.key() != InputConstants.KEY_SPACE;
+    }
 
     @Inject(method = "mouseClicked", at = @At("HEAD"))
     private void calcium$resetDragSlots(MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {

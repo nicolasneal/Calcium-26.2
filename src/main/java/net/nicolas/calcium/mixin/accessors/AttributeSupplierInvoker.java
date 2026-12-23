@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(AttributeSupplier.class)
 public interface AttributeSupplierInvoker {
 
-    @Invoker("getAttributeInstance") AttributeInstance calcium$getAttributeInstance(Holder<Attribute> attribute);
+    @Invoker("getAttributeInstance")
+    AttributeInstance calcium$getAttributeInstance(Holder<Attribute> attribute);
 
 }

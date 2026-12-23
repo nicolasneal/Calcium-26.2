@@ -60,14 +60,14 @@ public class CandleChocolateCakeBlock extends AbstractCandleBlock {
         return SHAPE;
     }
 
-    @Override protected InteractionResult useItemOn(ItemStack itemStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if (itemStack.is(Items.FLINT_AND_STEEL) || itemStack.is(Items.FIRE_CHARGE)) {
+    @Override protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if (stack.is(Items.FLINT_AND_STEEL) || stack.is(Items.FIRE_CHARGE)) {
             return InteractionResult.PASS;
-        } else if (candleHit(hitResult) && itemStack.isEmpty() && state.getValue(LIT)) {
+        } else if (candleHit(hitResult) && stack.isEmpty() && state.getValue(LIT)) {
             extinguish(player, state, level, pos);
             return InteractionResult.SUCCESS;
         } else {
-            return super.useItemOn(itemStack, state, level, pos, player, hand, hitResult);
+            return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
         }
     }
 

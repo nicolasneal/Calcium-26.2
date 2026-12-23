@@ -1,20 +1,21 @@
 package net.nicolas.calcium.core.recipe.oven;
 
-import java.util.List;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeInput;
+
+import java.util.List;
 
 public record OvenRecipeInput(List<ItemStack> ingredients) implements RecipeInput {
 
     @Override public ItemStack getItem(int slot) {
-        if (slot < ingredients.size()) {
-            return ingredients.get(slot);
+        if (slot < this.ingredients.size()) {
+            return this.ingredients.get(slot);
         }
         return ItemStack.EMPTY;
     }
 
     @Override public int size() {
-        return ingredients.size();
+        return this.ingredients.size();
     }
 
 }

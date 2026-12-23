@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:random_selector",
+  "default": {
+    "feature": "calcium:trees/spruce_small",
+    "placement": [
+      {
+        "type": "minecraft:block_predicate_filter",
+        "predicate": {
+          "type": "minecraft:would_survive",
+          "state": "minecraft:spruce_sapling"
+        }
+      }
+    ]
+  },
+  "features": [
+    {
+      "chance": 0.4,
+      "feature": "minecraft:fancy_oak_bees_0002_leaf_litter"
+    }
+  ]
+}

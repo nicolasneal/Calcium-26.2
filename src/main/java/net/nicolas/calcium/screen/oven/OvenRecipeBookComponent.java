@@ -13,9 +13,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.nicolas.calcium.mixin.screens.guis.GhostSlotsAccessor;
 import net.nicolas.calcium.core.recipe.ModRecipes;
 import net.nicolas.calcium.core.recipe.oven.OvenRecipeDisplay;
+import net.nicolas.calcium.mixin.screens.guis.GhostSlotsAccessor;
 
 import java.util.List;
 import java.util.Optional;
@@ -48,9 +48,7 @@ public class OvenRecipeBookComponent extends RecipeBookComponent<OvenScreenHandl
     }
 
     @Override protected void fillGhostRecipe(GhostSlots ghostSlots, RecipeDisplay recipe, ContextMap context) {
-
         if (recipe instanceof OvenRecipeDisplay ovenRecipe) {
-
             List<Slot> ingredientSlots = this.menu.getIngredientSlots();
             List<SlotDisplay> ingredients = ovenRecipe.ingredients();
             int count = Math.min(ingredients.size(), ingredientSlots.size());

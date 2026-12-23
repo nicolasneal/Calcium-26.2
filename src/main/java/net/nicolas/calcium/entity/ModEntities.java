@@ -39,14 +39,12 @@ public class ModEntities {
     public static final EntityType<ChestBoat> CHORUS_CHEST_BOAT = register("chorus_chest_boat", EntityType.Builder.of(chestBoatFactory(() -> ModItems.CHORUS_CHEST_BOAT), MobCategory.MISC).noLootTable().sized(1.375F, 0.5625F).eyeHeight(0.5625F).clientTrackingRange(10));
 
     public static void initialize() {
-
         FabricDefaultAttributeRegistry.register(GIANT_CLAM, GiantClam.createAttributes());
         FabricDefaultAttributeRegistry.register(SEA_COW, SeaCow.createAttributes());
         FabricDefaultAttributeRegistry.register(SUNFISH, Sunfish.createAttributes());
 
         SpawnPlacementsInvoker.calcium$register(SEA_COW, SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, SeaCow::checkSpawnRules);
         SpawnPlacementsInvoker.calcium$register(SUNFISH, SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, Sunfish::checkSpawnRules);
-
     }
 
     private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {

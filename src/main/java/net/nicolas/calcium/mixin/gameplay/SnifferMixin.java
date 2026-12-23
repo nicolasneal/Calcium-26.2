@@ -106,10 +106,10 @@ public abstract class SnifferMixin extends Animal implements HasCustomInventoryS
         }
     }
 
-    @Unique private void calcium$equipChest(Player player, ItemStack itemStack) {
+    @Unique private void calcium$equipChest(Player player, ItemStack stack) {
         this.calcium$setChest(true);
         this.playSound(SoundEvents.DONKEY_CHEST, 1.0F, (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 1.0F);
-        itemStack.consume(1, player);
+        stack.consume(1, player);
         this.calcium$createInventory();
     }
 
@@ -142,8 +142,8 @@ public abstract class SnifferMixin extends Animal implements HasCustomInventoryS
 
     @ModifyArg(method = "dropSeed", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/animal/sniffer/Sniffer;dropFromGiftLootTable(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/resources/ResourceKey;Ljava/util/function/BiConsumer;)Z"), index = 2)
     private BiConsumer<ServerLevel, ItemStack> calcium$collectSeedInChest(BiConsumer<ServerLevel, ItemStack> original) {
-        return (level, itemStack) -> {
-            ItemStack remainder = this.calcium$hasChest() ? calcium$insertItem(this.calcium$getInventory(), itemStack) : itemStack;
+        return (level, stack) -> {
+            ItemStack remainder = this.calcium$hasChest() ? calcium$insertItem(this.calcium$getInventory(), stack) : stack;
             if (!remainder.isEmpty()) {
                 original.accept(level, remainder);
             }
@@ -204,19 +204,19 @@ public abstract class SnifferMixin extends Animal implements HasCustomInventoryS
             return;
         }
 
-        ItemStack itemStack = player.getItemInHand(hand);
-        if (itemStack.is(ItemTags.SNIFFER_FOOD)) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (stack.is(ItemTags.SNIFFER_FOOD)) {
             return;
         }
 
-        if (!this.calcium$hasChest() && itemStack.is(Items.CHEST)) {
-            this.calcium$equipChest(player, itemStack);
+        if (!this.calcium$hasChest() && stack.is(Items.CHEST)) {
+            this.calcium$equipChest(player, stack);
             cir.setReturnValue(InteractionResult.SUCCESS);
             return;
         }
 
-        if (!itemStack.isEmpty()) {
-            InteractionResult interactionResult = itemStack.interactLivingEntity(player, this, hand);
+        if (!stack.isEmpty()) {
+            InteractionResult interactionResult = stack.interactLivingEntity(player, this, hand);
             if (interactionResult.consumesAction()) {
                 cir.setReturnValue(interactionResult);
                 return;

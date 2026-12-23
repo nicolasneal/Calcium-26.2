@@ -1,14 +1,11 @@
 {
   "values": [
     "minecraft:stone",
-    "minecraft:cobblestone",
-    "minecraft:mossy_cobblestone",
     "minecraft:smooth_stone",
     "minecraft:andesite",
     "minecraft:diorite",
     "minecraft:granite",
     "minecraft:deepslate",
-    "minecraft:cobbled_deepslate",
     "minecraft:calcite",
     "minecraft:tuff",
     "minecraft:dripstone_block",

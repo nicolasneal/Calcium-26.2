@@ -34,7 +34,6 @@ public abstract class ItemMixin {
 
     @Inject(method = "use", at = @At("HEAD"), cancellable = true)
     private void calcium$useBowl(Level level, Player user, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
-
         if ((Object) this != Items.BOWL) {
             return;
         }
@@ -52,7 +51,6 @@ public abstract class ItemMixin {
         ItemStack filledStack = ItemUtils.createFilledResult(user.getItemInHand(hand), user, new ItemStack(waterBowl));
         user.awardStat(Stats.ITEM_USED.get((Item) (Object) this));
         cir.setReturnValue(InteractionResult.SUCCESS.heldItemTransformedTo(filledStack));
-
     }
 
 }

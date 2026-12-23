@@ -3,7 +3,26 @@ package net.nicolas.calcium.mixin.hitboxes.plants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.BambooSaplingBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.CactusFlowerBlock;
+import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.DryVegetationBlock;
+import net.minecraft.world.level.block.FlowerBlock;
+import net.minecraft.world.level.block.HangingRootsBlock;
+import net.minecraft.world.level.block.LilyPadBlock;
+import net.minecraft.world.level.block.MangrovePropaguleBlock;
+import net.minecraft.world.level.block.MushroomBlock;
+import net.minecraft.world.level.block.SaplingBlock;
+import net.minecraft.world.level.block.SeagrassBlock;
+import net.minecraft.world.level.block.ShortDryGrassBlock;
+import net.minecraft.world.level.block.SmallDripleafBlock;
+import net.minecraft.world.level.block.SporeBlossomBlock;
+import net.minecraft.world.level.block.SugarCaneBlock;
+import net.minecraft.world.level.block.TallDryGrassBlock;
+import net.minecraft.world.level.block.TallGrassBlock;
+import net.minecraft.world.level.block.TallSeagrassBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -35,14 +54,12 @@ public abstract class PlantMixin {
     }
 
     @Unique private static Optional<VoxelShape> calcium$findShape(BlockState state) {
-
         String id = BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
         if (state.getOptionalValue(BlockStateProperties.DOUBLE_BLOCK_HALF).orElse(null) == DoubleBlockHalf.UPPER) {
             id += "#upper";
         }
 
         VoxelShape shape = switch (id) {
-
             case "minecraft:oak_sapling" -> Block.column(14.0, 0.0, 16.0);
             case "minecraft:spruce_sapling" -> Block.column(10.0, 0.0, 16.0);
             case "minecraft:birch_sapling" -> Block.column(10.0, 0.0, 16.0);
@@ -142,7 +159,6 @@ public abstract class PlantMixin {
             case "minecraft:sugar_cane" -> Block.column(14.0, 0.0, 16.0);
 
             default -> null;
-
         };
 
         return Optional.ofNullable(shape);

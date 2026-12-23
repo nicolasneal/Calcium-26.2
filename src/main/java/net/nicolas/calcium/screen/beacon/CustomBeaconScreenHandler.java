@@ -1,6 +1,5 @@
 package net.nicolas.calcium.screen.beacon;
 
-import java.util.Optional;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.player.Inventory;
@@ -17,7 +16,10 @@ import net.minecraft.world.level.block.Blocks;
 import net.nicolas.calcium.core.Calcium;
 import org.jspecify.annotations.Nullable;
 
+import java.util.Optional;
+
 public class CustomBeaconScreenHandler extends AbstractContainerMenu {
+
     private final ContainerLevelAccess context;
     private final ContainerData propertyDelegate;
 
@@ -42,7 +44,6 @@ public class CustomBeaconScreenHandler extends AbstractContainerMenu {
         for (int i = 0; i < 9; ++i) {
             this.addSlot(new Slot(inventory, i, 8 + i * 18, 164, Slot.Section.HOTBAR));
         }
-
     }
 
     @Override public boolean stillValid(Player player) {
@@ -90,21 +91,17 @@ public class CustomBeaconScreenHandler extends AbstractContainerMenu {
             }
 
             slot.onTake(player, originalStack);
-
         }
 
         return newStack;
-
     }
 
     public void setEffects(Optional<Holder<MobEffect>> primary, Optional<Holder<MobEffect>> secondary) {
-
         this.propertyDelegate.set(1, BeaconMenu.encodeEffect(primary.orElse(null)));
         this.propertyDelegate.set(2, BeaconMenu.encodeEffect(secondary.orElse(null)));
 
         this.context.execute(Level::blockEntityChanged);
         this.broadcastChanges();
-
     }
 
 }

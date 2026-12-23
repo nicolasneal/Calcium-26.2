@@ -1,12 +1,15 @@
 package net.nicolas.calcium.screen.enchanting;
 
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.recipebook.ServerPlaceRecipe;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -24,11 +27,10 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.util.Prediction;
 import net.nicolas.calcium.core.Calcium;
+import net.nicolas.calcium.core.recipe.ModRecipes;
 import net.nicolas.calcium.core.recipe.enchanting.EnchantingRecipe;
 import net.nicolas.calcium.core.recipe.enchanting.EnchantingRecipeInput;
-import net.nicolas.calcium.core.recipe.ModRecipes;
 import net.nicolas.calcium.core.state.EnchantingTableLapisStorage;
 import net.nicolas.calcium.item.ModTags;
 import net.nicolas.calcium.screen.BigResultSlot;
@@ -52,7 +54,6 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
     }
 
     public CustomEnchantingScreenHandler(int syncId, Inventory playerInventory, EnchantingTableLapisStorage lapisStorage) {
-
         super(Calcium.CUSTOM_ENCHANTING_SCREEN_HANDLER, syncId);
         this.inventory = new MenuAwareContainer(11);
         checkContainerSize(this.inventory, 11);
@@ -85,7 +86,6 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
         }
 
         this.addSlot(new EnchantingOutputSlot(this.outputInventory, 0, 144, 35));
-
     }
 
     private int getXpCost(int ingredientCount) {
@@ -116,18 +116,16 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
         return ingredients;
     }
 
-    private void updateResult(Level world) {
-
-        if (!world.isClientSide() && world instanceof ServerLevel serverWorld) {
-
+    private void updateResult(Level level) {
+        if (!level.isClientSide() && level instanceof ServerLevel serverLevel) {
             ItemStack tablet = this.inventory.getItem(1);
             List<ItemStack> ingredients = this.getCurrentIngredients();
 
             EnchantingRecipeInput input = new EnchantingRecipeInput(tablet, ingredients);
-            assert serverWorld.getServer() != null;
-            Optional<RecipeHolder<EnchantingRecipe>> match = serverWorld.getServer()
+            assert serverLevel.getServer() != null;
+            Optional<RecipeHolder<EnchantingRecipe>> match = serverLevel.getServer()
                 .getRecipeManager()
-                .getRecipeFor(ModRecipes.ENCHANTING_TYPE, input, world, (ResourceKey<Recipe<?>>) null);
+                .getRecipeFor(ModRecipes.ENCHANTING_TYPE, input, level, (ResourceKey<Recipe<?>>) null);
 
             if (match.isPresent()) {
                 int ingredientCount = ingredients.size();
@@ -145,18 +143,14 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
                 } else {
                     this.outputInventory.setItem(0, ItemStack.EMPTY);
                 }
-
             } else {
                 this.outputInventory.setItem(0, ItemStack.EMPTY);
                 this.levelCost.set(0);
             }
-
         }
-
     }
 
     @Override public ItemStack quickMoveStack(Player player, int invSlot) {
-
         ItemStack newStack = ItemStack.EMPTY;
         Slot slot = this.slots.get(invSlot);
 
@@ -189,7 +183,6 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
         }
 
         return newStack;
-
     }
 
     @Override public boolean stillValid(Player player) {
@@ -237,7 +230,6 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
     }
 
     @Override public RecipeBookMenu.PostPlaceAction handlePlacement(boolean useMaxItems, boolean allowDroppingItemsToClear, RecipeHolder<?> recipe, ServerLevel level, Inventory inventory) {
-
         RecipeHolder<EnchantingRecipe> enchantingRecipe = (RecipeHolder<EnchantingRecipe>) recipe;
         List<Slot> ingredientSlots = this.getIngredientSlots();
 
@@ -275,7 +267,6 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
         }
 
         return result;
-
     }
 
     // ServerPlaceRecipe only knows about the recipe's declared "ingredients" (the 9 material
@@ -283,7 +274,6 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
     // successfully auto-placed we separately look for a matching enchantable item and enough
     // lapis in the player's inventory and fill those slots too.
     private void autoFillTabletAndLapis(EnchantingRecipe recipe, Inventory inventory, ServerLevel level) {
-
         List<ItemStack> currentIngredients = this.getCurrentIngredients();
         NonNullList<ItemStack> playerItems = inventory.getNonEquipmentItems();
 
@@ -317,10 +307,10 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
         }
 
         this.inventory.setChanged();
-
     }
 
     private final class MenuAwareContainer extends SimpleContainer {
+
         MenuAwareContainer(int size) {
             super(size);
         }
@@ -329,6 +319,7 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
             super.setChanged();
             CustomEnchantingScreenHandler.this.slotsChanged(this);
         }
+
     }
 
     private final class EnchantingOutputSlot extends Slot implements BigResultSlot {
@@ -342,7 +333,6 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
         }
 
         @Override public boolean mayPickup(Player player) {
-
             if (player.getAbilities().instabuild) {
                 return true;
             }
@@ -358,11 +348,9 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
             int lapisCost = ingredientCount;
             ItemStack lapis = CustomEnchantingScreenHandler.this.inventory.getItem(0);
             return player.experienceLevel >= xpCost && !lapis.isEmpty() && lapis.getCount() >= lapisCost;
-
         }
 
         @Override public void onTake(Player player, ItemStack stack) {
-
             player.level().playSound(null, player.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 1.0F, player.level().getRandom().nextFloat() * 0.1F + 0.9F);
 
             int ingredientCount = 0;
@@ -377,6 +365,10 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
 
             if (!player.getAbilities().instabuild) {
                 player.giveExperienceLevels(-xpCost);
+            }
+
+            if (player instanceof ServerPlayer serverPlayer) {
+                CriteriaTriggers.ENCHANTED_ITEM.trigger(serverPlayer, stack, xpCost);
             }
 
             CustomEnchantingScreenHandler.this.inventory.removeItem(0, lapisCost);
@@ -401,7 +393,6 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
                     }
                 }
             }
-
         }
 
     }

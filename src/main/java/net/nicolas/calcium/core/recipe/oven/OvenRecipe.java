@@ -114,7 +114,6 @@ public class OvenRecipe implements Recipe<OvenRecipeInput> {
         public static final RecipeSerializer<OvenRecipe> INSTANCE = new RecipeSerializer<>(CODEC, PACKET_CODEC);
 
         private static OvenRecipe read(RegistryFriendlyByteBuf buf) {
-
             int size = buf.readInt();
             NonNullList<Ingredient> ingredients = NonNullList.create();
 
@@ -127,7 +126,6 @@ public class OvenRecipe implements Recipe<OvenRecipeInput> {
             int cookingTime = buf.readInt();
 
             return new OvenRecipe(ingredients, result, experience, cookingTime);
-
         }
 
         private static void write(RegistryFriendlyByteBuf buf, OvenRecipe recipe) {

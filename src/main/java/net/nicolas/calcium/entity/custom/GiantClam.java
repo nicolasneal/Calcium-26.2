@@ -11,7 +11,13 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.Util;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.AnimationState;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -71,7 +77,6 @@ public class GiantClam extends Mob {
     }
 
     @Override public void aiStep() {
-
         super.aiStep();
         if (this.level().isClientSide()) {
             return;
@@ -95,7 +100,6 @@ public class GiantClam extends Mob {
                 serverLevel.sendParticles(new BubbleColumnUpParticleOptions(0.0F), this.getRandomX(0.5), this.getY() + 0.5, this.getRandomZ(0.5), 1, 0.0, 0.0, 0.0, 0.0);
             }
         }
-
     }
 
     private void refillAirAbove() {

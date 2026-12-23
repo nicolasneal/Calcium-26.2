@@ -32,7 +32,6 @@ public abstract class CameraMixin {
 
     @ModifyExpressionValue(method = "modifyFovBasedOnDeathOrFluid", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;getFogType()Lnet/minecraft/world/level/material/FogType;"))
     private FogType calcium$ectoplasmFov(FogType original) {
-
         if (original != FogType.NONE) {
             return original;
         }
@@ -44,12 +43,10 @@ public abstract class CameraMixin {
         }
 
         return original;
-
     }
 
     @Inject(method = "update", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;alignWithEntity(F)V", shift = At.Shift.AFTER))
     private void calcium$overrideForViewfinder(CallbackInfo ci) {
-
         if (!ViewfinderController.isActive()) {
             return;
         }
@@ -70,7 +67,6 @@ public abstract class CameraMixin {
 
         this.setPosition(eyePos);
         this.setRotation(yaw, pitch);
-
     }
 
     @Inject(method = "calculateFov", at = @At("RETURN"), cancellable = true)

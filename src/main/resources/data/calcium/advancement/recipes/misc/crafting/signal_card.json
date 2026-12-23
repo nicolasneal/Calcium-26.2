@@ -1,10 +1,10 @@
 {
   "criteria": {
-    "has_amethyst_shard": {
+    "has_echo_shard": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:amethyst_shard"
+            "items": "minecraft:echo_shard"
           }
         ]
       },
@@ -31,7 +31,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_amethyst_shard",
+      "has_echo_shard",
       "has_iron_ingot"
     ]
   ],

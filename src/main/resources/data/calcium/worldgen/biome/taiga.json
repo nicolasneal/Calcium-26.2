@@ -4,9 +4,9 @@
   "has_precipitation": true,
   "effects": {
     "water_color": "#3E7DA5",
-    "grass_color": "#80AD7C",
-    "dirt_color": "#A37B5B",
-    "foliage_color": "#71A061",
+    "grass_color": "#83A780",
+    "dirt_color": "#A4886A",
+    "foliage_color": "#799C6D",
     "dry_foliage_color": "#9A764F"
   },
   "carvers": [
@@ -61,12 +61,16 @@
     ],
     [
       "minecraft:trees_taiga",
-      "calcium:patches/bush_sparse",
+      "calcium:patches/partial_snow",
+      "calcium:patches/partial_snow_leaves",
+      "calcium:carpets/grass_sparse",
+      "calcium:carpets/fern",
+      "calcium:carpets/large_fern",
+      "calcium:patches/sweet_berry_bush",
       "calcium:patches/black_stinkhorn",
       "calcium:patches/white_stinkhorn",
       "calcium:patches/firefly_bush_river_sparse",
-      "minecraft:patch_large_fern",
-      "minecraft:patch_berry_common",
+      "calcium:patches/reeds",
       "calcium:patches/seagrass_river",
       "minecraft:glow_lichen"
     ],

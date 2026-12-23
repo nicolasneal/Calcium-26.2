@@ -3,8 +3,8 @@
   "textures": {
     "top": "block/dirts/grass_block_top",
     "bottom": "block/dirts/dirt",
-    "side": "block/dirts/grass_block_side_1",
-    "overlay": "block/dirts/grass_block_side_overlay_1",
+    "side": "block/dirts/grass_block_side1",
+    "overlay": "block/dirts/grass_block_side_overlay1",
     "particle": "block/dirts/dirt"
   },
   "elements": [

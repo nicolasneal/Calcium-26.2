@@ -355,8 +355,8 @@
   "trunk_placer": {
     "type": "minecraft:fancy_trunk_placer",
     "base_height": 12,
-    "height_rand_a": 2,
-    "height_rand_b": 2
+    "height_rand_a": 3,
+    "height_rand_b": 0
   },
   "trunk_provider": {
     "id": "minecraft:oak_log",

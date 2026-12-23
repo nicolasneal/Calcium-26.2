@@ -1,9 +1,10 @@
 {
   "temperature": 0.0,
+  "temperature_modifier": "frozen",
   "downfall": 0.5,
   "has_precipitation": true,
   "effects": {
-    "water_color": "#4299BE",
+    "water_color": "#53A5D1",
     "grass_color": "#8EB971",
     "dirt_color": "#BE885E",
     "foliage_color": "#71A74E",
@@ -13,49 +14,31 @@
   "features": [
     [],
     [],
-    [],
     [
-      "minecraft:monster_room",
-      "minecraft:monster_room_deep"
+      "minecraft:iceberg_packed",
+      "minecraft:iceberg_blue"
     ],
     [],
+    [
+      "minecraft:blue_ice"
+    ],
     [],
     [
-      "minecraft:ore_gravel",
-      "minecraft:ore_granite_lower",
-      "minecraft:ore_diorite_lower",
-      "minecraft:ore_andesite_lower",
-      "minecraft:ore_tuff",
-      "minecraft:ore_coal_lower",
-      "minecraft:ore_iron_middle",
-      "minecraft:ore_iron_small",
-      "minecraft:ore_gold",
-      "minecraft:ore_gold_lower",
-      "minecraft:ore_redstone",
-      "minecraft:ore_redstone_lower",
-      "minecraft:ore_diamond",
-      "minecraft:ore_diamond_medium",
-      "minecraft:ore_diamond_large",
-      "minecraft:ore_diamond_buried",
-      "minecraft:ore_lapis",
-      "minecraft:ore_lapis_buried",
-      "minecraft:ore_copper",
       "minecraft:underwater_magma"
     ],
     [],
     [],
-    [
-      "minecraft:seagrass_warm",
-      "minecraft:kelp_warm"
-    ],
+    [],
     [
       "minecraft:freeze_top_layer"
     ]
   ],
   "attributes": {
     "minecraft:visual/fog_color": "#9BC8E4",
+    "minecraft:visual/fog_end_distance": 384,
+    "minecraft:visual/fog_start_distance": -16,
     "minecraft:visual/sky_color": "#60A8D5",
-    "minecraft:visual/water_fog_color": "#2C6882",
+    "minecraft:visual/water_fog_color": "#307193",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
         "spawn_costs": {},
@@ -137,7 +120,7 @@
                 "min_inclusive": 3,
                 "max_inclusive": 6
               },
-              "weight": 10
+              "weight": 3
             }
           ],
           "water_creature": [
@@ -148,7 +131,7 @@
                 "min_inclusive": 1,
                 "max_inclusive": 3
               },
-              "weight": 20
+              "weight": 2
             },
             {
               "type": "minecraft:squid",
@@ -171,7 +154,7 @@
             {
               "type": "minecraft:nautilus",
               "count": 1,
-              "weight": 5
+              "weight": 1
             },
             {
               "type": "calcium:sunfish",
@@ -180,7 +163,7 @@
                 "min_inclusive": 1,
                 "max_inclusive": 2
               },
-              "weight": 5
+              "weight": 2
             }
           ]
         }

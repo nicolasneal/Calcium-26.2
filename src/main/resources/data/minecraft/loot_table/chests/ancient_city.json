@@ -293,19 +293,7 @@
         },
         {
           "type": "minecraft:item",
-          "modifier": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 3.0,
-                "min": 1.0
-              },
-              "type": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:disc_fragment_5",
-          "weight": 4
+          "name": "minecraft:music_disc_5"
         },
         {
           "type": "minecraft:item",

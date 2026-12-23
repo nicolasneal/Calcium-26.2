@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
+    "calcium:lavender",
+    "calcium:guzmania",
+    "calcium:manedrop",
     "calcium:clovers"
   ]
 }

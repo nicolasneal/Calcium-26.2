@@ -11,8 +11,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.Containers;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Inventory;
@@ -103,6 +105,7 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
         @Override public int getCount() {
             return NUM_DATA_VALUES;
         }
+
     };
 
     public OvenBlockEntity(BlockPos pos, BlockState state) {
@@ -167,7 +170,7 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
                     entity.litTimeRemaining = newLitTime;
                     entity.litTotalTime = newLitTime;
                     if (newLitTime > 0) {
-                        consumeFuel(entity.items, fuel);
+                        consumeFuel(level, pos, entity.items, fuel);
                         isLit = true;
                         changed = true;
                     }
@@ -221,12 +224,14 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
         return new OvenRecipeInput(ingredients);
     }
 
-    private static void consumeFuel(NonNullList<ItemStack> items, ItemStack fuel) {
+    private static void consumeFuel(ServerLevel level, BlockPos pos, NonNullList<ItemStack> items, ItemStack fuel) {
         Item fuelItem = fuel.getItem();
         fuel.shrink(1);
+        ItemStackTemplate remainder = fuelItem.getCraftingRemainder();
         if (fuel.isEmpty()) {
-            ItemStackTemplate remainder = fuelItem.getCraftingRemainder();
             items.set(SLOT_FUEL, remainder != null ? remainder.create() : ItemStack.EMPTY);
+        } else if (remainder != null) {
+            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), remainder.create());
         }
     }
 
@@ -275,12 +280,12 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
         return SLOTS_FOR_SIDES;
     }
 
-    @Override public boolean canPlaceItemThroughFace(int slot, ItemStack itemStack, @Nullable Direction direction) {
-        return this.canPlaceItem(slot, itemStack);
+    @Override public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction direction) {
+        return this.canPlaceItem(slot, stack);
     }
 
-    @Override public boolean canTakeItemThroughFace(int slot, ItemStack itemStack, Direction direction) {
-        return direction != Direction.DOWN || slot == SLOT_RESULT;
+    @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction direction) {
+        return direction != Direction.DOWN || slot == SLOT_RESULT || stack.is(ItemTags.FURNACE_FUEL_BOTTOM_TAKEABLE);
     }
 
     @Override public int getContainerSize() {
@@ -295,11 +300,11 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
         this.items = items;
     }
 
-    @Override public void setItem(int slot, ItemStack itemStack) {
+    @Override public void setItem(int slot, ItemStack stack) {
         ItemStack oldStack = this.items.get(slot);
-        boolean same = !itemStack.isEmpty() && ItemStack.isSameItemSameComponents(oldStack, itemStack);
-        this.items.set(slot, itemStack);
-        itemStack.limitSize(this.getMaxStackSize(itemStack));
+        boolean same = !stack.isEmpty() && ItemStack.isSameItemSameComponents(oldStack, stack);
+        this.items.set(slot, stack);
+        stack.limitSize(this.getMaxStackSize(stack));
         if (slot >= SLOT_INGREDIENT_0 && slot <= SLOT_INGREDIENT_3 && !same && this.level instanceof ServerLevel serverLevel) {
             this.cookingTotalTime = getTotalCookTime(serverLevel, this);
             this.cookingTimer = 0;
@@ -311,14 +316,14 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
         return entity.quickCheck.getRecipeFor(entity.getRecipeInput(), level).map(recipeHolder -> recipeHolder.value().cookingTime()).orElse(200);
     }
 
-    @Override public boolean canPlaceItem(int slot, ItemStack itemStack) {
+    @Override public boolean canPlaceItem(int slot, ItemStack stack) {
         if (slot == SLOT_RESULT) {
             return false;
         }
         if (slot != SLOT_FUEL) {
             return true;
         }
-        return itemStack.has(DataComponents.COOKING_FUEL);
+        return stack.has(DataComponents.COOKING_FUEL);
     }
 
     @Override public void setRecipeUsed(@Nullable RecipeHolder<?> recipeUsed) {
@@ -363,8 +368,8 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
     }
 
     @Override public void fillStackedContents(StackedItemContents contents) {
-        for (ItemStack itemStack : this.items) {
-            contents.accountStack(itemStack);
+        for (ItemStack stack : this.items) {
+            contents.accountStack(stack);
         }
     }
 

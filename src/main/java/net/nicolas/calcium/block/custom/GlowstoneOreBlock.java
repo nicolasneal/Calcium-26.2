@@ -36,13 +36,13 @@ public class GlowstoneOreBlock extends RedStoneOreBlock {
         }
     }
 
-    @Override protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    @Override protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (level.isClientSide()) {
             spawnGlowParticles(level, pos);
         } else {
             interact(state, level, pos);
         }
-        return stack.getItem() instanceof BlockItem && new BlockPlaceContext(player, hand, stack, hit).canPlace() ? InteractionResult.PASS : InteractionResult.SUCCESS;
+        return stack.getItem() instanceof BlockItem && new BlockPlaceContext(player, hand, stack, hitResult).canPlace() ? InteractionResult.PASS : InteractionResult.SUCCESS;
     }
 
     @Override public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
@@ -62,8 +62,8 @@ public class GlowstoneOreBlock extends RedStoneOreBlock {
         if (level.isClientSide()) {
             RandomSource random = level.getRandom();
             for (Direction direction : DIRECTIONS) {
-                BlockPos blockPos = pos.relative(direction);
-                if (!level.getBlockState(blockPos).isSolidRender()) {
+                BlockPos neighbourPos = pos.relative(direction);
+                if (!level.getBlockState(neighbourPos).isSolidRender()) {
                     Direction.Axis axis = direction.getAxis();
                     double dx = axis == Direction.Axis.X ? 0.5 + 0.5625 * direction.getStepX() : random.nextFloat();
                     double dy = axis == Direction.Axis.Y ? 0.5 + 0.5625 * direction.getStepY() : random.nextFloat();

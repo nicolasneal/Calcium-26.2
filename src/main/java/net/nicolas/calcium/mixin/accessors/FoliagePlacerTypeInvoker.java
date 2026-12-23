@@ -9,7 +9,8 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(FoliagePlacerType.class)
 public interface FoliagePlacerTypeInvoker {
 
-    @Invoker("<init>") static <P extends FoliagePlacer> FoliagePlacerType<P> calcium$create(MapCodec<P> codec) {
+    @Invoker("<init>")
+    static <P extends FoliagePlacer> FoliagePlacerType<P> calcium$create(MapCodec<P> codec) {
         throw new AssertionError();
     }
 

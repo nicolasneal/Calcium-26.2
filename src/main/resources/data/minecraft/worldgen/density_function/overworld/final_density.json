@@ -303,6 +303,7 @@
   "continents": "minecraft:overworld/continents",
   "height": "minecraft:overworld/offset",
   "rainfall": "minecraft:overworld/vegetation",
+  "temperature": "minecraft:overworld/temperature",
   "shape": {
     "min_width": 5.0,
     "max_width": 34.0,

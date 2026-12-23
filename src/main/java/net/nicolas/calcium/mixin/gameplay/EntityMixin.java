@@ -24,6 +24,7 @@ public abstract class EntityMixin {
     @Shadow @Final protected RandomSource random;
 
     @Shadow protected SoundEvent getSwimSplashSound() { return null; }
+
     @Shadow protected SoundEvent getSwimHighSpeedSplashSound() { return null; }
 
     @Unique private boolean calcium$wasTouchingEctoplasm;

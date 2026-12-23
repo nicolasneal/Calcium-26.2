@@ -5,7 +5,7 @@
   "effects": {
     "water_color": "#94C6F7",
     "grass_color": "#CADED2",
-    "dirt_color": "#B6ACA1",
+    "dirt_color": "#B2A697",
     "foliage_color": "#DCF0DA",
     "dry_foliage_color": "#A19279"
   },
@@ -48,10 +48,7 @@
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
-      "minecraft:underwater_magma",
-      "calcium:patches/silt_river",
-      "calcium:patches/gravel_river",
-      "calcium:patches/clay_river"
+      "minecraft:underwater_magma"
     ],
     [],
     [
@@ -59,6 +56,7 @@
       "minecraft:spring_lava"
     ],
     [
+      "calcium:patches/ice_crystal",
       "minecraft:glow_lichen"
     ],
     [
@@ -75,11 +73,11 @@
     },
     "minecraft:gameplay/creature_world_gen_spawn_probability": 0.07,
     "minecraft:gameplay/increased_fire_burnout": true,
-    "minecraft:visual/fog_color": "#D4E0F0",
+    "minecraft:visual/fog_color": "#D7EDF9",
     "minecraft:visual/fog_end_distance": 256,
     "minecraft:visual/fog_start_distance": -32,
-    "minecraft:visual/sky_color": "#BACCE8",
-    "minecraft:visual/sky_light_color": "#FBFEFF",
+    "minecraft:visual/sky_color": "#BBE3F6",
+    "minecraft:visual/sky_light_color": "#F2FCFF",
     "minecraft:visual/water_fog_color": "#6D9DBD",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {

@@ -17,6 +17,7 @@
     "calcium:sunflower_fields",
     "calcium:lavender_fields",
     "calcium:oak_forest",
+    "calcium:flower_forest",
     "calcium:birch_forest",
     "calcium:roofed_forest",
     "calcium:pale_garden",
@@ -66,15 +67,6 @@
     "calcium:cold_rocky_flats",
     "calcium:kelp_forest",
     "calcium:marine_lawn",
-    "calcium:rocky_flats",
-    "calcium:frigid_abyssal_garden",
-    "calcium:frigid_hadal_basin",
-    "calcium:frigid_deepwater_rubble",
-    "calcium:bitter_abyssal_garden",
-    "calcium:bitter_hadal_basin",
-    "calcium:bitter_deepwater_rubble",
-    "calcium:abyssal_garden",
-    "calcium:hadal_basin",
-    "calcium:deepwater_rubble"
+    "calcium:rocky_flats"
   ]
 }

@@ -26,7 +26,7 @@ public class MonitorStaticSound extends AbstractTickableSoundInstance {
 
     @Override public void tick() {
         var level = Minecraft.getInstance().level;
-        if (level == null || !(level.getBlockEntity(pos) instanceof MonitorBlockEntity monitor)) {
+        if (level == null || !(level.getBlockEntity(this.pos) instanceof MonitorBlockEntity monitor)) {
             this.stop();
             return;
         }

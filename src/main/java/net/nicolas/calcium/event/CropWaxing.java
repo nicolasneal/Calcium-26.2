@@ -30,9 +30,13 @@ public class CropWaxing {
     public interface Waxable {
 
         BooleanProperty WAXED = BooleanProperty.create("waxed");
+
         default boolean canBeWaxed(BlockState state) { return true; }
+
         default boolean canBeWaxed(BlockGetter level, BlockPos pos, BlockState state) { return this.canBeWaxed(state); }
+
         default void onWaxed(ServerLevel level, BlockPos pos, BlockState waxedState) {}
+
         default void onUnwaxed(ServerLevel level, BlockPos pos, BlockState unwaxedState) {}
 
     }
@@ -49,71 +53,63 @@ public class CropWaxing {
     }
 
     public static void registerEvents() {
-
-        UseBlockCallback.EVENT.register((player, world, hand, hitResult) -> {
-
+        UseBlockCallback.EVENT.register((player, level, hand, hitResult) -> {
             BlockPos pos = hitResult.getBlockPos();
-            BlockState state = world.getBlockState(pos);
-            ItemStack itemStack = player.getItemInHand(hand);
+            BlockState state = level.getBlockState(pos);
+            ItemStack stack = player.getItemInHand(hand);
 
             if (!(state.getBlock() instanceof Waxable) || player.isSpectator() || !player.mayBuild()) {
                 return InteractionResult.PASS;
             }
 
-            if (!state.getValue(Waxable.WAXED) && itemStack.is(Items.HONEYCOMB) && ((Waxable) state.getBlock()).canBeWaxed(world, pos, state)) {
-                if (world instanceof ServerLevel serverLevel) {
-                    waxBlock(serverLevel, player, pos, state, itemStack);
+            if (!state.getValue(Waxable.WAXED) && stack.is(Items.HONEYCOMB) && ((Waxable) state.getBlock()).canBeWaxed(level, pos, state)) {
+                if (level instanceof ServerLevel serverLevel) {
+                    waxBlock(serverLevel, player, pos, state, stack);
                 }
-                world.playSound(player, pos, SoundEvents.HONEYCOMB_WAX_ON, SoundSource.BLOCKS, 1.0F, 1.0F);
-                world.levelEvent(player, LevelEvent.PARTICLES_WAX_ON, pos, 0);
+                level.playSound(player, pos, SoundEvents.HONEYCOMB_WAX_ON, SoundSource.BLOCKS, 1.0F, 1.0F);
+                level.levelEvent(player, LevelEvent.PARTICLES_WAX_ON, pos, 0);
                 return InteractionResult.SUCCESS;
             }
 
-            if (state.getValue(Waxable.WAXED) && itemStack.is(ItemTags.AXES)) {
-                if (world instanceof ServerLevel serverLevel) {
-                    unwaxBlock(serverLevel, player, hand, pos, state, itemStack);
+            if (state.getValue(Waxable.WAXED) && stack.is(ItemTags.AXES)) {
+                if (level instanceof ServerLevel serverLevel) {
+                    unwaxBlock(serverLevel, player, hand, pos, state, stack);
                 }
-                world.playSound(player, pos, SoundEvents.HONEYCOMB_WAX_ON, SoundSource.BLOCKS, 1.0F, 1.0F);
-                world.levelEvent(player, LevelEvent.PARTICLES_WAX_OFF, pos, 0);
+                level.playSound(player, pos, SoundEvents.HONEYCOMB_WAX_ON, SoundSource.BLOCKS, 1.0F, 1.0F);
+                level.levelEvent(player, LevelEvent.PARTICLES_WAX_OFF, pos, 0);
                 return InteractionResult.SUCCESS;
             }
 
             return InteractionResult.PASS;
-
         });
-
     }
 
-    private static void waxBlock(ServerLevel level, Player player, BlockPos pos, BlockState state, ItemStack itemStack) {
-
+    private static void waxBlock(ServerLevel level, Player player, BlockPos pos, BlockState state, ItemStack stack) {
         if (player instanceof ServerPlayer serverPlayer) {
-            CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(serverPlayer, pos, itemStack);
+            CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(serverPlayer, pos, stack);
         }
 
         if (!player.getAbilities().instabuild) {
-            itemStack.shrink(1);
+            stack.shrink(1);
         }
 
         BlockState waxedState = state.setValue(Waxable.WAXED, true);
         level.setBlock(pos, waxedState, 11);
         level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, waxedState));
         ((Waxable) waxedState.getBlock()).onWaxed(level, pos, waxedState);
-
     }
 
-    private static void unwaxBlock(ServerLevel level, Player player, InteractionHand hand, BlockPos pos, BlockState state, ItemStack itemStack) {
-
+    private static void unwaxBlock(ServerLevel level, Player player, InteractionHand hand, BlockPos pos, BlockState state, ItemStack stack) {
         if (player instanceof ServerPlayer serverPlayer) {
-            CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(serverPlayer, pos, itemStack);
+            CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(serverPlayer, pos, stack);
         }
 
-        itemStack.hurtAndBreak(1, player, hand);
+        stack.hurtAndBreak(1, player, hand);
 
         BlockState unwaxedState = state.setValue(Waxable.WAXED, false);
         level.setBlock(pos, unwaxedState, 11);
         level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, unwaxedState));
         ((Waxable) unwaxedState.getBlock()).onUnwaxed(level, pos, unwaxedState);
-
     }
 
 }

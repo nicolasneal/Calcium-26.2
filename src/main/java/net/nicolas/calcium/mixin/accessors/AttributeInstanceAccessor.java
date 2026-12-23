@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(AttributeInstance.class)
 public interface AttributeInstanceAccessor {
 
-    @Accessor("baseValue") @Mutable void setBaseValue(double baseValue);
+    @Accessor("baseValue")
+    @Mutable void calcium$setBaseValue(double baseValue);
 
 }

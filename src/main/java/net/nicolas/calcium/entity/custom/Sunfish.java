@@ -122,10 +122,10 @@ public class Sunfish extends PathfinderMob implements Bucketable {
     }
 
     @Override public InteractionResult mobInteract(Player player, InteractionHand hand) {
-        ItemStack itemStack = player.getItemInHand(hand);
-        if (itemStack.is(ModItems.SUNFISH_SPAWN_EGG) && this.level() instanceof ServerLevel serverLevel) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (stack.is(ModItems.SUNFISH_SPAWN_EGG) && this.level() instanceof ServerLevel serverLevel) {
             if (!player.getAbilities().instabuild) {
-                itemStack.shrink(1);
+                stack.shrink(1);
             }
             Sunfish baby = ModEntities.SUNFISH.create(serverLevel, EntitySpawnReason.SPAWN_ITEM_USE);
             if (baby != null) {
@@ -137,8 +137,8 @@ public class Sunfish extends PathfinderMob implements Bucketable {
             }
             return InteractionResult.SUCCESS_SERVER;
         }
-        if (AgeableMob.canUseGoldenDandelion(itemStack, this.isBaby(), this.ageLockParticleTimer, this)) {
-            AgeableMob.setAgeLocked(this, this::isAgeLocked, player, itemStack, mob -> this.setAgeLockedData());
+        if (AgeableMob.canUseGoldenDandelion(stack, this.isBaby(), this.ageLockParticleTimer, this)) {
+            AgeableMob.setAgeLocked(this, this::isAgeLocked, player, stack, mob -> this.setAgeLockedData());
             return InteractionResult.SUCCESS;
         }
         if (this.getSunfishAge() == -1) {
@@ -147,18 +147,18 @@ public class Sunfish extends PathfinderMob implements Bucketable {
                 return interactionResult.get();
             }
         }
-        if (itemStack.is(ModTags.SUNFISH_FEEDS)) {
+        if (stack.is(ModTags.SUNFISH_FEEDS)) {
             int age = this.getAge();
             if (!this.level().isClientSide() && age == 0 && this.canFallInLove()) {
                 if (!player.isCreative()) {
-                    itemStack.shrink(1);
+                    stack.shrink(1);
                 }
                 this.setInLove(player);
                 return InteractionResult.SUCCESS_SERVER;
             }
             if (this.isBaby()) {
                 if (!player.isCreative()) {
-                    itemStack.shrink(1);
+                    stack.shrink(1);
                 }
                 this.setAge(this.getAge() + 300);
                 return InteractionResult.SUCCESS;
@@ -421,18 +421,19 @@ public class Sunfish extends PathfinderMob implements Bucketable {
         this.entityData.set(FROM_BUCKET, fromBucket);
     }
 
-    @Override public void saveToBucketTag(ItemStack itemStack) {
-        CustomData.update(DataComponents.BUCKET_ENTITY_DATA, itemStack, tag -> {
+    @Override public void saveToBucketTag(ItemStack stack) {
+        CustomData.update(DataComponents.BUCKET_ENTITY_DATA, stack, tag -> {
             tag.putInt("Age", this.getAge());
             tag.putInt("BaskingCooldown", this.getBaskingCooldown());
             tag.putBoolean("AgeLocked", this.isAgeLocked());
-            Bucketable.saveDefaultDataToBucketTag(this, itemStack);
+            Bucketable.saveDefaultDataToBucketTag(this, stack);
             tag.putString("Variant", this.getVariant().variantName());
         });
     }
 
     @Override public void loadFromBucketTag(CompoundTag tag) {
         this.setAge(tag.getInt("Age").orElse(-24000));
+        this.growUpIfNeeded();
         this.setBaskingCooldown(tag.getInt("BaskingCooldown").orElse(this.random.nextInt(200) + 200));
         this.setAgeLocked(tag.getBooleanOr("AgeLocked", false));
         this.setVariant(SunfishVariant.byName(tag.getString("Variant").orElse(SunfishVariant.EARL.variantName())));

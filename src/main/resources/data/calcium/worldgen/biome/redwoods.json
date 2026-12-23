@@ -20,8 +20,7 @@
       "minecraft:lake_lava_underground"
     ],
     [
-      "minecraft:amethyst_geode",
-      "minecraft:forest_rock"
+      "minecraft:amethyst_geode"
     ],
     [
       "minecraft:monster_room",
@@ -50,6 +49,7 @@
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
       "minecraft:underwater_magma",
+      "calcium:patches/silt_bank",
       "calcium:patches/silt_river",
       "calcium:patches/gravel_river",
       "calcium:patches/clay_river"
@@ -61,13 +61,16 @@
     ],
     [
       "minecraft:trees_old_growth_spruce_taiga",
-      "minecraft:patch_dead_bush",
-      "calcium:patches/bush_sparse",
+      "calcium:patches/partial_snow",
+      "calcium:patches/partial_snow_leaves",
+      "calcium:carpets/grass_sparse",
+      "calcium:carpets/fern",
+      "calcium:carpets/large_fern",
+      "calcium:patches/sweet_berry_bush",
       "calcium:patches/black_stinkhorn",
       "calcium:patches/white_stinkhorn",
       "calcium:patches/firefly_bush_river_sparse",
-      "minecraft:patch_large_fern",
-      "minecraft:patch_berry_common",
+      "calcium:patches/reeds",
       "calcium:patches/seagrass_river",
       "minecraft:glow_lichen"
     ],

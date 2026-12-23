@@ -4,7 +4,12 @@ import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.event.Event;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.ItemLike;
@@ -14,6 +19,7 @@ import net.minecraft.world.level.block.WeatheringCopperCollection;
 import net.nicolas.calcium.block.ModBlocks;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
@@ -587,7 +593,6 @@ public class ModOrder {
             Items.EMERALD_BLOCK,
             Items.DIAMOND_BLOCK,
             Items.NETHERITE_BLOCK,
-
 
             Items.HAY_BLOCK,
             Items.DRIED_KELP_BLOCK,
@@ -1665,6 +1670,8 @@ public class ModOrder {
 
     private static final List<Object> EMPTY = List.of();
 
+    private static Map<Item, Integer> ranks;
+
     private record VariantGroup(Item item, Predicate<ItemStack> filter) {}
 
     private static VariantGroup variantsOf(Item item) {
@@ -1678,9 +1685,7 @@ public class ModOrder {
     }
 
     public static void initialize() {
-
         for (ResourceKey<CreativeModeTab> tab : TAB_ORDER) {
-
             List<Object> entries = TABS.getOrDefault(tab, EMPTY);
             Event<CreativeModeTabEvents.ModifyOutput> event = CreativeModeTabEvents.modifyOutputEvent(tab);
             event.addPhaseOrdering(Event.DEFAULT_PHASE, FINAL_PHASE);
@@ -1688,9 +1693,25 @@ public class ModOrder {
                 apply(output.getDisplayStacks(), entries);
                 apply(output.getSearchTabStacks(), entries);
             });
-
         }
+    }
 
+    public static int rankOf(Item item) {
+        if (ranks == null) {
+            Map<Item, Integer> result = new HashMap<>();
+            for (ResourceKey<CreativeModeTab> tab : TAB_ORDER) {
+                for (Object entry : TABS.getOrDefault(tab, EMPTY)) {
+                    Item ranked = switch (entry) {
+                        case VariantGroup group -> group.item();
+                        case FixedStack fixed -> fixed.factory().get().getItem();
+                        default -> ((ItemLike) entry).asItem();
+                    };
+                    result.putIfAbsent(ranked, result.size());
+                }
+            }
+            ranks = result;
+        }
+        return ranks.getOrDefault(item, Integer.MAX_VALUE);
     }
 
     private static void apply(List<ItemStack> stacks, List<Object> entries) {
@@ -1699,7 +1720,9 @@ public class ModOrder {
         for (Object entry : entries) {
             if (entry instanceof VariantGroup(Item item, Predicate<ItemStack> filter)) {
                 for (ItemStack stack : original) {
-                    if (stack.is(item) && filter.test(stack)) result.add(stack.copy());
+                    if (stack.is(item) && filter.test(stack)) {
+                        result.add(stack.copy());
+                    }
                 }
             } else if (entry instanceof FixedStack(Supplier<ItemStack> factory)) {
                 result.add(factory.get());
@@ -1725,13 +1748,17 @@ public class ModOrder {
 
     private static List<ItemLike> colorsOf(ColorCollection<Item> collection) {
         List<ItemLike> result = new ArrayList<>();
-        for (DyeColor color : DISPLAY_COLOR_ORDER) result.add(collection.pick(color));
+        for (DyeColor color : DISPLAY_COLOR_ORDER) {
+            result.add(collection.pick(color));
+        }
         return result;
     }
 
     private static List<ItemLike> copperStatesOf(WeatheringCopperCollection.ByState<Item> byState) {
         List<ItemLike> result = new ArrayList<>();
-        for (WeatheringCopper.WeatherState state : WeatheringCopper.WeatherState.values()) result.add(byState.pick(state));
+        for (WeatheringCopper.WeatherState state : WeatheringCopper.WeatherState.values()) {
+            result.add(byState.pick(state));
+        }
         return result;
     }
 

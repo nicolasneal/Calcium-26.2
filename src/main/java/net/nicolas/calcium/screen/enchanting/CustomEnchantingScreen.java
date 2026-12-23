@@ -1,16 +1,14 @@
 package net.nicolas.calcium.screen.enchanting;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenPosition;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
-import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
-
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-
 
 public class CustomEnchantingScreen extends AbstractRecipeBookScreen<CustomEnchantingScreenHandler> {
 
@@ -29,7 +27,6 @@ public class CustomEnchantingScreen extends AbstractRecipeBookScreen<CustomEncha
     @Override protected ScreenPosition getRecipeBookButtonPosition() {
         return new ScreenPosition(this.leftPos + 5, this.height / 2 - 49);
     }
-
 
     @Override public void extractBackground(GuiGraphicsExtractor graphics) {
         super.extractBackground(graphics);
@@ -55,7 +52,6 @@ public class CustomEnchantingScreen extends AbstractRecipeBookScreen<CustomEncha
 
         int cost = this.menu.getLevelCost();
         if (cost > 0) {
-
             assert this.minecraft.player != null;
             boolean enoughLevels = this.minecraft.player.getAbilities().instabuild || this.minecraft.player.experienceLevel >= cost;
             ItemStack lapisStack = this.menu.getSlot(36).getItem();
@@ -64,9 +60,7 @@ public class CustomEnchantingScreen extends AbstractRecipeBookScreen<CustomEncha
             if (!enoughLevels || !enoughLapis) {
                 graphics.blit(GuiPipeline.TEXTURED, ERROR, x + 126, y + 37, 0, 0, 11, 12, 11, 12);
             }
-
         }
-
     }
 
     @Override protected void init() {

@@ -35,8 +35,8 @@ public class EctoplasmBlock extends LiquidBlock {
             return;
         }
         for (Direction direction : DIRECTIONS) {
-            FluidState neighbor = level.getBlockState(pos.relative(direction)).getFluidState();
-            if (neighbor.is(FluidTags.WATER) || neighbor.is(FluidTags.LAVA)) {
+            FluidState neighbour = level.getBlockState(pos.relative(direction)).getFluidState();
+            if (neighbour.is(FluidTags.WATER) || neighbour.is(FluidTags.LAVA)) {
                 level.scheduleTick(pos, state.getFluidState().getType(), 1);
                 return;
             }

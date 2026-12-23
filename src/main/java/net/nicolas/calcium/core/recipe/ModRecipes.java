@@ -24,7 +24,9 @@ public class ModRecipes {
 
     public static final RecipeType<EnchantingRecipe> ENCHANTING_TYPE = Registry.register(
         BuiltInRegistries.RECIPE_TYPE, Identifier.fromNamespaceAndPath("calcium", "enchanting"), new RecipeType<EnchantingRecipe>() {
+
             @Override public String toString() { return "calcium:enchanting"; }
+
         }
     );
 
@@ -36,7 +38,9 @@ public class ModRecipes {
 
     public static final RecipeType<OvenRecipe> COOKING_TYPE = Registry.register(
         BuiltInRegistries.RECIPE_TYPE, Identifier.fromNamespaceAndPath("calcium", "cooking"), new RecipeType<OvenRecipe>() {
+
             @Override public String toString() { return "calcium:cooking"; }
+
         }
     );
 
@@ -49,7 +53,6 @@ public class ModRecipes {
     private static final Map<String, RecipeBookCategory> ENCHANTMENT_TIERS = buildEnchantmentTiers();
 
     private static Map<String, RecipeBookCategory> buildEnchantmentTiers() {
-
         Map<String, RecipeBookCategory> tiers = new HashMap<>();
 
         // Common Enchantments
@@ -71,7 +74,6 @@ public class ModRecipes {
         }
 
         return Map.copyOf(tiers);
-
     }
 
     public static RecipeBookCategory getEnchantingCategory(Holder<Enchantment> enchantment) {

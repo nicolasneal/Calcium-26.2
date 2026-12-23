@@ -9,9 +9,7 @@ import net.minecraft.world.item.Items;
 public class ModStacks {
 
     public static void initialize() {
-
         DefaultItemComponentEvents.MODIFY.register(context -> {
-
             // Maximum Stack Size
 
             context.modify(Items.OAK_SIGN, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
@@ -89,6 +87,7 @@ public class ModStacks {
             context.modify(Items.MUSIC_DISC_WARD, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.MUSIC_DISC_11, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.MUSIC_DISC_WAIT, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
+            context.modify(Items.MUSIC_DISC_OTHERSIDE, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.MUSIC_DISC_PIGSTEP, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.MUSIC_DISC_5, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.MUSIC_DISC_RELIC, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
@@ -123,6 +122,13 @@ public class ModStacks {
             context.modify(Items.LAVA_BUCKET, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.POWDER_SNOW_BUCKET, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.MILK_BUCKET, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
+            context.modify(Items.PUFFERFISH_BUCKET, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
+            context.modify(Items.SALMON_BUCKET, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
+            context.modify(Items.COD_BUCKET, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
+            context.modify(Items.TROPICAL_FISH_BUCKET, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
+            context.modify(Items.AXOLOTL_BUCKET, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
+            context.modify(Items.SULFUR_CUBE_BUCKET, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
+            context.modify(Items.TADPOLE_BUCKET, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.POTION, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.SPLASH_POTION, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
             context.modify(Items.LINGERING_POTION, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 64));
@@ -140,9 +146,7 @@ public class ModStacks {
             // Enchantment Glint
 
             context.modify(Items.NETHER_STAR, builder -> builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false));
-
         });
-
     }
 
 }

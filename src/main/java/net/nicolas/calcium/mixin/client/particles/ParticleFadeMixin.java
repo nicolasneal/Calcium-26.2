@@ -23,48 +23,48 @@ public abstract class ParticleFadeMixin extends Particle {
     @Unique private static final int BOTH = SIZE | FADE;
     @Unique private static final float FINISHED_SCALE = 0.04F;
     @Unique private static final int BREAK_EXTRA_LIFETIME = 8;
-    @Unique private static final float[] NONE = profile(0.0F, SIZE, 0.0F, SIZE);
+    @Unique private static final float[] NONE = calcium$createProfile(0.0F, SIZE, 0.0F, SIZE);
 
     @Unique private static final Map<String, float[]> PROFILES = Map.ofEntries(
-            Map.entry("BaseAshSmokeParticle", profile(0.25F, SIZE, 0.2F, FADE)),
-            Map.entry("BreakingItemParticle", profile(0.0F, SIZE, 0.35F, FADE)),
-            Map.entry("BubbleColumnUpParticle", profile(0.2F, SIZE, 0.0F, SIZE)),
-            Map.entry("BubbleParticle", profile(0.35F, SIZE, 0.0F, SIZE)),
-            Map.entry("CampfireSmokeParticle", profile(0.15F, SIZE, 0.0F, SIZE)),
-            Map.entry("CritParticle", profile(0.45F, SIZE, 0.3F, FADE)),
-            Map.entry("DragonBreathParticle", profile(0.2F, SIZE, 0.2F, FADE)),
-            Map.entry("DripParticle$CoolingDripHangParticle", profile(0.15F, SIZE, 0.0F, SIZE)),
-            Map.entry("DripParticle$DripHangParticle", profile(0.5F, SIZE, 0.0F, SIZE)),
-            Map.entry("DripParticle$DripLandParticle", profile(0.0F, SIZE, 0.075F, FADE)),
-            Map.entry("DustParticleBase", profile(0.25F, SIZE, 0.2F, FADE)),
-            Map.entry("EmissiveRisingParticle", profile(0.75F, SIZE, 0.5F, FADE)),
-            Map.entry("ExplodeParticle", profile(0.2F, SIZE, 0.35F, FADE)),
-            Map.entry("FallingParticle", profile(0.25F, SIZE, 0.1F, FADE)),
-            Map.entry("FlameParticle", profile(0.15F, SIZE, 0.0F, SIZE)),
-            Map.entry("FlyStraightTowardsParticle", profile(0.3F, SIZE, 0.3F, FADE)),
-            Map.entry("GeyserBaseParticle", profile(0.75F, SIZE, 0.65F, SIZE)),
-            Map.entry("GeyserPlumeParticle", profile(0.75F, SIZE, 0.375F, SIZE)),
-            Map.entry("GlowParticle", profile(0.375F, SIZE, 0.25F, FADE)),
-            Map.entry("GustParticle", profile(0.675F, SIZE, 0.35F, BOTH)),
-            Map.entry("HeartParticle", profile(0.25F, SIZE, 0.15F, FADE)),
-            Map.entry("NoteParticle", profile(0.375F, SIZE, 0.4F, FADE)),
-            Map.entry("PlayerCloudParticle", profile(0.675F, SIZE, 0.25F, FADE)),
-            Map.entry("PortalParticle", profile(0.25F, FADE, 0.35F, BOTH)),
-            Map.entry("SculkChargeParticle", profile(0.375F, SIZE, 0.3F, FADE)),
-            Map.entry("SculkChargePopParticle", profile(0.35F, SIZE, 0.3F, FADE)),
-            Map.entry("SimpleVerticalParticle", profile(0.25F, SIZE, 0.15F, FADE)),
-            Map.entry("SnowflakeParticle", profile(0.45F, SIZE, 0.25F, FADE)),
-            Map.entry("SpellParticle", profile(0.35F, SIZE, 0.375F, FADE)),
-            Map.entry("SquidInkParticle", profile(0.25F, SIZE, 0.175F, FADE)),
-            Map.entry("SulfurBubbleParticle", profile(0.35F, SIZE, 0.0F, SIZE)),
-            Map.entry("SuspendedParticle", profile(0.15F, SIZE, 0.3F, FADE)),
-            Map.entry("TerrainParticle", profile(0.0F, SIZE, 0.35F, FADE)),
-            Map.entry("TrailParticle", profile(0.35F, SIZE, 0.35F, FADE)),
-            Map.entry("TrialSpawnerDetectionParticle", profile(0.15F, SIZE, 0.35F, FADE)),
-            Map.entry("VibrationSignalParticle", profile(0.75F, SIZE, 0.0F, SIZE)),
-            Map.entry("WakeParticle", profile(0.3F, SIZE, 0.65F, FADE)),
-            Map.entry("WaterCurrentDownParticle", profile(0.35F, SIZE, 0.0F, SIZE)),
-            Map.entry("WaterDropParticle", profile(0.3F, SIZE, 0.85F, FADE))
+            Map.entry("BaseAshSmokeParticle", calcium$createProfile(0.25F, SIZE, 0.2F, FADE)),
+            Map.entry("BreakingItemParticle", calcium$createProfile(0.0F, SIZE, 0.35F, FADE)),
+            Map.entry("BubbleColumnUpParticle", calcium$createProfile(0.2F, SIZE, 0.0F, SIZE)),
+            Map.entry("BubbleParticle", calcium$createProfile(0.35F, SIZE, 0.0F, SIZE)),
+            Map.entry("CampfireSmokeParticle", calcium$createProfile(0.15F, SIZE, 0.0F, SIZE)),
+            Map.entry("CritParticle", calcium$createProfile(0.45F, SIZE, 0.3F, FADE)),
+            Map.entry("DragonBreathParticle", calcium$createProfile(0.2F, SIZE, 0.2F, FADE)),
+            Map.entry("DripParticle$CoolingDripHangParticle", calcium$createProfile(0.15F, SIZE, 0.0F, SIZE)),
+            Map.entry("DripParticle$DripHangParticle", calcium$createProfile(0.5F, SIZE, 0.0F, SIZE)),
+            Map.entry("DripParticle$DripLandParticle", calcium$createProfile(0.0F, SIZE, 0.075F, FADE)),
+            Map.entry("DustParticleBase", calcium$createProfile(0.25F, SIZE, 0.2F, FADE)),
+            Map.entry("EmissiveRisingParticle", calcium$createProfile(0.75F, SIZE, 0.5F, FADE)),
+            Map.entry("ExplodeParticle", calcium$createProfile(0.2F, SIZE, 0.35F, FADE)),
+            Map.entry("FallingParticle", calcium$createProfile(0.25F, SIZE, 0.1F, FADE)),
+            Map.entry("FlameParticle", calcium$createProfile(0.15F, SIZE, 0.0F, SIZE)),
+            Map.entry("FlyStraightTowardsParticle", calcium$createProfile(0.3F, SIZE, 0.3F, FADE)),
+            Map.entry("GeyserBaseParticle", calcium$createProfile(0.75F, SIZE, 0.65F, SIZE)),
+            Map.entry("GeyserPlumeParticle", calcium$createProfile(0.75F, SIZE, 0.375F, SIZE)),
+            Map.entry("GlowParticle", calcium$createProfile(0.375F, SIZE, 0.25F, FADE)),
+            Map.entry("GustParticle", calcium$createProfile(0.675F, SIZE, 0.35F, BOTH)),
+            Map.entry("HeartParticle", calcium$createProfile(0.25F, SIZE, 0.15F, FADE)),
+            Map.entry("NoteParticle", calcium$createProfile(0.375F, SIZE, 0.4F, FADE)),
+            Map.entry("PlayerCloudParticle", calcium$createProfile(0.675F, SIZE, 0.25F, FADE)),
+            Map.entry("PortalParticle", calcium$createProfile(0.25F, FADE, 0.35F, BOTH)),
+            Map.entry("SculkChargeParticle", calcium$createProfile(0.375F, SIZE, 0.3F, FADE)),
+            Map.entry("SculkChargePopParticle", calcium$createProfile(0.35F, SIZE, 0.3F, FADE)),
+            Map.entry("SimpleVerticalParticle", calcium$createProfile(0.25F, SIZE, 0.15F, FADE)),
+            Map.entry("SnowflakeParticle", calcium$createProfile(0.45F, SIZE, 0.25F, FADE)),
+            Map.entry("SpellParticle", calcium$createProfile(0.35F, SIZE, 0.375F, FADE)),
+            Map.entry("SquidInkParticle", calcium$createProfile(0.25F, SIZE, 0.175F, FADE)),
+            Map.entry("SulfurBubbleParticle", calcium$createProfile(0.35F, SIZE, 0.0F, SIZE)),
+            Map.entry("SuspendedParticle", calcium$createProfile(0.15F, SIZE, 0.3F, FADE)),
+            Map.entry("TerrainParticle", calcium$createProfile(0.0F, SIZE, 0.35F, FADE)),
+            Map.entry("TrailParticle", calcium$createProfile(0.35F, SIZE, 0.35F, FADE)),
+            Map.entry("TrialSpawnerDetectionParticle", calcium$createProfile(0.15F, SIZE, 0.35F, FADE)),
+            Map.entry("VibrationSignalParticle", calcium$createProfile(0.75F, SIZE, 0.0F, SIZE)),
+            Map.entry("WakeParticle", calcium$createProfile(0.3F, SIZE, 0.65F, FADE)),
+            Map.entry("WaterCurrentDownParticle", calcium$createProfile(0.35F, SIZE, 0.0F, SIZE)),
+            Map.entry("WaterDropParticle", calcium$createProfile(0.3F, SIZE, 0.85F, FADE))
     );
 
     @Unique private float[] calcium$profile;
@@ -166,7 +166,7 @@ public abstract class ParticleFadeMixin extends Particle {
         return NONE;
     }
 
-    @Unique private static float[] profile(float entranceRate, int entranceStyle, float exitRate, int exitStyle) {
+    @Unique private static float[] calcium$createProfile(float entranceRate, int entranceStyle, float exitRate, int exitStyle) {
         return new float[]{entranceRate, entranceStyle, exitRate, exitStyle};
     }
 

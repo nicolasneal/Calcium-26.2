@@ -11,6 +11,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ArmorSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.nicolas.calcium.core.Calcium;
 import org.jspecify.annotations.Nullable;
 
@@ -44,7 +45,17 @@ public class SnifferInventoryScreenHandler extends AbstractContainerMenu {
             Container saddleContainer = sniffer.createEquipmentSlotContainer(EquipmentSlot.SADDLE);
             this.addSlot(new ArmorSlot(saddleContainer, sniffer, EquipmentSlot.SADDLE, SLOT_SADDLE, 8, 17, SADDLE_SLOT_SPRITE));
         } else {
-            this.addSlot(new Slot(new SimpleContainer(1), SLOT_SADDLE, 8, 17, Slot.Section.EQUIPMENT));
+            this.addSlot(new Slot(new SimpleContainer(1), SLOT_SADDLE, 8, 17, Slot.Section.EQUIPMENT) {
+
+                @Override public boolean mayPlace(ItemStack stack) {
+                    return stack.is(Items.SADDLE);
+                }
+
+                @Override public int getMaxStackSize() {
+                    return 1;
+                }
+
+            });
         }
 
         if (hasChest) {

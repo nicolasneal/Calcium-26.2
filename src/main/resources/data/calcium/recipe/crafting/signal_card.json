@@ -3,7 +3,7 @@
   "category": "redstone",
   "ingredients": [
     "minecraft:iron_ingot",
-    "minecraft:amethyst_shard"
+    "minecraft:echo_shard"
   ],
   "result": {
     "id": "calcium:signal_card",

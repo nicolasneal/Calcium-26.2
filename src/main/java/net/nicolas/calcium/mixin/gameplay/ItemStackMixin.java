@@ -39,15 +39,14 @@ public abstract class ItemStackMixin {
     );
 
     @Shadow public abstract Item getItem();
+
     @Shadow public abstract boolean isEnchanted();
 
     @Inject(method = "getRarity", at = @At("HEAD"), cancellable = true)
     private void calcium$fixRarity(CallbackInfoReturnable<Rarity> cir) {
-
         if (COMMON_RARITY_ITEMS.contains(this.getItem())) {
             cir.setReturnValue(this.isEnchanted() ? Rarity.RARE : Rarity.COMMON);
         }
-
     }
 
 }

@@ -13,7 +13,6 @@ public class MonitorStaticSoundHandler {
     private static final Map<BlockPos, MonitorStaticSound> ACTIVE = new HashMap<>();
 
     public static void tick(MonitorBlockEntity monitor) {
-
         BlockPos pos = monitor.getBlockPos();
         boolean shouldPlay = monitor.getBlockState().getValue(BlockStateProperties.POWERED) && monitor.getDisplayedItem().isEmpty();
 
@@ -28,7 +27,6 @@ public class MonitorStaticSoundHandler {
             ACTIVE.put(pos, sound);
             Minecraft.getInstance().getSoundManager().play(sound);
         }
-
     }
 
     public static void reset() {

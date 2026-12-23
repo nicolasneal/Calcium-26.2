@@ -32,7 +32,6 @@ public final class CalciumTintVariation {
     }
 
     public int apply(BlockPos pos, int color) {
-
         long key = (long) pos.getX() << 32 | pos.getZ() & 0xFFFFFFFFL;
         Cache cache = this.caches.get();
         int slot = (int) ((key ^ key >>> 29) * 0x9E3779B97F4A7C15L >>> 64 - CACHE_BITS);
@@ -50,7 +49,6 @@ public final class CalciumTintVariation {
     }
 
     private int compute(BlockPos pos, int color) {
-
         double x = pos.getX() + 0.5;
         double z = pos.getZ() + 0.5;
 

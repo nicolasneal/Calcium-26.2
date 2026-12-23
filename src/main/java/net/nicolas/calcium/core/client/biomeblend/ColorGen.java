@@ -1,16 +1,17 @@
 package net.nicolas.calcium.core.client.biomeblend;
 
+import net.minecraft.world.level.ColorResolver;
+import net.minecraft.world.level.Level;
 import net.nicolas.calcium.core.client.biomeblend.cache.SliceCache;
 import net.nicolas.calcium.core.client.biomeblend.util.Array3i;
 import net.nicolas.calcium.core.client.biomeblend.util.Util;
-import net.minecraft.world.level.ColorResolver;
-import net.minecraft.world.level.Level;
 
 public final class ColorGen {
-    private static final ThreadLocal<ColorGenContext> threadLocalContext = new ThreadLocal<>();
+
+    private static final ThreadLocal<ColorGenContext> THREAD_LOCAL_CONTEXT = new ThreadLocal<>();
 
     private static ColorGenContext acquireContext(ColorConfig config) {
-        ColorGenContext result = threadLocalContext.get();
+        ColorGenContext result = THREAD_LOCAL_CONTEXT.get();
         if (result == null || result.blendConfig != config) {
             result = new ColorGenContext(config);
         }
@@ -19,11 +20,11 @@ public final class ColorGen {
     }
 
     public static void endChunkGen(ColorGenContext context) {
-        threadLocalContext.set(context);
+        THREAD_LOCAL_CONTEXT.set(context);
     }
 
     public static ColorGenContext gatherColors(
-        Level world,
+        Level level,
         ColorResolver colorResolver,
         int colorType,
         ColorConfig config,
@@ -37,12 +38,12 @@ public final class ColorGen {
     ) {
         ColorGenContext colorGenContext = acquireContext(config);
         colorGenContext.initSource(blockMinX, blockMinY, blockMinZ, blockDimX, blockDimY, blockDimZ);
-        ColorGather.gatherColors(world, colorResolver, colorType, sourceCache, colorGenContext);
+        ColorGather.gatherColors(level, colorResolver, colorType, sourceCache, colorGenContext);
         return colorGenContext;
     }
 
     public static ColorGenContext gatherColors(
-        Level world, ColorResolver colorResolver, int colorType, ColorConfig config, SliceCache cache, int chunkX, int chunkY, int chunkZ
+        Level level, ColorResolver colorResolver, int colorType, ColorConfig config, SliceCache cache, int chunkX, int chunkY, int chunkZ
     ) {
         int blockMinX = Util.chunkToBlock(chunkX);
         int blockMinY = Util.chunkToBlock(chunkY);
@@ -50,7 +51,7 @@ public final class ColorGen {
         int blockDimX = 16;
         int blockDimY = 16;
         int blockDimZ = 16;
-        return gatherColors(world, colorResolver, colorType, config, cache, blockMinX, blockMinY, blockMinZ, blockDimX, blockDimY, blockDimZ);
+        return gatherColors(level, colorResolver, colorType, config, cache, blockMinX, blockMinY, blockMinZ, blockDimX, blockDimY, blockDimZ);
     }
 
     private static void outputSingleColor(ColorGenContext colorGenContext) {

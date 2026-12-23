@@ -551,7 +551,7 @@ public class BiomeColorScreen extends Screen {
                 continue;
             }
             EnvironmentAttributeMap.Entry entry = this.state.attributes.get(attribute);
-            builder.modify((EnvironmentAttribute) attribute, (AttributeModifier) entry.modifier(), entry.argument());
+            builder.modify((EnvironmentAttribute) attribute, entry.modifier(), entry.argument());
         }
         for (EnvironmentAttribute<?> attribute : ATTRIBUTES) {
             String key = name(attribute);
@@ -563,9 +563,8 @@ public class BiomeColorScreen extends Screen {
         return builder.build();
     }
 
-    @SuppressWarnings("unchecked")
     private static <Value> void set(EnvironmentAttributeMap.Builder builder, EnvironmentAttribute<Value> attribute, String text) {
-        builder.set(attribute, (Value) parse(attribute, text));
+        builder.set(attribute, parse(attribute, text));
     }
 
     private static <Value> Value parse(EnvironmentAttribute<Value> attribute, String text) {
@@ -704,6 +703,7 @@ public class BiomeColorScreen extends Screen {
     }
 
     private record Label(String text, int x, int y) {
+
     }
 
     private static final class State {

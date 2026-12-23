@@ -13,13 +13,13 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(MushroomBlock.class)
 public abstract class BrownMushroomGrowthMixin {
 
-    @Unique private static final Identifier CALCIUM$VANILLA_BROWN = Identifier.withDefaultNamespace("huge_brown_mushroom");
+    @Unique private static final Identifier VANILLA_BROWN = Identifier.withDefaultNamespace("huge_brown_mushroom");
 
-    @Unique private static final ResourceKey<Feature> CALCIUM$BROWN = ResourceKey.create(Registries.FEATURE, Identifier.fromNamespaceAndPath("calcium", "trees/huge_brown_mushroom"));
+    @Unique private static final ResourceKey<Feature> BROWN = ResourceKey.create(Registries.FEATURE, Identifier.fromNamespaceAndPath("calcium", "trees/huge_brown_mushroom"));
 
     @ModifyExpressionValue(method = "growMushroom", at = @At(value = "FIELD", target = "Lnet/minecraft/world/level/block/MushroomBlock;feature:Lnet/minecraft/resources/ResourceKey;"))
     private ResourceKey<Feature> calcium$growTwoLayerBrownMushroom(ResourceKey<Feature> feature) {
-        return feature.identifier().equals(CALCIUM$VANILLA_BROWN) ? CALCIUM$BROWN : feature;
+        return feature.identifier().equals(VANILLA_BROWN) ? BROWN : feature;
     }
 
 }

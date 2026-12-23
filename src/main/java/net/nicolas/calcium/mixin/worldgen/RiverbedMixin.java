@@ -15,7 +15,7 @@ import java.util.function.IntPredicate;
 public abstract class RiverbedMixin {
 
     @WrapOperation(method = "fillColumn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/chunk/CarvingMask$Column;isCarved(I)Z"))
-    private boolean calcium$keepCarversOutOfRiverbeds(final CarvingMask.Column column, final int y, final Operation<Boolean> original, @Local(argsOnly = true) final Aquifer aquifer) {
+    private boolean calcium$keepCarversOutOfRiverbeds(CarvingMask.Column column, int y, Operation<Boolean> original, @Local(argsOnly = true) Aquifer aquifer) {
         return !(aquifer instanceof IntPredicate riverbed && riverbed.test(y)) && original.call(column, y);
     }
 

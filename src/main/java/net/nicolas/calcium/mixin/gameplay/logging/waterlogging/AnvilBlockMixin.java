@@ -46,11 +46,11 @@ public abstract class AnvilBlockMixin extends FallingBlock implements SimpleWate
     }
 
     @ModifyReturnValue(method = "damage", at = @At("RETURN"))
-    private static @Nullable BlockState calcium$preserveWaterloggedOnDamage(@Nullable BlockState damaged, BlockState blockState) {
+    private static @Nullable BlockState calcium$preserveWaterloggedOnDamage(@Nullable BlockState damaged, BlockState state) {
         if (damaged == null) {
             return null;
         }
-        return damaged.setValue(BlockStateProperties.WATERLOGGED, blockState.getValue(BlockStateProperties.WATERLOGGED));
+        return damaged.setValue(BlockStateProperties.WATERLOGGED, state.getValue(BlockStateProperties.WATERLOGGED));
     }
 
     @Override protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction directionToNeighbour, BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {

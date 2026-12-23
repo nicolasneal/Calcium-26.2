@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "calcium:block/chiseled_end_stone3",
+    "east": "calcium:block/chiseled_end_stone4",
+    "north": "calcium:block/chiseled_end_stone5",
+    "south": "calcium:block/chiseled_end_stone6",
+    "up": "calcium:block/chiseled_end_stone1",
+    "west": "calcium:block/chiseled_end_stone2",
+    "particle": "calcium:block/chiseled_end_stone3"
+  },
+  "render_type": "solid"
+}

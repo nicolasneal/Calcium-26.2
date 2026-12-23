@@ -94,7 +94,6 @@ public abstract class CropMixin {
 
     @Inject(method = "getShape", at = @At("HEAD"), cancellable = true)
     private void calcium$cropShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context, CallbackInfoReturnable<VoxelShape> cir) {
-
         if ((Object) this instanceof MangrovePropaguleBlock) {
             if (state.getValue(MangrovePropaguleBlock.HANGING)) {
                 VoxelShape shape = switch (state.getValue(MangrovePropaguleBlock.AGE)) {
@@ -181,7 +180,6 @@ public abstract class CropMixin {
                 default -> NETHER_WART_STAGE_3;
             });
         }
-
     }
 
 }

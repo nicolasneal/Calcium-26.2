@@ -24,7 +24,7 @@ public abstract class RiverWaterMixin implements IntPredicate {
     @Unique private int calcium$riverbedFrom = Integer.MAX_VALUE;
 
     @Inject(method = "computeSubstance", at = @At("HEAD"), cancellable = true)
-    private void calcium$placeRivers(final int x, final int y, final int z, final double density, final CallbackInfoReturnable<BlockState> cir) {
+    private void calcium$placeRivers(int x, int y, int z, double density, CallbackInfoReturnable<BlockState> cir) {
         if (x != this.calcium$columnX || z != this.calcium$columnZ) {
             this.calcium$columnX = x;
             this.calcium$columnZ = z;
@@ -39,7 +39,7 @@ public abstract class RiverWaterMixin implements IntPredicate {
         }
     }
 
-    @Override public boolean test(final int y) {
+    @Override public boolean test(int y) {
         return y >= this.calcium$riverbedFrom;
     }
 

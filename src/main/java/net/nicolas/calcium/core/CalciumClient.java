@@ -4,36 +4,38 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
-import net.minecraft.client.core.registries.BuiltInClientRegistries;
-import net.minecraft.core.Registry;
-import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
-import net.minecraft.core.WritableRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.ColorResolverRegistry;
-import net.minecraft.client.renderer.entity.EntityRenderers;
-import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
-import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
+import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.ColorResolverRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.color.block.BlockTintSources;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraft.client.renderer.block.FluidModel;
-import net.minecraft.client.resources.model.sprite.Material;
-import net.minecraft.resources.Identifier;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.client.model.animal.sniffer.SnifferModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.object.boat.BoatModel;
+import net.minecraft.client.particle.SplashParticle;
+import net.minecraft.client.renderer.block.FluidModel;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.BoatRenderer;
+import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.animal.sniffer.Sniffer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
@@ -42,37 +44,35 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.nicolas.calcium.block.ModBlocks;
 import net.nicolas.calcium.block.entity.MonitorBlockEntity;
 import net.nicolas.calcium.block.entity.ViewfinderBlockEntity;
+import net.nicolas.calcium.core.client.BiomeColorScreen;
 import net.nicolas.calcium.core.client.CalciumConfig;
 import net.nicolas.calcium.core.client.color.BiomeItemTintSource;
 import net.nicolas.calcium.core.client.color.ModBlockTintSources;
-import net.nicolas.calcium.core.client.model.TopVariantModel;
 import net.nicolas.calcium.core.client.environment.UnderwaterDepth;
+import net.nicolas.calcium.core.client.model.TopVariantModel;
+import net.nicolas.calcium.core.client.monitor.MonitorStaticSoundHandler;
+import net.nicolas.calcium.core.client.particle.EctoplasmRayParticle;
+import net.nicolas.calcium.core.client.sniffer.SnifferChestModel;
+import net.nicolas.calcium.core.client.sniffer.SnifferSaddleLayer;
+import net.nicolas.calcium.core.client.viewfinder.ViewfinderBlockEntityRenderer;
+import net.nicolas.calcium.core.client.viewfinder.ViewfinderController;
+import net.nicolas.calcium.core.client.viewfinder.ViewfinderModel;
+import net.nicolas.calcium.core.network.OpenSnifferInventoryPayload;
+import net.nicolas.calcium.core.network.RotateExtraSlotsPayload;
+import net.nicolas.calcium.core.particle.ModParticleTypes;
+import net.nicolas.calcium.entity.ModEntities;
 import net.nicolas.calcium.entity.client.giantclam.GiantClamModel;
 import net.nicolas.calcium.entity.client.giantclam.GiantClamRenderer;
-import net.nicolas.calcium.core.client.monitor.MonitorStaticSoundHandler;
 import net.nicolas.calcium.entity.client.seacow.SeaCowModel;
 import net.nicolas.calcium.entity.client.seacow.SeaCowRenderer;
 import net.nicolas.calcium.entity.client.sunfish.SunfishModel;
 import net.nicolas.calcium.entity.client.sunfish.SunfishRenderer;
-import net.nicolas.calcium.core.client.particle.EctoplasmRayParticle;
-import net.nicolas.calcium.core.particle.ModParticleTypes;
-import net.minecraft.client.particle.SplashParticle;
-import net.nicolas.calcium.core.client.sniffer.SnifferChestModel;
-import net.nicolas.calcium.core.client.sniffer.SnifferSaddleLayer;
-import net.nicolas.calcium.entity.ModEntities;
-
-import net.nicolas.calcium.core.client.viewfinder.ViewfinderBlockEntityRenderer;
-import net.nicolas.calcium.core.client.viewfinder.ViewfinderController;
-import net.nicolas.calcium.core.client.viewfinder.ViewfinderModel;
-import net.minecraft.world.entity.animal.sniffer.Sniffer;
 import net.nicolas.calcium.item.custom.WrenchItem;
-import net.nicolas.calcium.core.network.OpenSnifferInventoryPayload;
-import net.nicolas.calcium.core.network.RotateExtraSlotsPayload;
 import net.nicolas.calcium.screen.beacon.CustomBeaconScreen;
 import net.nicolas.calcium.screen.enchanting.CustomEnchantingScreen;
 import net.nicolas.calcium.screen.oven.OvenScreen;
-import net.nicolas.calcium.screen.sniffer.SnifferInventoryScreenHandler;
 import net.nicolas.calcium.screen.sniffer.SnifferInventoryScreen;
+import net.nicolas.calcium.screen.sniffer.SnifferInventoryScreenHandler;
 
 import java.util.List;
 
@@ -84,6 +84,7 @@ public class CalciumClient implements ClientModInitializer {
 
     public static final KeyMapping ROTATE_EXTRA_SLOTS_KEY = new KeyMapping("key.calcium.rotate_extra_slots", InputConstants.Type.KEYBOARD, InputConstants.KEY_LCONTROL, KeyMapping.Category.INVENTORY, 1);
     public static final KeyMapping TOGGLE_RECIPE_BOOK_KEY = new KeyMapping("key.calcium.toggle_recipe_book", InputConstants.Type.KEYBOARD, InputConstants.KEY_R, KeyMapping.Category.INVENTORY, 2);
+    public static final KeyMapping SORT_INVENTORY_KEY = new KeyMapping("key.calcium.sort_inventory", InputConstants.Type.KEYBOARD, InputConstants.KEY_Z, KeyMapping.Category.INVENTORY, 3);
 
     public static final ModelLayerLocation WILLOW_BOAT_LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath("calcium", "boat/willow"), "main");
     public static final ModelLayerLocation WILLOW_CHEST_BOAT_LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath("calcium", "chest_boat/willow"), "main");
@@ -95,6 +96,8 @@ public class CalciumClient implements ClientModInitializer {
 
         KeyMappingHelper.registerKeyMapping(TOGGLE_RECIPE_BOOK_KEY);
         KeyMappingHelper.registerKeyMapping(ROTATE_EXTRA_SLOTS_KEY);
+        KeyMappingHelper.registerKeyMapping(SORT_INVENTORY_KEY);
+        BiomeColorScreen.register();
 
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             ViewfinderController.reset();
@@ -188,11 +191,11 @@ public class CalciumClient implements ClientModInitializer {
             ViewfinderController.tick();
         });
 
-        AttackBlockCallback.EVENT.register((player, world, hand, pos, direction) -> {
-            if (!world.isClientSide() || !(player.getMainHandItem().getItem() instanceof WrenchItem)) {
+        AttackBlockCallback.EVENT.register((player, level, hand, pos, direction) -> {
+            if (!level.isClientSide() || !(player.getMainHandItem().getItem() instanceof WrenchItem)) {
                 return InteractionResult.PASS;
             }
-            if (wrenchClickConsumed || !WrenchItem.canSelect(world.getBlockState(pos))) {
+            if (wrenchClickConsumed || !WrenchItem.canSelect(level.getBlockState(pos))) {
                 return InteractionResult.FAIL;
             }
             wrenchClickConsumed = true;
@@ -281,7 +284,6 @@ public class CalciumClient implements ClientModInitializer {
             List.of(BlockTintSources.constant(-1)),
             Blocks.SUGAR_CANE
         );
-
     }
 
 }

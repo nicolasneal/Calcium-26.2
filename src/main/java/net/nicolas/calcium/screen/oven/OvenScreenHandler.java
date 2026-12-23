@@ -1,10 +1,10 @@
 package net.nicolas.calcium.screen.oven;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.recipebook.ServerPlaceRecipe;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -13,14 +13,14 @@ import net.minecraft.world.entity.player.StackedItemContents;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.RecipeBookMenu;
 import net.minecraft.world.inventory.RecipeBookType;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.SimpleContainerData;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.StackedContentsCompatible;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
-import net.nicolas.calcium.core.Calcium;
 import net.nicolas.calcium.block.entity.OvenBlockEntity;
+import net.nicolas.calcium.core.Calcium;
 import net.nicolas.calcium.core.recipe.oven.OvenRecipe;
 import net.nicolas.calcium.core.recipe.oven.OvenRecipeInput;
 import net.nicolas.calcium.screen.BigResultSlot;
@@ -50,7 +50,6 @@ public class OvenScreenHandler extends RecipeBookMenu {
     }
 
     public OvenScreenHandler(int containerId, Inventory inventory, Container container, ContainerData data) {
-
         super(Calcium.OVEN_MENU, containerId);
         checkContainerSize(container, OvenBlockEntity.CONTAINER_SIZE);
         checkContainerDataCount(data, OvenBlockEntity.NUM_DATA_VALUES);
@@ -69,7 +68,6 @@ public class OvenScreenHandler extends RecipeBookMenu {
 
         this.addStandardInventorySlots(inventory, 8, 84);
         this.addDataSlots(data);
-
     }
 
     @Override public void fillCraftSlotsStackedContents(StackedItemContents stackedContents) {
@@ -91,12 +89,10 @@ public class OvenScreenHandler extends RecipeBookMenu {
     }
 
     @Override public ItemStack quickMoveStack(Player player, int slotIndex) {
-
         ItemStack newStack = ItemStack.EMPTY;
         Slot slot = this.slots.get(slotIndex);
 
         if (slot != null && slot.hasItem()) {
-
             ItemStack originalStack = slot.getItem();
             newStack = originalStack.copy();
 
@@ -136,15 +132,13 @@ public class OvenScreenHandler extends RecipeBookMenu {
             }
 
             slot.onTake(player, originalStack);
-
         }
 
         return newStack;
-
     }
 
-    protected boolean isFuel(ItemStack itemStack) {
-        return itemStack.has(DataComponents.COOKING_FUEL);
+    protected boolean isFuel(ItemStack stack) {
+        return stack.has(DataComponents.COOKING_FUEL);
     }
 
     public float getBurnProgress() {
@@ -170,7 +164,6 @@ public class OvenScreenHandler extends RecipeBookMenu {
     }
 
     @Override public RecipeBookMenu.PostPlaceAction handlePlacement(boolean useMaxItems, boolean allowDroppingItemsToClear, RecipeHolder<?> recipe, ServerLevel level, Inventory inventory) {
-
         List<Slot> ingredientSlots = this.getIngredientSlots();
         List<Slot> slotsToClear = Stream.concat(ingredientSlots.stream(), Stream.of(this.getResultSlot())).toList();
         RecipeHolder<OvenRecipe> ovenRecipe = (RecipeHolder<OvenRecipe>) recipe;
@@ -200,7 +193,6 @@ public class OvenScreenHandler extends RecipeBookMenu {
             useMaxItems,
             allowDroppingItemsToClear
         );
-
     }
 
     private static class OvenFuelSlot extends Slot implements TooltipSlot {
@@ -212,8 +204,8 @@ public class OvenScreenHandler extends RecipeBookMenu {
             this.menu = menu;
         }
 
-        @Override public boolean mayPlace(ItemStack itemStack) {
-            return this.menu.isFuel(itemStack);
+        @Override public boolean mayPlace(ItemStack stack) {
+            return this.menu.isFuel(stack);
         }
 
         @Override public Component getTooltip() {
@@ -232,7 +224,7 @@ public class OvenScreenHandler extends RecipeBookMenu {
             this.player = player;
         }
 
-        @Override public boolean mayPlace(ItemStack itemStack) {
+        @Override public boolean mayPlace(ItemStack stack) {
             return false;
         }
 
