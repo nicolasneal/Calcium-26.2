@@ -54,6 +54,7 @@ public class ModSounds {
         setSoundGroup(Blocks.DARK_OAK_SAPLING, BlockSoundSets.CHERRY_SAPLING);
         setSoundGroup(Blocks.MANGROVE_PROPAGULE, BlockSoundSets.CHERRY_SAPLING);
         setSoundGroup(Blocks.PALE_OAK_SAPLING, BlockSoundSets.CHERRY_SAPLING);
+        setSoundGroup(Blocks.POPLAR_SAPLING, BlockSoundSets.CHERRY_SAPLING);
 
         setSoundGroup(Blocks.RED_MUSHROOM_BLOCK, BlockSoundSets.WART_BLOCK);
         setSoundGroup(Blocks.BROWN_MUSHROOM_BLOCK, BlockSoundSets.WART_BLOCK);
@@ -161,7 +162,7 @@ public class ModSounds {
     }
 
     private static void setSoundGroup(Block block, ResourceKey<BlockSoundSet> sounds) {
-        ((BlockBehaviourAccessor) block).setBlockSoundSet(Optional.of(sounds));
+        ((BlockBehaviourAccessor) block).calcium$setBlockSoundSet(Optional.of(sounds));
     }
 
 }

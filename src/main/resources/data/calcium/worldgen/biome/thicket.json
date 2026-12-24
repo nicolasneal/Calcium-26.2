@@ -136,6 +136,15 @@
                 "max_inclusive": 3
               },
               "weight": 10
+            },
+            {
+              "type": "minecraft:wolf",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 2,
+                "max_inclusive": 4
+              },
+              "weight": 8
             }
           ],
           "monster": [
@@ -188,6 +197,15 @@
               "type": "minecraft:enderman",
               "count": 1,
               "weight": 4
+            },
+            {
+              "type": "minecraft:ocelot",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 3
+              },
+              "weight": 2
             }
           ],
           "underground_water_creature": [

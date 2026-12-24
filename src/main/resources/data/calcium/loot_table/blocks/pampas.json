@@ -12,14 +12,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "calcium:pampas",
-          "condition": {
-            "type": "minecraft:match_block",
-            "blocks": "calcium:pampas",
-            "state": {
-              "half": "lower"
-            }
-          }
+          "name": "calcium:pampas"
         }
       ]
     }

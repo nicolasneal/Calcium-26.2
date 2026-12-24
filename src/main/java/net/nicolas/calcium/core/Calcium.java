@@ -25,11 +25,14 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.nicolas.calcium.block.ModBlocks;
 import net.nicolas.calcium.block.WheatHalves;
@@ -83,6 +86,7 @@ public class Calcium implements ModInitializer {
     public static final MenuType<SnifferInventoryScreenHandler> SNIFFER_INVENTORY_MENU_CHESTED = Registry.register(BuiltInRegistries.MENU, Identifier.fromNamespaceAndPath("calcium", "sniffer_inventory_chested"), new MenuType<>((containerId, inventory) -> new SnifferInventoryScreenHandler(containerId, inventory, true), FeatureFlagSet.of(FeatureFlags.VANILLA)));
 
     @Override public void onInitialize() {
+
         // Class Initialization
 
         ModItems.initialize();
@@ -145,7 +149,7 @@ public class Calcium implements ModInitializer {
         };
         for (Block block : new Block[]{Blocks.FERN, Blocks.BUSH, Blocks.DEAD_BUSH, Blocks.RED_SHRUB, Blocks.FIREFLY_BUSH, Blocks.SWEET_BERRY_BUSH, Blocks.BROWN_MUSHROOM, Blocks.RED_MUSHROOM}) {
             for (BlockState state : block.getStateDefinition().getPossibleStates()) {
-                ((BlockStateBaseAccessor) state).setOffsetFunction(xzOffset);
+                ((BlockStateBaseAccessor) state).calcium$setOffsetFunction(xzOffset);
             }
         }
 
@@ -158,7 +162,7 @@ public class Calcium implements ModInitializer {
         };
         for (Block block : new Block[]{Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.SUNFLOWER, Blocks.SEAGRASS, Blocks.TALL_SEAGRASS, Blocks.KELP, Blocks.KELP_PLANT, ModBlocks.REEDS}) {
             for (BlockState state : block.getStateDefinition().getPossibleStates()) {
-                ((BlockStateBaseAccessor) state).setOffsetFunction(xyzOffset);
+                ((BlockStateBaseAccessor) state).calcium$setOffsetFunction(xyzOffset);
             }
         }
 
@@ -167,14 +171,23 @@ public class Calcium implements ModInitializer {
             return new Vec3(offset.x, offset.y * 0.625, offset.z);
         };
         for (BlockState state : ModBlocks.LAVENDER.getStateDefinition().getPossibleStates()) {
-            ((BlockStateBaseAccessor) state).setOffsetFunction(lavenderOffset);
+            ((BlockStateBaseAccessor) state).calcium$setOffsetFunction(lavenderOffset);
         }
 
         // Packed Mud Set Map Color
 
         for (Block block : new Block[]{Blocks.MUD_BRICKS, Blocks.MUD_BRICK_STAIRS, Blocks.MUD_BRICK_SLAB, Blocks.MUD_BRICK_WALL}) {
             for (BlockState state : block.getStateDefinition().getPossibleStates()) {
-                ((BlockStateBaseAccessor) state).setMapColor(MapColor.DIRT);
+                ((BlockStateBaseAccessor) state).calcium$setMapColor(MapColor.DIRT);
+            }
+        }
+
+        BlockBehaviour.StateArgumentPredicate<AABB> stairViewBlocking = ((BlockStateBaseAccessor) Blocks.STONE_BRICK_STAIRS.defaultBlockState()).calcium$getViewBlocking();
+        for (Block block : BuiltInRegistries.BLOCK) {
+            if (BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals("calcium") && (block instanceof StairBlock || block instanceof SlabBlock)) {
+                for (BlockState state : block.getStateDefinition().getPossibleStates()) {
+                    ((BlockStateBaseAccessor) state).calcium$setViewBlocking(stairViewBlocking);
+                }
             }
         }
 
@@ -207,6 +220,10 @@ public class Calcium implements ModInitializer {
         fireBlock.calcium$setFlammable(ModBlocks.LAVENDER, 60, 100);
         fireBlock.calcium$setFlammable(ModBlocks.REEDS, 60, 100);
         fireBlock.calcium$setFlammable(ModBlocks.WILLOW_SHELF, 30, 20);
+        fireBlock.calcium$setFlammable(ModBlocks.AZUREBERRY_VINES, 15, 60);
+        for (Block block : new Block[]{ModBlocks.BARLEY, ModBlocks.SEA_OATS, ModBlocks.PAMPAS, ModBlocks.BUSY_LIZZIE, ModBlocks.ICY_IRIS, ModBlocks.TALL_ICY_IRIS, ModBlocks.PONTEDERIA, ModBlocks.HIBISCUS, ModBlocks.POKER, ModBlocks.GUZMANIA, ModBlocks.MANEDROP, ModBlocks.CLOVERS, ModBlocks.WILD_WHEAT, ModBlocks.WILD_CARROT, ModBlocks.WILD_POTATO, ModBlocks.WILD_BEETROOT}) {
+            fireBlock.calcium$setFlammable(block, 60, 100);
+        }
 
         ((FabricBlockEntityType) BlockEntityTypes.SHELF).addValidBlock(ModBlocks.CHORUS_SHELF);
         ((FabricBlockEntityType) BlockEntityTypes.SHELF).addValidBlock(ModBlocks.WILLOW_SHELF);

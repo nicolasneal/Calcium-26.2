@@ -139,19 +139,19 @@
       "keyframes": [
         {
           "ticks": 133,
-          "value": -1
+          "value": "#FFFFFFFF"
         },
         {
           "ticks": 11867,
-          "value": -1
+          "value": "#FFFFFFFF"
         },
         {
           "ticks": 13670,
-          "value": -15132378
+          "value": "#FF191926"
         },
         {
           "ticks": 22330,
-          "value": -15132378
+          "value": "#FF191926"
         }
       ],
       "modifier": "multiply"

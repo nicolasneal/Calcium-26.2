@@ -12,14 +12,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:peony",
-          "condition": {
-            "type": "minecraft:match_block",
-            "blocks": "minecraft:peony",
-            "state": {
-              "half": "lower"
-            }
-          }
+          "name": "minecraft:peony"
         }
       ]
     }

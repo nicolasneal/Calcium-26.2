@@ -12,14 +12,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "calcium:manedrop",
-          "condition": {
-            "type": "minecraft:match_block",
-            "blocks": "calcium:manedrop",
-            "state": {
-              "half": "lower"
-            }
-          }
+          "name": "calcium:manedrop"
         }
       ]
     }

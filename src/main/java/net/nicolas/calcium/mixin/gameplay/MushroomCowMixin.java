@@ -22,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(MushroomCow.class)
 public abstract class MushroomCowMixin extends AbstractCow {
 
-    @Unique private int calcium$milkCooldown;
+    @Unique private int calcium$stewCooldown;
 
     protected MushroomCowMixin(EntityType<? extends AbstractCow> entityType, Level level) {
         super(entityType, level);
@@ -30,32 +30,32 @@ public abstract class MushroomCowMixin extends AbstractCow {
 
     @Override public void aiStep() {
         super.aiStep();
-        if (this.calcium$milkCooldown > 0) {
-            this.calcium$milkCooldown--;
+        if (this.calcium$stewCooldown > 0) {
+            this.calcium$stewCooldown--;
         }
     }
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
-    private void calcium$saveMilkCooldown(ValueOutput output, CallbackInfo ci) {
-        output.putInt("CalciumMilkCooldown", this.calcium$milkCooldown);
+    private void calcium$saveStewCooldown(ValueOutput output, CallbackInfo ci) {
+        output.putInt("CalciumStewCooldown", this.calcium$stewCooldown);
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
-    private void calcium$loadMilkCooldown(ValueInput input, CallbackInfo ci) {
-        this.calcium$milkCooldown = input.getIntOr("CalciumMilkCooldown", 0);
+    private void calcium$loadStewCooldown(ValueInput input, CallbackInfo ci) {
+        this.calcium$stewCooldown = input.getIntOr("CalciumStewCooldown", 0);
     }
 
     @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
-    private void calcium$gateMilking(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
+    private void calcium$gateStew(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
         ItemStack stack = player.getItemInHand(hand);
         if (!stack.is(Items.BOWL) || this.isBaby()) {
             return;
         }
-        if (this.calcium$milkCooldown > 0) {
+        if (this.calcium$stewCooldown > 0) {
             cir.setReturnValue(InteractionResult.PASS);
             return;
         }
-        this.calcium$milkCooldown = MilkingHelper.MILK_COOLDOWN_TICKS;
+        this.calcium$stewCooldown = MilkingHelper.MILK_COOLDOWN_TICKS;
     }
 
 }

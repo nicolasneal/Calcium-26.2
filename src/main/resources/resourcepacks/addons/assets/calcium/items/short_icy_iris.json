@@ -1,0 +1,10 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "calcium:item/short_icy_iris",
+    "tints": [
+      { "type": "calcium:biome", "kind": "grass" },
+      { "type": "minecraft:constant", "value": 16777215 }
+    ]
+  }
+}

@@ -49,6 +49,35 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1.0,
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:killed_by_player"
+          },
+          {
+            "type": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:flags": {
+                "is_baby": true
+              },
+              "minecraft:vehicle": {
+                "minecraft:entity_type": "minecraft:chicken"
+              }
+            }
+          }
+        ]
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:music_disc_lava_chicken"
+        }
+      ]
     }
   ],
   "random_sequence": "minecraft:entities/zombie"

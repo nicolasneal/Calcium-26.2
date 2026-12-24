@@ -15,7 +15,6 @@
         "type": "minecraft:biome",
         "biomes": [
           "minecraft:snowy_taiga",
-          "calcium:boreal_forest",
           "calcium:old_growth"
         ]
       },

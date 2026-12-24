@@ -32,7 +32,7 @@ public class CustomEnchantingScreen extends AbstractRecipeBookScreen<CustomEncha
         super.extractBackground(graphics);
 
         int x = this.leftPos;
-        int y = (this.height - this.imageHeight) / 2;
+        int y = this.topPos;
         graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 
         boolean mainInputOccupied = this.menu.slots.get(37).hasItem();
@@ -65,7 +65,7 @@ public class CustomEnchantingScreen extends AbstractRecipeBookScreen<CustomEncha
 
     @Override protected void init() {
         super.init();
-        this.titleLabelX = (this.imageWidth - font.width(title)) / 2;
+        this.titleLabelX = (this.imageWidth - this.font.width(this.title)) / 2;
     }
 
 }

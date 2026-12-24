@@ -1,7 +1,5 @@
 package net.nicolas.calcium.core.client.sound;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.core.BlockPos;
@@ -11,7 +9,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.material.FluidState;
 import net.nicolas.calcium.block.ModBlocks;
 
-@Environment(EnvType.CLIENT)
 public class EctoplasmSound extends AbstractTickableSoundInstance {
 
     private final LocalPlayer player;

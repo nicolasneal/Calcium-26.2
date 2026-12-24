@@ -6,6 +6,7 @@ import net.minecraft.client.particle.WaterDropParticle;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.ARGB;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -24,9 +25,7 @@ public abstract class SplashParticleMixin extends WaterDropParticle {
     @Inject(method = "<init>", at = @At("TAIL"))
     private void calcium$tintWithBiomeWaterColor(ClientLevel level, double x, double y, double z, double xa, double ya, double za, TextureAtlasSprite sprite, CallbackInfo ci) {
         int color = BiomeColors.getAverageWaterColor(level, BlockPos.containing(x, y, z));
-        this.rCol = ((color >> 16) & 0xFF) / 255.0F;
-        this.gCol = ((color >> 8) & 0xFF) / 255.0F;
-        this.bCol = (color & 0xFF) / 255.0F;
+        this.setColor(ARGB.redFloat(color), ARGB.greenFloat(color), ARGB.blueFloat(color));
         this.setAlpha(SPLASH_PARTICLE_ALPHA);
     }
 

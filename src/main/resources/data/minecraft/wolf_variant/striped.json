@@ -1,0 +1,28 @@
+{
+  "assets": {
+    "angry": "minecraft:entity/wolf/wolf_striped_angry",
+    "tame": "minecraft:entity/wolf/wolf_striped_tame",
+    "wild": "minecraft:entity/wolf/wolf_striped"
+  },
+  "baby_assets": {
+    "angry": "minecraft:entity/wolf/wolf_striped_angry_baby",
+    "tame": "minecraft:entity/wolf/wolf_striped_tame_baby",
+    "wild": "minecraft:entity/wolf/wolf_striped_baby"
+  },
+  "spawn_conditions": [
+    {
+      "condition": {
+        "type": "minecraft:biome",
+        "biomes": "#minecraft:is_badlands"
+      },
+      "priority": 1
+    },
+    {
+      "condition": {
+        "type": "minecraft:biome",
+        "biomes": "calcium:dry_forest"
+      },
+      "priority": 1
+    }
+  ]
+}

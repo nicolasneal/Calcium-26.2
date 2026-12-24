@@ -8,13 +8,22 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
+import net.minecraft.util.Util;
 import net.nicolas.calcium.entity.custom.Sunfish;
+import net.nicolas.calcium.entity.custom.SunfishVariant;
+
+import java.util.Map;
 
 public class SunfishRenderer extends MobRenderer<Sunfish, SunfishRenderState, SunfishModel> {
 
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath("calcium", "sunfish"), "main");
     public static final ModelLayerLocation BABY_LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath("calcium", "sunfish_baby"), "main");
     public static final ModelLayerLocation NEWBORN_LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath("calcium", "sunfish_newborn"), "main");
+
+    private static final Map<SunfishVariant, Identifier> ADULT_TEXTURES = textures("adult", "");
+    private static final Map<SunfishVariant, Identifier> RELAXED_TEXTURES = textures("adult", "_relaxed");
+    private static final Map<SunfishVariant, Identifier> BABY_TEXTURES = textures("baby", "");
+    private static final Map<SunfishVariant, Identifier> NEWBORN_TEXTURES = textures("newborn", "");
 
     private final SunfishModel adultModel;
     private final SunfishModel babyModel;
@@ -27,14 +36,17 @@ public class SunfishRenderer extends MobRenderer<Sunfish, SunfishRenderState, Su
         this.newbornModel = new SunfishModel(context.bakeLayer(NEWBORN_LAYER));
     }
 
+    private static Map<SunfishVariant, Identifier> textures(String age, String suffix) {
+        return Util.makeEnumMap(SunfishVariant.class, variant -> Identifier.fromNamespaceAndPath("calcium", "textures/entity/sunfish/" + age + "/sunfish_" + variant.variantName() + suffix + ".png"));
+    }
+
     @Override public Identifier getTextureLocation(SunfishRenderState state) {
-        String age = switch (state.sunfishAge) {
-            case -2 -> "newborn";
-            case -1 -> "baby";
-            default -> "adult";
+        Map<SunfishVariant, Identifier> textures = switch (state.sunfishAge) {
+            case -2 -> NEWBORN_TEXTURES;
+            case -1 -> BABY_TEXTURES;
+            default -> state.baskingProgress > 0.9F ? RELAXED_TEXTURES : ADULT_TEXTURES;
         };
-        String relaxed = state.sunfishAge == 0 && state.baskingProgress > 0.9F ? "_relaxed" : "";
-        return Identifier.fromNamespaceAndPath("calcium", "textures/entity/sunfish/" + age + "/sunfish_" + state.variant.variantName() + relaxed + ".png");
+        return textures.get(state.variant);
     }
 
     @Override public SunfishRenderState createRenderState() {

@@ -10,12 +10,10 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(Biome.class)
 public interface BiomeAccessor {
 
-    @Mutable
     @Accessor("attributes")
-    void calcium$setAttributes(EnvironmentAttributeMap attributes);
+    @Mutable void calcium$setAttributes(EnvironmentAttributeMap attributes);
 
-    @Mutable
     @Accessor("specialEffects")
-    void calcium$setSpecialEffects(BiomeSpecialEffects specialEffects);
+    @Mutable void calcium$setSpecialEffects(BiomeSpecialEffects specialEffects);
 
 }

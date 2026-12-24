@@ -12,8 +12,10 @@ import net.nicolas.calcium.screen.TradeSelectionAccess;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.ModifyArgs;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
@@ -73,6 +75,12 @@ public abstract class MerchantScreenMixin extends AbstractContainerScreen<Mercha
     @ModifyArg(method = "createScrollableLayout", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/ScrollableLayout;<init>(Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/gui/layouts/Layout;ILnet/minecraft/client/gui/components/AbstractScrollArea$ScrollbarSettings;ILnet/minecraft/client/gui/components/ScrollableLayout$ReserveStrategy;Lnet/minecraft/client/gui/narration/GroupNarration;)V"), index = 4)
     private int calcium$modifyScrollbarSpacing(int spacing) {
         return 4;
+    }
+
+
+    @ModifyConstant(method = "createScrollableLayout", constant = @Constant(intValue = 139))
+    private int calcium$fitLastTradeButton(int height) {
+        return 150;
     }
 
 }

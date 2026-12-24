@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "has_coal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:coal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "minecraft:crafting/dyes/black_dye_from_coal"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_coal"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:crafting/dyes/black_dye_from_coal"
+    ]
+  }
+}

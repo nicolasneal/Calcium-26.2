@@ -49,10 +49,10 @@ public class ModItems {
 
     // TRANSPORTATION (4)
 
-    public static final Item WILLOW_BOAT = register("willow_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(ModEntities.WILLOW_BOAT));
-    public static final Item WILLOW_CHEST_BOAT = register("willow_chest_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(ModEntities.WILLOW_CHEST_BOAT));
-    public static final Item CHORUS_BOAT = register("chorus_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(ModEntities.CHORUS_BOAT));
-    public static final Item CHORUS_CHEST_BOAT = register("chorus_chest_boat", BoatItem::new, new Item.Properties().stacksTo(1).spawns(ModEntities.CHORUS_CHEST_BOAT));
+    public static final Item WILLOW_BOAT = register("willow_boat", BoatItem::new, new Item.Properties().stacksTo(64).spawns(ModEntities.WILLOW_BOAT));
+    public static final Item WILLOW_CHEST_BOAT = register("willow_chest_boat", BoatItem::new, new Item.Properties().stacksTo(64).spawns(ModEntities.WILLOW_CHEST_BOAT));
+    public static final Item CHORUS_BOAT = register("chorus_boat", BoatItem::new, new Item.Properties().stacksTo(64).spawns(ModEntities.CHORUS_BOAT));
+    public static final Item CHORUS_CHEST_BOAT = register("chorus_chest_boat", BoatItem::new, new Item.Properties().stacksTo(64).spawns(ModEntities.CHORUS_CHEST_BOAT));
 
     // INGREDIENTS (19)
 

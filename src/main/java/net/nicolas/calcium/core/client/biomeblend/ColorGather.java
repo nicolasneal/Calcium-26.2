@@ -1,7 +1,7 @@
 package net.nicolas.calcium.core.client.biomeblend;
 
-import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.ColorResolver;
 import net.minecraft.world.level.Level;

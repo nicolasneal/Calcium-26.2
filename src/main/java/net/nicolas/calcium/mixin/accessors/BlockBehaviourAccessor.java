@@ -13,6 +13,6 @@ import java.util.Optional;
 public interface BlockBehaviourAccessor {
 
     @Accessor("blockSoundSet")
-    @Mutable void setBlockSoundSet(Optional<ResourceKey<BlockSoundSet>> blockSoundSet);
+    @Mutable void calcium$setBlockSoundSet(Optional<ResourceKey<BlockSoundSet>> blockSoundSet);
 
 }

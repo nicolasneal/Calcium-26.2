@@ -31,7 +31,7 @@ public abstract class SnifferRendererMixin extends AgeableMobRenderer<Sniffer, S
         this.addLayer(new SnifferChestLayer(this, new SnifferChestModel(context.bakeLayer(SnifferChestModel.LAYER))));
     }
 
-    @Inject(method = "extractRenderState*", at = @At("TAIL"))
+    @Inject(method = "extractRenderState(Lnet/minecraft/world/entity/animal/sniffer/Sniffer;Lnet/minecraft/client/renderer/entity/state/SnifferRenderState;F)V", at = @At("TAIL"))
     private void calcium$extractSaddle(Sniffer entity, SnifferRenderState state, float partialTicks, CallbackInfo ci) {
         ((SnifferSaddleAccess) state).calcium$setSaddle(entity.getItemBySlot(EquipmentSlot.SADDLE).copy());
         ((SnifferChestRenderAccess) state).calcium$setHasChest(((SnifferChestAccess) entity).calcium$hasChest());

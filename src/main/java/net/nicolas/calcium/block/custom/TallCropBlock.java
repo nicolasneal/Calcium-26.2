@@ -1,6 +1,7 @@
 package net.nicolas.calcium.block.custom;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
@@ -10,7 +11,9 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.DoublePlantBlock;
@@ -84,6 +87,13 @@ public class TallCropBlock extends DoublePlantBlock implements BonemealableBlock
 
     protected VoxelShape shapeStage3Upper() {
         return this.shapeStage2Upper();
+    }
+
+    @Override protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction directionToNeighbour, BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {
+        if (isDouble(state.getValue(AGE))) {
+            return super.updateShape(state, level, ticks, pos, directionToNeighbour, neighbourPos, neighbourState, random);
+        }
+        return state.canSurvive(level, pos) ? state : Blocks.AIR.defaultBlockState();
     }
 
     @Override protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {

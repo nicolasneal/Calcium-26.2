@@ -1,5 +1,8 @@
 package net.nicolas.calcium.mixin.client;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.mojang.blaze3d.platform.Window;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
@@ -12,6 +15,8 @@ import net.minecraft.client.gui.screens.options.OptionsScreen;
 import net.minecraft.client.gui.screens.options.OptionsSubScreen;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.Util;
 import net.nicolas.calcium.core.client.HudModeAccess;
 import net.nicolas.calcium.core.client.viewfinder.ViewfinderController;
 import org.spongepowered.asm.mixin.Final;
@@ -109,10 +114,10 @@ public abstract class HudMixin implements HudModeAccess {
         instance.pose().popMatrix();
     }
 
-    @Inject(method = "extractHotbarAndDecorations", at = @At("HEAD"), cancellable = true)
-    private void calcium$hideHotbarInViewfinder(GuiGraphicsExtractor graphics, CallbackInfo ci) {
-        if (ViewfinderController.isActive()) {
-            ci.cancel();
+    @WrapMethod(method = "extractHotbarAndDecorations")
+    private void calcium$hideHotbarInViewfinder(GuiGraphicsExtractor graphics, Operation<Void> original) {
+        if (!ViewfinderController.isActive()) {
+            original.call(graphics);
         }
     }
 
@@ -131,11 +136,34 @@ public abstract class HudMixin implements HudModeAccess {
         int top = (guiHeight - height) / 2;
         int right = left + width;
         int bottom = top + height;
+        this.calcium$extractVhsLines(graphics);
         graphics.blit(GuiPipeline.TEXTURED, VIEWFINDER_SCOPE_LOCATION, left, top, 0.0F, 0.0F, width, height, width, height);
         graphics.fill(GuiPipeline.DEFAULT, 0, bottom, guiWidth, guiHeight, -16777216);
         graphics.fill(GuiPipeline.DEFAULT, 0, 0, guiWidth, top, -16777216);
         graphics.fill(GuiPipeline.DEFAULT, 0, top, left, bottom, -16777216);
         graphics.fill(GuiPipeline.DEFAULT, right, top, guiWidth, bottom, -16777216);
+    }
+
+    @Unique private void calcium$extractVhsLines(GuiGraphicsExtractor graphics) {
+        Window window = Minecraft.getInstance().getWindow();
+        float guiScale = (float) window.getGuiScale();
+        int width = window.getWidth();
+        int height = window.getHeight();
+        int spacing = Math.max(3, height / 270);
+        long millis = Util.getMillis();
+        graphics.pose().pushMatrix();
+        graphics.pose().scale(1.0F / guiScale, 1.0F / guiScale);
+        for (int y = 0; y < height; y += spacing) {
+            graphics.fill(GuiPipeline.DEFAULT, 0, y, width, y + spacing / 2, 0x30000000);
+        }
+        RandomSource random = RandomSource.create(millis / 80L);
+        for (int i = 0; i < 4; i++) {
+            int x = random.nextInt(width);
+            int y = random.nextInt(height);
+            int length = width / 8 + random.nextInt(width / 4 + 1);
+            graphics.fill(GuiPipeline.DEFAULT, x, y, x + length, y + Math.max(1, spacing / 3), 0x16FFFFFF);
+        }
+        graphics.pose().popMatrix();
     }
 
 }

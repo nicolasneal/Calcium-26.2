@@ -1,0 +1,1451 @@
+{
+  "parent": "minecraft:adventure/sleep_in_bed",
+  "criteria": {
+    "calcium:tundra": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:tundra"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:ice_spikes": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:ice_spikes"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:snowfield": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:snowfield"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:boreal_forest": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:boreal_forest"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:old_growth": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:old_growth"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:steppe": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:steppe"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:moorland": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:moorland"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:taiga": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:taiga"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:redwoods": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:redwoods"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:meadow": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:meadow"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:dappled_forest": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:dappled_forest"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:pine_forest": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:pine_forest"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:plains": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:plains"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:sunflower_fields": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:sunflower_fields"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:lavender_fields": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:lavender_fields"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:oak_forest": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:oak_forest"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:flower_forest": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:flower_forest"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:birch_forest": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:birch_forest"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:roofed_forest": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:roofed_forest"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:pale_garden": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:pale_garden"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:prairie": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:prairie"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:woodland": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:woodland"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:rainforest": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:rainforest"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:shrubland": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:shrubland"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:savanna": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:savanna"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:thicket": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:thicket"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:jungle": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:jungle"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:bamboo_jungle": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:bamboo_jungle"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:badlands": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:badlands"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:desert": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:desert"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:veld": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:veld"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:dry_forest": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:dry_forest"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:dunes": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:dunes"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:hills": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:hills"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:cherry_grove": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:cherry_grove"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:mesa": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:mesa"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:plateau": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:plateau"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:frigid_peaks": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:frigid_peaks"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:snowy_peaks": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:snowy_peaks"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:rocky_peaks": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:rocky_peaks"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:desert_peaks": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:desert_peaks"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:torrid_peaks": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:torrid_peaks"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:bog": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:bog"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:fen": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:fen"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:marsh": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:marsh"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:willow_swamp": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:willow_swamp"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:mangrove_swamp": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:mangrove_swamp"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:frigid_shore": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:frigid_shore"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:bitter_shore": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:bitter_shore"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:cold_shore": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:cold_shore"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:beach": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:beach"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:frigid_shoal": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:frigid_shoal"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:bitter_shoal": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:bitter_shoal"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:cold_shoal": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:cold_shoal"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:seagrass_meadow": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:seagrass_meadow"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:sea_stacks": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:sea_stacks"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:shoal": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:shoal"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:coral_reef": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:coral_reef"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:frigid_kelp_forest": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:frigid_kelp_forest"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:frigid_marine_lawn": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:frigid_marine_lawn"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:frigid_rocky_flats": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:frigid_rocky_flats"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:bitter_kelp_forest": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:bitter_kelp_forest"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:bitter_marine_lawn": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:bitter_marine_lawn"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:bitter_rocky_flats": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:bitter_rocky_flats"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:cold_kelp_forest": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:cold_kelp_forest"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:cold_marine_lawn": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:cold_marine_lawn"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:cold_rocky_flats": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:cold_rocky_flats"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:kelp_forest": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:kelp_forest"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:marine_lawn": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:marine_lawn"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:rocky_flats": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:rocky_flats"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:frigid_abyssal_garden": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:frigid_abyssal_garden"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:frigid_hadal_basin": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:frigid_hadal_basin"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:frigid_deepwater_rubble": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:frigid_deepwater_rubble"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:bitter_abyssal_garden": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:bitter_abyssal_garden"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:bitter_hadal_basin": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:bitter_hadal_basin"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:bitter_deepwater_rubble": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:bitter_deepwater_rubble"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:abyssal_garden": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:abyssal_garden"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:hadal_basin": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:hadal_basin"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "calcium:deepwater_rubble": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "calcium:deepwater_rubble"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "minecraft:lush_caves": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "minecraft:lush_caves"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "minecraft:dripstone_caves": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "minecraft:dripstone_caves"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "minecraft:ice_caves": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "minecraft:ice_caves"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "minecraft:sulfur_caves": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "minecraft:sulfur_caves"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "minecraft:deep_dark": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "minecraft:deep_dark"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.adventure.adventuring_time.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "minecraft:diamond_boots"
+    },
+    "title": {
+      "translate": "advancements.adventure.adventuring_time.title"
+    }
+  },
+  "requirements": [
+    [
+      "calcium:tundra"
+    ],
+    [
+      "calcium:ice_spikes"
+    ],
+    [
+      "calcium:snowfield"
+    ],
+    [
+      "calcium:boreal_forest"
+    ],
+    [
+      "calcium:old_growth"
+    ],
+    [
+      "calcium:steppe"
+    ],
+    [
+      "calcium:moorland"
+    ],
+    [
+      "calcium:taiga"
+    ],
+    [
+      "calcium:redwoods"
+    ],
+    [
+      "calcium:meadow"
+    ],
+    [
+      "calcium:dappled_forest"
+    ],
+    [
+      "calcium:pine_forest"
+    ],
+    [
+      "calcium:plains"
+    ],
+    [
+      "calcium:sunflower_fields"
+    ],
+    [
+      "calcium:lavender_fields"
+    ],
+    [
+      "calcium:oak_forest"
+    ],
+    [
+      "calcium:flower_forest"
+    ],
+    [
+      "calcium:birch_forest"
+    ],
+    [
+      "calcium:roofed_forest"
+    ],
+    [
+      "calcium:pale_garden"
+    ],
+    [
+      "calcium:prairie"
+    ],
+    [
+      "calcium:woodland"
+    ],
+    [
+      "calcium:rainforest"
+    ],
+    [
+      "calcium:shrubland"
+    ],
+    [
+      "calcium:savanna"
+    ],
+    [
+      "calcium:thicket"
+    ],
+    [
+      "calcium:jungle"
+    ],
+    [
+      "calcium:bamboo_jungle"
+    ],
+    [
+      "calcium:badlands"
+    ],
+    [
+      "calcium:desert"
+    ],
+    [
+      "calcium:veld"
+    ],
+    [
+      "calcium:dry_forest"
+    ],
+    [
+      "calcium:dunes"
+    ],
+    [
+      "calcium:hills"
+    ],
+    [
+      "calcium:cherry_grove"
+    ],
+    [
+      "calcium:mesa"
+    ],
+    [
+      "calcium:plateau"
+    ],
+    [
+      "calcium:frigid_peaks"
+    ],
+    [
+      "calcium:snowy_peaks"
+    ],
+    [
+      "calcium:rocky_peaks"
+    ],
+    [
+      "calcium:desert_peaks"
+    ],
+    [
+      "calcium:torrid_peaks"
+    ],
+    [
+      "calcium:bog"
+    ],
+    [
+      "calcium:fen"
+    ],
+    [
+      "calcium:marsh"
+    ],
+    [
+      "calcium:willow_swamp"
+    ],
+    [
+      "calcium:mangrove_swamp"
+    ],
+    [
+      "calcium:frigid_shore"
+    ],
+    [
+      "calcium:bitter_shore"
+    ],
+    [
+      "calcium:cold_shore"
+    ],
+    [
+      "calcium:beach"
+    ],
+    [
+      "calcium:frigid_shoal"
+    ],
+    [
+      "calcium:bitter_shoal"
+    ],
+    [
+      "calcium:cold_shoal"
+    ],
+    [
+      "calcium:seagrass_meadow"
+    ],
+    [
+      "calcium:sea_stacks"
+    ],
+    [
+      "calcium:shoal"
+    ],
+    [
+      "calcium:coral_reef"
+    ],
+    [
+      "calcium:frigid_kelp_forest"
+    ],
+    [
+      "calcium:frigid_marine_lawn"
+    ],
+    [
+      "calcium:frigid_rocky_flats"
+    ],
+    [
+      "calcium:bitter_kelp_forest"
+    ],
+    [
+      "calcium:bitter_marine_lawn"
+    ],
+    [
+      "calcium:bitter_rocky_flats"
+    ],
+    [
+      "calcium:cold_kelp_forest"
+    ],
+    [
+      "calcium:cold_marine_lawn"
+    ],
+    [
+      "calcium:cold_rocky_flats"
+    ],
+    [
+      "calcium:kelp_forest"
+    ],
+    [
+      "calcium:marine_lawn"
+    ],
+    [
+      "calcium:rocky_flats"
+    ],
+    [
+      "calcium:frigid_abyssal_garden"
+    ],
+    [
+      "calcium:frigid_hadal_basin"
+    ],
+    [
+      "calcium:frigid_deepwater_rubble"
+    ],
+    [
+      "calcium:bitter_abyssal_garden"
+    ],
+    [
+      "calcium:bitter_hadal_basin"
+    ],
+    [
+      "calcium:bitter_deepwater_rubble"
+    ],
+    [
+      "calcium:abyssal_garden"
+    ],
+    [
+      "calcium:hadal_basin"
+    ],
+    [
+      "calcium:deepwater_rubble"
+    ],
+    [
+      "minecraft:lush_caves"
+    ],
+    [
+      "minecraft:dripstone_caves"
+    ],
+    [
+      "minecraft:ice_caves"
+    ],
+    [
+      "minecraft:sulfur_caves"
+    ],
+    [
+      "minecraft:deep_dark"
+    ]
+  ],
+  "rewards": {
+    "experience": 500
+  },
+  "sends_telemetry_event": true
+}

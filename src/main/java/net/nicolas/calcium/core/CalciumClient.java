@@ -5,6 +5,8 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel;
+import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
+import net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
@@ -12,13 +14,19 @@ import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorResolverRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
 import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Options;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.model.animal.sniffer.SnifferModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.object.boat.BoatModel;
@@ -39,6 +47,7 @@ import net.minecraft.world.entity.animal.sniffer.Sniffer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.nicolas.calcium.block.ModBlocks;
@@ -49,6 +58,7 @@ import net.nicolas.calcium.core.client.CalciumConfig;
 import net.nicolas.calcium.core.client.color.BiomeItemTintSource;
 import net.nicolas.calcium.core.client.color.ModBlockTintSources;
 import net.nicolas.calcium.core.client.environment.UnderwaterDepth;
+import net.nicolas.calcium.core.client.model.LeavesModel;
 import net.nicolas.calcium.core.client.model.TopVariantModel;
 import net.nicolas.calcium.core.client.monitor.MonitorStaticSoundHandler;
 import net.nicolas.calcium.core.client.particle.EctoplasmRayParticle;
@@ -59,6 +69,7 @@ import net.nicolas.calcium.core.client.viewfinder.ViewfinderController;
 import net.nicolas.calcium.core.client.viewfinder.ViewfinderModel;
 import net.nicolas.calcium.core.network.OpenSnifferInventoryPayload;
 import net.nicolas.calcium.core.network.RotateExtraSlotsPayload;
+import net.nicolas.calcium.core.network.ViewfinderViewStatePayload;
 import net.nicolas.calcium.core.particle.ModParticleTypes;
 import net.nicolas.calcium.entity.ModEntities;
 import net.nicolas.calcium.entity.client.giantclam.GiantClamModel;
@@ -74,7 +85,9 @@ import net.nicolas.calcium.screen.oven.OvenScreen;
 import net.nicolas.calcium.screen.sniffer.SnifferInventoryScreen;
 import net.nicolas.calcium.screen.sniffer.SnifferInventoryScreenHandler;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Stream;
 
     // This class stores miscellaneous client-side functions.
 
@@ -98,6 +111,24 @@ public class CalciumClient implements ClientModInitializer {
         KeyMappingHelper.registerKeyMapping(ROTATE_EXTRA_SLOTS_KEY);
         KeyMappingHelper.registerKeyMapping(SORT_INVENTORY_KEY);
         BiomeColorScreen.register();
+
+        ScreenEvents.BEFORE_INIT.register((client, screen, width, height) -> {
+            if (screen instanceof AbstractContainerScreen<?>) {
+                ScreenKeyboardEvents.allowKeyPress(screen).register((current, event) -> {
+                    if (event.key() != InputConstants.KEY_SPACE) {
+                        return true;
+                    }
+                    if (!isInventoryKey(client.options, event)) {
+                        return false;
+                    }
+                    if (current.getFocused() instanceof AbstractButton) {
+                        current.setFocused(null);
+                    }
+                    return true;
+                });
+                ScreenKeyboardEvents.allowKeyRelease(screen).register((current, event) -> event.key() != InputConstants.KEY_SPACE || isInventoryKey(client.options, event));
+            }
+        });
 
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             ViewfinderController.reset();
@@ -162,26 +193,25 @@ public class CalciumClient implements ClientModInitializer {
         ParticleProviderRegistry.getInstance().register(ModParticleTypes.ECTOPLASM_SPLASH, SplashParticle.Provider::new);
 
         UseBlockCallback.EVENT.register((player, level, hand, hitResult) -> {
-            if (!level.isClientSide() || hand != InteractionHand.MAIN_HAND || !player.getMainHandItem().isEmpty()) {
+            if (!level.isClientSide() || hand != InteractionHand.MAIN_HAND) {
                 return InteractionResult.PASS;
             }
             BlockEntity blockEntity = level.getBlockEntity(hitResult.getBlockPos());
-            if (blockEntity instanceof ViewfinderBlockEntity viewfinder) {
+            if (blockEntity instanceof ViewfinderBlockEntity viewfinder && player.getMainHandItem().isEmpty()) {
                 ViewfinderController.startLooking(viewfinder);
                 return InteractionResult.SUCCESS;
             }
-            if (blockEntity instanceof MonitorBlockEntity monitor && !player.isShiftKeyDown() && monitor.getBlockState().getValue(BlockStateProperties.POWERED)) {
-                ViewfinderBlockEntity linkedViewfinder = monitor.getLinkedViewfinder();
-                if (linkedViewfinder != null) {
-                    ViewfinderController.startLooking(linkedViewfinder, monitor.getBlockPos());
-                    return InteractionResult.SUCCESS;
-                }
+            if (blockEntity instanceof MonitorBlockEntity monitor && !player.isShiftKeyDown() && monitor.getBlockState().getValue(BlockStateProperties.POWERED) && monitor.canView()) {
+                ViewfinderController.requestRemoteView(monitor.getBlockPos());
+                return InteractionResult.SUCCESS;
             }
             return InteractionResult.PASS;
         });
 
+        ClientPlayNetworking.registerGlobalReceiver(ViewfinderViewStatePayload.TYPE, (payload, context) -> ViewfinderController.onRemoteViewState(payload.viewfinderPos()));
+
         ClientTickEvents.START_CLIENT_TICK.register(client -> {
-            if (!ViewfinderController.isActive()) {
+            if (!ViewfinderController.isActive() && !ViewfinderController.isRemoteViewStarted()) {
                 return;
             }
             if (client.options.keyInventory.consumeClick()) {
@@ -205,6 +235,7 @@ public class CalciumClient implements ClientModInitializer {
         ColorResolverRegistry.register(ModBlockTintSources.DIRT_RESOLVER);
         Registry.register(BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, Identifier.fromNamespaceAndPath("calcium", "biome"), BiomeItemTintSource.MAP_CODEC);
         CustomUnbakedBlockStateModel.register(Identifier.fromNamespaceAndPath("calcium", "top_variant"), TopVariantModel.Unbaked.CODEC);
+        ModelLoadingPlugin.register(context -> context.modifyBlockModelAfterBake().register(ModelModifier.WRAP_PHASE, (model, modelContext) -> modelContext.state().getBlock() instanceof LeavesBlock ? new LeavesModel(model) : model));
 
         BlockColorRegistry.register(List.of(BlockTintSources.stem()), ModBlocks.WILD_PUMPKIN_STEM, ModBlocks.WILD_MELON_STEM);
         BlockColorRegistry.register(List.of(BlockTintSources.constant(-2046180)), ModBlocks.ATTACHED_WILD_PUMPKIN_STEM, ModBlocks.ATTACHED_WILD_MELON_STEM);
@@ -238,6 +269,8 @@ public class CalciumClient implements ClientModInitializer {
             Blocks.LILAC,
             Blocks.PEONY,
             ModBlocks.PONTEDERIA,
+            ModBlocks.ICY_IRIS,
+            ModBlocks.TALL_ICY_IRIS,
             ModBlocks.HIBISCUS,
             ModBlocks.POKER,
             ModBlocks.LAVENDER
@@ -284,6 +317,13 @@ public class CalciumClient implements ClientModInitializer {
             List.of(BlockTintSources.constant(-1)),
             Blocks.SUGAR_CANE
         );
+    }
+
+    private static boolean isInventoryKey(Options options, KeyEvent event) {
+        return Stream.concat(
+                Stream.of(options.keyInventory, options.keyDrop, options.keyPickItem, options.keySwapOffhand, TOGGLE_RECIPE_BOOK_KEY, SORT_INVENTORY_KEY),
+                Arrays.stream(options.keyHotbarSlots)
+        ).anyMatch(key -> key.matches(event));
     }
 
 }

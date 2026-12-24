@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -367,6 +368,7 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
                 player.giveExperienceLevels(-xpCost);
             }
 
+            player.awardStat(Stats.ENCHANT_ITEM);
             if (player instanceof ServerPlayer serverPlayer) {
                 CriteriaTriggers.ENCHANTED_ITEM.trigger(serverPlayer, stack, xpCost);
             }

@@ -12,14 +12,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "calcium:flowering_wisp",
-          "condition": {
-            "type": "minecraft:match_block",
-            "blocks": "calcium:flowering_wisp",
-            "state": {
-              "half": "lower"
-            }
-          }
+          "name": "calcium:flowering_wisp"
         }
       ]
     }

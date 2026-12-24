@@ -119,13 +119,6 @@
             "state": {
               "age": "3"
             }
-          },
-          {
-            "type": "minecraft:match_block",
-            "blocks": "calcium:manedrop_crop",
-            "state": {
-              "half": "lower"
-            }
           }
         ]
       },
@@ -138,5 +131,5 @@
       "rolls": 1.0
     }
   ],
-  "random_sequence": "minecraft:blocks/pitcher_crop"
+  "random_sequence": "calcium:blocks/manedrop_crop"
 }

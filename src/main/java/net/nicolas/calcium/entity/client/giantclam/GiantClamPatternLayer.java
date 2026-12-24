@@ -7,10 +7,15 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
+import net.minecraft.util.Util;
 import net.minecraft.world.item.component.FireworkExplosion;
 import net.nicolas.calcium.entity.custom.GiantClamVariant;
 
+import java.util.Map;
+
 public class GiantClamPatternLayer extends RenderLayer<GiantClamRenderState, GiantClamModel> {
+
+    private static final Map<GiantClamVariant.Pattern, Identifier> TEXTURES = Util.makeEnumMap(GiantClamVariant.Pattern.class, pattern -> Identifier.fromNamespaceAndPath("calcium", "textures/entity/clam/giant_clam_" + pattern.patternName() + ".png"));
 
     private final GiantClamModel model;
 
@@ -24,10 +29,9 @@ public class GiantClamPatternLayer extends RenderLayer<GiantClamRenderState, Gia
             return;
         }
 
-        Identifier texture = Identifier.fromNamespaceAndPath("calcium", "textures/entity/clam/giant_clam_" + state.pattern.patternName() + ".png");
         int fireworkColor = FireworkExplosion.defaultFireworkTint(state.dyeColor);
         this.model.setupAnim(state);
-        coloredCutoutModelCopyLayerRender(this.model, texture, poseStack, submitNodeCollector, lightCoords, state, ARGB.opaque(fireworkColor), 1);
+        coloredCutoutModelCopyLayerRender(this.model, TEXTURES.get(state.pattern), poseStack, submitNodeCollector, lightCoords, state, ARGB.opaque(fireworkColor), 1);
     }
 
 }

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "shadoline_ingot",
+  "ingredients": [
+    "calcium:shadoline_block"
+  ],
+  "result": {
+    "id": "calcium:shadoline_ingot",
+    "count": 4
+  }
+}

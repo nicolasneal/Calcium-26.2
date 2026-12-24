@@ -39,11 +39,11 @@ public class GiantClam extends Mob {
 
     private static final EntityDataAccessor<Integer> DATA_VARIANT = SynchedEntityData.defineId(GiantClam.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> ANCHORED = SynchedEntityData.defineId(GiantClam.class, EntityDataSerializers.BOOLEAN);
-    private static final EntityDataAccessor<Integer> OPEN_TICKS = SynchedEntityData.defineId(GiantClam.class, EntityDataSerializers.INT);
     private static final byte EVENT_PLAY_OPEN_ANIMATION = 8;
 
     public final AnimationState anchoringAnimationState = new AnimationState();
     public final AnimationState openAnimationState = new AnimationState();
+    private int openTicks;
 
     public GiantClam(EntityType<? extends Mob> entityType, Level level) {
         super(entityType, level);
@@ -136,7 +136,6 @@ public class GiantClam extends Mob {
         super.defineSynchedData(builder);
         builder.define(DATA_VARIANT, 0);
         builder.define(ANCHORED, false);
-        builder.define(OPEN_TICKS, 0);
     }
 
     @Override public void onSyncedDataUpdated(EntityDataAccessor<?> accessor) {
@@ -165,11 +164,11 @@ public class GiantClam extends Mob {
     }
 
     public int getOpenTicks() {
-        return this.entityData.get(OPEN_TICKS);
+        return this.openTicks;
     }
 
     public void setOpenTicks(int ticks) {
-        this.entityData.set(OPEN_TICKS, ticks);
+        this.openTicks = ticks;
     }
 
     public boolean isAnchored() {

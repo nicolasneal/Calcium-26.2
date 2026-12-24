@@ -12,14 +12,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:pitcher_plant",
-          "condition": {
-            "type": "minecraft:match_block",
-            "blocks": "minecraft:pitcher_plant",
-            "state": {
-              "half": "lower"
-            }
-          }
+          "name": "minecraft:pitcher_plant"
         }
       ]
     }

@@ -79,6 +79,7 @@ public final class DayCycle {
         }
         WeatherData weather = level.getWeatherData();
         if (weather.getClearWeatherTime() > 0) {
+            weather.setClearWeatherTime(Math.max(1, weather.getClearWeatherTime() - extraTicks));
             return;
         }
         if (weather.getThunderTime() > 0) {

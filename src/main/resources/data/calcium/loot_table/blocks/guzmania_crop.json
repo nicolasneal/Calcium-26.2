@@ -119,13 +119,6 @@
             "state": {
               "age": "3"
             }
-          },
-          {
-            "type": "minecraft:match_block",
-            "blocks": "calcium:guzmania_crop",
-            "state": {
-              "half": "lower"
-            }
           }
         ]
       },

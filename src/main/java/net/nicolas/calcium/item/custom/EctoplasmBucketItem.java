@@ -18,11 +18,11 @@ public class EctoplasmBucketItem extends BucketItem {
         super(fluid, properties);
     }
 
-public static boolean evaporatesIn(Level level) {
-    return level.dimension() == Level.OVERWORLD || level.dimension() == Level.END;
-}
+    public static boolean evaporatesIn(Level level) {
+        return level.dimension() == Level.OVERWORLD || level.dimension() == Level.END;
+    }
 
-@Override protected void playEmptySound(@Nullable LivingEntity user, LevelAccessor level, BlockPos pos) {
+    @Override protected void playEmptySound(@Nullable LivingEntity user, LevelAccessor level, BlockPos pos) {
         level.playSound(user, pos, ModSoundGroups.ECTOPLASM_BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
         level.gameEvent(user, GameEvent.FLUID_PLACE, pos);
     }

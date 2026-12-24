@@ -48,12 +48,16 @@ public abstract class CakeBlockMixin {
 
     @Inject(method = "useWithoutItem", at = @At("HEAD"))
     private void calcium$beginCakeEatAttempt(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
-        CakeEatingState.begin();
+        if (level.isClientSide()) {
+            CakeEatingState.begin();
+        }
     }
 
     @Inject(method = "useWithoutItem", at = @At("RETURN"))
     private void calcium$endCakeEatAttempt(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult, CallbackInfoReturnable<InteractionResult> cir) {
-        CakeEatingState.end();
+        if (level.isClientSide()) {
+            CakeEatingState.end();
+        }
     }
 
     @Inject(method = "useItemOn", at = @At("HEAD"), cancellable = true)

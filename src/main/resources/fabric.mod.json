@@ -15,8 +15,7 @@
   "icon": "assets/calcium/icon.png",
   "environment": "*",
   "mixins": [
-    "calcium.mixins.json",
-    "calcium.sodium.mixins.json"
+    "calcium.mixins.json"
   ],
   "entrypoints": {
     "main": [

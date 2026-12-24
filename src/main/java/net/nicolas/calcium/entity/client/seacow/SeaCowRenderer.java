@@ -7,12 +7,19 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Util;
 import net.nicolas.calcium.entity.custom.SeaCow;
+import net.nicolas.calcium.entity.custom.SeaCowVariant;
+
+import java.util.Map;
 
 public class SeaCowRenderer extends MobRenderer<SeaCow, SeaCowRenderState, SeaCowModel> {
 
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath("calcium", "sea_cow"), "main");
     public static final ModelLayerLocation BABY_LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath("calcium", "sea_cow_baby"), "main");
+
+    private static final Map<SeaCowVariant, Identifier> ADULT_TEXTURES = textures("");
+    private static final Map<SeaCowVariant, Identifier> BABY_TEXTURES = textures("_baby");
 
     private final SeaCowModel adultModel;
     private final SeaCowModel babyModel;
@@ -23,9 +30,12 @@ public class SeaCowRenderer extends MobRenderer<SeaCow, SeaCowRenderState, SeaCo
         this.babyModel = new SeaCowModel(context.bakeLayer(BABY_LAYER));
     }
 
+    private static Map<SeaCowVariant, Identifier> textures(String suffix) {
+        return Util.makeEnumMap(SeaCowVariant.class, variant -> Identifier.fromNamespaceAndPath("calcium", "textures/entity/sea_cow/sea_cow_" + variant.variantName() + suffix + ".png"));
+    }
+
     @Override public Identifier getTextureLocation(SeaCowRenderState state) {
-        String baby = state.isBaby ? "_baby" : "";
-        return Identifier.fromNamespaceAndPath("calcium", "textures/entity/sea_cow/sea_cow_" + state.variant.variantName() + baby + ".png");
+        return (state.isBaby ? BABY_TEXTURES : ADULT_TEXTURES).get(state.variant);
     }
 
     @Override public SeaCowRenderState createRenderState() {

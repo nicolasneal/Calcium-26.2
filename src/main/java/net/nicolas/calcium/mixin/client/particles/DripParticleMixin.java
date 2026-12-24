@@ -6,6 +6,7 @@ import net.minecraft.client.particle.Particle;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.RandomSource;
 import net.nicolas.calcium.core.client.particle.TranslucentParticle;
 import net.nicolas.calcium.mixin.accessors.SingleQuadParticleAccessor;
@@ -32,8 +33,8 @@ public abstract class DripParticleMixin {
     private void calcium$tintWithBiomeWaterColor(SimpleParticleType options, ClientLevel level, double x, double y, double z, double xAux, double yAux, double zAux, RandomSource random, CallbackInfoReturnable<Particle> cir) {
         if (cir.getReturnValue() instanceof DripParticle dripParticle) {
             int color = BiomeColors.getAverageWaterColor(level, BlockPos.containing(x, y, z));
-            dripParticle.setColor(((color >> 16) & 0xFF) / 255.0F, ((color >> 8) & 0xFF) / 255.0F, (color & 0xFF) / 255.0F);
-            ((SingleQuadParticleAccessor) dripParticle).setParticleAlpha(DRIP_PARTICLE_ALPHA);
+            dripParticle.setColor(ARGB.redFloat(color), ARGB.greenFloat(color), ARGB.blueFloat(color));
+            ((SingleQuadParticleAccessor) dripParticle).calcium$setParticleAlpha(DRIP_PARTICLE_ALPHA);
             ((TranslucentParticle) dripParticle).calcium$setTranslucent(true);
         }
     }

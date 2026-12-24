@@ -1,62 +1,122 @@
 {
   "variants": {
-    "facing=north,powered=false,connected=false": {
+    "facing=north,powered=false,connected=false,has_card=false": {
       "model": "calcium:block/monitor_unpowered"
     },
-    "facing=north,powered=false,connected=true": {
+    "facing=north,powered=false,connected=false,has_card=true": {
       "model": "calcium:block/monitor_unpowered"
     },
-    "facing=south,powered=false,connected=false": {
+    "facing=north,powered=false,connected=true,has_card=false": {
+      "model": "calcium:block/monitor_unpowered"
+    },
+    "facing=north,powered=false,connected=true,has_card=true": {
+      "model": "calcium:block/monitor_unpowered"
+    },
+    "facing=south,powered=false,connected=false,has_card=false": {
       "model": "calcium:block/monitor_unpowered",
       "y": 180
     },
-    "facing=south,powered=false,connected=true": {
+    "facing=south,powered=false,connected=false,has_card=true": {
       "model": "calcium:block/monitor_unpowered",
       "y": 180
     },
-    "facing=west,powered=false,connected=false": {
+    "facing=south,powered=false,connected=true,has_card=false": {
+      "model": "calcium:block/monitor_unpowered",
+      "y": 180
+    },
+    "facing=south,powered=false,connected=true,has_card=true": {
+      "model": "calcium:block/monitor_unpowered",
+      "y": 180
+    },
+    "facing=west,powered=false,connected=false,has_card=false": {
       "model": "calcium:block/monitor_unpowered",
       "y": 270
     },
-    "facing=west,powered=false,connected=true": {
+    "facing=west,powered=false,connected=false,has_card=true": {
       "model": "calcium:block/monitor_unpowered",
       "y": 270
     },
-    "facing=east,powered=false,connected=false": {
+    "facing=west,powered=false,connected=true,has_card=false": {
+      "model": "calcium:block/monitor_unpowered",
+      "y": 270
+    },
+    "facing=west,powered=false,connected=true,has_card=true": {
+      "model": "calcium:block/monitor_unpowered",
+      "y": 270
+    },
+    "facing=east,powered=false,connected=false,has_card=false": {
       "model": "calcium:block/monitor_unpowered",
       "y": 90
     },
-    "facing=east,powered=false,connected=true": {
+    "facing=east,powered=false,connected=false,has_card=true": {
       "model": "calcium:block/monitor_unpowered",
       "y": 90
     },
-    "facing=north,powered=true,connected=false": {
+    "facing=east,powered=false,connected=true,has_card=false": {
+      "model": "calcium:block/monitor_unpowered",
+      "y": 90
+    },
+    "facing=east,powered=false,connected=true,has_card=true": {
+      "model": "calcium:block/monitor_unpowered",
+      "y": 90
+    },
+    "facing=north,powered=true,connected=false,has_card=false": {
       "model": "calcium:block/monitor_powered"
     },
-    "facing=north,powered=true,connected=true": {
+    "facing=north,powered=true,connected=false,has_card=true": {
+      "model": "calcium:block/monitor_static"
+    },
+    "facing=north,powered=true,connected=true,has_card=false": {
       "model": "calcium:block/monitor_connected"
     },
-    "facing=south,powered=true,connected=false": {
+    "facing=north,powered=true,connected=true,has_card=true": {
+      "model": "calcium:block/monitor_connected"
+    },
+    "facing=south,powered=true,connected=false,has_card=false": {
       "model": "calcium:block/monitor_powered",
       "y": 180
     },
-    "facing=south,powered=true,connected=true": {
+    "facing=south,powered=true,connected=false,has_card=true": {
+      "model": "calcium:block/monitor_static",
+      "y": 180
+    },
+    "facing=south,powered=true,connected=true,has_card=false": {
       "model": "calcium:block/monitor_connected",
       "y": 180
     },
-    "facing=west,powered=true,connected=false": {
+    "facing=south,powered=true,connected=true,has_card=true": {
+      "model": "calcium:block/monitor_connected",
+      "y": 180
+    },
+    "facing=west,powered=true,connected=false,has_card=false": {
       "model": "calcium:block/monitor_powered",
       "y": 270
     },
-    "facing=west,powered=true,connected=true": {
+    "facing=west,powered=true,connected=false,has_card=true": {
+      "model": "calcium:block/monitor_static",
+      "y": 270
+    },
+    "facing=west,powered=true,connected=true,has_card=false": {
       "model": "calcium:block/monitor_connected",
       "y": 270
     },
-    "facing=east,powered=true,connected=false": {
+    "facing=west,powered=true,connected=true,has_card=true": {
+      "model": "calcium:block/monitor_connected",
+      "y": 270
+    },
+    "facing=east,powered=true,connected=false,has_card=false": {
       "model": "calcium:block/monitor_powered",
       "y": 90
     },
-    "facing=east,powered=true,connected=true": {
+    "facing=east,powered=true,connected=false,has_card=true": {
+      "model": "calcium:block/monitor_static",
+      "y": 90
+    },
+    "facing=east,powered=true,connected=true,has_card=false": {
+      "model": "calcium:block/monitor_connected",
+      "y": 90
+    },
+    "facing=east,powered=true,connected=true,has_card=true": {
       "model": "calcium:block/monitor_connected",
       "y": 90
     }

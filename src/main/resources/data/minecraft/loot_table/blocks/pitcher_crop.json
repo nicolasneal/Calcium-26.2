@@ -140,13 +140,6 @@
                     }
                   },
                   {
-                    "type": "minecraft:match_block",
-                    "blocks": "minecraft:pitcher_crop",
-                    "state": {
-                      "half": "lower"
-                    }
-                  },
-                  {
                     "type": "minecraft:match_tool",
                     "predicate": {
                       "items": "minecraft:shears"

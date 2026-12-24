@@ -42,7 +42,8 @@ public abstract class MinecraftMixin {
         LocalPlayer player = client.player;
 
         if (player != null && player.isSleeping()) {
-            boolean sneakPressed = InputConstants.isKeyDown(InputConstants.getKey(client.options.keyShift.saveString()).getValue());
+            InputConstants.Key sneakKey = InputConstants.getKey(client.options.keyShift.saveString());
+            boolean sneakPressed = sneakKey.getType() == InputConstants.Type.MOUSE ? client.options.keyShift.isDown() : InputConstants.isKeyDown(sneakKey.getValue());
             boolean perspectivePressed = client.options.keyTogglePerspective.isDown();
 
             for (KeyMapping key : client.options.keyMappings) {

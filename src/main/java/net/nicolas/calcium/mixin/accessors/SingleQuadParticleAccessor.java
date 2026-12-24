@@ -9,6 +9,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface SingleQuadParticleAccessor {
 
     @Accessor("alpha")
-    @Mutable void setParticleAlpha(float alpha);
+    @Mutable void calcium$setParticleAlpha(float alpha);
 
 }

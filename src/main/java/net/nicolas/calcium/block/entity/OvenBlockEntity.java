@@ -164,6 +164,10 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
             OvenRecipeInput input = hasIngredients ? entity.getRecipeInput() : null;
             RecipeHolder<OvenRecipe> recipe = input != null ? entity.quickCheck.getRecipeFor(input, level).orElse(null) : null;
             ItemStack bakeResult = recipe != null ? recipe.value().assemble(input) : ItemStack.EMPTY;
+            if (recipe != null && entity.cookingTotalTime != recipe.value().cookingTime()) {
+                entity.cookingTotalTime = recipe.value().cookingTime();
+                entity.cookingTimer = 0;
+            }
             if (!bakeResult.isEmpty() && canBake(entity.items, entity.getMaxStackSize(), bakeResult)) {
                 if (!isLit) {
                     int newLitTime = ResolvableInt.getFromItem(fuel, DataComponents.COOKING_FUEL, CookingFuel::burnTime, entity.getLootContext(level), 0);
@@ -177,9 +181,8 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
                 }
                 if (isLit) {
                     entity.cookingTimer++;
-                    if (entity.cookingTimer == entity.cookingTotalTime) {
+                    if (entity.cookingTimer >= entity.cookingTotalTime) {
                         entity.cookingTimer = 0;
-                        entity.cookingTotalTime = recipe.value().cookingTime();
                         bake(entity.items, recipe.value(), bakeResult);
                         entity.setRecipeUsed(recipe);
                         changed = true;

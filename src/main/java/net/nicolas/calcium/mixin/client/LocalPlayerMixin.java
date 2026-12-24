@@ -59,7 +59,7 @@ public abstract class LocalPlayerMixin {
         }
         LocalPlayer player = (LocalPlayer) (Object) this;
         player.input.keyPresses = Input.EMPTY;
-        ((ClientInputAccessor) (Object) player.input).setMoveVector(Vec2.ZERO);
+        ((ClientInputAccessor) (Object) player.input).calcium$setMoveVector(Vec2.ZERO);
     }
 
 }

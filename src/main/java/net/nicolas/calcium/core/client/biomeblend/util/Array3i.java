@@ -92,7 +92,7 @@ public final class Array3i {
     }
 
     public static int getSize(int dimX, int dimY, int dimZ) {
-        return 1 * dimX * dimY * dimZ;
+        return dimX * dimY * dimZ;
     }
 
     public static int[] ensureCapacity(int[] value, int dimX, int dimY, int dimZ) {

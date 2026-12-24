@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "calcium:block/plants/short_icy_iris_stem",
+    "layer1": "calcium:block/plants/short_icy_iris_flower"
+  }
+}

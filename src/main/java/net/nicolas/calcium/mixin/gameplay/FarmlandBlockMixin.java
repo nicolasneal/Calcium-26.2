@@ -24,12 +24,12 @@ public abstract class FarmlandBlockMixin {
     @Shadow public abstract void turnToBaseBlock(Entity entity, BlockState state, Level level, BlockPos pos);
 
     @Invoker("isNearWater")
-    private static boolean invokeIsWaterNearby(LevelReader level, BlockPos pos) {
+    private static boolean calcium$isNearWater(LevelReader level, BlockPos pos) {
         throw new AssertionError();
     }
 
     @Invoker("shouldMaintainFarmland")
-    private static boolean invokeHasCrop(BlockGetter level, BlockPos pos) {
+    private static boolean calcium$shouldMaintainFarmland(BlockGetter level, BlockPos pos) {
         throw new AssertionError();
     }
 
@@ -41,10 +41,10 @@ public abstract class FarmlandBlockMixin {
     private void calcium$onRandomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
         int i = state.getValue(FarmlandBlock.MOISTURE);
 
-        if (!invokeIsWaterNearby(level, pos) && !level.isRainingAt(pos.above())) {
+        if (!calcium$isNearWater(level, pos) && !level.isRainingAt(pos.above())) {
             if (i > 0) {
                 level.setBlock(pos, state.setValue(FarmlandBlock.MOISTURE, i - 1), 2);
-            } else if (!invokeHasCrop(level, pos)) {
+            } else if (!calcium$shouldMaintainFarmland(level, pos)) {
                 this.turnToBaseBlock(null, state, level, pos);
             }
         } else if (i < 7) {

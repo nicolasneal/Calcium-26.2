@@ -7,6 +7,7 @@ import net.nicolas.calcium.core.recipe.ModRecipes;
 import net.nicolas.calcium.screen.enchanting.EnchantingSearchCategory;
 import net.nicolas.calcium.screen.oven.OvenSearchCategory;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
@@ -22,18 +23,14 @@ import java.util.stream.Stream;
 public abstract class ClientRecipeBookMixin {
 
     @ModifyArg(method = "rebuildCollections", at = @At(value = "INVOKE", target = "Ljava/util/Map;copyOf(Ljava/util/Map;)Ljava/util/Map;"))
-    private Map<ExtendedRecipeBookCategory, List<RecipeCollection>> calcium$addEnchantingAllTab(Map<ExtendedRecipeBookCategory, List<RecipeCollection>> byCategory) {
-        List<RecipeCollection> merged = Stream.of(ModRecipes.ENCHANTING_COMMON, ModRecipes.ENCHANTING_SUPERIOR, ModRecipes.ENCHANTING_PARAGON)
-            .flatMap(category -> byCategory.getOrDefault(category, List.of()).stream())
-            .toList();
-        byCategory.put(EnchantingSearchCategory.ALL, merged);
-
-        List<RecipeCollection> mergedOven = Stream.of(ModRecipes.COOKING_SIMPLE, ModRecipes.COOKING_COMPLEX, ModRecipes.COOKING_SUSPICIOUS_STEW)
-            .flatMap(category -> byCategory.getOrDefault(category, List.of()).stream())
-            .toList();
-        byCategory.put(OvenSearchCategory.ALL, mergedOven);
-
+    private Map<ExtendedRecipeBookCategory, List<RecipeCollection>> calcium$addSearchTabs(Map<ExtendedRecipeBookCategory, List<RecipeCollection>> byCategory) {
+        byCategory.put(EnchantingSearchCategory.ALL, calcium$merge(byCategory, ModRecipes.ENCHANTING_COMMON, ModRecipes.ENCHANTING_SUPERIOR, ModRecipes.ENCHANTING_PARAGON));
+        byCategory.put(OvenSearchCategory.ALL, calcium$merge(byCategory, ModRecipes.COOKING_SIMPLE, ModRecipes.COOKING_COMPLEX, ModRecipes.COOKING_SUSPICIOUS_STEW));
         return byCategory;
+    }
+
+    @Unique private static List<RecipeCollection> calcium$merge(Map<ExtendedRecipeBookCategory, List<RecipeCollection>> byCategory, ExtendedRecipeBookCategory... categories) {
+        return Stream.of(categories).flatMap(category -> byCategory.getOrDefault(category, List.of()).stream()).toList();
     }
 
 }

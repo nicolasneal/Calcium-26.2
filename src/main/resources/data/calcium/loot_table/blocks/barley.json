@@ -12,14 +12,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "calcium:barley",
-          "condition": {
-            "type": "minecraft:match_block",
-            "blocks": "calcium:barley",
-            "state": {
-              "half": "lower"
-            }
-          }
+          "name": "calcium:barley"
         }
       ]
     }

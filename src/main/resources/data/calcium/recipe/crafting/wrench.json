@@ -5,8 +5,8 @@
     "#": "minecraft:copper_ingot"
   },
   "pattern": [
-    "#",
-    "#"
+    " #",
+    "# "
   ],
   "result": {
     "id": "calcium:wrench",

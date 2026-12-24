@@ -1,6 +1,7 @@
 package net.nicolas.calcium.mixin.worldgen;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
@@ -15,7 +16,9 @@ import net.minecraft.world.level.block.StemBlock;
 import net.minecraft.world.level.block.SugarCaneBlock;
 import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
@@ -41,6 +44,7 @@ public abstract class PoolElementStructurePieceMixin {
     private void calcium$removeFloatingVegetation(WorldGenLevel level, StructureManager structureManager, ChunkGenerator chunkGenerator, RandomSource random, BoundingBox chunkBox, ChunkPos chunkPos, BlockPos pos, CallbackInfo ci) {
         BoundingBox box = ((StructurePiece) (Object) this).getBoundingBox();
         boolean followsTerrain = this.element.getProjection() == StructureTemplatePool.Projection.TERRAIN_MATCHING;
+        boolean[] vegetatedSections = calcium$findVegetatedSections(level.getChunk(chunkPos.x(), chunkPos.z()));
         BlockPos.MutableBlockPos checkPos = new BlockPos.MutableBlockPos();
         for (int x = Math.max(box.minX(), chunkBox.minX()); x <= Math.min(box.maxX(), chunkBox.maxX()); x++) {
             for (int z = Math.max(box.minZ(), chunkBox.minZ()); z <= Math.min(box.maxZ(), chunkBox.maxZ()); z++) {
@@ -51,7 +55,13 @@ public abstract class PoolElementStructurePieceMixin {
                     minY = surface - FLOATING_VEGETATION_BUFFER * 2;
                     maxY = surface + FLOATING_VEGETATION_BUFFER;
                 }
+                minY = Math.max(minY, level.getMinY());
+                maxY = Math.min(maxY, level.getMaxY());
                 for (int y = minY; y <= maxY; y++) {
+                    if (!vegetatedSections[level.getSectionIndex(y)]) {
+                        y = SectionPos.sectionToBlockCoord(SectionPos.blockToSectionCoord(y), 15);
+                        continue;
+                    }
                     BlockState state = level.getBlockState(checkPos.set(x, y, z));
                     if (calcium$isVegetation(state.getBlock()) && !state.canSurvive(level, checkPos)) {
                         level.removeBlock(checkPos, false);
@@ -59,6 +69,15 @@ public abstract class PoolElementStructurePieceMixin {
                 }
             }
         }
+    }
+
+    @Unique private static boolean[] calcium$findVegetatedSections(ChunkAccess chunk) {
+        LevelChunkSection[] sections = chunk.getSections();
+        boolean[] vegetatedSections = new boolean[sections.length];
+        for (int i = 0; i < sections.length; i++) {
+            vegetatedSections[i] = sections[i].maybeHas(state -> calcium$isVegetation(state.getBlock()));
+        }
+        return vegetatedSections;
     }
 
     @Unique private static boolean calcium$isVegetation(Block block) {

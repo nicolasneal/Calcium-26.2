@@ -60,14 +60,15 @@ public abstract class ClientLevelBiomeBlendMixin {
         ColorSource result = this.calcium$colorSource;
         if (result == null) {
             this.calcium$initLock.lock();
-            result = this.calcium$colorSource;
-            if (result == null) {
-                ColorConfig config = ColorConfig.getCurrentConfig();
-                result = new ColorSource(config, (ClientLevel) (Object) this);
-                this.calcium$colorSource = result;
+            try {
+                result = this.calcium$colorSource;
+                if (result == null) {
+                    result = new ColorSource(ColorConfig.getCurrentConfig(), (ClientLevel) (Object) this);
+                    this.calcium$colorSource = result;
+                }
+            } finally {
+                this.calcium$initLock.unlock();
             }
-
-            this.calcium$initLock.unlock();
         }
 
         return result;

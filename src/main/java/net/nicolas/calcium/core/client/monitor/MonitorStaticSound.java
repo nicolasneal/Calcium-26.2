@@ -5,7 +5,7 @@ import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.nicolas.calcium.block.custom.MonitorBlock;
 import net.nicolas.calcium.block.entity.MonitorBlockEntity;
 import net.nicolas.calcium.sound.ModSoundGroups;
 
@@ -24,14 +24,17 @@ public class MonitorStaticSound extends AbstractTickableSoundInstance {
         this.attenuation = SoundInstance.Attenuation.LINEAR;
     }
 
+    @Override public boolean canStartSilent() {
+        return true;
+    }
+
     @Override public void tick() {
         var level = Minecraft.getInstance().level;
         if (level == null || !(level.getBlockEntity(this.pos) instanceof MonitorBlockEntity monitor)) {
             this.stop();
             return;
         }
-        boolean powered = monitor.getBlockState().getValue(BlockStateProperties.POWERED);
-        if (!powered || !monitor.getDisplayedItem().isEmpty()) {
+        if (!MonitorBlock.showsStatic(monitor.getBlockState())) {
             this.stop();
         }
     }

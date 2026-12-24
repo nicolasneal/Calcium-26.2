@@ -69,8 +69,7 @@ import java.util.UUID;
 
 public class Sunfish extends PathfinderMob implements Bucketable {
 
-    private static final EntityDataAccessor<Integer> AGE = SynchedEntityData.defineId(Sunfish.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Integer> BASKING_COOLDOWN = SynchedEntityData.defineId(Sunfish.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> AGE_STAGE = SynchedEntityData.defineId(Sunfish.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> FROM_BUCKET = SynchedEntityData.defineId(Sunfish.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> DATA_VARIANT = SynchedEntityData.defineId(Sunfish.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> IS_BASKING = SynchedEntityData.defineId(Sunfish.class, EntityDataSerializers.BOOLEAN);
@@ -82,6 +81,8 @@ public class Sunfish extends PathfinderMob implements Bucketable {
     public float baskingProgress = 0.0F;
     private int idleAnimationTimeout = 0;
     private int landAnimationTimeout = 0;
+    private int age;
+    private int baskingCooldown;
     private int inLove;
     private int lastAgeCategory = Integer.MIN_VALUE;
     private int ageLockParticleTimer = 0;
@@ -92,6 +93,7 @@ public class Sunfish extends PathfinderMob implements Bucketable {
         this.setPathfindingMalus(PathType.WATER, 0.0F);
         this.moveControl = new SunfishMoveControl(this);
         this.lookControl = new SmoothSwimmingLookControl(this, 10);
+        this.baskingCooldown = this.random.nextInt(200) + 200;
     }
 
     @Override protected void registerGoals() {
@@ -148,19 +150,20 @@ public class Sunfish extends PathfinderMob implements Bucketable {
             }
         }
         if (stack.is(ModTags.SUNFISH_FEEDS)) {
-            int age = this.getAge();
-            if (!this.level().isClientSide() && age == 0 && this.canFallInLove()) {
+            if (!this.level().isClientSide() && this.getAge() == 0 && this.canFallInLove()) {
                 if (!player.isCreative()) {
                     stack.shrink(1);
                 }
                 this.setInLove(player);
                 return InteractionResult.SUCCESS_SERVER;
             }
-            if (this.isBaby()) {
+            if (this.isBaby() && !this.isAgeLocked()) {
                 if (!player.isCreative()) {
                     stack.shrink(1);
                 }
-                this.setAge(this.getAge() + 300);
+                if (!this.level().isClientSide()) {
+                    this.setAge(Math.min(this.getAge() + 300, 0));
+                }
                 return InteractionResult.SUCCESS;
             }
             if (this.level().isClientSide()) {
@@ -205,6 +208,9 @@ public class Sunfish extends PathfinderMob implements Bucketable {
             this.needsSync = true;
             this.playSound(SoundEvents.COD_FLOP, this.getSoundVolume(), this.getVoicePitch());
         }
+        if (this.getBaskingCooldown() > 0) {
+            this.setBaskingCooldown(this.getBaskingCooldown() - 1);
+        }
         super.customServerAiStep(level);
     }
 
@@ -216,9 +222,6 @@ public class Sunfish extends PathfinderMob implements Bucketable {
             if (this.inLove % 10 == 0) {
                 this.spawnHeartParticles(1);
             }
-        }
-        if (this.isAlive() && !this.isNoAi() && this.getBaskingCooldown() > 0) {
-            this.setBaskingCooldown(this.getBaskingCooldown() - 1);
         }
         this.ageLockParticleTimer = AgeableMob.makeAgeLockedParticle(this.level(), this, this.ageLockParticleTimer, this.isAgeLocked());
     }
@@ -346,23 +349,19 @@ public class Sunfish extends PathfinderMob implements Bucketable {
     }
 
     public int getSunfishAge() {
-        if (this.isBaby()) {
-            return this.getAge() < -24000 ? -2 : -1;
-        }
-        return 0;
+        return this.entityData.get(AGE_STAGE);
     }
 
     @Override public boolean isBaby() {
-        return this.getAge() < 0;
+        return this.getSunfishAge() < 0;
     }
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        builder.define(AGE, 0);
+        builder.define(AGE_STAGE, 0);
         builder.define(FROM_BUCKET, false);
         builder.define(DATA_VARIANT, SunfishVariant.EARL.getId());
         builder.define(IS_BASKING, false);
-        builder.define(BASKING_COOLDOWN, this.random.nextInt(200) + 200);
         builder.define(AGE_LOCKED, false);
     }
 
@@ -398,19 +397,20 @@ public class Sunfish extends PathfinderMob implements Bucketable {
     }
 
     public int getAge() {
-        return this.entityData.get(AGE);
+        return this.age;
     }
 
     public void setAge(int age) {
-        this.entityData.set(AGE, age);
+        this.age = age;
+        this.entityData.set(AGE_STAGE, age >= 0 ? 0 : age < -24000 ? -2 : -1);
     }
 
     public int getBaskingCooldown() {
-        return this.entityData.get(BASKING_COOLDOWN);
+        return this.baskingCooldown;
     }
 
     public void setBaskingCooldown(int cooldown) {
-        this.entityData.set(BASKING_COOLDOWN, cooldown);
+        this.baskingCooldown = cooldown;
     }
 
     @Override public boolean fromBucket() {
@@ -497,12 +497,14 @@ public class Sunfish extends PathfinderMob implements Bucketable {
     @Override public void baseTick() {
         int air = this.getAirSupply();
         super.baseTick();
-        int age = this.getAge();
         this.growUpIfNeeded();
-        if (age < 0 && !this.isAgeLocked()) {
-            this.setAge(age + 1);
-        } else if (age > 0) {
-            this.setAge(age - 1);
+        if (!this.level().isClientSide()) {
+            int age = this.getAge();
+            if (age < 0 && !this.isAgeLocked()) {
+                this.setAge(age + 1);
+            } else if (age > 0) {
+                this.setAge(age - 1);
+            }
         }
         this.handleAirSupply(air);
     }
@@ -543,10 +545,6 @@ public class Sunfish extends PathfinderMob implements Bucketable {
 
     @Override public boolean isPushedByFluid() {
         return false;
-    }
-
-    @Override public boolean canBeLeashed() {
-        return true;
     }
 
     @Override protected boolean canRide(Entity entity) {
@@ -697,17 +695,14 @@ public class Sunfish extends PathfinderMob implements Bucketable {
 
     }
 
-    private static class SunfishMoveControl extends SmoothSwimmingMoveControl {
-
-        private final Sunfish sunfish;
+    private static class SunfishMoveControl extends SmoothSwimmingMoveControl<Sunfish> {
 
         SunfishMoveControl(Sunfish sunfish) {
             super(sunfish, 85, 10, 0.02F, 0.1F, false);
-            this.sunfish = sunfish;
         }
 
         @Override public void tick() {
-            if (!this.sunfish.isBasking()) {
+            if (!this.mob.isBasking()) {
                 super.tick();
             }
         }

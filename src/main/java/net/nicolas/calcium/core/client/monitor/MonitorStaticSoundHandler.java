@@ -1,8 +1,9 @@
 package net.nicolas.calcium.core.client.monitor;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.nicolas.calcium.block.custom.MonitorBlock;
 import net.nicolas.calcium.block.entity.MonitorBlockEntity;
 
 import java.util.HashMap;
@@ -10,14 +11,16 @@ import java.util.Map;
 
 public class MonitorStaticSoundHandler {
 
+    private static final int CHECK_INTERVAL = 20;
     private static final Map<BlockPos, MonitorStaticSound> ACTIVE = new HashMap<>();
 
     public static void tick(MonitorBlockEntity monitor) {
+        SoundManager soundManager = Minecraft.getInstance().getSoundManager();
         BlockPos pos = monitor.getBlockPos();
-        boolean shouldPlay = monitor.getBlockState().getValue(BlockStateProperties.POWERED) && monitor.getDisplayedItem().isEmpty();
+        boolean shouldPlay = MonitorBlock.showsStatic(monitor.getBlockState());
 
         MonitorStaticSound existing = ACTIVE.get(pos);
-        if (existing != null && existing.isStopped()) {
+        if (existing != null && (existing.isStopped() || isDueForCheck(monitor) && !soundManager.isActive(existing))) {
             ACTIVE.remove(pos);
             existing = null;
         }
@@ -25,8 +28,12 @@ public class MonitorStaticSoundHandler {
         if (shouldPlay && existing == null) {
             MonitorStaticSound sound = new MonitorStaticSound(pos);
             ACTIVE.put(pos, sound);
-            Minecraft.getInstance().getSoundManager().play(sound);
+            soundManager.play(sound);
         }
+    }
+
+    private static boolean isDueForCheck(MonitorBlockEntity monitor) {
+        return monitor.getLevel() != null && monitor.getLevel().getGameTime() % CHECK_INTERVAL == 0;
     }
 
     public static void reset() {

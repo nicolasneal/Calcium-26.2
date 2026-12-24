@@ -6,14 +6,12 @@ public final class CalciumDirtColors {
 
     public static final int DEFAULT_DIRT_COLOR = 0xBE885E;
 
-    private static final CalciumBiomeColorMap COLORS = new CalciumBiomeColorMap(DEFAULT_DIRT_COLOR);
-
     public static void put(BiomeSpecialEffects effects, int color) {
-        COLORS.put(effects, color);
+        ((DirtColorAccess) (Object) effects).calcium$setDirtColor(color);
     }
 
     public static int get(BiomeSpecialEffects effects) {
-        return COLORS.get(effects);
+        return ((DirtColorAccess) (Object) effects).calcium$getDirtColor();
     }
 
     private CalciumDirtColors() {}

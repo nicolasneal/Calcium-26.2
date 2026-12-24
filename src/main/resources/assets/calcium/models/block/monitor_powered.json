@@ -6,7 +6,7 @@
     "south": "calcium:block/monitor_back",
     "east": "calcium:block/monitor_side",
     "west": "calcium:block/monitor_side",
-    "screen": "calcium:block/monitor_screen_static",
+    "screen": "calcium:block/monitor_screen_bars",
     "particle": "calcium:block/monitor_front"
   },
   "elements": [

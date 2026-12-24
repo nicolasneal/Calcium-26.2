@@ -135,6 +135,15 @@
                 "max_inclusive": 3
               },
               "weight": 10
+            },
+            {
+              "type": "minecraft:wolf",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 4,
+                "max_inclusive": 8
+              },
+              "weight": 8
             }
           ],
           "monster": [

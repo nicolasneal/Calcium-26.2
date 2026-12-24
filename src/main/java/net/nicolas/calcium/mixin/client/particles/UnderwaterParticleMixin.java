@@ -38,7 +38,7 @@ public abstract class UnderwaterParticleMixin {
             float depthFactor = UnderwaterDepth.computeFactor(camera, level);
             float colorMultiplier = Mth.lerp(depthFactor, 1.0F, MIN_COLOR_MULTIPLIER);
             quadParticle.setColor(fogColor.x() * colorMultiplier, fogColor.y() * colorMultiplier, fogColor.z() * colorMultiplier);
-            ((SingleQuadParticleAccessor) quadParticle).setParticleAlpha(UNDERWATER_PARTICLE_ALPHA);
+            ((SingleQuadParticleAccessor) quadParticle).calcium$setParticleAlpha(UNDERWATER_PARTICLE_ALPHA);
             ((TranslucentParticle) quadParticle).calcium$setTranslucent(true);
         }
     }

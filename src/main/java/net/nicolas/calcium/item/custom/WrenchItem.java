@@ -97,26 +97,26 @@ public class WrenchItem extends Item {
         finishUse(player, pos, stack, hand, ModSoundGroups.WRENCH_USE);
     }
 
-private static void updateOtherHalf(ServerLevel level, BlockPos pos, BlockState state, BlockState newState) {
-    if (!state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)) {
-        return;
+    private static void updateOtherHalf(ServerLevel level, BlockPos pos, BlockState state, BlockState newState) {
+        if (!state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)) {
+            return;
+        }
+        BlockPos otherPos = state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.LOWER ? pos.above() : pos.below();
+        BlockState other = level.getBlockState(otherPos);
+        if (!other.is(state.getBlock())) {
+            return;
+        }
+        for (Property<?> property : applicableProperties(state)) {
+            other = copyProperty(newState, other, property);
+        }
+        level.setBlock(otherPos, other, 18);
     }
-    BlockPos otherPos = state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.LOWER ? pos.above() : pos.below();
-    BlockState other = level.getBlockState(otherPos);
-    if (!other.is(state.getBlock())) {
-        return;
-    }
-    for (Property<?> property : applicableProperties(state)) {
-        other = copyProperty(newState, other, property);
-    }
-    level.setBlock(otherPos, other, 18);
-}
 
-private static <T extends Comparable<T>> BlockState copyProperty(BlockState source, BlockState target, Property<T> property) {
-    return target.setValue(property, source.getValue(property));
-}
+    private static <T extends Comparable<T>> BlockState copyProperty(BlockState source, BlockState target, Property<T> property) {
+        return target.setValue(property, source.getValue(property));
+    }
 
-private static @Nullable BlockState nextState(Level level, BlockPos pos, BlockState state, ItemStack stack, boolean backward) {
+    private static @Nullable BlockState nextState(Level level, BlockPos pos, BlockState state, ItemStack stack, boolean backward) {
         List<Property<?>> properties = applicableProperties(state);
         DebugStickState wrenchState = stack.get(DataComponents.DEBUG_STICK_STATE);
         if (properties.isEmpty() || wrenchState == null) {

@@ -57,16 +57,16 @@ import java.util.Objects;
 public class SeaCow extends Animal {
 
     private static final EntityDataAccessor<Integer> DATA_VARIANT = SynchedEntityData.defineId(SeaCow.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Integer> DATA_MOISTNESS = SynchedEntityData.defineId(SeaCow.class, EntityDataSerializers.INT);
     private static final EntityDimensions BABY_DIMENSIONS = EntityDimensions.scalable(0.8F, 0.6F);
     private static final int TOTAL_MOISTNESS_LEVEL = 2400;
 
+    private int moistnessLevel = TOTAL_MOISTNESS_LEVEL;
     private int milkCooldown;
 
     public SeaCow(EntityType<? extends Animal> entityType, Level level) {
         super(entityType, level);
         this.setPathfindingMalus(PathType.WATER, 0.0F);
-        this.moveControl = new SmoothSwimmingMoveControl(this, 85, 10, 0.02F, 0.1F, true);
+        this.moveControl = new SmoothSwimmingMoveControl<>(this, 85, 10, 0.02F, 0.1F, true);
         this.lookControl = new SmoothSwimmingLookControl(this, 10);
         Objects.requireNonNull(this.getAttribute(Attributes.STEP_HEIGHT)).setBaseValue(1.0);
     }
@@ -151,7 +151,6 @@ public class SeaCow extends Animal {
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(DATA_VARIANT, SeaCowVariant.TEMPERATE.getId());
-        builder.define(DATA_MOISTNESS, TOTAL_MOISTNESS_LEVEL);
     }
 
     @Override protected void addAdditionalSaveData(ValueOutput output) {
@@ -168,16 +167,12 @@ public class SeaCow extends Animal {
         this.milkCooldown = input.getIntOr("MilkCooldown", 0);
     }
 
-    @Override public boolean canBeLeashed() {
-        return true;
-    }
-
     public int getMoistnessLevel() {
-        return this.entityData.get(DATA_MOISTNESS);
+        return this.moistnessLevel;
     }
 
     public void setMoistnessLevel(int level) {
-        this.entityData.set(DATA_MOISTNESS, level);
+        this.moistnessLevel = level;
     }
 
     @Override public void tick() {
@@ -185,12 +180,14 @@ public class SeaCow extends Animal {
         if (this.milkCooldown > 0) {
             this.milkCooldown--;
         }
-        if (this.isInWaterOrRain()) {
-            this.setMoistnessLevel(TOTAL_MOISTNESS_LEVEL);
-        } else {
-            this.setMoistnessLevel(this.getMoistnessLevel() - 1);
-            if (this.getMoistnessLevel() <= 0 && this.level() instanceof ServerLevel serverLevel) {
-                this.hurtServer(serverLevel, this.damageSources().dryOut(), 1.0F);
+        if (this.level() instanceof ServerLevel serverLevel) {
+            if (this.isInWaterOrRain()) {
+                this.setMoistnessLevel(TOTAL_MOISTNESS_LEVEL);
+            } else {
+                this.setMoistnessLevel(this.getMoistnessLevel() - 1);
+                if (this.getMoistnessLevel() <= 0) {
+                    this.hurtServer(serverLevel, this.damageSources().dryOut(), 1.0F);
+                }
             }
         }
     }

@@ -11,7 +11,7 @@
           "type": "minecraft:item",
           "condition": {
             "type": "minecraft:match_block",
-            "blocks": "minecraft:copper_door",
+            "blocks": "minecraft:waxed_copper_door",
             "state": {
               "half": "lower"
             }

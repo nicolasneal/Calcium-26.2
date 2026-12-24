@@ -10,6 +10,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface ClientInputAccessor {
 
     @Accessor("moveVector")
-    @Mutable void setMoveVector(Vec2 moveVector);
+    @Mutable void calcium$setMoveVector(Vec2 moveVector);
 
 }

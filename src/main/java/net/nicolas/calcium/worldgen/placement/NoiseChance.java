@@ -55,6 +55,9 @@ public record NoiseChance(double scale, float minChance, float maxChance, double
         }
         double progress = Math.pow(Math.clamp((value - low) / (high - low), 0.0, 1.0), this.exponent);
         float chance = Mth.lerp((float) progress, this.minChance, this.maxChance);
+        if (this.positional && chance <= 0.0F) {
+            return;
+        }
         RandomSource roll = this.positional ? RandomSource.create(Mth.getSeed(pos.getX(), 0, pos.getZ()) ^ this.seed) : random;
         if (roll.nextFloat() < chance) {
             output.accept(pos);

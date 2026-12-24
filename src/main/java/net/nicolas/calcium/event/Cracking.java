@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.nicolas.calcium.block.ModBlocks;
 
@@ -163,6 +163,7 @@ public class Cracking {
                 if (crackedState.isPresent()) {
                     if (!level.isClientSide()) {
                         level.setBlock(pos, crackedState.get(), Block.UPDATE_ALL);
+                        level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(playerEntity, crackedState.get()));
                         stack.hurtAndBreak(1, playerEntity, hand);
                         spawnCrackParticles((ServerLevel) level, pos, state);
                     }
@@ -218,19 +219,7 @@ public class Cracking {
             return Optional.empty();
         }
 
-        BlockState newState = targetBlock.defaultBlockState();
-
-        for (Property<?> property : originalState.getProperties()) {
-            if (newState.hasProperty(property)) {
-                newState = copyProperty(originalState, newState, property);
-            }
-        }
-
-        return Optional.of(newState);
-    }
-
-    private static <T extends Comparable<T>> BlockState copyProperty(BlockState source, BlockState target, Property<T> property) {
-        return target.setValue(property, source.getValue(property));
+        return Optional.of(targetBlock.withPropertiesOf(originalState));
     }
 
 }

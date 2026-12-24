@@ -19,11 +19,16 @@ public final class CalciumWaterTint {
     private static final double EXPONENT_RANGE = 0.25;
     private static final double TEXELS_PER_BLOCK = POSITION_SCALE * TABLE_COORD_SCALE * SIZE;
     private static final float[] TABLE = generateTable(new Random(98L));
+    private static final CalciumTintCache CACHE = new CalciumTintCache(CalciumWaterTint::compute);
 
     public static int apply(BlockPos pos, int color) {
-        double offset = pos.getY() * HEIGHT_OFFSET;
-        double u = (pos.getX() + 0.5 + offset) * TEXELS_PER_BLOCK;
-        double v = (pos.getZ() + 0.5 + offset) * TEXELS_PER_BLOCK;
+        return CACHE.apply(pos.getX(), pos.getY(), pos.getZ(), color);
+    }
+
+    private static int compute(int x, int y, int z, int color) {
+        double offset = y * HEIGHT_OFFSET;
+        double u = (x + 0.5 + offset) * TEXELS_PER_BLOCK;
+        double v = (z + 0.5 + offset) * TEXELS_PER_BLOCK;
         double exponent = 1.0 + (sample(u, v) - 0.5) * EXPONENT_RANGE;
 
         return CalciumTintMath.raise(color, exponent);

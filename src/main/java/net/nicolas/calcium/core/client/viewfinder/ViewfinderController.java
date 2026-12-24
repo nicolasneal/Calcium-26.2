@@ -3,11 +3,14 @@ package net.nicolas.calcium.core.client.viewfinder;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.nicolas.calcium.block.entity.ViewfinderBlockEntity;
 import net.nicolas.calcium.core.network.SetViewfinderOrientationPayload;
+import net.nicolas.calcium.core.network.ViewfinderViewRequestPayload;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
@@ -22,7 +25,9 @@ public class ViewfinderController {
 
     private static @Nullable BlockPos activePos;
     private static @Nullable Level activeLevel;
-    private static @Nullable BlockPos controllingMonitorPos;
+    private static @Nullable BlockPos monitorPos;
+    private static @Nullable BlockPos remoteViewfinderPos;
+    private static boolean awaitingPlayerChunk;
     private static @Nullable CameraType previousCameraType;
     private static float panYaw;
     private static float panPitch;
@@ -32,16 +37,14 @@ public class ViewfinderController {
     private static int ticksSinceLastSync;
 
     public static void startLooking(ViewfinderBlockEntity viewfinder) {
-        startLooking(viewfinder, null);
+        if (!isActive() && monitorPos == null) {
+            enterView(viewfinder);
+        }
     }
 
-    public static void startLooking(ViewfinderBlockEntity viewfinder, @Nullable BlockPos controllingMonitorPos) {
-        if (isActive()) {
-            return;
-        }
+    private static void enterView(ViewfinderBlockEntity viewfinder) {
         activePos = viewfinder.getBlockPos();
         activeLevel = viewfinder.getLevel();
-        ViewfinderController.controllingMonitorPos = controllingMonitorPos;
         panYaw = viewfinder.getViewYaw();
         panPitch = viewfinder.getViewPitch();
         zoom = viewfinder.getZoom();
@@ -54,6 +57,7 @@ public class ViewfinderController {
 
     public static void tick() {
         if (!isActive()) {
+            startPendingRemoteView();
             return;
         }
         prevDisplayZoom = displayZoom;
@@ -65,9 +69,49 @@ public class ViewfinderController {
         }
     }
 
+    public static void requestRemoteView(BlockPos pos) {
+        if (isActive() || monitorPos != null) {
+            return;
+        }
+        monitorPos = pos;
+        ClientPlayNetworking.send(new ViewfinderViewRequestPayload(Optional.of(pos)));
+    }
+
+    public static void onRemoteViewState(Optional<BlockPos> viewfinderPos) {
+        if (monitorPos == null) {
+            return;
+        }
+        if (viewfinderPos.isPresent()) {
+            remoteViewfinderPos = viewfinderPos.get();
+        } else {
+            clearView();
+        }
+    }
+
+    private static void startPendingRemoteView() {
+        Level level = Minecraft.getInstance().level;
+        if (remoteViewfinderPos != null && level != null && level.getBlockEntity(remoteViewfinderPos) instanceof ViewfinderBlockEntity viewfinder) {
+            enterView(viewfinder);
+        }
+    }
+
+    public static boolean isRemoteViewStarted() {
+        return remoteViewfinderPos != null;
+    }
+
+    public static boolean shouldHoldPlayer(LocalPlayer player) {
+        if (isRemoteViewStarted()) {
+            return true;
+        }
+        if (awaitingPlayerChunk && player.level().getChunkSource().getChunk(player.chunkPosition().x(), player.chunkPosition().z(), ChunkStatus.FULL, false) != null) {
+            awaitingPlayerChunk = false;
+        }
+        return awaitingPlayerChunk;
+    }
+
     private static void sendOrientationUpdate() {
         if (activePos != null) {
-            ClientPlayNetworking.send(new SetViewfinderOrientationPayload(activePos, panYaw, panPitch, zoom, Optional.ofNullable(controllingMonitorPos)));
+            ClientPlayNetworking.send(new SetViewfinderOrientationPayload(activePos, panYaw, panPitch, zoom, Optional.ofNullable(monitorPos)));
         }
     }
 
@@ -101,17 +145,29 @@ public class ViewfinderController {
 
     public static void stopLooking() {
         sendOrientationUpdate();
-        reset();
+        if (monitorPos != null) {
+            ClientPlayNetworking.send(new ViewfinderViewRequestPayload(Optional.empty()));
+        }
+        clearView();
     }
 
-    public static void reset() {
+    private static void clearView() {
+        if (isRemoteViewStarted()) {
+            awaitingPlayerChunk = true;
+        }
         activePos = null;
         activeLevel = null;
-        controllingMonitorPos = null;
+        monitorPos = null;
+        remoteViewfinderPos = null;
         if (previousCameraType != null) {
             Minecraft.getInstance().options.setCameraType(previousCameraType);
             previousCameraType = null;
         }
+    }
+
+    public static void reset() {
+        clearView();
+        awaitingPlayerChunk = false;
     }
 
     public static boolean isActive() {

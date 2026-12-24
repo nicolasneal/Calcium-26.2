@@ -96,9 +96,7 @@ public abstract class ItemDisplayBlockEntity extends RandomizableContainerBlockE
             if (clientSide) {
                 this.clientSideUpdateWhenChanged(this.level.registryAccess());
             } else {
-                if (!player.addItem(removed)) {
-                    player.drop(removed, false, Prediction.SERVER_ONLY);
-                }
+                this.returnRemovedItem(player, removed);
                 this.playSound(this.getRemoveItemSound());
                 this.setChanged();
             }
@@ -117,6 +115,12 @@ public abstract class ItemDisplayBlockEntity extends RandomizableContainerBlockE
             return InteractionResult.PASS;
         }
         return clientSide ? InteractionResult.SUCCESS : InteractionResult.SUCCESS_SERVER;
+    }
+
+    protected void returnRemovedItem(Player player, ItemStack stack) {
+        if (!player.addItem(stack)) {
+            player.drop(stack, false, Prediction.SERVER_ONLY);
+        }
     }
 
     private void playSound(@Nullable SoundEvent sound) {

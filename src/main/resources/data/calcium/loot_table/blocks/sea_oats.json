@@ -12,14 +12,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "calcium:sea_oats",
-          "condition": {
-            "type": "minecraft:match_block",
-            "blocks": "calcium:sea_oats",
-            "state": {
-              "half": "lower"
-            }
-          }
+          "name": "calcium:sea_oats"
         }
       ]
     }

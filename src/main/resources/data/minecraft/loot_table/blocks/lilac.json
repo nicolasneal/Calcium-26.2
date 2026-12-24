@@ -12,14 +12,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:lilac",
-          "condition": {
-            "type": "minecraft:match_block",
-            "blocks": "minecraft:lilac",
-            "state": {
-              "half": "lower"
-            }
-          }
+          "name": "minecraft:lilac"
         }
       ]
     }

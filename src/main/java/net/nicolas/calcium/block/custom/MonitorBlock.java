@@ -27,15 +27,20 @@ import org.jspecify.annotations.Nullable;
 public class MonitorBlock extends HorizontalDirectionalBlock implements EntityBlock {
 
     public static final BooleanProperty CONNECTED = BooleanProperty.create("connected");
+    public static final BooleanProperty HAS_CARD = BooleanProperty.create("has_card");
 
     public MonitorBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(BlockStateProperties.POWERED, false).setValue(CONNECTED, false));
+        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(BlockStateProperties.POWERED, false).setValue(CONNECTED, false).setValue(HAS_CARD, false));
+    }
+
+    public static boolean showsStatic(BlockState state) {
+        return state.getValue(BlockStateProperties.POWERED) && state.getValue(HAS_CARD) && !state.getValue(CONNECTED);
     }
 
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(FACING, BlockStateProperties.POWERED, CONNECTED);
+        builder.add(FACING, BlockStateProperties.POWERED, CONNECTED, HAS_CARD);
     }
 
     @Override public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
@@ -62,8 +67,13 @@ public class MonitorBlock extends HorizontalDirectionalBlock implements EntityBl
 
     @Override protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (level.getBlockEntity(pos) instanceof MonitorBlockEntity monitor) {
-            if (stack.isEmpty() && !player.isShiftKeyDown()) {
-                return InteractionResult.PASS;
+            if (!player.isShiftKeyDown()) {
+                if (stack.isEmpty()) {
+                    return InteractionResult.PASS;
+                }
+                if (state.getValue(BlockStateProperties.POWERED) && monitor.canView()) {
+                    return InteractionResult.CONSUME;
+                }
             }
             return monitor.interactWithPlayerItem(player, hand, stack);
         }

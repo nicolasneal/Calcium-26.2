@@ -1,8 +1,6 @@
 package net.nicolas.calcium.mixin.gameplay;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
@@ -19,6 +17,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.nicolas.calcium.item.ModItems;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -47,8 +46,7 @@ public abstract class ItemMixin {
 
         level.playSound(user, user.getX(), user.getY(), user.getZ(), SoundEvents.BOTTLE_FILL, SoundSource.NEUTRAL, 1.0F, 1.0F);
         level.gameEvent(user, GameEvent.FLUID_PICKUP, pos);
-        Item waterBowl = BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("calcium", "water_bowl"));
-        ItemStack filledStack = ItemUtils.createFilledResult(user.getItemInHand(hand), user, new ItemStack(waterBowl));
+        ItemStack filledStack = ItemUtils.createFilledResult(user.getItemInHand(hand), user, new ItemStack(ModItems.WATER_BOWL));
         user.awardStat(Stats.ITEM_USED.get((Item) (Object) this));
         cir.setReturnValue(InteractionResult.SUCCESS.heldItemTransformedTo(filledStack));
     }
