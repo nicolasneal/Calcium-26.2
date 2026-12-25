@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:random_selector",
+  "default": {
+    "feature": {
+      "type": "minecraft:random_selector",
+      "default": "minecraft:oak_bees_0002_leaf_litter",
+      "features": [
+        {
+          "chance": 0.09873418,
+          "feature": "calcium:trees/vine_oak"
+        }
+      ]
+    },
+    "placement": []
+  },
+  "features": [
+    {
+      "chance": 0.4,
+      "feature": "calcium:trees/fancy_oak_shelf"
+    },
+    {
+      "chance": 0.65833333,
+      "feature": {
+        "feature": "calcium:trees/willow",
+        "placement": []
+      }
+    },
+    {
+      "chance": 0.02439024,
+      "feature": {
+        "feature": "calcium:trees/fallen_willow",
+        "placement": []
+      }
+    }
+  ]
+}

@@ -47,7 +47,9 @@ public abstract class MinecraftMixin {
             boolean perspectivePressed = client.options.keyTogglePerspective.isDown();
 
             for (KeyMapping key : client.options.keyMappings) {
-                key.setDown(false);
+                if (key != client.options.keyPlayerList) {
+                    key.setDown(false);
+                }
             }
             if (sneakPressed) {
                 Objects.requireNonNull(client.getConnection()).send(
@@ -61,7 +63,9 @@ public abstract class MinecraftMixin {
             client.options.keyUse.setDown(false);
         } else if (ViewfinderController.isActive()) {
             for (KeyMapping key : client.options.keyMappings) {
-                key.setDown(false);
+                if (key != client.options.keyPlayerList) {
+                    key.setDown(false);
+                }
             }
             while (client.options.keyTogglePerspective.consumeClick()) {
             }

@@ -81,7 +81,7 @@ public class WrenchItem extends Item {
         AttackBlockCallback.EVENT.register((player, level, hand, pos, direction) -> {
             if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer && !serverPlayer.isSpectator() && serverPlayer.getMainHandItem().getItem() instanceof WrenchItem wrench) {
                 if (serverPlayer.isWithinBlockInteractionRange(pos, 1.0)) {
-                    wrench.selectProperty(serverPlayer, pos, serverPlayer.getMainHandItem(), InteractionHand.MAIN_HAND);
+                    wrench.selectProperty(serverPlayer, pos, serverPlayer.getMainHandItem());
                 }
                 return InteractionResult.SUCCESS;
             }
@@ -94,7 +94,8 @@ public class WrenchItem extends Item {
         level.setBlock(pos, newState, 18);
         updateOtherHalf(level, pos, state, newState);
         spawnBreakParticles(level, pos, state);
-        finishUse(player, pos, stack, hand, ModSoundGroups.WRENCH_USE);
+        playSound(player, pos, ModSoundGroups.WRENCH_USE);
+        stack.hurtAndBreak(1, player, hand);
     }
 
     private static void updateOtherHalf(ServerLevel level, BlockPos pos, BlockState state, BlockState newState) {
@@ -127,7 +128,7 @@ public class WrenchItem extends Item {
         return cycleState(level, pos, state, property, backward);
     }
 
-    private void selectProperty(ServerPlayer player, BlockPos pos, ItemStack stack, InteractionHand hand) {
+    private void selectProperty(ServerPlayer player, BlockPos pos, ItemStack stack) {
         BlockState state = player.level().getBlockState(pos);
         List<Property<?>> properties = applicableProperties(state);
         DebugStickState wrenchState = stack.get(DataComponents.DEBUG_STICK_STATE);
@@ -137,7 +138,7 @@ public class WrenchItem extends Item {
 
         Property<?> next = getRelative(properties, selectedProperty(wrenchState, state, properties), player.isSecondaryUseActive());
         stack.set(DataComponents.DEBUG_STICK_STATE, wrenchState.withProperty(state.typeHolder(), next));
-        finishUse(player, pos, stack, hand, ModSoundGroups.WRENCH_SELECT);
+        playSound(player, pos, ModSoundGroups.WRENCH_SELECT);
     }
 
     private static @Nullable Property<?> selectedProperty(DebugStickState wrenchState, BlockState state, List<Property<?>> properties) {
@@ -145,9 +146,8 @@ public class WrenchItem extends Item {
         return property != null && properties.contains(property) ? property : null;
     }
 
-    private static void finishUse(ServerPlayer player, BlockPos pos, ItemStack stack, InteractionHand hand, SoundEvent sound) {
+    private static void playSound(ServerPlayer player, BlockPos pos, SoundEvent sound) {
         player.level().playSound(null, pos, sound, SoundSource.PLAYERS, 1.0F, 1.0F);
-        stack.hurtAndBreak(1, player, hand);
     }
 
     private static List<Property<?>> applicableProperties(BlockState state) {

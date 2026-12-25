@@ -4,9 +4,9 @@
   "has_precipitation": true,
   "effects": {
     "water_color": "#4B95BC",
-    "grass_color": "#7CC05B",
-    "dirt_color": "#B6845E",
-    "foliage_color": "#63AD41",
+    "grass_color": "#82B263",
+    "dirt_color": "#A38961",
+    "foliage_color": "#6FA44C",
     "dry_foliage_color": "#A36D46"
   },
   "carvers": [
@@ -60,15 +60,16 @@
       "minecraft:spring_lava"
     ],
     [
-      "calcium:trees/oak_forest",
+      "calcium:trees/rainforest",
+      "calcium:trees/oak_shrub",
+      "calcium:patches/peony",
+      "calcium:patches/pontederia",
       "calcium:carpets/grass_dense",
       "calcium:carpets/tall_grass",
-      "calcium:patches/clovers",
-      "calcium:patches/bush_sparse",
-      "calcium:patches/rose_bush",
+      "calcium:patches/bush_dense",
       "calcium:patches/wild_crop",
       "minecraft:patch_sugar_cane",
-      "calcium:patches/firefly_bush_river_sparse",
+      "calcium:patches/firefly_bush_river_dense",
       "calcium:patches/reeds",
       "calcium:patches/seagrass_river",
       "minecraft:glow_lichen"
@@ -85,8 +86,8 @@
         "sound": "minecraft:music.overworld.forest"
       }
     },
-    "minecraft:visual/fog_color": "#A4CFF0",
-    "minecraft:visual/sky_color": "#6BA9E5",
+    "minecraft:visual/fog_color": "#9DE5DE",
+    "minecraft:visual/sky_color": "#60C2DA",
     "minecraft:visual/water_fog_color": "#296181",
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {

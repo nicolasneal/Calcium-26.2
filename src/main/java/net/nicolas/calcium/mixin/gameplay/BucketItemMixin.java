@@ -2,6 +2,7 @@ package net.nicolas.calcium.mixin.gameplay;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -45,10 +46,24 @@ public abstract class BucketItemMixin {
         if (this.content != ModBlocks.ECTOPLASM_FLUID || !EctoplasmBucketItem.evaporatesIn(level)) {
             return;
         }
+
+        BlockState state = level.getBlockState(pos);
+        boolean canHoldFluid = state.getBlock() instanceof LiquidBlockContainer container && container.canPlaceLiquid(user, level, pos, state, this.content.defaultFluidState());
+        if (!state.isAir() && !state.canBeReplaced(this.content) && !canHoldFluid) {
+            return;
+        }
+
         Player player = user instanceof Player p ? p : null;
         level.playSound(player, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.SOUL_ESCAPE, SoundSource.BLOCKS, 0.8F, 2.6F + (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.8F);
         for (int i = 0; i < 8; i++) {
-            level.addParticle(ParticleTypes.SOUL, pos.getX() + level.getRandom().nextDouble(), pos.getY() + level.getRandom().nextDouble(), pos.getZ() + level.getRandom().nextDouble(), 0.0, 0.0, 0.0);
+            double x = pos.getX() + level.getRandom().nextDouble();
+            double y = pos.getY() + level.getRandom().nextDouble();
+            double z = pos.getZ() + level.getRandom().nextDouble();
+            if (user == null && level instanceof ServerLevel serverLevel) {
+                serverLevel.sendParticles(ParticleTypes.SOUL, x, y, z, 1, 0.0, 0.0, 0.0, 0.0);
+            } else {
+                level.addParticle(ParticleTypes.SOUL, x, y, z, 0.0, 0.0, 0.0);
+            }
         }
         cir.setReturnValue(true);
     }

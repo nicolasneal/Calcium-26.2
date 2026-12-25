@@ -49,10 +49,10 @@ public class ModItems {
 
     // TRANSPORTATION (4)
 
-    public static final Item WILLOW_BOAT = register("willow_boat", BoatItem::new, new Item.Properties().stacksTo(64).spawns(ModEntities.WILLOW_BOAT));
-    public static final Item WILLOW_CHEST_BOAT = register("willow_chest_boat", BoatItem::new, new Item.Properties().stacksTo(64).spawns(ModEntities.WILLOW_CHEST_BOAT));
-    public static final Item CHORUS_BOAT = register("chorus_boat", BoatItem::new, new Item.Properties().stacksTo(64).spawns(ModEntities.CHORUS_BOAT));
-    public static final Item CHORUS_CHEST_BOAT = register("chorus_chest_boat", BoatItem::new, new Item.Properties().stacksTo(64).spawns(ModEntities.CHORUS_CHEST_BOAT));
+    public static final Item WILLOW_BOAT = register("willow_boat", BoatItem::new, new Item.Properties().stacksTo(64).spawns(ModEntities.WILLOW_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+    public static final Item WILLOW_CHEST_BOAT = register("willow_chest_boat", BoatItem::new, new Item.Properties().stacksTo(64).spawns(ModEntities.WILLOW_CHEST_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+    public static final Item CHORUS_BOAT = register("chorus_boat", BoatItem::new, new Item.Properties().stacksTo(64).spawns(ModEntities.CHORUS_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+    public static final Item CHORUS_CHEST_BOAT = register("chorus_chest_boat", BoatItem::new, new Item.Properties().stacksTo(64).spawns(ModEntities.CHORUS_CHEST_BOAT).dispensed(DispenseBehaviorIds.BOAT));
 
     // INGREDIENTS (19)
 
@@ -113,8 +113,8 @@ public class ModItems {
     public static final Item SIGNAL_CARD = register("signal_card", SignalCardItem::new, new Item.Properties().stacksTo(64));
     public static final DataComponentType<GlobalPos> LINKED_FEED = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Identifier.fromNamespaceAndPath(MOD_ID, "linked_feed"), DataComponentType.<GlobalPos>builder().persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC).build());
     public static final Item WRENCH = register("wrench", WrenchItem::new, new Item.Properties().durability(238).enchantable(14).component(DataComponents.DEBUG_STICK_STATE, DebugStickState.EMPTY));
-    public static final Item BABY_SUNFISH_BUCKET = register("baby_sunfish_bucket", properties -> new MobBucketItem(ModEntities.SUNFISH, Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, properties), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(64));
-    public static final Item ECTOPLASM_BUCKET = register("ectoplasm_bucket", properties -> new EctoplasmBucketItem(ModBlocks.ECTOPLASM_FLUID, properties), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(64));
+    public static final Item BABY_SUNFISH_BUCKET = register("baby_sunfish_bucket", properties -> new MobBucketItem(ModEntities.SUNFISH, Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, properties), new Item.Properties().craftRemainder(Items.BUCKET).dispensed(DispenseBehaviorIds.FILLED_BUCKET).stacksTo(64));
+    public static final Item ECTOPLASM_BUCKET = register("ectoplasm_bucket", properties -> new EctoplasmBucketItem(ModBlocks.ECTOPLASM_FLUID, properties), new Item.Properties().craftRemainder(Items.BUCKET).dispensed(DispenseBehaviorIds.FILLED_BUCKET).stacksTo(64));
     public static final Item COPPER_COIN = register("copper_coin", Item::new, new Item.Properties().stacksTo(64));
     public static final Item IRON_COIN = register("iron_coin", Item::new, new Item.Properties().stacksTo(64));
     public static final Item GOLD_COIN = register("gold_coin", Item::new, new Item.Properties().stacksTo(64));

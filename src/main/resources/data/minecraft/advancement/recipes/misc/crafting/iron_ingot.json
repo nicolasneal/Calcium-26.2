@@ -1,10 +1,10 @@
 {
   "criteria": {
-    "has_deepslate_iron_ore": {
+    "has_iron_nugget": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:deepslate_iron_ore"
+            "items": "minecraft:iron_nugget"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_deepslate_iron_ore"
+      "has_iron_nugget"
     ]
   ],
   "rewards": {

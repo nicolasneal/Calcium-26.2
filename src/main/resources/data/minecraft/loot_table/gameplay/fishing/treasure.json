@@ -65,6 +65,10 @@
         },
         {
           "type": "minecraft:item",
+          "name": "calcium:dolphin_fin"
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:nautilus_shell"
         },
         {

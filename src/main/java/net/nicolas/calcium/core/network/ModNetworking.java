@@ -59,6 +59,10 @@ public class ModNetworking {
     }
 
     private static void rotateExtraSlots(ServerPlayer player) {
+        if (player.isSpectator()) {
+            return;
+        }
+
         Container extraSlots = ((ExtraSlotsAccess) player).calcium$getExtraSlots();
         Inventory inventory = player.getInventory();
         List<ItemStack> stacks = new ArrayList<>();

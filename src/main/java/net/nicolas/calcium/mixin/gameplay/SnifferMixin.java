@@ -10,7 +10,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemStackWithSlot;
@@ -85,7 +84,7 @@ public abstract class SnifferMixin extends Animal implements HasCustomInventoryS
         this.entityData.set(DATA_HAS_CHEST, hasChest);
     }
 
-    @Unique @Override public Container calcium$getInventory() {
+    @Unique @Override public SimpleContainer calcium$getInventory() {
         if (this.calcium$inventory == null) {
             this.calcium$createInventory();
         }
@@ -143,31 +142,11 @@ public abstract class SnifferMixin extends Animal implements HasCustomInventoryS
     @ModifyArg(method = "dropSeed", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/animal/sniffer/Sniffer;dropFromGiftLootTable(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/resources/ResourceKey;Ljava/util/function/BiConsumer;)Z"), index = 2)
     private BiConsumer<ServerLevel, ItemStack> calcium$collectSeedInChest(BiConsumer<ServerLevel, ItemStack> original) {
         return (level, stack) -> {
-            ItemStack remainder = this.calcium$hasChest() ? calcium$insertItem(this.calcium$getInventory(), stack) : stack;
+            ItemStack remainder = this.calcium$hasChest() ? this.calcium$getInventory().addItem(stack) : stack;
             if (!remainder.isEmpty()) {
                 original.accept(level, remainder);
             }
         };
-    }
-
-    @Unique private static ItemStack calcium$insertItem(Container inventory, ItemStack stack) {
-        ItemStack remaining = stack.copy();
-        for (int i = 0; i < inventory.getContainerSize() && !remaining.isEmpty(); i++) {
-            ItemStack slotStack = inventory.getItem(i);
-            if (slotStack.isEmpty()) {
-                inventory.setItem(i, remaining);
-                return ItemStack.EMPTY;
-            }
-            if (ItemStack.isSameItemSameComponents(slotStack, remaining)) {
-                int space = slotStack.getMaxStackSize() - slotStack.getCount();
-                if (space > 0) {
-                    int moved = Math.min(space, remaining.getCount());
-                    slotStack.grow(moved);
-                    remaining.shrink(moved);
-                }
-            }
-        }
-        return remaining;
     }
 
     @Override protected void dropEquipment(ServerLevel level) {

@@ -120,11 +120,11 @@ public class Calcium implements ModInitializer {
         // Resource Pack Initialization
 
         FabricLoader.getInstance().getModContainer("calcium").ifPresent(container -> {
-            registerPack(container, "addons", "§lNicolas's Add-Ons §r§7[2.2.3]", PackActivationType.ALWAYS_ENABLED);
+            registerPack(container, "addons", "§lNicolas's Add-Ons §r§7[2.2.4]", PackActivationType.ALWAYS_ENABLED);
             registerPack(container, "cubic", "§l3D Sun & Moon §r§7[1.0.0]", PackActivationType.DEFAULT_ENABLED);
             registerPack(container, "bushy", "§lBushy Leaves §r§7[1.0.0]", PackActivationType.DEFAULT_ENABLED);
             registerPack(container, "stone", "§lAlternative Stone §r§7[1.0.0]", PackActivationType.DEFAULT_ENABLED);
-            registerPack(container, "overlays", "§lBlock Overlays §r§7[2.2.3]", PackActivationType.DEFAULT_ENABLED);
+            registerPack(container, "overlays", "§lBlock Overlays §r§7[2.2.4]", PackActivationType.DEFAULT_ENABLED);
         });
 
         // Cauldron Behavior

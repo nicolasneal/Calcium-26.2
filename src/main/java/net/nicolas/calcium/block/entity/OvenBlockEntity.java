@@ -41,6 +41,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableIn
 import net.minecraft.world.phys.Vec3;
 import net.nicolas.calcium.block.ModBlocks;
 import net.nicolas.calcium.core.recipe.ModRecipes;
+import net.nicolas.calcium.core.recipe.RecipeMatching;
 import net.nicolas.calcium.core.recipe.oven.OvenRecipe;
 import net.nicolas.calcium.core.recipe.oven.OvenRecipeInput;
 import net.nicolas.calcium.screen.oven.OvenScreenHandler;
@@ -284,7 +285,17 @@ public class OvenBlockEntity extends BaseContainerBlockEntity implements Worldly
     }
 
     @Override public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction direction) {
-        return this.canPlaceItem(slot, stack);
+        return this.canPlaceItem(slot, stack) && (slot > SLOT_INGREDIENT_3 || !this.items.get(slot).isEmpty() || this.canStartIngredient(slot, stack));
+    }
+
+    private boolean canStartIngredient(int slot, ItemStack stack) {
+        if (!(this.level instanceof ServerLevel serverLevel)) {
+            return true;
+        }
+
+        List<ItemStack> ingredients = new ArrayList<>(this.items.subList(SLOT_INGREDIENT_0, SLOT_FUEL));
+        ingredients.set(slot, stack);
+        return serverLevel.recipeAccess().getAllOfType(ModRecipes.COOKING_TYPE).stream().anyMatch(recipe -> RecipeMatching.fitsIngredients(recipe.value().ingredients(), ingredients));
     }
 
     @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction direction) {

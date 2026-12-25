@@ -58,7 +58,7 @@ public abstract class BeaconBlockEntityMixin extends BlockEntity {
         return 40;
     }
 
-    @Inject(method = "createMenu", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "createMenu", at = @At(value = "NEW", target = "net/minecraft/world/inventory/BeaconMenu"), cancellable = true)
     private void calcium$replaceMenu(int containerId, Inventory inventory, Player player, CallbackInfoReturnable<AbstractContainerMenu> cir) {
         cir.setReturnValue(new CustomBeaconScreenHandler(containerId, inventory, this.dataAccess, ContainerLevelAccess.create(this.level, this.worldPosition)));
     }

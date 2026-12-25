@@ -7,6 +7,9 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.nicolas.calcium.screen.SingleBookSlot;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -18,6 +21,13 @@ import java.util.List;
 public abstract class AnvilScreenHandlerMixin {
 
     @Unique private static final List<TagKey<Item>> COMBINABLE_GROUPS = List.of(ItemTags.HEAD_ARMOR, ItemTags.CHEST_ARMOR, ItemTags.LEG_ARMOR, ItemTags.FOOT_ARMOR, ItemTags.SWORDS, ItemTags.AXES, ItemTags.PICKAXES, ItemTags.SHOVELS, ItemTags.HOES, ItemTags.SPEARS);
+
+    @Inject(method = "<init>(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/inventory/ContainerLevelAccess;)V", at = @At("TAIL"))
+    private void calcium$limitBookInputs(CallbackInfo ci) {
+        AnvilMenu menu = (AnvilMenu) (Object) this;
+        ((SingleBookSlot) menu.getSlot(0)).calcium$limitToOneBook();
+        ((SingleBookSlot) menu.getSlot(1)).calcium$limitToOneBook();
+    }
 
     @WrapOperation(method = "createResult", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;is(Ljava/lang/Object;)Z", ordinal = 0))
     private boolean calcium$allowCrossMaterialCombining(ItemStack result, Object additionItem, Operation<Boolean> original) {

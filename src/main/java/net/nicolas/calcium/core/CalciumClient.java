@@ -268,6 +268,7 @@ public class CalciumClient implements ClientModInitializer {
             Blocks.ROSE_BUSH,
             Blocks.LILAC,
             Blocks.PEONY,
+            Blocks.SUNFLOWER,
             ModBlocks.PONTEDERIA,
             ModBlocks.ICY_IRIS,
             ModBlocks.TALL_ICY_IRIS,

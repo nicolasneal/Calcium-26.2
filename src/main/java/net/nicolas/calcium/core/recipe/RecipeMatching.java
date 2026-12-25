@@ -36,4 +36,28 @@ public final class RecipeMatching {
         return true;
     }
 
+    public static boolean fitsIngredients(List<Ingredient> ingredients, List<ItemStack> inputs) {
+        List<Ingredient> remaining = new ArrayList<>(ingredients);
+
+        for (ItemStack input : inputs) {
+            if (input.isEmpty()) {
+                continue;
+            }
+
+            boolean found = false;
+            for (int i = 0; i < remaining.size(); i++) {
+                if (remaining.get(i).test(input)) {
+                    remaining.remove(i);
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
 }

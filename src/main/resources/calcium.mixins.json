@@ -184,6 +184,7 @@
     "screens.handlers.MerchantScreenHandlerMixin",
     "screens.handlers.NautilusScreenHandlerMixin",
     "screens.handlers.PlayerScreenHandlerMixin",
+    "screens.handlers.SlotMixin",
     "screens.handlers.SmithingScreenHandlerMixin",
     "screens.handlers.StonecutterScreenHandlerMixin",
     "screens.handlers.TooltipsMixin$FuelSlotMixin",

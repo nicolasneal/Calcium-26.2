@@ -1,10 +1,10 @@
 {
   "criteria": {
-    "has_deepslate_gold_ore": {
+    "has_gold_nugget": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:deepslate_gold_ore"
+            "items": "minecraft:gold_nugget"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_deepslate_gold_ore"
+      "has_gold_nugget"
     ]
   ],
   "rewards": {

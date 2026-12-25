@@ -4,9 +4,9 @@
   "has_precipitation": true,
   "effects": {
     "water_color": "#4B7C99",
-    "grass_color": "#9DBD57",
+    "grass_color": "#99BD57",
     "dirt_color": "#AD8B5A",
-    "foliage_color": "#7CA440",
+    "foliage_color": "#78A440",
     "dry_foliage_color": "#A07251"
   },
   "carvers": [
