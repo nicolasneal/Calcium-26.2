@@ -16,8 +16,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(AbstractFurnaceScreen.class)
 public abstract class AbstractFurnaceScreenMixin extends AbstractRecipeBookScreen<AbstractFurnaceMenu> {
 
-    public AbstractFurnaceScreenMixin(AbstractFurnaceMenu handler, RecipeBookComponent<?> recipeBook, Inventory inventory, Component title) {
-        super(handler, recipeBook, inventory, title);
+    protected AbstractFurnaceScreenMixin(AbstractFurnaceMenu menu, RecipeBookComponent<?> recipeBook, Inventory inventory, Component title) {
+        super(menu, recipeBook, inventory, title);
     }
 
     @Redirect(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIIIIIII)V"))

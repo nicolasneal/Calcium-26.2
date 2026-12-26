@@ -8,7 +8,7 @@ import net.minecraft.client.animation.AnimationDefinition.Builder;
 import net.minecraft.client.animation.Keyframe;
 import net.minecraft.client.animation.KeyframeAnimations;
 
-public class SunfishAnimations {
+public final class SunfishAnimations {
 
     public static final AnimationDefinition IDLE = Builder.withLength(4.0F)
         .addAnimation("all", new AnimationChannel(Targets.ROTATION, new Keyframe[] {
@@ -252,5 +252,7 @@ public class SunfishAnimations {
             new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 42.5F, 0.0F), Interpolations.LINEAR)
         }))
         .build();
+
+    private SunfishAnimations() {}
 
 }

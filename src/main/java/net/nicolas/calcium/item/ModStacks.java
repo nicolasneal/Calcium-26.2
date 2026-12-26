@@ -6,7 +6,9 @@ import net.minecraft.world.item.Items;
 
     // This class stores overrides for Vanilla item components, including maximum stack sizes and enchantment glint.
 
-public class ModStacks {
+public final class ModStacks {
+
+    private ModStacks() {}
 
     public static void initialize() {
         DefaultItemComponentEvents.MODIFY.register(context -> {

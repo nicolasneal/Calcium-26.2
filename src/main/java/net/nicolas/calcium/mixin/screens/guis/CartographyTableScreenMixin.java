@@ -18,8 +18,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(CartographyTableScreen.class)
 public abstract class CartographyTableScreenMixin extends AbstractContainerScreen<CartographyTableMenu> {
 
-    public CartographyTableScreenMixin(CartographyTableMenu handler, Inventory inventory, Component title) {
-        super(handler, inventory, title);
+    protected CartographyTableScreenMixin(CartographyTableMenu menu, Inventory inventory, Component title) {
+        super(menu, inventory, title);
     }
 
     @Redirect(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
@@ -27,7 +27,7 @@ public abstract class CartographyTableScreenMixin extends AbstractContainerScree
         instance.blitSprite(pipeline, texture, this.leftPos + 31, this.topPos + 32, width, height);
     }
 
-    @Shadow private void extractMap(GuiGraphicsExtractor context, MapId mapId, MapItemSavedData mapState, int x, int y, float scale) {}
+    @Shadow private void extractMap(GuiGraphicsExtractor graphics, MapId mapId, MapItemSavedData mapData, int x, int y, float scale) {}
 
     @Redirect(method = "extractResultingMap(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/world/level/saveddata/maps/MapId;Lnet/minecraft/world/level/saveddata/maps/MapItemSavedData;ZZZZ)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
     private void calcium$redirectMapOverlays(GuiGraphicsExtractor instance, GuiPipeline pipeline, Identifier texture, int x, int y, int width, int height) {
@@ -51,17 +51,17 @@ public abstract class CartographyTableScreenMixin extends AbstractContainerScree
     }
 
     @Redirect(method = "extractResultingMap(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/world/level/saveddata/maps/MapId;Lnet/minecraft/world/level/saveddata/maps/MapItemSavedData;ZZZZ)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/CartographyTableScreen;extractMap(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/world/level/saveddata/maps/MapId;Lnet/minecraft/world/level/saveddata/maps/MapItemSavedData;IIF)V"))
-    private void calcium$redirectMapContent(CartographyTableScreen instance, GuiGraphicsExtractor context, MapId mapId, MapItemSavedData mapState, int x, int y, float scale) {
+    private void calcium$redirectMapContent(CartographyTableScreen instance, GuiGraphicsExtractor graphics, MapId mapId, MapItemSavedData mapData, int x, int y, float scale) {
         if (scale == 0.226F) {
-            this.extractMap(context, mapId, mapState, this.leftPos + 82, this.topPos + 28, scale);
+            this.extractMap(graphics, mapId, mapData, this.leftPos + 82, this.topPos + 28, scale);
         } else if (scale == 0.34F) {
             if (y == this.topPos + 16) {
-                this.extractMap(context, mapId, mapState, this.leftPos + 83, this.topPos + 13, scale);
+                this.extractMap(graphics, mapId, mapData, this.leftPos + 83, this.topPos + 13, scale);
             } else {
-                this.extractMap(context, mapId, mapState, this.leftPos + 67, this.topPos + 29, scale);
+                this.extractMap(graphics, mapId, mapData, this.leftPos + 67, this.topPos + 29, scale);
             }
         } else {
-            this.extractMap(context, mapId, mapState, this.leftPos + 68, this.topPos + 14, scale);
+            this.extractMap(graphics, mapId, mapData, this.leftPos + 68, this.topPos + 14, scale);
         }
     }
 

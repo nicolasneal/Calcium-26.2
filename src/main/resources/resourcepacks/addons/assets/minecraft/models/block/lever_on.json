@@ -1,7 +1,7 @@
 {
   "textures": {
-    "lever": "block/lever",
-    "particle": "block/particles/lever"
+    "lever": "minecraft:block/lever",
+    "particle": "minecraft:block/particles/lever"
   },
   "elements": [
     {

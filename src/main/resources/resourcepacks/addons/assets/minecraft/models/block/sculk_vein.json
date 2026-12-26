@@ -1,8 +1,8 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "block/sculk_vein",
-    "sculk_vein": "block/sculk_vein"
+    "particle": "minecraft:block/sculk_vein",
+    "sculk_vein": "minecraft:block/sculk_vein"
   },
   "elements": [
     {

@@ -1,6 +1,6 @@
 {
-  "parent": "item/lantern",
+  "parent": "minecraft:item/lantern",
   "textures": {
-    "texture": "block/copper_lantern"
+    "texture": "minecraft:block/copper_lantern"
   }
 }

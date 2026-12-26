@@ -21,8 +21,7 @@ public final class HandRetraction {
     private static final float APPROACH = 0.5F;
     private static final float RETURN = 0.2F;
 
-    private HandRetraction() {
-    }
+    private HandRetraction() {}
 
     public static float[] targets(LocalPlayer player) {
         float[] targets = new float[2];

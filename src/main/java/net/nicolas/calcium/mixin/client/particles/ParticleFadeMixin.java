@@ -46,6 +46,10 @@ public abstract class ParticleFadeMixin extends Particle {
             this.calcium$profile = ParticleFadeProfile.of(this.getClass());
         }
 
+        if (!this.calcium$profile.hasEntrance() && !this.calcium$profile.hasExit()) {
+            return;
+        }
+
         this.calcium$sizeScale = 1.0F;
         this.calcium$alphaScale = 1.0F;
 

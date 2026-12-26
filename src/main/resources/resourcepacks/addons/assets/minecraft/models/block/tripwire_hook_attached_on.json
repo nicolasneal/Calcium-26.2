@@ -1,8 +1,8 @@
 {
   "textures": {
-    "hook": "block/tripwire_hook",
-    "string": "block/string",
-    "particle": "block/particles/wood"
+    "hook": "minecraft:block/tripwire_hook",
+    "string": "minecraft:block/string",
+    "particle": "minecraft:block/particles/wood"
   },
   "elements": [
     {

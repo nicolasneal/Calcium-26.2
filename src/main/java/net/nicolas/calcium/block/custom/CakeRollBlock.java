@@ -105,7 +105,6 @@ public class CakeRollBlock extends CakeBlock {
 
     // Runs after the final slice is consumed and the block removed. Called on both client and server
     // (the eat logic runs client-side for prediction), so side-sensitive effects must guard themselves.
-    protected void onFullyEaten(Level level, BlockPos pos, Player player) {
-    }
+    protected void onFullyEaten(Level level, BlockPos pos, Player player) {}
 
 }

@@ -138,10 +138,10 @@ public abstract class HudMixin implements HudModeAccess {
         int bottom = top + height;
         this.calcium$extractVhsLines(graphics);
         graphics.blit(GuiPipeline.TEXTURED, VIEWFINDER_SCOPE_LOCATION, left, top, 0.0F, 0.0F, width, height, width, height);
-        graphics.fill(GuiPipeline.DEFAULT, 0, bottom, guiWidth, guiHeight, -16777216);
-        graphics.fill(GuiPipeline.DEFAULT, 0, 0, guiWidth, top, -16777216);
-        graphics.fill(GuiPipeline.DEFAULT, 0, top, left, bottom, -16777216);
-        graphics.fill(GuiPipeline.DEFAULT, right, top, guiWidth, bottom, -16777216);
+        graphics.fill(GuiPipeline.DEFAULT, 0, bottom, guiWidth, guiHeight, 0xFF000000);
+        graphics.fill(GuiPipeline.DEFAULT, 0, 0, guiWidth, top, 0xFF000000);
+        graphics.fill(GuiPipeline.DEFAULT, 0, top, left, bottom, 0xFF000000);
+        graphics.fill(GuiPipeline.DEFAULT, right, top, guiWidth, bottom, 0xFF000000);
     }
 
     @Unique private void calcium$extractVhsLines(GuiGraphicsExtractor graphics) {

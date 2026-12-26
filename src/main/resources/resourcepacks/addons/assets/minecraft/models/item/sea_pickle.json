@@ -1,8 +1,8 @@
 {
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "textures": {
     "particle": "#texture",
-    "texture": "block/sea_pickle"
+    "texture": "minecraft:block/sea_pickle"
   },
   "elements": [
     {

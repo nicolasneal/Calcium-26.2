@@ -1,12 +1,12 @@
 {
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "textures": {
-    "top": "block/dirts/grass_block_top",
-    "bottom": "block/dirts/dirt",
-    "side": "block/dirts/grass_block_side2",
-    "overlay": "block/dirts/grass_block_side_overlay2",
-    "pebbles": "block/dirts/dirt_pebbles_overlay2",
-    "particle": "block/dirts/dirt"
+    "top": "minecraft:block/dirts/grass_block_top",
+    "bottom": "minecraft:block/dirts/dirt",
+    "side": "minecraft:block/dirts/grass_block_side2",
+    "overlay": "minecraft:block/dirts/grass_block_side_overlay2",
+    "pebbles": "minecraft:block/dirts/dirt_pebbles_overlay2",
+    "particle": "minecraft:block/dirts/dirt"
   },
   "elements": [
     {

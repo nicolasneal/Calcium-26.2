@@ -30,8 +30,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(LevelExtractor.class)
 public abstract class LevelExtractorMixin {
 
-    // Multi-Part Block Hitbox Unification
-
     @Shadow private ClientLevel level;
 
     @Inject(method = "extractBlockOutline", at = @At("HEAD"), cancellable = true)

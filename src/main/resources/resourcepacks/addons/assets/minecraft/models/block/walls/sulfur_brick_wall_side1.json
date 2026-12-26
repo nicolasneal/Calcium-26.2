@@ -1,7 +1,7 @@
 {
-  "parent": "block/walls/wall_side1",
+  "parent": "minecraft:block/walls/wall_side1",
   "textures": {
-    "wall": "block/walls/sulfur_bricks",
-    "particle": "block/sulfur_bricks"
+    "wall": "minecraft:block/walls/sulfur_bricks",
+    "particle": "minecraft:block/sulfur_bricks"
   }
 }

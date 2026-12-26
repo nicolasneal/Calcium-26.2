@@ -2,6 +2,8 @@ package net.nicolas.calcium.core.client.biomeblend.util;
 
 public final class Array1c {
 
+    private Array1c() {}
+
     public static int getArrayIndex(int x) {
         return 3 * x;
     }

@@ -1,5 +1,5 @@
 {
-  "parent": "block/cube",
+  "parent": "minecraft:block/cube",
   "textures": {
     "particle": "calcium:block/monitor_front",
     "down": "calcium:block/monitor_end",

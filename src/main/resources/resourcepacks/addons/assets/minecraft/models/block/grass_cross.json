@@ -1,7 +1,7 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "block/short_grass"
+    "particle": "minecraft:block/short_grass"
   },
   "elements": [
     {

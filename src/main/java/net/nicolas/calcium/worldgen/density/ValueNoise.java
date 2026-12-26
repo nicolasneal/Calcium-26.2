@@ -5,6 +5,8 @@ final class ValueNoise {
     private static final long GOLDEN = 0x9E3779B97F4A7C15L;
     private static final long PRIME_X = 0xC2B2AE3D27D4EB4FL;
 
+    private ValueNoise() {}
+
     static double sample(long salt, double x, double z, int stream) {
         int floorX = (int) Math.floor(x);
         int floorZ = (int) Math.floor(z);

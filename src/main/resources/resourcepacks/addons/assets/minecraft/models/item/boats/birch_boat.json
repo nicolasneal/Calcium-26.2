@@ -1,6 +1,6 @@
 {
-  "parent": "item/boats/boat",
+  "parent": "minecraft:item/boats/boat",
   "textures": {
-    "texture": "entity/boat/birch"
+    "texture": "minecraft:entity/boat/birch"
   }
 }

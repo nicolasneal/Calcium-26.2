@@ -27,6 +27,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WeatheringCopperCollection;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -35,7 +36,6 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.nicolas.calcium.block.ModBlocks;
-import net.nicolas.calcium.block.WheatHalves;
 import net.nicolas.calcium.core.network.ModNetworking;
 import net.nicolas.calcium.core.particle.ModParticleTypes;
 import net.nicolas.calcium.core.recipe.ModRecipes;
@@ -45,6 +45,7 @@ import net.nicolas.calcium.event.BoatChestConversion;
 import net.nicolas.calcium.event.Cracking;
 import net.nicolas.calcium.event.CropWaxing;
 import net.nicolas.calcium.event.MinecartBlockConversion;
+import net.nicolas.calcium.event.WheatHalves;
 import net.nicolas.calcium.item.ModCompostables;
 import net.nicolas.calcium.item.ModFoods;
 import net.nicolas.calcium.item.ModFuels;
@@ -69,6 +70,7 @@ import net.nicolas.calcium.worldgen.ModFeatures;
 import net.nicolas.calcium.worldgen.ModPlacements;
 import net.nicolas.calcium.worldgen.ModTrees;
 
+import java.util.List;
 import java.util.Map;
 
     // This class, as I understand it, it the mod's main class that initializes all other classes. It's content can be
@@ -120,11 +122,11 @@ public class Calcium implements ModInitializer {
         // Resource Pack Initialization
 
         FabricLoader.getInstance().getModContainer("calcium").ifPresent(container -> {
-            registerPack(container, "addons", "§lNicolas's Add-Ons §r§7[2.2.4]", PackActivationType.ALWAYS_ENABLED);
+            registerPack(container, "addons", "§lNicolas's Add-Ons §r§7[2.2.5]", PackActivationType.ALWAYS_ENABLED);
             registerPack(container, "cubic", "§l3D Sun & Moon §r§7[1.0.0]", PackActivationType.DEFAULT_ENABLED);
             registerPack(container, "bushy", "§lBushy Leaves §r§7[1.0.0]", PackActivationType.DEFAULT_ENABLED);
             registerPack(container, "stone", "§lAlternative Stone §r§7[1.0.0]", PackActivationType.DEFAULT_ENABLED);
-            registerPack(container, "overlays", "§lBlock Overlays §r§7[2.2.4]", PackActivationType.DEFAULT_ENABLED);
+            registerPack(container, "overlays", "§lBlock Overlays §r§7[2.2.5]", PackActivationType.DEFAULT_ENABLED);
         });
 
         // Cauldron Behavior
@@ -180,6 +182,12 @@ public class Calcium implements ModInitializer {
             for (BlockState state : block.getStateDefinition().getPossibleStates()) {
                 ((BlockStateBaseAccessor) state).calcium$setMapColor(MapColor.DIRT);
             }
+        }
+
+        for (WeatheringCopperCollection.ByState<Block> lanterns : List.of(Blocks.COPPER_LANTERN.weathering(), Blocks.COPPER_LANTERN.waxed())) {
+            setLightEmission(lanterns.exposed(), 12);
+            setLightEmission(lanterns.weathered(), 8);
+            setLightEmission(lanterns.oxidized(), 4);
         }
 
         BlockBehaviour.StateArgumentPredicate<AABB> stairViewBlocking = ((BlockStateBaseAccessor) Blocks.STONE_BRICK_STAIRS.defaultBlockState()).calcium$getViewBlocking();
@@ -239,6 +247,12 @@ public class Calcium implements ModInitializer {
         hangingSignType.addValidBlock(ModBlocks.CHORUS_WALL_HANGING_SIGN);
         hangingSignType.addValidBlock(ModBlocks.WILLOW_HANGING_SIGN);
         hangingSignType.addValidBlock(ModBlocks.WILLOW_WALL_HANGING_SIGN);
+    }
+
+    private static void setLightEmission(Block block, int lightEmission) {
+        for (BlockState state : block.getStateDefinition().getPossibleStates()) {
+            ((BlockStateBaseAccessor) state).calcium$setLightEmission(lightEmission);
+        }
     }
 
     private static void registerPack(ModContainer container, String name, String title, PackActivationType type) {

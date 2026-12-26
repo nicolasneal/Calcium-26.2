@@ -28,6 +28,8 @@ public final class Color {
         }
     }
 
+    private Color() {}
+
     public static void srgbToOkLab(int color, float[] dest, int index) {
         float r = SRGB_TO_LINEAR[color >> 16 & 0xFF];
         float g = SRGB_TO_LINEAR[color >> 8 & 0xFF];

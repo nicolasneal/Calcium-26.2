@@ -1,12 +1,12 @@
 {
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "textures": {
-    "front": "block/observer_front",
-    "side": "block/furnace_side",
-    "back": "block/observer_back",
-    "top": "block/furnace_top",
-    "bottom": "block/furnace_bottom",
-    "particle": "block/observer_front"
+    "front": "minecraft:block/observer_front",
+    "side": "minecraft:block/furnace_side",
+    "back": "minecraft:block/observer_back",
+    "top": "minecraft:block/furnace_top",
+    "bottom": "minecraft:block/furnace_bottom",
+    "particle": "minecraft:block/observer_front"
   },
   "elements": [
     {

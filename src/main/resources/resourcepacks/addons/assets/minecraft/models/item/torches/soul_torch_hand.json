@@ -1,8 +1,8 @@
 {
-  "parent": "item/torches/third_person",
+  "parent": "minecraft:item/torches/third_person",
   "textures": {
-    "torch": "item/torches/soul_torch_hand",
-    "gradient_flame": "item/torches/soul_torch_gradient_flame",
-    "flame": "item/torches/soul_torch_flame"
+    "torch": "minecraft:item/torches/soul_torch_hand",
+    "gradient_flame": "minecraft:item/torches/soul_torch_gradient_flame",
+    "flame": "minecraft:item/torches/soul_torch_flame"
   }
 }

@@ -1,6 +1,6 @@
 {
-  "parent": "item/signs/sign",
+  "parent": "minecraft:item/signs/sign",
   "textures": {
-    "texture": "block/signs/dark_oak"
+    "texture": "minecraft:block/signs/dark_oak"
   }
 }

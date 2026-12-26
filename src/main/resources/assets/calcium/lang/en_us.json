@@ -606,5 +606,6 @@
   "tag.item.calcium.willow_logs": "Willow Logs",
   "calcium.config.title": "Calcium Settings",
   "calcium.config.hand_retraction": "Hand Retraction: %s",
+  "calcium.config.simplify_distant_foliage": "Simplify Distant Foliage: %s",
   "calcium.options.biomeBlendRadius.tooltip": "How far biome colors blend into each other. Higher values give smoother transitions and cost very little."
 }

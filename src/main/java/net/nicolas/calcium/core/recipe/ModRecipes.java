@@ -18,7 +18,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class ModRecipes {
+public final class ModRecipes {
+
+    private ModRecipes() {}
 
     public static void initialize() {}
 

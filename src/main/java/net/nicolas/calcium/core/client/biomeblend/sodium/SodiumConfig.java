@@ -3,7 +3,7 @@ package net.nicolas.calcium.core.client.biomeblend.sodium;
 import net.nicolas.calcium.core.client.biomeblend.BiomeBlendSettings;
 import net.nicolas.calcium.core.client.biomeblend.ColorConfig;
 
-public class SodiumConfig {
+public final class SodiumConfig {
 
     public static final ColorConfig[] CONFIGS = new ColorConfig[]{
         new ColorConfig(0, 4, 0, 0),
@@ -22,6 +22,8 @@ public class SodiumConfig {
         new ColorConfig(12, 2, 2, 2),
         new ColorConfig(12, 2, 2, 2)
     };
+
+    private SodiumConfig() {}
 
     public static ColorConfig getCurrentConfig() {
         int blendRadius = BiomeBlendSettings.getBlendRadiusSetting();

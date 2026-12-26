@@ -22,8 +22,8 @@ public abstract class PlayerScreenHandlerMixin extends AbstractContainerMenu {
     @Unique private static final int OFFHAND_SLOT_X = 77;
     @Unique private static final int OFFHAND_SLOT_Y = 62;
 
-    protected PlayerScreenHandlerMixin(@Nullable MenuType<?> type, int syncId) {
-        super(type, syncId);
+    protected PlayerScreenHandlerMixin(@Nullable MenuType<?> type, int containerId) {
+        super(type, containerId);
     }
 
     @Inject(method = "<init>", at = @At("TAIL"))

@@ -2,7 +2,7 @@
   "ambientocclusion": false,
   "textures": {
     "particle": "#string",
-    "string": "block/string"
+    "string": "minecraft:block/string"
   },
   "elements": [
     {

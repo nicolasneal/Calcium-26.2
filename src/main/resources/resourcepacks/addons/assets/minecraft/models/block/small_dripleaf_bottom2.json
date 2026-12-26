@@ -1,9 +1,9 @@
 {
   "textures": {
-    "leaf": "block/small_dripleafs",
-    "side": "block/small_dripleaf_side",
-    "particle": "block/small_dripleaf_stem_bottom",
-    "stem": "block/small_dripleaf_stem_bottom"
+    "leaf": "minecraft:block/small_dripleafs",
+    "side": "minecraft:block/small_dripleaf_side",
+    "particle": "minecraft:block/small_dripleaf_stem_bottom",
+    "stem": "minecraft:block/small_dripleaf_stem_bottom"
   },
   "elements": [
     {

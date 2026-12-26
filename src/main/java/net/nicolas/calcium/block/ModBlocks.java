@@ -107,7 +107,7 @@ import java.util.function.Function;
 
 // This class stores the mod's block registrations.
 
-public class ModBlocks {
+public final class ModBlocks {
 
     public static final String MOD_ID = "calcium";
 
@@ -145,7 +145,7 @@ public class ModBlocks {
 
     public static final FlowingFluid ECTOPLASM_FLUID = registerFluid("ectoplasm", ModFluids.ECTOPLASM);
     public static final Block ECTOPLASM = register("ectoplasm", properties -> new EctoplasmBlock(ECTOPLASM_FLUID, properties), BlockBehaviour.Properties.of().mapColor(MapColor.DIAMOND).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).noLootTable().liquid().lightLevel(state -> 12), false);
-    public static final Block ECTOPLASM_CAULDRON = register("ectoplasm_cauldron", properties -> new LayeredCauldronBlock(Biome.Precipitation.NONE, ECTOPLASM_CAULDRON_BEHAVIOR, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON).mapColor(MapColor.METAL).lightLevel(state -> 12), false);
+    public static final Block ECTOPLASM_CAULDRON = register("ectoplasm_cauldron", properties -> new LayeredCauldronBlock(Biome.Precipitation.NONE, ECTOPLASM_CAULDRON_BEHAVIOR, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON).sound(BlockSoundSets.METAL).mapColor(MapColor.METAL).lightLevel(state -> 12), false);
 
     // PLANT BLOCKS (33, 20)
 
@@ -174,9 +174,9 @@ public class ModBlocks {
     public static final Block WILD_CARROT = register("wild_carrot", DirtPlantBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).replaceable().noCollision().instabreak().sound(BlockSoundSets.CROP).offsetType(BlockBehaviour.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.POPPED), true);
     public static final Block WILD_POTATO = register("wild_potato", DirtPlantBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).replaceable().noCollision().instabreak().sound(BlockSoundSets.CROP).offsetType(BlockBehaviour.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.POPPED), true);
     public static final Block WILD_BEETROOT = register("wild_beetroot", DirtPlantBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).replaceable().noCollision().instabreak().sound(BlockSoundSets.CROP).offsetType(BlockBehaviour.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.POPPED), true);
-    public static final Block ATTACHED_WILD_PUMPKIN_STEM = register("attached_wild_pumpkin_stem", properties -> new AttachedStemBlock(keyOfBlock("wild_pumpkin_stem"), BlockItemIds.PUMPKIN.block(), keyOfItem("wild_pumpkin_stem"), BlockTags.SUPPORTS_VEGETATION, properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().sound(BlockSoundSets.WOOD).pushReaction(PushReaction.POPPED), false);
+    public static final Block ATTACHED_WILD_PUMPKIN_STEM = register("attached_wild_pumpkin_stem", properties -> new AttachedStemBlock(keyOfBlock("wild_pumpkin_stem"), BlockItemIds.PUMPKIN.block(), keyOfItem("wild_pumpkin_stem"), BlockTags.SUPPORTS_VEGETATION, properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().sound(BlockSoundSets.AZALEA).pushReaction(PushReaction.POPPED), false);
     public static final Block WILD_PUMPKIN_STEM = register("wild_pumpkin_stem", properties -> new StemBlock(BlockItemIds.PUMPKIN.block(), keyOfBlock("attached_wild_pumpkin_stem"), keyOfItem("wild_pumpkin_stem"), BlockTags.SUPPORTS_VEGETATION, BlockTags.SUPPORTS_PUMPKIN_STEM_FRUIT, properties) {{ registerDefaultState(defaultBlockState().setValue(AGE, 7)); }}, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(BlockSoundSets.AZALEA).pushReaction(PushReaction.POPPED), true);
-    public static final Block ATTACHED_WILD_MELON_STEM = register("attached_wild_melon_stem", properties -> new AttachedStemBlock(keyOfBlock("wild_melon_stem"), BlockItemIds.MELON.block(), keyOfItem("wild_melon_stem"), BlockTags.SUPPORTS_VEGETATION, properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().sound(BlockSoundSets.WOOD).pushReaction(PushReaction.POPPED), false);
+    public static final Block ATTACHED_WILD_MELON_STEM = register("attached_wild_melon_stem", properties -> new AttachedStemBlock(keyOfBlock("wild_melon_stem"), BlockItemIds.MELON.block(), keyOfItem("wild_melon_stem"), BlockTags.SUPPORTS_VEGETATION, properties), BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().sound(BlockSoundSets.AZALEA).pushReaction(PushReaction.POPPED), false);
     public static final Block WILD_MELON_STEM = register("wild_melon_stem", properties -> new StemBlock(BlockItemIds.MELON.block(), keyOfBlock("attached_wild_melon_stem"), keyOfItem("wild_melon_stem"), BlockTags.SUPPORTS_VEGETATION, BlockTags.SUPPORTS_MELON_STEM_FRUIT, properties) {{ registerDefaultState(defaultBlockState().setValue(AGE, 7)); }}, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(BlockSoundSets.AZALEA).pushReaction(PushReaction.POPPED), true);
     public static final Block LARGE_SEA_PICKLE = register("large_sea_pickle", LargeSeaPickleBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).sound(BlockSoundSets.SLIME_BLOCK).pushReaction(PushReaction.POPPED).lightLevel(state -> state.getValue(LargeSeaPickleBlock.TIP) ? 15 : 0).strength(0.5F), true);
     public static final Block EMBER_SPROUTS = register("ember_sprouts", FlatPlantBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.CRIMSON_HYPHAE).replaceable().noCollision().instabreak().sound(BlockSoundSets.NETHER_SPROUTS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.POPPED), true);
@@ -557,6 +557,8 @@ public class ModBlocks {
     public static final Block BLACK_CANDLE_CHOCOLATE_CAKE = register("black_candle_chocolate_cake", p -> new CandleChocolateCakeBlock(Blocks.DYED_CANDLE.pick(DyeColor.BLACK), p), BlockBehaviour.Properties.ofLegacyCopy(CANDLE_CHOCOLATE_CAKE), false);
     public static final Block PUMPKIN_CAKE_ROLL = register("pumpkin_cake_roll", CakeRollBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).forceSolidOn().sound(ModSoundGroups.CAKE_ROLL).strength(0.5F).pushReaction(PushReaction.POPPED).noLootTable(), false);
     public static final Block CHORUS_CAKE_ROLL = register("chorus_cake_roll", ChorusCakeRollBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_MAGENTA).forceSolidOn().sound(ModSoundGroups.CAKE_ROLL).strength(0.5F).pushReaction(PushReaction.POPPED).noLootTable(), false);
+
+    private ModBlocks() {}
 
     public static void initialize() {
         Map.of(

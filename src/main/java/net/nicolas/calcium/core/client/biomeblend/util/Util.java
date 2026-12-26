@@ -1,8 +1,10 @@
 package net.nicolas.calcium.core.client.biomeblend.util;
 
-public class Util {
+public final class Util {
 
     public static final boolean RUNTIME_FALSE = Boolean.getBoolean("calcium.biomeblend.never");
+
+    private Util() {}
 
     public static int lowerBitMask32(int bitCount) {
         return (1 << bitCount) - 1;

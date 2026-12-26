@@ -21,11 +21,19 @@ public class CalciumConfigScreen extends Screen {
             CalciumConfig.setHandRetraction(!CalciumConfig.handRetraction());
             button.setMessage(this.handRetractionLabel());
         }).bounds(x, this.height / 4 + 24, 200, 20).build());
+        this.addRenderableWidget(Button.builder(this.distantFoliageLabel(), button -> {
+            CalciumConfig.setSimplifyDistantFoliage(!CalciumConfig.simplifyDistantFoliage());
+            button.setMessage(this.distantFoliageLabel());
+        }).bounds(x, this.height / 4 + 48, 200, 20).build());
         this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> this.onClose()).bounds(x, this.height - 28, 200, 20).build());
     }
 
     private Component handRetractionLabel() {
         return Component.translatable("calcium.config.hand_retraction", CalciumConfig.handRetraction() ? CommonComponents.OPTION_ON : CommonComponents.OPTION_OFF);
+    }
+
+    private Component distantFoliageLabel() {
+        return Component.translatable("calcium.config.simplify_distant_foliage", CalciumConfig.simplifyDistantFoliage() ? CommonComponents.OPTION_ON : CommonComponents.OPTION_OFF);
     }
 
     @Override public void extractRenderState(GuiGraphicsExtractor graphics) {

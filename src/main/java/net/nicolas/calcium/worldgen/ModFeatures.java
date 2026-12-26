@@ -9,17 +9,18 @@ import net.nicolas.calcium.worldgen.feature.HugeStinkhorn;
 import net.nicolas.calcium.worldgen.feature.LargeSeaPickle;
 import net.nicolas.calcium.worldgen.feature.MossyBoulder;
 
-public class ModFeatures {
+public final class ModFeatures {
 
     public static final MapCodec<LargeSeaPickle> LARGE_SEA_PICKLE = register("large_sea_pickle", LargeSeaPickle.CODEC);
     public static final MapCodec<MossyBoulder> MOSSY_BOULDER = register("mossy_boulder", MossyBoulder.CODEC);
     public static final MapCodec<HugeStinkhorn> HUGE_STINKHORN = register("huge_stinkhorn", HugeStinkhorn.CODEC);
 
+    private ModFeatures() {}
+
     private static <F extends Feature> MapCodec<F> register(String name, MapCodec<F> codec) {
         return Registry.register(BuiltInRegistries.FEATURE_TYPE, Identifier.fromNamespaceAndPath("calcium", name), codec);
     }
 
-    public static void initialize() {
-    }
+    public static void initialize() {}
 
 }

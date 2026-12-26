@@ -110,9 +110,6 @@ public class TallCropBlock extends DoublePlantBlock implements BonemealableBlock
     }
 
     @Override public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (state.getValue(WAXED)) {
-            return;
-        }
         float growthSpeed = CropBlockInvoker.calcium$getGrowthSpeed(this, level, pos);
         if (random.nextInt((int) (25.0F / growthSpeed) + 1) == 0) {
             this.grow(level, state, pos);
@@ -120,11 +117,19 @@ public class TallCropBlock extends DoublePlantBlock implements BonemealableBlock
     }
 
     @Override public void onWaxed(ServerLevel level, BlockPos pos, BlockState waxedState) {
-        DoubleBlockHalf half = waxedState.getValue(HALF);
+        this.setOtherHalfWaxed(level, pos, waxedState, true);
+    }
+
+    @Override public void onUnwaxed(ServerLevel level, BlockPos pos, BlockState unwaxedState) {
+        this.setOtherHalfWaxed(level, pos, unwaxedState, false);
+    }
+
+    private void setOtherHalfWaxed(ServerLevel level, BlockPos pos, BlockState state, boolean waxed) {
+        DoubleBlockHalf half = state.getValue(HALF);
         BlockPos otherPos = half == DoubleBlockHalf.LOWER ? pos.above() : pos.below();
         BlockState otherState = level.getBlockState(otherPos);
-        if (otherState.is(this) && otherState.getValue(HALF) != half && !otherState.getValue(WAXED)) {
-            level.setBlock(otherPos, otherState.setValue(WAXED, true), 11);
+        if (otherState.is(this) && otherState.getValue(HALF) != half) {
+            level.setBlock(otherPos, otherState.setValue(WAXED, waxed), 11);
         }
     }
 
@@ -191,8 +196,6 @@ public class TallCropBlock extends DoublePlantBlock implements BonemealableBlock
         }
     }
 
-    private record PosAndState(BlockPos pos, BlockState state) {
-
-    }
+    private record PosAndState(BlockPos pos, BlockState state) {}
 
 }

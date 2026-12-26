@@ -1,5 +1,5 @@
 {
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "textures": {
     "all": "minecraft:block/dirts/rooted_dirt",
     "overlay": "minecraft:block/dirts/dirt_roots_overlay",

@@ -16,7 +16,7 @@ public abstract class TorchBlockMixin extends Block {
 
     @Unique private static final VoxelShape SHAPE = Block.column(4.0, 0.0, 11.0);
 
-    public TorchBlockMixin(Properties properties) {
+    protected TorchBlockMixin(Properties properties) {
         super(properties);
     }
 

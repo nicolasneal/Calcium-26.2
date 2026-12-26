@@ -24,7 +24,7 @@ public abstract class AbstractRecipeBookScreenMixin<T extends RecipeBookMenu> ex
 
     @Shadow protected abstract void onRecipeBookButtonClick();
 
-    public AbstractRecipeBookScreenMixin(T menu, Inventory inventory, Component title) {
+    protected AbstractRecipeBookScreenMixin(T menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
     }
 

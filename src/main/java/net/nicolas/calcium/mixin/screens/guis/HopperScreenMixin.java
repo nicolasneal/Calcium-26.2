@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 @Mixin(HopperScreen.class)
 public abstract class HopperScreenMixin extends AbstractContainerScreen<HopperMenu> {
 
-    public HopperScreenMixin(HopperMenu handler, Inventory inventory, Component title) {
-        super(handler, inventory, title);
+    protected HopperScreenMixin(HopperMenu menu, Inventory inventory, Component title) {
+        super(menu, inventory, title);
     }
 
     @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;<init>(Lnet/minecraft/world/inventory/AbstractContainerMenu;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/chat/Component;II)V"), index = 4)

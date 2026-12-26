@@ -1,11 +1,11 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "stage_2": "block/pitcher_crop_bottom_stage_2",
-    "pitcher_top": "block/pitcher_crop_top",
-    "pitcher_side": "block/pitcher_crop_side",
-    "pitcher_bottom": "block/pitcher_crop_bottom",
-    "particle": "block/pitcher_crop_bottom_stage_2"
+    "stage_2": "minecraft:block/pitcher_crop_bottom_stage_2",
+    "pitcher_top": "minecraft:block/pitcher_crop_top",
+    "pitcher_side": "minecraft:block/pitcher_crop_side",
+    "pitcher_bottom": "minecraft:block/pitcher_crop_bottom",
+    "particle": "minecraft:block/pitcher_crop_bottom_stage_2"
   },
   "elements": [
     {

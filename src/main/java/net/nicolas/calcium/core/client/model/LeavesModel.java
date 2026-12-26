@@ -14,6 +14,7 @@ import net.minecraft.core.SectionPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.nicolas.calcium.core.client.performance.DistantFoliage;
 
 import java.util.function.Predicate;
 
@@ -66,16 +67,17 @@ public final class LeavesModel extends WrapperBlockStateModel {
         }
 
         BlockPos.MutableBlockPos neighborPos = new BlockPos.MutableBlockPos();
+        boolean distant = DistantFoliage.isDistant(level, pos);
         int visibility = BURIED;
 
         for (Direction direction : DIRECTIONS) {
             BlockState neighbor = level.getBlockState(neighborPos.setWithOffset(pos, direction));
 
             if (neighbor.getBlock() instanceof LeavesBlock) {
-                if (isSameSection(pos, neighborPos) && isBuried(level, neighborPos, direction.getOpposite())) {
+                if (isSameSection(pos, neighborPos) && (distant || isBuried(level, neighborPos, direction.getOpposite()))) {
                     visibility |= 1 << direction.ordinal();
                 }
-            } else if (!neighbor.isSolidRender()) {
+            } else if (!distant && !neighbor.isSolidRender()) {
                 visibility &= ~BURIED;
             }
         }

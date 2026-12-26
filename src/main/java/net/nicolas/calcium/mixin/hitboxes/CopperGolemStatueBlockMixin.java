@@ -15,7 +15,7 @@ public abstract class CopperGolemStatueBlockMixin extends Block {
 
     @Unique private static final VoxelShape NEW_SHAPE = Block.column(12.0, 0.0, 16.0);
 
-    public CopperGolemStatueBlockMixin(Properties properties) {
+    protected CopperGolemStatueBlockMixin(Properties properties) {
         super(properties);
     }
 

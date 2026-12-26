@@ -20,7 +20,7 @@ public class OvenScreen extends AbstractRecipeBookScreen<OvenScreenHandler> {
     }
 
     @Override protected void extractLabels(GuiGraphicsExtractor graphics) {
-        graphics.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, -12566464, false);
+        graphics.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0xFF404040, false);
     }
 
     @Override protected ScreenPosition getRecipeBookButtonPosition() {

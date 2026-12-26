@@ -14,8 +14,8 @@ import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 @Mixin(StonecutterScreen.class)
 public abstract class StonecutterScreenMixin extends AbstractContainerScreen<StonecutterMenu> {
 
-    public StonecutterScreenMixin(StonecutterMenu handler, Inventory inventory, Component title) {
-        super(handler, inventory, title);
+    protected StonecutterScreenMixin(StonecutterMenu menu, Inventory inventory, Component title) {
+        super(menu, inventory, title);
     }
 
     @ModifyArgs(method = {"createScrollableLayout", "repositionElements"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/ScrollableLayout;setPosition(II)V"))

@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(CraftingMenu.class)
 public abstract class CraftingScreenHandlerMixin extends AbstractCraftingMenu {
 
-    public CraftingScreenHandlerMixin(MenuType<?> type, int syncId, int width, int height) {
-        super(type, syncId, width, height);
+    protected CraftingScreenHandlerMixin(MenuType<?> type, int containerId, int width, int height) {
+        super(type, containerId, width, height);
     }
 
     @Redirect(method = "<init>(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/inventory/ContainerLevelAccess;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/CraftingMenu;addCraftingGridSlots(II)V"))

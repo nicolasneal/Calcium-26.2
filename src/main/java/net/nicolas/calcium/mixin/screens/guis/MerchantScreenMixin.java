@@ -25,8 +25,8 @@ public abstract class MerchantScreenMixin extends AbstractContainerScreen<Mercha
     @Shadow private int selectedOfferIndex;
     @Shadow private boolean hasSelectedTrade;
 
-    public MerchantScreenMixin(MerchantMenu handler, Inventory inventory, Component title) {
-        super(handler, inventory, title);
+    protected MerchantScreenMixin(MerchantMenu menu, Inventory inventory, Component title) {
+        super(menu, inventory, title);
     }
 
     @Override public int calcium$getShopItem() {
@@ -76,7 +76,6 @@ public abstract class MerchantScreenMixin extends AbstractContainerScreen<Mercha
     private int calcium$modifyScrollbarSpacing(int spacing) {
         return 4;
     }
-
 
     @ModifyConstant(method = "createScrollableLayout", constant = @Constant(intValue = 139))
     private int calcium$fitLastTradeButton(int height) {

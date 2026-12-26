@@ -25,7 +25,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
     // its current growth stage and disables harvesting in the case of crops like Sweet Berry Bush or Azureberry Vines.
     // An axe scrapes the wax back off, mirroring how copper blocks are unwaxed.
 
-public class CropWaxing {
+public final class CropWaxing {
 
     public interface Waxable {
 
@@ -40,6 +40,8 @@ public class CropWaxing {
         default void onUnwaxed(ServerLevel level, BlockPos pos, BlockState unwaxedState) {}
 
     }
+
+    private CropWaxing() {}
 
     public static boolean isTopOfStack(BlockGetter level, BlockPos pos, Block block) {
         return !level.getBlockState(pos.above()).is(block);
@@ -75,7 +77,7 @@ public class CropWaxing {
                 if (level instanceof ServerLevel serverLevel) {
                     unwaxBlock(serverLevel, player, hand, pos, state, stack);
                 }
-                level.playSound(player, pos, SoundEvents.HONEYCOMB_WAX_ON, SoundSource.BLOCKS, 1.0F, 1.0F);
+                level.playSound(player, pos, SoundEvents.AXE_WAX_OFF.value(), SoundSource.BLOCKS, 1.0F, 1.0F);
                 level.levelEvent(player, LevelEvent.PARTICLES_WAX_OFF, pos, 0);
                 return InteractionResult.SUCCESS;
             }
@@ -89,9 +91,7 @@ public class CropWaxing {
             CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(serverPlayer, pos, stack);
         }
 
-        if (!player.getAbilities().instabuild) {
-            stack.shrink(1);
-        }
+        stack.consume(1, player);
 
         BlockState waxedState = state.setValue(Waxable.WAXED, true);
         level.setBlock(pos, waxedState, 11);

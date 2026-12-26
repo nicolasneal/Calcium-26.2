@@ -1,13 +1,13 @@
 {
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "textures": {
-    "front": "block/observer_front",
-    "left": "block/observer_vertical_side_1",
-    "right": "block/observer_vertical_side_2",
-    "back": "block/observer_vertical_back",
-    "top": "block/furnace_top",
-    "bottom": "block/furnace_bottom",
-    "particle": "block/observer_front"
+    "front": "minecraft:block/observer_front",
+    "left": "minecraft:block/observer_vertical_side_1",
+    "right": "minecraft:block/observer_vertical_side_2",
+    "back": "minecraft:block/observer_vertical_back",
+    "top": "minecraft:block/furnace_top",
+    "bottom": "minecraft:block/furnace_bottom",
+    "particle": "minecraft:block/observer_front"
   },
   "elements": [
     {

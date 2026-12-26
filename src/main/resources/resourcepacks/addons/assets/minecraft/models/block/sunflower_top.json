@@ -4,8 +4,8 @@
     "cross": "minecraft:block/plants/sunflower_top_stem",
     "back_stem": "minecraft:block/plants/sunflower_back_stem",
     "back_flower": "minecraft:block/plants/sunflower_back_flower",
-    "particle": "block/sunflower_front",
-    "front": "block/sunflower_front"
+    "particle": "minecraft:block/sunflower_front",
+    "front": "minecraft:block/sunflower_front"
   },
   "elements": [
     {

@@ -10,9 +10,11 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 
     // This class stores the mod's enchantment registrations.
 
-public class ModEnchantments {
+public final class ModEnchantments {
 
     public static final ResourceKey<Enchantment> ANCHORING = ResourceKey.create(Registries.ENCHANTMENT, Identifier.fromNamespaceAndPath("calcium", "anchoring"));
+
+    private ModEnchantments() {}
 
     public static int getAnchoringLevel(LivingEntity entity) {
         Holder<Enchantment> holder = entity.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(ANCHORING);

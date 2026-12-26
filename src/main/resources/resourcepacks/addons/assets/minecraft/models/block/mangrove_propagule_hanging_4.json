@@ -1,8 +1,8 @@
 {
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "textures": {
-    "propagule": "block/mangrove_propagule_hanging",
-    "particle": "block/mangrove_propagule_hanging"
+    "propagule": "minecraft:block/mangrove_propagule_hanging",
+    "particle": "minecraft:block/mangrove_propagule_hanging"
   },
   "elements": [
     {

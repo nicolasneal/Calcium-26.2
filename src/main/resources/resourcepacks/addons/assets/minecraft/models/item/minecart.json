@@ -2,7 +2,7 @@
   "texture_size": [64, 32],
   "textures": {
     "particle": "#minecart",
-    "minecart": "item/minecart/minecart"
+    "minecart": "minecraft:item/minecart/minecart"
   },
   "elements": [
     {

@@ -36,7 +36,7 @@ public abstract class SlotWidgetMixin extends AbstractWidget {
     @Shadow @Final protected Minecraft minecraft;
     @Unique private boolean calcium$bigResultSlot;
 
-    private SlotWidgetMixin(int x, int y, int width, int height, Component message) {
+    protected SlotWidgetMixin(int x, int y, int width, int height, Component message) {
         super(x, y, width, height, message);
     }
 

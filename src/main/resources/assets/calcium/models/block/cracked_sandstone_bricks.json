@@ -1,5 +1,5 @@
 {
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "render_type": "solid",
   "textures": {
     "all": "calcium:block/cracked_sandstone_bricks",

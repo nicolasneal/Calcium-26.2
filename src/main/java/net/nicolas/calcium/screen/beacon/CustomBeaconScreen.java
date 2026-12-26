@@ -36,8 +36,8 @@ public class CustomBeaconScreen extends AbstractContainerScreen<CustomBeaconScre
 
     private final List<EffectButtonWidget> buttons = new ArrayList<>();
 
-    public CustomBeaconScreen(CustomBeaconScreenHandler handler, Inventory inventory, Component title) {
-        super(handler, inventory, title, 176, 188);
+    public CustomBeaconScreen(CustomBeaconScreenHandler menu, Inventory inventory, Component title) {
+        super(menu, inventory, title, 176, 188);
     }
 
     @Override protected void init() {
@@ -64,7 +64,7 @@ public class CustomBeaconScreen extends AbstractContainerScreen<CustomBeaconScre
     }
 
     private void updateButtons() {
-        int levels = this.menu.getProperties();
+        int levels = this.menu.getLevels();
         for (EffectButtonWidget button : this.buttons) {
             button.update(levels);
         }

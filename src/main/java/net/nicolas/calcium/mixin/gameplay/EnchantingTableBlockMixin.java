@@ -25,7 +25,7 @@ public abstract class EnchantingTableBlockMixin {
 
         if (blockEntity instanceof EnchantingTableBlockEntity tableEntity) {
             Component displayName = tableEntity.getDisplayName();
-            MenuProvider factory = new SimpleMenuProvider((syncId, inv, player) -> new CustomEnchantingScreenHandler(syncId, inv, (EnchantingTableLapisStorage) tableEntity), displayName);
+            MenuProvider factory = new SimpleMenuProvider((containerId, inv, player) -> new CustomEnchantingScreenHandler(containerId, inv, (EnchantingTableLapisStorage) tableEntity), displayName);
             cir.setReturnValue(factory);
         }
     }

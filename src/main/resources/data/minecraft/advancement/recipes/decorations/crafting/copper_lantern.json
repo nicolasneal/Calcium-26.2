@@ -1,10 +1,10 @@
 {
   "criteria": {
-    "has_copper_torch": {
+    "has_copper_nugget": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:copper_torch"
+            "items": "minecraft:copper_nugget"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_copper_torch"
+      "has_copper_nugget"
     ]
   ],
   "rewards": {

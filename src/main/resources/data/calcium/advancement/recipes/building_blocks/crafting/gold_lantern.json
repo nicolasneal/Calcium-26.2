@@ -1,10 +1,10 @@
 {
   "criteria": {
-    "has_gold_block": {
+    "has_gold_nugget": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:gold_block"
+            "items": "minecraft:gold_nugget"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_gold_block"
+      "has_gold_nugget"
     ]
   ],
   "rewards": {

@@ -1,5 +1,5 @@
 {
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "textures": {
     "all": "minecraft:block/dirts/coarse_dirt",
     "particle": "minecraft:block/dirts/coarse_dirt"

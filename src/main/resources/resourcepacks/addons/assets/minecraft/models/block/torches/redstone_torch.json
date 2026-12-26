@@ -31,7 +31,7 @@
       "to": [9.5, 10.5, 9.5],
       "shade_direction_override": "up",
       "faces": {
-        "down": {"uv": [1, 5, 2, 6], "texture": "#texture", "cullface": "up"}
+        "down": {"uv": [1, 5, 2, 6], "texture": "#texture"}
       }
     },
     {

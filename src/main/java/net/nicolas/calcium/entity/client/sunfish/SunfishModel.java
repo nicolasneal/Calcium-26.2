@@ -37,7 +37,6 @@ public class SunfishModel extends EntityModel<SunfishRenderState> {
 
     @Override public void setupAnim(SunfishRenderState state) {
         super.setupAnim(state);
-        this.root().getAllParts().forEach(ModelPart::resetPose);
         float pi = (float) Math.PI;
 
         if (state.sunfishAge == 0) {

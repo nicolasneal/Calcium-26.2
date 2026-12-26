@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 @Mixin(InventoryScreen.class)
 public abstract class InventoryScreenMixin extends AbstractContainerScreen<InventoryMenu> {
 
-    public InventoryScreenMixin(InventoryMenu handler, Inventory inventory, Component title) {
-        super(handler, inventory, title);
+    protected InventoryScreenMixin(InventoryMenu menu, Inventory inventory, Component title) {
+        super(menu, inventory, title);
     }
 
     @ModifyArg(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/social/EntityPortraitWidget;extractEntityInInventoryFollowsMouse(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIFFLnet/minecraft/world/entity/Entity;)V"), index = 1)

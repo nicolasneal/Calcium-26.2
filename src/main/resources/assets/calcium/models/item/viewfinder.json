@@ -1,6 +1,6 @@
 {
   "format_version": "26.3",
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "texture_size": [64, 64],
   "textures": {
     "particle": "#texture",

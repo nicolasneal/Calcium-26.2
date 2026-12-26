@@ -1,8 +1,8 @@
 {
-  "parent": "item/torches/left_hand",
+  "parent": "minecraft:item/torches/left_hand",
   "textures": {
-    "torch": "item/torches/torch_hand",
-    "gradient_flame": "item/torches/torch_gradient_flame",
-    "flame": "item/torches/torch_flame"
+    "torch": "minecraft:item/torches/torch_hand",
+    "gradient_flame": "minecraft:item/torches/torch_gradient_flame",
+    "flame": "minecraft:item/torches/torch_flame"
   }
 }

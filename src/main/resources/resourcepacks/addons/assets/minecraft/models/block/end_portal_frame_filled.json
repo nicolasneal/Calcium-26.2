@@ -1,12 +1,12 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "top": "block/end_portal_frame_top",
-    "eye": "block/end_portal_frame_eye",
-    "side": "block/end_portal_frame_side",
-    "base": "block/end_stone",
-    "outline": "block/end_portal_frame_outline",
-    "particle": "block/end_portal_frame_side"
+    "top": "minecraft:block/end_portal_frame_top",
+    "eye": "minecraft:block/end_portal_frame_eye",
+    "side": "minecraft:block/end_portal_frame_side",
+    "base": "minecraft:block/end_stone",
+    "outline": "minecraft:block/end_portal_frame_outline",
+    "particle": "minecraft:block/end_portal_frame_side"
   },
   "elements": [
     {

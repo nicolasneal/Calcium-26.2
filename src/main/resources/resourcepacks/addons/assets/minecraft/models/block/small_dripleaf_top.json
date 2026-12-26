@@ -1,11 +1,11 @@
 {
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "textures": {
-    "stem_top_2": "block/small_dripleaf_stem_top2",
-    "stem_top_3": "block/small_dripleaf_stem_top3",
-    "particle": "block/small_dripleafs",
-    "top": "block/small_dripleafs",
-    "side": "block/small_dripleaf_side"
+    "stem_top_2": "minecraft:block/small_dripleaf_stem_top2",
+    "stem_top_3": "minecraft:block/small_dripleaf_stem_top3",
+    "particle": "minecraft:block/small_dripleafs",
+    "top": "minecraft:block/small_dripleafs",
+    "side": "minecraft:block/small_dripleaf_side"
   },
   "elements": [
     {

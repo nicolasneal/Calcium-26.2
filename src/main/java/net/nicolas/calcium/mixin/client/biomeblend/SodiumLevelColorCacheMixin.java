@@ -29,6 +29,8 @@ public abstract class SodiumLevelColorCacheMixin {
     @Unique private int calcium$baseY;
     @Unique private int calcium$baseZ;
     @Unique private Reference2ReferenceOpenHashMap<ColorResolver, int[]> calcium$colors;
+    @Unique private ColorResolver calcium$lastResolver;
+    @Unique private int[] calcium$lastColors;
 
     @Inject(method = "<init>", at = @At("TAIL"), remap = false)
     private void calcium$onInit(CallbackInfo ci) {
@@ -59,11 +61,12 @@ public abstract class SodiumLevelColorCacheMixin {
         int relX = clampedX - minX;
         int relY = clampedY - minY;
         int relZ = clampedZ - minZ;
-        int[] colors = this.calcium$colors.get(resolver);
-        if (colors == null) {
-            colors = new int[SLICE_SIZE * SLICE_SIZE * SLICE_SIZE];
-            this.calcium$colors.put(resolver, colors);
+        if (resolver != this.calcium$lastResolver) {
+            this.calcium$lastColors = this.calcium$colors.computeIfAbsent(resolver, key -> new int[SLICE_SIZE * SLICE_SIZE * SLICE_SIZE]);
+            this.calcium$lastResolver = resolver;
         }
+
+        int[] colors = this.calcium$lastColors;
 
         if (!calcium$isValid(colors)) {
             ColorConfig config = SodiumConfig.getCurrentConfig();

@@ -21,7 +21,7 @@ public abstract class EnchantingTableBlockEntityMixin extends BlockEntity implem
 
     @Unique private ItemStack calcium$lapis = ItemStack.EMPTY;
 
-    private EnchantingTableBlockEntityMixin(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+    protected EnchantingTableBlockEntityMixin(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
     }
 

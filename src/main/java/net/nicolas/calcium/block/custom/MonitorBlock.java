@@ -61,8 +61,8 @@ public class MonitorBlock extends HorizontalDirectionalBlock implements EntityBl
         return new MonitorBlockEntity(pos, state);
     }
 
-    @Override @SuppressWarnings("unchecked") public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
-        return blockEntityType == ModBlocks.MONITOR_BLOCK_ENTITY ? (BlockEntityTicker<T>) (BlockEntityTicker<MonitorBlockEntity>) MonitorBlockEntity::tick : null;
+    @Override @SuppressWarnings("unchecked") public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return type == ModBlocks.MONITOR_BLOCK_ENTITY ? (BlockEntityTicker<T>) (BlockEntityTicker<MonitorBlockEntity>) MonitorBlockEntity::tick : null;
     }
 
     @Override protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {

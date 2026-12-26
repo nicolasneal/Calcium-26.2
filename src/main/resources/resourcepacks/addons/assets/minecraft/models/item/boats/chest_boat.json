@@ -3,7 +3,7 @@
   "textures": {
     "particle": "#boat",
     "boat": "#boat",
-    "chest_boat": "entity/chest_boat/oak"
+    "chest_boat": "minecraft:entity/chest_boat/oak"
   },
   "elements": [
     {

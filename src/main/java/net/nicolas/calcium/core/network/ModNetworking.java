@@ -15,9 +15,11 @@ import net.nicolas.calcium.screen.ExtraSlotsAccess;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ModNetworking {
+public final class ModNetworking {
 
     private static final double MAX_VIEWFINDER_ORIENTATION_DISTANCE_SQ = 64.0;
+
+    private ModNetworking() {}
 
     public static void initialize() {
         PayloadTypeRegistry.serverboundPlay().register(RotateExtraSlotsPayload.TYPE, RotateExtraSlotsPayload.STREAM_CODEC);

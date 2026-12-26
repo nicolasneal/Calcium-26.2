@@ -34,8 +34,7 @@ public abstract class FarmlandBlockMixin {
     }
 
     @WrapOperation(method = "fallOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/FarmlandBlock;turnToBaseBlock(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)V"))
-    private void calcium$preventTrampling(FarmlandBlock instance, Entity entity, BlockState state, Level level, BlockPos pos, Operation<Void> original) {
-    }
+    private void calcium$preventTrampling(FarmlandBlock instance, Entity entity, BlockState state, Level level, BlockPos pos, Operation<Void> original) {}
 
     @Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)
     private void calcium$onRandomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {

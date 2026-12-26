@@ -20,7 +20,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 
-public class ViewfinderViews {
+public final class ViewfinderViews {
 
     private static final double MAX_MONITOR_DISTANCE_SQ = 64.0;
     private static final int MAX_TICKET_RADIUS = 32;
@@ -44,6 +44,8 @@ public class ViewfinderViews {
         }
 
     }
+
+    private ViewfinderViews() {}
 
     private static TicketType register(String name, int flags) {
         return Registry.register(BuiltInRegistries.TICKET_TYPE, Identifier.fromNamespaceAndPath("calcium", name), new TicketType(40L, flags));

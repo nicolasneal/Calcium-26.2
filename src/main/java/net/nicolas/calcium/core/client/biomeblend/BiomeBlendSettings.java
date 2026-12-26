@@ -6,8 +6,7 @@ public final class BiomeBlendSettings {
 
     public static final int MAX_RADIUS = 14;
 
-    private BiomeBlendSettings() {
-    }
+    private BiomeBlendSettings() {}
 
     public static int getBlendRadiusSetting() {
         return Minecraft.getInstance().options.biomeBlendRadius().get();

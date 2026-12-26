@@ -1,10 +1,10 @@
 {
   "criteria": {
-    "has_shadoline_block": {
+    "has_shadoline_nugget": {
       "conditions": {
         "items": [
           {
-            "items": "calcium:shadoline_block"
+            "items": "calcium:shadoline_nugget"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_shadoline_block"
+      "has_shadoline_nugget"
     ]
   ],
   "rewards": {

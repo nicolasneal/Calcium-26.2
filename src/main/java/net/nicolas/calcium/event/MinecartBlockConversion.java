@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.CopperChestBlock;
 import java.util.List;
 import java.util.Optional;
 
-public class MinecartBlockConversion {
+public final class MinecartBlockConversion {
 
     private record Conversion(Item item, EntityType<? extends AbstractMinecart> type) {}
 
@@ -30,6 +30,8 @@ public class MinecartBlockConversion {
         new Conversion(Items.TNT, EntityTypes.TNT_MINECART),
         new Conversion(Items.COMMAND_BLOCK, EntityTypes.COMMAND_BLOCK_MINECART)
     );
+
+    private MinecartBlockConversion() {}
 
     public static void registerEvents() {
         UseEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
@@ -57,9 +59,7 @@ public class MinecartBlockConversion {
                 minecart.discard();
                 serverLevel.addFreshEntity(converted);
                 serverLevel.playSound(null, converted.blockPosition(), SoundEvents.LLAMA_CHEST, SoundSource.BLOCKS, 1.0F, 1.0F);
-                if (!player.getAbilities().instabuild) {
-                    stack.consume(1, player);
-                }
+                stack.consume(1, player);
             }
             return InteractionResult.SUCCESS;
         });

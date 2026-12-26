@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.Block;
 
     // This class stores the mod's tag registrations
 
-public class ModTags {
+public final class ModTags {
 
     // ITEM TAGS
 
@@ -22,5 +22,7 @@ public class ModTags {
     public static final TagKey<Block> END_PLANT_PLACEMENT = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("calcium", "end_plant_placement"));
     public static final TagKey<Block> NETHER_PLANT_PLACEMENT = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("calcium", "nether_plant_placement"));
     public static final TagKey<Block> GIANT_CLAM_ANCHOR = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("calcium", "giant_clam_anchor"));
+
+    private ModTags() {}
 
 }

@@ -1,7 +1,7 @@
 {
-  "parent": "block/walls/wall_side_tall2",
+  "parent": "minecraft:block/walls/wall_side_tall2",
   "textures": {
-    "wall": "block/walls/tuff_bricks",
-    "particle": "block/tuff_bricks"
+    "wall": "minecraft:block/walls/tuff_bricks",
+    "particle": "minecraft:block/tuff_bricks"
   }
 }

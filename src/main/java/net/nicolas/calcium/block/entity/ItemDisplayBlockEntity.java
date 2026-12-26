@@ -187,7 +187,7 @@ public abstract class ItemDisplayBlockEntity extends RandomizableContainerBlockE
         return 1;
     }
 
-    @Nullable @Override public AbstractContainerMenu createMenu(int id, Inventory player) {
+    @Override public @Nullable AbstractContainerMenu createMenu(int id, Inventory player) {
         return null;
     }
 

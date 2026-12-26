@@ -81,8 +81,8 @@ public abstract class TerrainParticleMixin extends SingleQuadParticle {
         if (state.getBlock() instanceof FlowerPotBlock) {
             return;
         }
-        BlockTintSource particleTint = Minecraft.getInstance().getBlockColors().getTintSource(state, 0);
-        if (particleTint != null && (particleTint.colorAsTerrainParticle(state, level, pos) & 0xFFFFFF) != 0xFFFFFF) {
+        BlockTintSource tint = Minecraft.getInstance().getBlockColors().getTintSource(state, 0);
+        if (tint != null && (tint.colorAsTerrainParticle(state, level, pos) & 0xFFFFFF) != 0xFFFFFF) {
             return;
         }
         BlockStateModel model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(state);
@@ -96,7 +96,6 @@ public abstract class TerrainParticleMixin extends SingleQuadParticle {
         int flowerPixels = flower == null ? -1 : calcium$countOpaque(flower);
         if (stemPixels >= flowerPixels) {
             this.sprite = stem;
-            BlockTintSource tint = Minecraft.getInstance().getBlockColors().getTintSource(state, 0);
             if (tint != null) {
                 int color = tint.colorInWorld(state, level, pos);
                 this.rCol *= (color >> 16 & 0xFF) / 255.0F;

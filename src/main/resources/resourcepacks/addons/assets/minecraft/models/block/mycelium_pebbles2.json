@@ -1,5 +1,5 @@
 {
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "textures": {
     "top": "minecraft:block/mycelium_top",
     "bottom": "minecraft:block/dirts/dirt",

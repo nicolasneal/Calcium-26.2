@@ -19,8 +19,7 @@ import java.util.function.Function;
 @Mixin(BiomeSpecialEffects.class)
 public abstract class BiomeSpecialEffectsMixin implements DirtColorAccess {
 
-    @Unique
-    private int calcium$dirtColor = CalciumDirtColors.DEFAULT_DIRT_COLOR;
+    @Unique private int calcium$dirtColor = CalciumDirtColors.DEFAULT_DIRT_COLOR;
 
     @Override public int calcium$getDirtColor() {
         return this.calcium$dirtColor;

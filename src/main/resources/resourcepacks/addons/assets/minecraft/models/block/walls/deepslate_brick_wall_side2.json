@@ -1,7 +1,7 @@
 {
-  "parent": "block/walls/wall_side2",
+  "parent": "minecraft:block/walls/wall_side2",
   "textures": {
-    "wall": "block/walls/deepslate_bricks",
-    "particle": "block/deepslate_bricks"
+    "wall": "minecraft:block/walls/deepslate_bricks",
+    "particle": "minecraft:block/deepslate_bricks"
   }
 }

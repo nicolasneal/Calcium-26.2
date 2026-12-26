@@ -1,5 +1,5 @@
 {
-  "parent": "block/stairs",
+  "parent": "minecraft:block/stairs",
   "textures": {
     "bottom": "calcium:block/soulslate_bricks",
     "side": "calcium:block/soulslate_bricks",

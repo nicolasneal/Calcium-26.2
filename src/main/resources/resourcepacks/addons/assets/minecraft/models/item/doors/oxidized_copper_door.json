@@ -1,6 +1,6 @@
 {
-  "parent": "item/doors/door",
+  "parent": "minecraft:item/doors/door",
   "textures": {
-    "texture": "block/doors/oxidized_copper"
+    "texture": "minecraft:block/doors/oxidized_copper"
   }
 }

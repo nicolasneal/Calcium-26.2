@@ -10,6 +10,8 @@ public final class ColorGen {
 
     private static final ThreadLocal<ColorGenContext> THREAD_LOCAL_CONTEXT = new ThreadLocal<>();
 
+    private ColorGen() {}
+
     private static ColorGenContext acquireContext(ColorConfig config) {
         ColorGenContext result = THREAD_LOCAL_CONTEXT.get();
         if (result == null || result.blendConfig != config) {

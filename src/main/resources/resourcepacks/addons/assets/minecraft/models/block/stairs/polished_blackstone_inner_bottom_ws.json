@@ -1,10 +1,10 @@
 {
   "parent": "minecraft:block/stairs/stairs_inner",
   "textures": {
-    "1": "block/stairs/polished_blackstone_1",
-    "2": "block/stairs/polished_blackstone_2",
-    "3": "block/stairs/polished_blackstone_1",
-    "4": "block/polished_blackstone",
-    "particle": "block/polished_blackstone"
+    "1": "minecraft:block/stairs/polished_blackstone_1",
+    "2": "minecraft:block/stairs/polished_blackstone_2",
+    "3": "minecraft:block/stairs/polished_blackstone_1",
+    "4": "minecraft:block/polished_blackstone",
+    "particle": "minecraft:block/polished_blackstone"
   }
 }

@@ -17,7 +17,7 @@ public abstract class BushMixin extends Block {
     @Unique private static final VoxelShape SWEET_BERRY_BUSH_SAPLING_SHAPE = Block.column(10.0, 0.0, 8.0);
     @Unique private static final VoxelShape SWEET_BERRY_BUSH_GROWING_SHAPE = Block.column(12.0, 0.0, 13.0);
 
-    public BushMixin(Properties properties) {
+    protected BushMixin(Properties properties) {
         super(properties);
     }
 

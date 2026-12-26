@@ -10,6 +10,8 @@ import java.util.Arrays;
 
 public final class ColorBlending {
 
+    private ColorBlending() {}
+
     private static int getSampleContribution(ColorConfig blendConfig, int blockMin, int blockMax, int sample) {
         int sampleMin = blendConfig.getBlockFromSample(sample);
         int sampleMax = sampleMin + blendConfig.sampleSize;

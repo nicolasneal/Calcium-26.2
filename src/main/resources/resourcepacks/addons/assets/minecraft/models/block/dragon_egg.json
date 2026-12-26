@@ -1,8 +1,8 @@
 {
   "texture_size": [32, 32],
   "textures": {
-    "egg": "block/dragon_egg",
-    "particle": "block/dragon_egg"
+    "egg": "minecraft:block/dragon_egg",
+    "particle": "minecraft:block/dragon_egg"
   },
   "elements": [
     {

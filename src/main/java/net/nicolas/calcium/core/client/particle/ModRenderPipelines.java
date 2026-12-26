@@ -12,9 +12,11 @@ import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.oit.OitStage;
 import net.minecraft.client.renderer.pipeline.RenderPipelines;
 
-public class ModRenderPipelines {
+public final class ModRenderPipelines {
 
     private static final BlendFunction ALPHA_SCALED_ADDITIVE = new BlendFunction(BlendFactor.SRC_ALPHA, BlendFactor.ONE);
+
+    private ModRenderPipelines() {}
 
     public static RenderPipeline additiveParticle(OitStage stage) {
         return RenderPipelines.dynamicPipeline(stage, "calcium_additive_particle", oitStage -> {

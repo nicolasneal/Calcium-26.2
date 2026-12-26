@@ -59,9 +59,11 @@ import net.nicolas.calcium.core.client.color.BiomeItemTintSource;
 import net.nicolas.calcium.core.client.color.ModBlockTintSources;
 import net.nicolas.calcium.core.client.environment.UnderwaterDepth;
 import net.nicolas.calcium.core.client.model.LeavesModel;
+import net.nicolas.calcium.core.client.model.SmallPlantModel;
 import net.nicolas.calcium.core.client.model.TopVariantModel;
 import net.nicolas.calcium.core.client.monitor.MonitorStaticSoundHandler;
 import net.nicolas.calcium.core.client.particle.EctoplasmRayParticle;
+import net.nicolas.calcium.core.client.performance.DistantFoliage;
 import net.nicolas.calcium.core.client.sniffer.SnifferChestModel;
 import net.nicolas.calcium.core.client.sniffer.SnifferSaddleLayer;
 import net.nicolas.calcium.core.client.viewfinder.ViewfinderBlockEntityRenderer;
@@ -210,6 +212,7 @@ public class CalciumClient implements ClientModInitializer {
 
         ClientPlayNetworking.registerGlobalReceiver(ViewfinderViewStatePayload.TYPE, (payload, context) -> ViewfinderController.onRemoteViewState(payload.viewfinderPos()));
 
+        ClientTickEvents.END_CLIENT_TICK.register(DistantFoliage::tick);
         ClientTickEvents.START_CLIENT_TICK.register(client -> {
             if (!ViewfinderController.isActive() && !ViewfinderController.isRemoteViewStarted()) {
                 return;
@@ -235,10 +238,15 @@ public class CalciumClient implements ClientModInitializer {
         ColorResolverRegistry.register(ModBlockTintSources.DIRT_RESOLVER);
         Registry.register(BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, Identifier.fromNamespaceAndPath("calcium", "biome"), BiomeItemTintSource.MAP_CODEC);
         CustomUnbakedBlockStateModel.register(Identifier.fromNamespaceAndPath("calcium", "top_variant"), TopVariantModel.Unbaked.CODEC);
-        ModelLoadingPlugin.register(context -> context.modifyBlockModelAfterBake().register(ModelModifier.WRAP_PHASE, (model, modelContext) -> modelContext.state().getBlock() instanceof LeavesBlock ? new LeavesModel(model) : model));
+        ModelLoadingPlugin.register(context -> context.modifyBlockModelAfterBake().register(ModelModifier.WRAP_PHASE, (model, modelContext) -> {
+            if (modelContext.state().getBlock() instanceof LeavesBlock) {
+                return new LeavesModel(model);
+            }
+            return DistantFoliage.isSmallPlant(modelContext.state()) ? new SmallPlantModel(model) : model;
+        }));
 
         BlockColorRegistry.register(List.of(BlockTintSources.stem()), ModBlocks.WILD_PUMPKIN_STEM, ModBlocks.WILD_MELON_STEM);
-        BlockColorRegistry.register(List.of(BlockTintSources.constant(-2046180)), ModBlocks.ATTACHED_WILD_PUMPKIN_STEM, ModBlocks.ATTACHED_WILD_MELON_STEM);
+        BlockColorRegistry.register(List.of(BlockTintSources.constant(0xFFE0C71C)), ModBlocks.ATTACHED_WILD_PUMPKIN_STEM, ModBlocks.ATTACHED_WILD_MELON_STEM);
 
         BlockColorRegistry.register(
             List.of(BlockTintSources.grass()),

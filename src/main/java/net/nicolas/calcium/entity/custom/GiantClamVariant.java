@@ -6,14 +6,14 @@ import net.minecraft.world.item.DyeColor;
 
 import java.util.function.IntFunction;
 
-public class GiantClamVariant {
+public final class GiantClamVariant {
 
     public enum BaseColor {
 
-        CYAN(0, "cyan", 55807),
-        GREEN(1, "green", 7588118),
-        ORANGE(2, "orange", 16684863),
-        PURPLE(3, "purple", 9580031);
+        CYAN(0, "cyan", 0x00D9FF),
+        GREEN(1, "green", 0x73C916),
+        ORANGE(2, "orange", 0xFE973F),
+        PURPLE(3, "purple", 0x922DFF);
 
         private static final IntFunction<BaseColor> BY_ID = ByIdMap.sparse(BaseColor::getId, values(), CYAN);
         private final int id;
@@ -90,5 +90,7 @@ public class GiantClamVariant {
         }
 
     }
+
+    private GiantClamVariant() {}
 
 }

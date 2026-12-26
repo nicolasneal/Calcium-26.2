@@ -1,10 +1,10 @@
 {
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "textures": {
-    "bottom": "block/enchanting_table_bottom",
-    "top": "block/enchanting_table_top",
-    "side": "block/enchanting_table_side",
-    "particle": "block/particles/enchanting_table"
+    "bottom": "minecraft:block/enchanting_table_bottom",
+    "top": "minecraft:block/enchanting_table_top",
+    "side": "minecraft:block/enchanting_table_side",
+    "particle": "minecraft:block/particles/enchanting_table"
   },
   "elements": [
     {

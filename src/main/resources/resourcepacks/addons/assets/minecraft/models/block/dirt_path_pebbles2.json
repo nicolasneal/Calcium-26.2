@@ -1,11 +1,11 @@
 {
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "textures": {
-    "particle": "block/dirts/dirt",
-    "top": "block/dirts/dirt_path_top",
-    "side": "block/dirts/dirt_path_side",
-    "bottom": "block/dirts/dirt",
-    "overlay": "block/dirts/dirt_pebbles_overlay2"
+    "particle": "minecraft:block/dirts/dirt",
+    "top": "minecraft:block/dirts/dirt_path_top",
+    "side": "minecraft:block/dirts/dirt_path_side",
+    "bottom": "minecraft:block/dirts/dirt",
+    "overlay": "minecraft:block/dirts/dirt_pebbles_overlay2"
   },
   "elements": [
     {

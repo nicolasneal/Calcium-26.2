@@ -469,8 +469,7 @@ public class BiomeColorScreen extends Screen {
         graphics.text(this.font, this.picked.substring(this.picked.indexOf('/') + 1), x, y + PICKER_SIZE + 5, 0xFFFFFFFF);
     }
 
-    @Override public void extractBackground(GuiGraphicsExtractor graphics) {
-    }
+    @Override public void extractBackground(GuiGraphicsExtractor graphics) {}
 
     @Override public boolean isPauseScreen() {
         return false;
@@ -650,7 +649,7 @@ public class BiomeColorScreen extends Screen {
             if (Objects.equals(saved.get(key), text)) {
                 continue;
             }
-            String literal = text == null ? null : text.startsWith("#") ? "\"" + text.toUpperCase() + "\"" : text;
+            String literal = text == null ? null : text.startsWith("#") ? "\"" + text.toUpperCase(Locale.ROOT) + "\"" : text;
             json = replace(json, EFFECTS.contains(key) ? "effects" : "attributes", key, literal);
             if (!holds(json, key, literal)) {
                 throw new IOException(key + " did not write");
@@ -702,9 +701,7 @@ public class BiomeColorScreen extends Screen {
         return json.substring(0, root) + newline + "  \"" + section + "\": {" + line + newline + "  }," + json.substring(root);
     }
 
-    private record Label(String text, int x, int y) {
-
-    }
+    private record Label(String text, int x, int y) {}
 
     private static final class State {
 

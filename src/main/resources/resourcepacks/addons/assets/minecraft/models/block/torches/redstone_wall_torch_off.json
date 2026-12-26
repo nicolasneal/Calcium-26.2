@@ -1,8 +1,8 @@
 {
   "texture_size": [8, 8],
   "textures": {
-    "texture": "block/torches/redstone_torch_off",
-    "particle": "block/particles/torch"
+    "texture": "minecraft:block/torches/redstone_torch_off",
+    "particle": "minecraft:block/particles/torch"
   },
   "elements": [
     {

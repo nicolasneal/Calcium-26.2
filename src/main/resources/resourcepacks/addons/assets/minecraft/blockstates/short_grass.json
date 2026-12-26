@@ -1,10 +1,10 @@
 {
   "variants": {
     "": [
-      { "model": "block/grass1", "weight": 1 },
-      { "model": "block/grass2", "weight": 1 },
-      { "model": "block/grass3", "weight": 1 },
-      { "model": "block/grass4", "weight": 1 }
+      { "model": "minecraft:block/grass1", "weight": 1 },
+      { "model": "minecraft:block/grass2", "weight": 1 },
+      { "model": "minecraft:block/grass3", "weight": 1 },
+      { "model": "minecraft:block/grass4", "weight": 1 }
     ]
   }
 }

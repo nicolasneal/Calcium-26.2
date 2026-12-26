@@ -10,7 +10,9 @@ import net.minecraft.world.food.FoodProperties;
     // This class stores the mod's food property values and overrides for Vanilla food property values. This list does
     // not replace vanilla values entirely, so removing a Vanilla item would not remove its status as food.
 
-public class ModFoods {
+public final class ModFoods {
+
+    private ModFoods() {}
 
     public static void initialize() {
         overrideFood("apple", APPLE);

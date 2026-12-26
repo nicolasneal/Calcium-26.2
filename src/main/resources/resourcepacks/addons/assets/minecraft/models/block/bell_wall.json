@@ -1,8 +1,8 @@
 {
   "texture_size": [32, 32],
   "textures": {
-    "bell": "block/bell",
-    "particle": "block/particles/bell"
+    "bell": "minecraft:block/bell",
+    "particle": "minecraft:block/particles/bell"
   },
   "elements": [
     {

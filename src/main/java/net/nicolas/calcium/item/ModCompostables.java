@@ -19,7 +19,7 @@ import java.util.List;
     // This class applies the mod's composting efficiency values. The items in each efficiency tier are listed in
     // data/calcium/tags/item/compostable, and each tier uses the matching vanilla context int provider.
 
-public class ModCompostables {
+public final class ModCompostables {
 
     private record Tier(TagKey<Item> tag, Compostable component) {
 
@@ -36,6 +36,8 @@ public class ModCompostables {
         new Tier("medium_high", ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH),
         new Tier("always_add_one", ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE)
     );
+
+    private ModCompostables() {}
 
     public static void initialize() {
         DefaultItemComponentEvents.MODIFY.register(context -> context.modify(item -> true, (builder, item) -> {

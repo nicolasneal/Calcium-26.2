@@ -18,7 +18,7 @@ public abstract class SpeleothemBlockMixin extends Block {
     @Unique private static final VoxelShape SHAPE_TIP_UP = Block.column(10.0, 0.0, 12.0);
     @Unique private static final VoxelShape SHAPE_TIP_DOWN = Block.column(10.0, 4.0, 16.0);
 
-    public SpeleothemBlockMixin(Properties properties) {
+    protected SpeleothemBlockMixin(Properties properties) {
         super(properties);
     }
 

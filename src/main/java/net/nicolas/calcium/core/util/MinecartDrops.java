@@ -12,7 +12,9 @@ import net.minecraft.world.level.block.CopperChestBlock;
 import net.minecraft.world.level.gamerules.GameRules;
 import org.jspecify.annotations.Nullable;
 
-public class MinecartDrops {
+public final class MinecartDrops {
+
+    private MinecartDrops() {}
 
     public static void dropSeparately(VehicleEntity instance, ServerLevel level, Item dropItem, Operation<Void> original) {
         Item block = blockFor(instance, dropItem);

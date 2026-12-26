@@ -1,5 +1,5 @@
 {
-  "parent": "block/cube_all",
+  "parent": "minecraft:block/cube_all",
   "textures": {
     "all": "calcium:block/end_stone_shadoline_ore",
     "particle": "calcium:block/end_stone_shadoline_ore"

@@ -1,8 +1,8 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "block/glow_lichen",
-    "glow_lichen": "block/glow_lichen"
+    "particle": "minecraft:block/glow_lichen",
+    "glow_lichen": "minecraft:block/glow_lichen"
   },
   "elements": [
     {

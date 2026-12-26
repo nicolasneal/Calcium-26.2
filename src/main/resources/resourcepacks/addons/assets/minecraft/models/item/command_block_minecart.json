@@ -1,10 +1,10 @@
 {
   "textures": {
     "particle": "#command_block_front",
-    "minecart": "block/minecart/minecart",
-    "command_block_back": "block/command_block_back",
-    "command_block_front": "block/command_block_front",
-    "command_block_side": "block/command_block_side"
+    "minecart": "minecraft:block/minecart/minecart",
+    "command_block_back": "minecraft:block/command_block_back",
+    "command_block_front": "minecraft:block/command_block_front",
+    "command_block_side": "minecraft:block/command_block_side"
   },
   "elements": [
     {

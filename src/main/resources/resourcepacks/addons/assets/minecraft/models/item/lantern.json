@@ -1,7 +1,7 @@
 {
   "textures": {
     "particle": "#texture",
-    "texture": "block/lantern"
+    "texture": "minecraft:block/lantern"
   },
   "elements": [
     {

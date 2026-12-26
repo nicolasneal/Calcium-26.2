@@ -1,8 +1,8 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "flower": "block/cactus_flower",
-    "particle": "block/cactus_flower"
+    "flower": "minecraft:block/cactus_flower",
+    "particle": "minecraft:block/cactus_flower"
   },
   "elements": [
     {

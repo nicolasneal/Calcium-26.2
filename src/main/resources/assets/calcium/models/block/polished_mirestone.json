@@ -1,5 +1,5 @@
 {
-  "parent": "block/cube_all",
+  "parent": "minecraft:block/cube_all",
   "textures": {
     "all": "calcium:block/polished_mirestone",
     "particle": "calcium:block/polished_mirestone"

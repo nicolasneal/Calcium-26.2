@@ -15,8 +15,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(BrewingStandScreen.class)
 public abstract class BrewingStandScreenMixin extends AbstractContainerScreen<BrewingStandMenu> {
 
-    public BrewingStandScreenMixin(BrewingStandMenu handler, Inventory inventory, Component title) {
-        super(handler, inventory, title);
+    protected BrewingStandScreenMixin(BrewingStandMenu menu, Inventory inventory, Component title) {
+        super(menu, inventory, title);
     }
 
     @Redirect(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIIIIIII)V"))

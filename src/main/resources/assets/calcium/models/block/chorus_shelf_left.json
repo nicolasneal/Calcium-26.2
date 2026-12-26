@@ -1,5 +1,5 @@
 {
-  "parent": "block/template_shelf_left",
+  "parent": "minecraft:block/template_shelf_left",
   "textures": {
     "all": "calcium:block/chorus_shelf",
     "particle": "calcium:block/stripped_chorus_block_side"

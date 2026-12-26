@@ -5,7 +5,7 @@
         "up": "true"
       },
       "apply": {
-        "model": "block/walls/mossy_stone_brick_wall_post"
+        "model": "minecraft:block/walls/mossy_stone_brick_wall_post"
       }
     },
     {
@@ -14,7 +14,7 @@
         "south": "low"
       },
       "apply": {
-        "model": "block/walls/mossy_stone_brick_wall_side1",
+        "model": "minecraft:block/walls/mossy_stone_brick_wall_side1",
         "y": 180
       }
     },
@@ -24,7 +24,7 @@
         "west": "low"
       },
       "apply": {
-        "model": "block/walls/mossy_stone_brick_wall_side1",
+        "model": "minecraft:block/walls/mossy_stone_brick_wall_side1",
         "y": 270
       }
     },
@@ -34,7 +34,7 @@
         "south": "tall|none"
       },
       "apply": {
-        "model": "block/walls/mossy_stone_brick_wall_side2"
+        "model": "minecraft:block/walls/mossy_stone_brick_wall_side2"
       }
     },
     {
@@ -43,7 +43,7 @@
         "west": "tall|none"
       },
       "apply": {
-        "model": "block/walls/mossy_stone_brick_wall_side2",
+        "model": "minecraft:block/walls/mossy_stone_brick_wall_side2",
         "y": 90
       }
     },
@@ -53,7 +53,7 @@
         "north": "tall|none"
       },
       "apply": {
-        "model": "block/walls/mossy_stone_brick_wall_side3"
+        "model": "minecraft:block/walls/mossy_stone_brick_wall_side3"
       }
     },
     {
@@ -62,7 +62,7 @@
         "east": "tall|none"
       },
       "apply": {
-        "model": "block/walls/mossy_stone_brick_wall_side3",
+        "model": "minecraft:block/walls/mossy_stone_brick_wall_side3",
         "y": 90
       }
     },
@@ -72,7 +72,7 @@
         "south": "tall"
       },
       "apply": {
-        "model": "block/walls/mossy_stone_brick_wall_side_tall1",
+        "model": "minecraft:block/walls/mossy_stone_brick_wall_side_tall1",
         "y": 180
       }
     },
@@ -82,7 +82,7 @@
         "west": "tall"
       },
       "apply": {
-        "model": "block/walls/mossy_stone_brick_wall_side_tall1",
+        "model": "minecraft:block/walls/mossy_stone_brick_wall_side_tall1",
         "y": 270
       }
     },
@@ -92,7 +92,7 @@
         "south": "low|none"
       },
       "apply": {
-        "model": "block/walls/mossy_stone_brick_wall_side_tall2"
+        "model": "minecraft:block/walls/mossy_stone_brick_wall_side_tall2"
       }
     },
     {
@@ -101,7 +101,7 @@
         "west": "low|none"
       },
       "apply": {
-        "model": "block/walls/mossy_stone_brick_wall_side_tall2",
+        "model": "minecraft:block/walls/mossy_stone_brick_wall_side_tall2",
         "y": 90
       }
     },
@@ -111,7 +111,7 @@
         "north": "low|none"
       },
       "apply": {
-        "model": "block/walls/mossy_stone_brick_wall_side_tall3"
+        "model": "minecraft:block/walls/mossy_stone_brick_wall_side_tall3"
       }
     },
     {
@@ -120,7 +120,7 @@
         "east": "low|none"
       },
       "apply": {
-        "model": "block/walls/mossy_stone_brick_wall_side_tall3",
+        "model": "minecraft:block/walls/mossy_stone_brick_wall_side_tall3",
         "y": 90
       }
     },
@@ -132,7 +132,7 @@
         "west": "low"
       },
       "apply": {
-        "model": "block/walls/mossy_stone_brick_wall_cross"
+        "model": "minecraft:block/walls/mossy_stone_brick_wall_cross"
       }
     },
     {
@@ -143,7 +143,7 @@
         "west": "tall"
       },
       "apply": {
-        "model": "block/walls/mossy_stone_brick_wall_cross_tall"
+        "model": "minecraft:block/walls/mossy_stone_brick_wall_cross_tall"
       }
     }
   ]

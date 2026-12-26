@@ -1,8 +1,8 @@
 {
-  "parent": "block/slab",
+  "parent": "minecraft:block/slab",
   "textures": {
-    "bottom": "block/polished_tuff",
-    "top": "block/polished_tuff",
-    "side": "block/slabs/polished_tuff"
+    "bottom": "minecraft:block/polished_tuff",
+    "top": "minecraft:block/polished_tuff",
+    "side": "minecraft:block/slabs/polished_tuff"
   }
 }

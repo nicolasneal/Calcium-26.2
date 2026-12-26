@@ -31,7 +31,6 @@ public class SeaCowModel extends EntityModel<SeaCowRenderState> {
 
     @Override public void setupAnim(SeaCowRenderState state) {
         super.setupAnim(state);
-        this.root().getAllParts().forEach(ModelPart::resetPose);
 
         float pi = (float) Math.PI;
         float babyY = state.isBaby ? 21.0F : 17.0F;

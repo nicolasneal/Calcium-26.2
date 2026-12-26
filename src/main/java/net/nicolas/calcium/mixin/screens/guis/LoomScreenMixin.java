@@ -16,8 +16,8 @@ import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 @Mixin(LoomScreen.class)
 public abstract class LoomScreenMixin extends AbstractContainerScreen<LoomMenu> {
 
-    public LoomScreenMixin(LoomMenu handler, Inventory inventory, Component title) {
-        super(handler, inventory, title);
+    protected LoomScreenMixin(LoomMenu menu, Inventory inventory, Component title) {
+        super(menu, inventory, title);
     }
 
     @ModifyArgs(method = {"createScrollableLayout", "repositionElements"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/ScrollableLayout;setPosition(II)V"))

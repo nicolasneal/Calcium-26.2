@@ -1,8 +1,8 @@
 {
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "textures": {
-    "log": "block/campfire_log",
-    "particle": "block/particles/campfire"
+    "log": "minecraft:block/campfire_log",
+    "particle": "minecraft:block/particles/campfire"
   },
   "elements": [
     {

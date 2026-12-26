@@ -17,7 +17,7 @@ public abstract class DynamicHitboxesMixin extends Block {
 
     @Shadow(remap = false) @Final private static VoxelShape SHAPE;
 
-    public DynamicHitboxesMixin(Properties properties) {
+    protected DynamicHitboxesMixin(Properties properties) {
         super(properties);
     }
 

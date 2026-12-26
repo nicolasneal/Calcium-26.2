@@ -67,8 +67,7 @@ public abstract class MinecraftMixin {
                     key.setDown(false);
                 }
             }
-            while (client.options.keyTogglePerspective.consumeClick()) {
-            }
+            while (client.options.keyTogglePerspective.consumeClick()) {}
         }
     }
 

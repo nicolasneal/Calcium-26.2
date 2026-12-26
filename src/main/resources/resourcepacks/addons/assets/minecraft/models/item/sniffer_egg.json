@@ -1,13 +1,13 @@
 {
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "textures": {
     "particle": "#north",
-    "north": "block/sniffer_egg_not_cracked_north",
-    "east": "block/sniffer_egg_not_cracked_east",
-    "south": "block/sniffer_egg_not_cracked_south",
-    "west": "block/sniffer_egg_not_cracked_west",
-    "top": "block/sniffer_egg_not_cracked_top",
-    "bottom": "block/sniffer_egg_not_cracked_bottom"
+    "north": "minecraft:block/sniffer_egg_not_cracked_north",
+    "east": "minecraft:block/sniffer_egg_not_cracked_east",
+    "south": "minecraft:block/sniffer_egg_not_cracked_south",
+    "west": "minecraft:block/sniffer_egg_not_cracked_west",
+    "top": "minecraft:block/sniffer_egg_not_cracked_top",
+    "bottom": "minecraft:block/sniffer_egg_not_cracked_bottom"
   },
   "elements": [
     {

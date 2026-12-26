@@ -20,7 +20,7 @@ public abstract class IceCrystalBlockMixin extends Block {
 
     @Unique private static final Map<Direction, VoxelShape> SHAPES = Shapes.rotateAll(Block.boxZ(14.0, 1.0, 16.0));
 
-    public IceCrystalBlockMixin(Properties properties) {
+    protected IceCrystalBlockMixin(Properties properties) {
         super(properties);
     }
 

@@ -15,8 +15,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(AnvilScreen.class)
 public abstract class AnvilScreenMixin extends AbstractContainerScreen<AnvilMenu> {
 
-    public AnvilScreenMixin(AnvilMenu handler, Inventory inventory, Component title) {
-        super(handler, inventory, title);
+    protected AnvilScreenMixin(AnvilMenu menu, Inventory inventory, Component title) {
+        super(menu, inventory, title);
     }
 
     @ModifyArg(method = "subInit", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/EditBox;<init>(Lnet/minecraft/client/gui/Font;IIIILnet/minecraft/network/chat/Component;)V"), index = 1)
@@ -35,13 +35,12 @@ public abstract class AnvilScreenMixin extends AbstractContainerScreen<AnvilMenu
     }
 
     @Redirect(method = "extractLabels", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fill(IIIII)V"))
-    private void calcium$cancelOriginalBox(GuiGraphicsExtractor instance, int x1, int y1, int x2, int y2, int color) {
-    }
+    private void calcium$cancelOriginalBox(GuiGraphicsExtractor instance, int x1, int y1, int x2, int y2, int color) {}
 
     @Redirect(method = "extractLabels", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;text(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;III)V"))
-    private void calcium$drawLeftAlignedCost(GuiGraphicsExtractor context, Font textRenderer, Component text, int x, int y, int color) {
-        context.fill(7, 68, 11 + textRenderer.width(text), 80, 1325400064);
-        context.text(textRenderer, text, 9, 70, color);
+    private void calcium$drawLeftAlignedCost(GuiGraphicsExtractor graphics, Font font, Component text, int x, int y, int color) {
+        graphics.fill(7, 68, 11 + font.width(text), 80, 0x4F000000);
+        graphics.text(font, text, 9, 70, color);
     }
 
 }

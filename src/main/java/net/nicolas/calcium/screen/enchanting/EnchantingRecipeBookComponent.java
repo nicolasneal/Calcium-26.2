@@ -47,7 +47,7 @@ public class EnchantingRecipeBookComponent extends RecipeBookComponent<CustomEnc
 
     @Override protected boolean isCraftingSlot(Slot slot) {
         int index = this.menu.slots.indexOf(slot);
-        return index >= 36 && index <= 47;
+        return index >= CustomEnchantingScreenHandler.SLOT_LAPIS && index <= CustomEnchantingScreenHandler.SLOT_RESULT;
     }
 
     public boolean hasGhostItem(Slot slot) {
@@ -64,13 +64,13 @@ public class EnchantingRecipeBookComponent extends RecipeBookComponent<CustomEnc
                 ((GhostSlotsAccessor) ghostSlots).calcium$setInput(ingredientSlots.get(i), context, ingredients.get(i));
             }
 
-            Slot lapisSlot = this.menu.slots.get(36);
+            Slot lapisSlot = this.menu.slots.get(CustomEnchantingScreenHandler.SLOT_LAPIS);
             if (lapisSlot.getItem().isEmpty()) {
                 ItemStack lapisPreview = new ItemStack(Items.LAPIS_LAZULI, ingredients.size());
                 ((GhostSlotsAccessor) ghostSlots).calcium$setInput(lapisSlot, context, new SlotDisplay.ItemStackSlotDisplay(ItemStackTemplate.fromStack(lapisPreview)));
             }
 
-            Slot tabletSlot = this.menu.slots.get(37);
+            Slot tabletSlot = this.menu.slots.get(CustomEnchantingScreenHandler.SLOT_TABLET);
             if (tabletSlot.getItem().isEmpty()) {
                 ((GhostSlotsAccessor) ghostSlots).calcium$setInput(tabletSlot, context, enchantingRecipe.tablet());
             }

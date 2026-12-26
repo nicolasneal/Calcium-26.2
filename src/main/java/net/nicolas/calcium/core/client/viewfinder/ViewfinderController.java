@@ -15,7 +15,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 
-public class ViewfinderController {
+public final class ViewfinderController {
 
     private static final float MIN_ZOOM = 1.0F;
     private static final float MAX_ZOOM = 10.0F;
@@ -35,6 +35,8 @@ public class ViewfinderController {
     private static float prevDisplayZoom = MIN_ZOOM;
     private static float displayZoom = MIN_ZOOM;
     private static int ticksSinceLastSync;
+
+    private ViewfinderController() {}
 
     public static void startLooking(ViewfinderBlockEntity viewfinder) {
         if (!isActive() && monitorPos == null) {

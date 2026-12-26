@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.CopperChestBlock;
 
 import java.util.List;
 
-public class BoatChestConversion {
+public final class BoatChestConversion {
 
     public static final AttachmentType<Block> BOAT_CHEST = AttachmentRegistry.create(
         Identifier.fromNamespaceAndPath("calcium", "boat_chest"),
@@ -33,6 +33,8 @@ public class BoatChestConversion {
             .persistent(BuiltInRegistries.BLOCK.byNameCodec())
             .syncWith(ByteBufCodecs.registry(Registries.BLOCK), AttachmentSyncPredicate.all())
     );
+
+    private BoatChestConversion() {}
 
     public static void registerEvents() {
         UseEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
@@ -53,9 +55,7 @@ public class BoatChestConversion {
                 }
                 convert(serverLevel, boat, chestBoat);
                 serverLevel.playSound(null, boat.blockPosition(), SoundEvents.LLAMA_CHEST, SoundSource.BLOCKS, 1.0F, 1.0F);
-                if (!player.getAbilities().instabuild) {
-                    stack.consume(1, player);
-                }
+                stack.consume(1, player);
             }
             return InteractionResult.SUCCESS;
         });

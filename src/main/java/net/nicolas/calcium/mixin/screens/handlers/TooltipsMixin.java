@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.Unique;
 public abstract class TooltipsMixin {
 
     @Mixin(value = FurnaceFuelSlot.class, targets = "net.minecraft.world.inventory.BrewingStandMenu$FuelSlot")
-    public static abstract class FuelSlotMixin implements TooltipSlot {
+    public abstract static class FuelSlotMixin implements TooltipSlot {
 
         @Unique private static final Component FUEL_TOOLTIP = Component.translatable("tooltip.calcium.fuel");
         @Unique private static final Component SPECIFIC_FUEL_TOOLTIP = Component.translatable("tooltip.calcium.specific_fuel", Component.translatable(Items.BLAZE_POWDER.getDescriptionId()));
@@ -25,7 +25,7 @@ public abstract class TooltipsMixin {
     }
 
     @Mixin(targets = "net.minecraft.world.inventory.BrewingStandMenu$IngredientsSlot")
-    public static abstract class ReagentSlotMixin implements TooltipSlot {
+    public abstract static class ReagentSlotMixin implements TooltipSlot {
 
         @Unique private static final Component TOOLTIP = Component.translatable("tooltip.calcium.brewing_stand_reagent");
 
@@ -36,7 +36,7 @@ public abstract class TooltipsMixin {
     }
 
     @Mixin(targets = "net.minecraft.world.inventory.LoomMenu$3")
-    public static abstract class LoomBannerSlotMixin implements TooltipSlot {
+    public abstract static class LoomBannerSlotMixin implements TooltipSlot {
 
         @Unique private static final Component TOOLTIP = Component.translatable("tooltip.calcium.loom_banner");
 
@@ -47,7 +47,7 @@ public abstract class TooltipsMixin {
     }
 
     @Mixin(targets = "net.minecraft.world.inventory.LoomMenu$4")
-    public static abstract class LoomDyeSlotMixin implements TooltipSlot {
+    public abstract static class LoomDyeSlotMixin implements TooltipSlot {
 
         @Unique private static final Component TOOLTIP = Component.translatable("tooltip.calcium.loom_dye");
 
@@ -58,7 +58,7 @@ public abstract class TooltipsMixin {
     }
 
     @Mixin(targets = "net.minecraft.world.inventory.LoomMenu$5")
-    public static abstract class LoomPatternSlotMixin implements TooltipSlot {
+    public abstract static class LoomPatternSlotMixin implements TooltipSlot {
 
         @Unique private static final Component TOOLTIP = Component.translatable("tooltip.calcium.loom_pattern");
 

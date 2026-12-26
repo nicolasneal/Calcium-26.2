@@ -126,9 +126,7 @@ public class Sunfish extends PathfinderMob implements Bucketable {
     @Override public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (stack.is(ModItems.SUNFISH_SPAWN_EGG) && this.level() instanceof ServerLevel serverLevel) {
-            if (!player.getAbilities().instabuild) {
-                stack.shrink(1);
-            }
+            stack.consume(1, player);
             Sunfish baby = ModEntities.SUNFISH.create(serverLevel, EntitySpawnReason.SPAWN_ITEM_USE);
             if (baby != null) {
                 baby.setAge(-48000);
@@ -151,16 +149,12 @@ public class Sunfish extends PathfinderMob implements Bucketable {
         }
         if (stack.is(ModTags.SUNFISH_FEEDS)) {
             if (!this.level().isClientSide() && this.getAge() == 0 && this.canFallInLove()) {
-                if (!player.isCreative()) {
-                    stack.shrink(1);
-                }
+                stack.consume(1, player);
                 this.setInLove(player);
                 return InteractionResult.SUCCESS_SERVER;
             }
             if (this.isBaby() && !this.isAgeLocked()) {
-                if (!player.isCreative()) {
-                    stack.shrink(1);
-                }
+                stack.consume(1, player);
                 if (!this.level().isClientSide()) {
                     this.setAge(Math.min(this.getAge() + 300, 0));
                 }

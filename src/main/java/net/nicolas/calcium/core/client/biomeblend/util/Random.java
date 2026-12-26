@@ -1,6 +1,8 @@
 package net.nicolas.calcium.core.client.biomeblend.util;
 
-public class Random {
+public final class Random {
+
+    private Random() {}
 
     public static int noise(int input, int seed) {
         int seededValue = (input ^ seed) + seed;

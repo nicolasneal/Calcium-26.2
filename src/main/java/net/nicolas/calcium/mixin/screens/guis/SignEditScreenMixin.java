@@ -19,7 +19,7 @@ public abstract class SignEditScreenMixin extends AbstractSignEditScreen {
 
     @Shadow @Final private Identifier texture;
 
-    public SignEditScreenMixin(SignBlockEntity blockEntity, SignTextSlot slot, boolean filtered) {
+    protected SignEditScreenMixin(SignBlockEntity blockEntity, SignTextSlot slot, boolean filtered) {
         super(blockEntity, slot, filtered);
     }
 

@@ -44,46 +44,55 @@ import java.util.Optional;
 
 public class CustomEnchantingScreenHandler extends RecipeBookMenu {
 
+    public static final int SLOT_LAPIS = 36;
+    public static final int SLOT_TABLET = 37;
+    public static final int SLOT_INGREDIENT_START = 38;
+    public static final int SLOT_RESULT = 47;
+    private static final int CONTAINER_LAPIS = 0;
+    private static final int CONTAINER_TABLET = 1;
+    private static final int CONTAINER_INGREDIENT_START = 2;
+    private static final int CONTAINER_SIZE = 11;
+    private static final int[][] INGREDIENT_POSITIONS = {{35, 53}, {35, 35}, {35, 17}, {53, 17}, {71, 17}, {89, 17}, {107, 17}, {107, 35}, {107, 53}};
+
     private final Container inventory;
     private final ResultContainer outputInventory = new ResultContainer();
     private final Player player;
     private final EnchantingTableLapisStorage lapisStorage;
     public final DataSlot levelCost = DataSlot.standalone();
 
-    public CustomEnchantingScreenHandler(int syncId, Inventory playerInventory) {
-        this(syncId, playerInventory, null);
+    public CustomEnchantingScreenHandler(int containerId, Inventory playerInventory) {
+        this(containerId, playerInventory, null);
     }
 
-    public CustomEnchantingScreenHandler(int syncId, Inventory playerInventory, EnchantingTableLapisStorage lapisStorage) {
-        super(Calcium.CUSTOM_ENCHANTING_SCREEN_HANDLER, syncId);
-        this.inventory = new MenuAwareContainer(11);
-        checkContainerSize(this.inventory, 11);
+    public CustomEnchantingScreenHandler(int containerId, Inventory playerInventory, EnchantingTableLapisStorage lapisStorage) {
+        super(Calcium.CUSTOM_ENCHANTING_SCREEN_HANDLER, containerId);
+        this.inventory = new MenuAwareContainer(CONTAINER_SIZE);
+        checkContainerSize(this.inventory, CONTAINER_SIZE);
         this.player = playerInventory.player;
         this.lapisStorage = lapisStorage;
-        this.inventory.startOpen(playerInventory.player);
+        this.inventory.startOpen(this.player);
         this.addDataSlot(this.levelCost);
 
         if (lapisStorage != null) {
-            this.inventory.setItem(0, lapisStorage.calcium$getLapis());
+            this.inventory.setItem(CONTAINER_LAPIS, lapisStorage.calcium$getLapis());
             lapisStorage.calcium$setLapis(ItemStack.EMPTY);
         }
 
-        for (int i = 0; i < 3; ++i) {
-            for (int j = 0; j < 9; ++j) {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 9; j++) {
                 this.addSlot(new CustomSlot.Builder(playerInventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18, Slot.Section.INVENTORY).build());
             }
         }
-        for (int i = 0; i < 9; ++i) {
+        for (int i = 0; i < 9; i++) {
             this.addSlot(new CustomSlot.Builder(playerInventory, i, 8 + i * 18, 142, Slot.Section.HOTBAR).build());
         }
 
-        this.addSlot(new CustomSlot.Builder(this.inventory, 0, 12, 35, Slot.Section.FUEL).itemMode(SlotConfig.ItemMode.FIXED).fixedItem(Items.LAPIS_LAZULI).stackMode(SlotConfig.StackMode.STACK).tooltip(Component.translatable("tooltip.calcium.specific_fuel", Component.translatable(Items.LAPIS_LAZULI.getDescriptionId()))).showGhostQuantity(true).build());
+        this.addSlot(new CustomSlot.Builder(this.inventory, CONTAINER_LAPIS, 12, 35, Slot.Section.FUEL).itemMode(SlotConfig.ItemMode.FIXED).fixedItem(Items.LAPIS_LAZULI).stackMode(SlotConfig.StackMode.STACK).tooltip(Component.translatable("tooltip.calcium.specific_fuel", Component.translatable(Items.LAPIS_LAZULI.getDescriptionId()))).showGhostQuantity(true).build());
 
-        this.addSlot(new CustomSlot.Builder(this.inventory, 1, 71, 44, Slot.Section.INPUT).itemMode(SlotConfig.ItemMode.TAG).allowedTag(ModTags.ENCHANTABLE).stackMode(SlotConfig.StackMode.SINGLE).tooltip(Component.translatable("tooltip.calcium.enchanting_table_item")).build());
+        this.addSlot(new CustomSlot.Builder(this.inventory, CONTAINER_TABLET, 71, 44, Slot.Section.INPUT).itemMode(SlotConfig.ItemMode.TAG).allowedTag(ModTags.ENCHANTABLE).stackMode(SlotConfig.StackMode.SINGLE).tooltip(Component.translatable("tooltip.calcium.enchanting_table_item")).build());
 
-        int[][] slotPositions = {{35, 53}, {35, 35}, {35, 17}, {53, 17}, {71, 17}, {89, 17}, {107, 17}, {107, 35}, {107, 53}};
-        for (int i = 0; i < 9; i++) {
-            this.addSlot(new CustomSlot.Builder(this.inventory, i + 2, slotPositions[i][0], slotPositions[i][1], Slot.Section.SECOND_INPUT).itemMode(SlotConfig.ItemMode.ALL).stackMode(SlotConfig.StackMode.SINGLE).build());
+        for (int i = 0; i < INGREDIENT_POSITIONS.length; i++) {
+            this.addSlot(new CustomSlot.Builder(this.inventory, CONTAINER_INGREDIENT_START + i, INGREDIENT_POSITIONS[i][0], INGREDIENT_POSITIONS[i][1], Slot.Section.SECOND_INPUT).itemMode(SlotConfig.ItemMode.ALL).stackMode(SlotConfig.StackMode.SINGLE).build());
         }
 
         this.addSlot(new EnchantingOutputSlot(this.outputInventory, 0, 144, 35));
@@ -108,7 +117,7 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
 
     private List<ItemStack> getCurrentIngredients() {
         List<ItemStack> ingredients = new ArrayList<>();
-        for (int i = 2; i < 11; i++) {
+        for (int i = CONTAINER_INGREDIENT_START; i < CONTAINER_SIZE; i++) {
             ItemStack stack = this.inventory.getItem(i);
             if (!stack.isEmpty()) {
                 ingredients.add(stack);
@@ -118,12 +127,11 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
     }
 
     private void updateResult(Level level) {
-        if (!level.isClientSide() && level instanceof ServerLevel serverLevel) {
-            ItemStack tablet = this.inventory.getItem(1);
+        if (level instanceof ServerLevel serverLevel) {
+            ItemStack tablet = this.inventory.getItem(CONTAINER_TABLET);
             List<ItemStack> ingredients = this.getCurrentIngredients();
 
             EnchantingRecipeInput input = new EnchantingRecipeInput(tablet, ingredients);
-            assert serverLevel.getServer() != null;
             Optional<RecipeHolder<EnchantingRecipe>> match = serverLevel.getServer()
                 .getRecipeManager()
                 .getRecipeFor(ModRecipes.ENCHANTING_TYPE, input, level, (ResourceKey<Recipe<?>>) null);
@@ -134,7 +142,7 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
 
                 this.levelCost.set(xpCost);
 
-                ItemStack lapis = this.inventory.getItem(0);
+                ItemStack lapis = this.inventory.getItem(CONTAINER_LAPIS);
                 boolean enoughLevels = this.player.getAbilities().instabuild || this.player.experienceLevel >= xpCost;
                 boolean enoughLapis = !lapis.isEmpty() && lapis.is(Items.LAPIS_LAZULI) && lapis.getCount() >= ingredientCount;
 
@@ -151,25 +159,25 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
         }
     }
 
-    @Override public ItemStack quickMoveStack(Player player, int invSlot) {
+    @Override public ItemStack quickMoveStack(Player player, int slotIndex) {
         ItemStack newStack = ItemStack.EMPTY;
-        Slot slot = this.slots.get(invSlot);
+        Slot slot = this.slots.get(slotIndex);
 
         if (slot != null && slot.hasItem()) {
             ItemStack originalStack = slot.getItem();
             newStack = originalStack.copy();
 
-            if (invSlot == 47) {
-                if (!this.moveItemStackTo(originalStack, 0, 36, true)) {
+            if (slotIndex == SLOT_RESULT) {
+                if (!this.moveItemStackTo(originalStack, 0, SLOT_LAPIS, true)) {
                     return ItemStack.EMPTY;
                 }
                 slot.onQuickCraft(originalStack, newStack);
-            } else if (invSlot < 36) {
-                boolean placed = originalStack.is(Items.LAPIS_LAZULI) && this.moveItemStackTo(originalStack, 36, 37, false);
-                if (!placed && !this.moveItemStackTo(originalStack, 37, 47, false)) {
+            } else if (slotIndex < SLOT_LAPIS) {
+                boolean placed = originalStack.is(Items.LAPIS_LAZULI) && this.moveItemStackTo(originalStack, SLOT_LAPIS, SLOT_TABLET, false);
+                if (!placed && !this.moveItemStackTo(originalStack, SLOT_TABLET, SLOT_RESULT, false)) {
                     return ItemStack.EMPTY;
                 }
-            } else if (!this.moveItemStackTo(originalStack, 0, 36, false)) {
+            } else if (!this.moveItemStackTo(originalStack, 0, SLOT_LAPIS, false)) {
                 return ItemStack.EMPTY;
             }
             if (originalStack.isEmpty()) {
@@ -180,7 +188,7 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
             if (originalStack.getCount() == newStack.getCount()) {
                 return ItemStack.EMPTY;
             }
-            slot.onTake(player, originalStack);
+            slot.onTake(player, newStack);
         }
 
         return newStack;
@@ -194,10 +202,10 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
         super.removed(player);
         this.outputInventory.removeItemNoUpdate(0);
         if (this.lapisStorage != null && !((BlockEntity) this.lapisStorage).isRemoved()) {
-            ItemStack held = this.inventory.getItem(0);
+            ItemStack held = this.inventory.getItem(CONTAINER_LAPIS);
             ItemStack stored = this.lapisStorage.calcium$getLapis();
             if (stored.isEmpty()) {
-                this.lapisStorage.calcium$setLapis(this.inventory.removeItemNoUpdate(0));
+                this.lapisStorage.calcium$setLapis(this.inventory.removeItemNoUpdate(CONTAINER_LAPIS));
             } else if (ItemStack.isSameItemSameComponents(stored, held)) {
                 int moved = Math.min(held.getCount(), stored.getMaxStackSize() - stored.getCount());
                 stored.grow(moved);
@@ -213,11 +221,11 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
     }
 
     public List<Slot> getIngredientSlots() {
-        return this.slots.subList(38, 47);
+        return this.slots.subList(SLOT_INGREDIENT_START, SLOT_RESULT);
     }
 
     public Slot getResultSlot() {
-        return this.slots.get(47);
+        return this.slots.get(SLOT_RESULT);
     }
 
     @Override public RecipeBookType getRecipeBookType() {
@@ -225,7 +233,7 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
     }
 
     @Override public void fillCraftSlotsStackedContents(StackedItemContents stackedContents) {
-        for (int i = 2; i < 11; i++) {
+        for (int i = CONTAINER_INGREDIENT_START; i < CONTAINER_SIZE; i++) {
             stackedContents.accountSimpleStack(this.inventory.getItem(i));
         }
     }
@@ -248,7 +256,7 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
                 }
 
                 @Override public boolean recipeMatches(RecipeHolder<EnchantingRecipe> recipe) {
-                    ItemStack tablet = CustomEnchantingScreenHandler.this.inventory.getItem(1);
+                    ItemStack tablet = CustomEnchantingScreenHandler.this.inventory.getItem(CONTAINER_TABLET);
                     List<ItemStack> currentIngredients = CustomEnchantingScreenHandler.this.getCurrentIngredients();
                     return recipe.value().matches(new EnchantingRecipeInput(tablet, currentIngredients), level);
                 }
@@ -278,17 +286,17 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
         List<ItemStack> currentIngredients = this.getCurrentIngredients();
         NonNullList<ItemStack> playerItems = inventory.getNonEquipmentItems();
 
-        if (this.inventory.getItem(1).isEmpty()) {
+        if (this.inventory.getItem(CONTAINER_TABLET).isEmpty()) {
             for (int i = 0; i < playerItems.size(); i++) {
                 ItemStack candidate = playerItems.get(i);
                 if (!candidate.isEmpty() && recipe.matches(new EnchantingRecipeInput(candidate, currentIngredients), level)) {
-                    this.inventory.setItem(1, inventory.removeItem(i, 1));
+                    this.inventory.setItem(CONTAINER_TABLET, inventory.removeItem(i, 1));
                     break;
                 }
             }
         }
 
-        ItemStack existingLapis = this.inventory.getItem(0);
+        ItemStack existingLapis = this.inventory.getItem(CONTAINER_LAPIS);
         int lapisNeeded = currentIngredients.size() - (existingLapis.is(Items.LAPIS_LAZULI) ? existingLapis.getCount() : 0);
 
         for (int i = 0; i < playerItems.size() && lapisNeeded > 0; i++) {
@@ -298,9 +306,9 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
             }
 
             ItemStack taken = inventory.removeItem(i, Math.min(lapisNeeded, candidate.getCount()));
-            ItemStack lapisSlotStack = this.inventory.getItem(0);
+            ItemStack lapisSlotStack = this.inventory.getItem(CONTAINER_LAPIS);
             if (lapisSlotStack.isEmpty()) {
-                this.inventory.setItem(0, taken);
+                this.inventory.setItem(CONTAINER_LAPIS, taken);
             } else {
                 lapisSlotStack.grow(taken.getCount());
             }
@@ -338,31 +346,17 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
                 return true;
             }
 
-            int ingredientCount = 0;
-            for (int i = 2; i < 11; i++) {
-                if (!CustomEnchantingScreenHandler.this.inventory.getItem(i).isEmpty()) {
-                    ingredientCount++;
-                }
-            }
-
-            int xpCost = CustomEnchantingScreenHandler.this.getXpCost(ingredientCount);
-            int lapisCost = ingredientCount;
-            ItemStack lapis = CustomEnchantingScreenHandler.this.inventory.getItem(0);
+            int lapisCost = CustomEnchantingScreenHandler.this.getCurrentIngredients().size();
+            int xpCost = CustomEnchantingScreenHandler.this.getXpCost(lapisCost);
+            ItemStack lapis = CustomEnchantingScreenHandler.this.inventory.getItem(CONTAINER_LAPIS);
             return player.experienceLevel >= xpCost && !lapis.isEmpty() && lapis.getCount() >= lapisCost;
         }
 
         @Override public void onTake(Player player, ItemStack stack) {
             player.level().playSound(null, player.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 1.0F, player.level().getRandom().nextFloat() * 0.1F + 0.9F);
 
-            int ingredientCount = 0;
-            for (int i = 2; i < 11; i++) {
-                if (!CustomEnchantingScreenHandler.this.inventory.getItem(i).isEmpty()) {
-                    ingredientCount++;
-                }
-            }
-
-            int xpCost = CustomEnchantingScreenHandler.this.getXpCost(ingredientCount);
-            int lapisCost = ingredientCount;
+            int lapisCost = CustomEnchantingScreenHandler.this.getCurrentIngredients().size();
+            int xpCost = CustomEnchantingScreenHandler.this.getXpCost(lapisCost);
 
             if (!player.getAbilities().instabuild) {
                 player.giveExperienceLevels(-xpCost);
@@ -373,10 +367,10 @@ public class CustomEnchantingScreenHandler extends RecipeBookMenu {
                 CriteriaTriggers.ENCHANTED_ITEM.trigger(serverPlayer, stack, xpCost);
             }
 
-            CustomEnchantingScreenHandler.this.inventory.removeItem(0, lapisCost);
-            CustomEnchantingScreenHandler.this.inventory.setItem(1, ItemStack.EMPTY);
+            CustomEnchantingScreenHandler.this.inventory.removeItem(CONTAINER_LAPIS, lapisCost);
+            CustomEnchantingScreenHandler.this.inventory.setItem(CONTAINER_TABLET, ItemStack.EMPTY);
 
-            for (int i = 2; i < 11; ++i) {
+            for (int i = CONTAINER_INGREDIENT_START; i < CONTAINER_SIZE; i++) {
                 ItemStack ingredientStack = CustomEnchantingScreenHandler.this.inventory.getItem(i);
                 if (!ingredientStack.isEmpty()) {
                     ItemStackTemplate remainderTemplate = ingredientStack.getItem().getCraftingRemainder();

@@ -15,8 +15,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(GrindstoneScreen.class)
 public abstract class GrindstoneScreenMixin extends AbstractContainerScreen<GrindstoneMenu> {
 
-    public GrindstoneScreenMixin(GrindstoneMenu handler, Inventory inventory, Component title) {
-        super(handler, inventory, title);
+    protected GrindstoneScreenMixin(GrindstoneMenu menu, Inventory inventory, Component title) {
+        super(menu, inventory, title);
     }
 
     @Redirect(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))

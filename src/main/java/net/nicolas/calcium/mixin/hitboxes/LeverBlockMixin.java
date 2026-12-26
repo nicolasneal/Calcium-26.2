@@ -20,7 +20,7 @@ public abstract class LeverBlockMixin extends Block {
 
     @Unique private static final Map<AttachFace, Map<Direction, VoxelShape>> SHAPES = Shapes.rotateAttachFace(Block.boxZ(6.0, 8.0, 13.0, 16.0));
 
-    public LeverBlockMixin(Properties properties) {
+    protected LeverBlockMixin(Properties properties) {
         super(properties);
     }
 

@@ -1,6 +1,6 @@
 {
-  "parent": "block/observer",
+  "parent": "minecraft:block/observer",
   "textures": {
-    "back": "block/observer_back_on"
+    "back": "minecraft:block/observer_back_on"
   }
 }

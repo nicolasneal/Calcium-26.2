@@ -20,46 +20,46 @@ import java.util.Optional;
 
 public class CustomBeaconScreenHandler extends AbstractContainerMenu {
 
-    private final ContainerLevelAccess context;
-    private final ContainerData propertyDelegate;
+    private final ContainerLevelAccess access;
+    private final ContainerData data;
 
-    public CustomBeaconScreenHandler(int syncId, Inventory playerInventory) {
-        this(syncId, playerInventory, new SimpleContainerData(3), ContainerLevelAccess.NULL);
+    public CustomBeaconScreenHandler(int containerId, Inventory inventory) {
+        this(containerId, inventory, new SimpleContainerData(3), ContainerLevelAccess.NULL);
     }
 
-    public CustomBeaconScreenHandler(int syncId, Inventory inventory, ContainerData propertyDelegate, ContainerLevelAccess context) {
-        super(Calcium.CUSTOM_BEACON_SCREEN_HANDLER, syncId);
+    public CustomBeaconScreenHandler(int containerId, Inventory inventory, ContainerData data, ContainerLevelAccess access) {
+        super(Calcium.CUSTOM_BEACON_SCREEN_HANDLER, containerId);
 
-        checkContainerDataCount(propertyDelegate, 3);
-        this.propertyDelegate = propertyDelegate;
-        this.context = context;
-        this.addDataSlots(propertyDelegate);
+        checkContainerDataCount(data, 3);
+        this.data = data;
+        this.access = access;
+        this.addDataSlots(data);
 
-        for (int i = 0; i < 3; ++i) {
-            for (int j = 0; j < 9; ++j) {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 9; j++) {
                 this.addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 106 + i * 18, Slot.Section.INVENTORY));
             }
         }
 
-        for (int i = 0; i < 9; ++i) {
+        for (int i = 0; i < 9; i++) {
             this.addSlot(new Slot(inventory, i, 8 + i * 18, 164, Slot.Section.HOTBAR));
         }
     }
 
     @Override public boolean stillValid(Player player) {
-        return stillValid(this.context, player, Blocks.BEACON);
+        return stillValid(this.access, player, Blocks.BEACON);
     }
 
-    public int getProperties() {
-        return this.propertyDelegate.get(0);
+    public int getLevels() {
+        return this.data.get(0);
     }
 
     public @Nullable Holder<MobEffect> getPrimaryEffect() {
-        return BeaconMenu.decodeEffect(this.propertyDelegate.get(1));
+        return BeaconMenu.decodeEffect(this.data.get(1));
     }
 
     public @Nullable Holder<MobEffect> getSecondaryEffect() {
-        return BeaconMenu.decodeEffect(this.propertyDelegate.get(2));
+        return BeaconMenu.decodeEffect(this.data.get(2));
     }
 
     @Override public ItemStack quickMoveStack(Player player, int slotIndex) {
@@ -97,10 +97,10 @@ public class CustomBeaconScreenHandler extends AbstractContainerMenu {
     }
 
     public void setEffects(Optional<Holder<MobEffect>> primary, Optional<Holder<MobEffect>> secondary) {
-        this.propertyDelegate.set(1, BeaconMenu.encodeEffect(primary.orElse(null)));
-        this.propertyDelegate.set(2, BeaconMenu.encodeEffect(secondary.orElse(null)));
+        this.data.set(1, BeaconMenu.encodeEffect(primary.orElse(null)));
+        this.data.set(2, BeaconMenu.encodeEffect(secondary.orElse(null)));
 
-        this.context.execute(Level::blockEntityChanged);
+        this.access.execute(Level::blockEntityChanged);
         this.broadcastChanges();
     }
 

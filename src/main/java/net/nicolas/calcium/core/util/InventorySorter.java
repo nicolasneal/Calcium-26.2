@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-public class InventorySorter {
+public final class InventorySorter {
 
     private static final int FIRST_MAIN_SLOT = 9;
     private static final int LAST_MAIN_SLOT = 35;
@@ -26,6 +26,8 @@ public class InventorySorter {
             .thenComparing(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath())
             .thenComparing(stack -> stack.getHoverName().getString())
             .thenComparing(Comparator.comparingInt(ItemStack::getCount).reversed());
+
+    private InventorySorter() {}
 
     public static void sort(ServerPlayer player, int containerId, int hoveredSlot) {
         AbstractContainerMenu menu = player.containerMenu;

@@ -1,8 +1,8 @@
 {
-  "parent": "block/torches/ground_torch",
+  "parent": "minecraft:block/torches/ground_torch",
   "textures": {
-    "torch": "block/torches/copper_torch_hand",
-    "gradient_flame": "block/torches/copper_torch_gradient_flame",
-    "particle": "block/particles/torch"
+    "torch": "minecraft:block/torches/copper_torch_hand",
+    "gradient_flame": "minecraft:block/torches/copper_torch_gradient_flame",
+    "particle": "minecraft:block/particles/torch"
   }
 }

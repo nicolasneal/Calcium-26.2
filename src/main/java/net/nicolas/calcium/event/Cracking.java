@@ -27,7 +27,7 @@ import java.util.Optional;
     // This class encodes Cracking, the feature where right-clicking a crackable block with a pickaxe converts it to
     // its cracked variant. It also lists all the blocks that are crackable, along with their cracked variants.
 
-public class Cracking {
+public final class Cracking {
 
     private static final int CRACK_PARTICLE_COUNT = 32;
 
@@ -152,19 +152,21 @@ public class Cracking {
 
         .build();
 
+    private Cracking() {}
+
     public static void registerEvents() {
-        UseBlockCallback.EVENT.register((playerEntity, level, hand, hitResult) -> {
+        UseBlockCallback.EVENT.register((player, level, hand, hitResult) -> {
             BlockPos pos = hitResult.getBlockPos();
             BlockState state = level.getBlockState(pos);
-            ItemStack stack = playerEntity.getItemInHand(hand);
+            ItemStack stack = player.getItemInHand(hand);
 
-            if (stack.is(ItemTags.PICKAXES) && !playerEntity.isSpectator() && playerEntity.mayBuild()) {
+            if (stack.is(ItemTags.PICKAXES) && !player.isSpectator() && player.mayBuild()) {
                 Optional<BlockState> crackedState = getCrackedState(state);
                 if (crackedState.isPresent()) {
                     if (!level.isClientSide()) {
                         level.setBlock(pos, crackedState.get(), Block.UPDATE_ALL);
-                        level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(playerEntity, crackedState.get()));
-                        stack.hurtAndBreak(1, playerEntity, hand);
+                        level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, crackedState.get()));
+                        stack.hurtAndBreak(1, player, hand);
                         spawnCrackParticles((ServerLevel) level, pos, state);
                     }
                     level.playSound(null, pos, SoundEvents.TURTLE_EGG_CRACK, SoundSource.BLOCKS, 1.0F, 1.0F);

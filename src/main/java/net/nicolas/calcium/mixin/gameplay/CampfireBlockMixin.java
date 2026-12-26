@@ -36,9 +36,7 @@ public abstract class CampfireBlockMixin {
                 if (level.getRandom().nextFloat() < 0.30F) {
                     level.setBlockAndUpdate(pos, state.setValue(CampfireBlock.LIT, true));
                 }
-                if (!player.isCreative()) {
-                    stack.shrink(1);
-                }
+                stack.consume(1, player);
             }
 
             cir.setReturnValue(InteractionResult.SUCCESS);

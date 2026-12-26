@@ -45,7 +45,7 @@
       "predicate": {
         "blocking": 1
       },
-      "model": "item/shield_blocking"
+      "model": "minecraft:item/shield_blocking"
     }
   ]
 }

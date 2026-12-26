@@ -10,6 +10,8 @@ import net.nicolas.calcium.core.client.biomeblend.util.Array3i;
 
 public final class SodiumColorGather {
 
+    private SodiumColorGather() {}
+
     private static int getColor(LevelBiomeSlice source, ColorResolver resolver, int x, int y, int z) {
         Biome biome = source.getBiome(x, y, z).value();
         return resolver.getColor(biome, x, z);

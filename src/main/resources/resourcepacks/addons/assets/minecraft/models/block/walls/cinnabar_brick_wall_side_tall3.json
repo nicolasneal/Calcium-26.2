@@ -1,7 +1,7 @@
 {
-  "parent": "block/walls/wall_side_tall3",
+  "parent": "minecraft:block/walls/wall_side_tall3",
   "textures": {
-    "wall": "block/walls/cinnabar_bricks",
-    "particle": "block/cinnabar_bricks"
+    "wall": "minecraft:block/walls/cinnabar_bricks",
+    "particle": "minecraft:block/cinnabar_bricks"
   }
 }

@@ -1,9 +1,9 @@
 {
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "texture_size": [32, 32],
   "textures": {
-    "texture": "block/beacon",
-    "particle": "block/particles/beacon"
+    "texture": "minecraft:block/beacon",
+    "particle": "minecraft:block/particles/beacon"
   },
   "elements": [
     {

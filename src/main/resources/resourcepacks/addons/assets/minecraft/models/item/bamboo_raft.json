@@ -1,8 +1,8 @@
 {
-  "parent": "item/boats/boat",
+  "parent": "minecraft:item/boats/boat",
   "texture_size": [128, 64],
   "textures": {
-    "texture": "entity/boat/bamboo"
+    "texture": "minecraft:entity/boat/bamboo"
   },
   "elements": [
     {

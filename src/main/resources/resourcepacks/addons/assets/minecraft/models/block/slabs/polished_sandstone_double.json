@@ -1,5 +1,5 @@
 {
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "textures": {
     "end": "minecraft:block/polished_sandstone",
     "side": "minecraft:block/slabs/polished_sandstone",

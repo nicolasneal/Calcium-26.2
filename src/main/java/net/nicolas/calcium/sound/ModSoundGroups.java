@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.sounds.BlockSoundSet;
 
     // This class stores the mod's sound event and sound group registrations.
 
-public class ModSoundGroups {
+public final class ModSoundGroups {
 
     // BLOCKS
 
@@ -224,6 +224,8 @@ public class ModSoundGroups {
     public static final ResourceKey<JukeboxSong> DECAY = ResourceKey.create(Registries.JUKEBOX_SONG, Identifier.fromNamespaceAndPath("calcium", "decay"));
     public static final ResourceKey<JukeboxSong> GLARE = ResourceKey.create(Registries.JUKEBOX_SONG, Identifier.fromNamespaceAndPath("calcium", "glare"));
     public static final ResourceKey<JukeboxSong> EPILOGUE = ResourceKey.create(Registries.JUKEBOX_SONG, Identifier.fromNamespaceAndPath("calcium", "epilogue"));
+
+    private ModSoundGroups() {}
 
     private static ResourceKey<BlockSoundSet> soundSet(String name) {
         return ResourceKey.create(Registries.BLOCK_SOUND_SET, Identifier.fromNamespaceAndPath("calcium", name));

@@ -1,7 +1,7 @@
 {
-  "parent": "item/template_glass_pane",
+  "parent": "minecraft:item/template_glass_pane",
   "textures": {
-    "front": "block/red_stained_glass",
-    "top": "block/glass_panes/red_stained_glass_pane_top"
+    "front": "minecraft:block/red_stained_glass",
+    "top": "minecraft:block/glass_panes/red_stained_glass_pane_top"
   }
 }

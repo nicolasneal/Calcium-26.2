@@ -89,8 +89,8 @@ public class ViewfinderBlock extends DirectionalBlock implements EntityBlock, Si
         return new ViewfinderBlockEntity(pos, state);
     }
 
-    @Override @SuppressWarnings("unchecked") public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
-        return blockEntityType == ModBlocks.VIEWFINDER_BLOCK_ENTITY ? (BlockEntityTicker<T>) (BlockEntityTicker<ViewfinderBlockEntity>) ViewfinderBlockEntity::tick : null;
+    @Override @SuppressWarnings("unchecked") public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return type == ModBlocks.VIEWFINDER_BLOCK_ENTITY ? (BlockEntityTicker<T>) (BlockEntityTicker<ViewfinderBlockEntity>) ViewfinderBlockEntity::tick : null;
     }
 
 }

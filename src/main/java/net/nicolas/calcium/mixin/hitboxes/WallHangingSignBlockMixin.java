@@ -23,7 +23,7 @@ public abstract class WallHangingSignBlockMixin extends Block {
     @Unique private static final VoxelShape BAR_Z = Block.box(0.0, 14.0, 7.0, 16.0, 16.0, 9.0);
     @Unique private static final VoxelShape SHAPE_Z = Shapes.or(BOARD_Z, BAR_Z);
 
-    public WallHangingSignBlockMixin(Properties properties) {
+    protected WallHangingSignBlockMixin(Properties properties) {
         super(properties);
     }
 

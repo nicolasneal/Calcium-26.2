@@ -1,5 +1,5 @@
 {
-  "parent": "block/cube_all",
+  "parent": "minecraft:block/cube_all",
   "textures": {
     "all": "calcium:block/pallid_magnia",
     "particle": "calcium:block/pallid_magnia"

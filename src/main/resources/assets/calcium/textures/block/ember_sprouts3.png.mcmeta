@@ -2,5 +2,8 @@
   "animation": {
     "frametime": 40,
     "interpolate": true
+  },
+  "texture": {
+    "mipmap_strategy": "strict_cutout"
   }
 }

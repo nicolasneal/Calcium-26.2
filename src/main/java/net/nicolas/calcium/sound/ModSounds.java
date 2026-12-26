@@ -11,7 +11,9 @@ import java.util.Optional;
 
     // This class stores overrides for Vanilla sound group assignments.
 
-public class ModSounds {
+public final class ModSounds {
+
+    private ModSounds() {}
 
     public static void initialize() {
         setSoundGroup(Blocks.BRICKS, BlockSoundSets.NETHER_BRICKS);
@@ -92,7 +94,9 @@ public class ModSounds {
         setSoundGroup(Blocks.ROSE_BUSH, BlockSoundSets.AZALEA);
         setSoundGroup(Blocks.PEONY, BlockSoundSets.AZALEA);
         setSoundGroup(Blocks.GOLDEN_DANDELION, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.ATTACHED_PUMPKIN_STEM, BlockSoundSets.AZALEA);
         setSoundGroup(Blocks.PUMPKIN_STEM, BlockSoundSets.AZALEA);
+        setSoundGroup(Blocks.ATTACHED_MELON_STEM, BlockSoundSets.AZALEA);
         setSoundGroup(Blocks.MELON_STEM, BlockSoundSets.AZALEA);
         setSoundGroup(Blocks.CACTUS, BlockSoundSets.SWEET_BERRY_BUSH);
         setSoundGroup(Blocks.GLOW_LICHEN, BlockSoundSets.VINE);
@@ -117,6 +121,9 @@ public class ModSounds {
         Blocks.BED.forEach(bed -> setSoundGroup(bed, BlockSoundSets.SHELF));
 
         setSoundGroup(Blocks.CAULDRON, BlockSoundSets.METAL);
+        setSoundGroup(Blocks.WATER_CAULDRON, BlockSoundSets.METAL);
+        setSoundGroup(Blocks.LAVA_CAULDRON, BlockSoundSets.METAL);
+        setSoundGroup(Blocks.POWDER_SNOW_CAULDRON, BlockSoundSets.METAL);
         setSoundGroup(Blocks.COAL_BLOCK, BlockSoundSets.METAL);
         setSoundGroup(Blocks.LAPIS_BLOCK, BlockSoundSets.METAL);
 
@@ -142,6 +149,8 @@ public class ModSounds {
         setSoundGroup(Blocks.POLISHED_BLACKSTONE_BRICK_WALL, ModSoundGroups.BLACKSTONE);
         setSoundGroup(Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS, ModSoundGroups.BLACKSTONE);
         setSoundGroup(Blocks.QUARTZ_BLOCK, ModSoundGroups.QUARTZ);
+        setSoundGroup(Blocks.QUARTZ_STAIRS, ModSoundGroups.QUARTZ);
+        setSoundGroup(Blocks.QUARTZ_SLAB, ModSoundGroups.QUARTZ);
         setSoundGroup(Blocks.SMOOTH_QUARTZ, ModSoundGroups.QUARTZ);
         setSoundGroup(Blocks.SMOOTH_QUARTZ_STAIRS, ModSoundGroups.QUARTZ);
         setSoundGroup(Blocks.SMOOTH_QUARTZ_SLAB, ModSoundGroups.QUARTZ);

@@ -1,5 +1,5 @@
 {
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "ambientocclusion": true,
   "texture_size": [64, 32],
   "elements": [

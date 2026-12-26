@@ -27,7 +27,7 @@ public abstract class AnvilBlockMixin extends Block {
     @Unique private static final VoxelShape BASE_Z = Block.box(2.0, 0.0, 1.0, 14.0, 4.0, 15.0);
     @Unique private static final VoxelShape SHAPE_Z = Shapes.or(FACE_Z, WAIST_Z, LIP_Z, BASE_Z);
 
-    public AnvilBlockMixin(Properties properties) {
+    protected AnvilBlockMixin(Properties properties) {
         super(properties);
     }
 

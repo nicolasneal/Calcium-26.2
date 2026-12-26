@@ -36,7 +36,7 @@ import static net.minecraft.world.item.Items.BOWL;
 
     // This class stores the mod's item registrations.
 
-public class ModItems {
+public final class ModItems {
 
     public static final String MOD_ID = "calcium";
 
@@ -129,6 +129,8 @@ public class ModItems {
     public static final Item SUNFISH_SPAWN_EGG = register("sunfish_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(ModEntities.SUNFISH).dispensed(DispenseBehaviorIds.SPAWN_EGG).stacksTo(64));
     public static final Item SEA_COW_SPAWN_EGG = register("sea_cow_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(ModEntities.SEA_COW).dispensed(DispenseBehaviorIds.SPAWN_EGG).stacksTo(64));
     public static final Item GIANT_CLAM_SPAWN_EGG = register("giant_clam_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(ModEntities.GIANT_CLAM).dispensed(DispenseBehaviorIds.SPAWN_EGG).stacksTo(64));
+
+    private ModItems() {}
 
     public static void initialize() {}
 

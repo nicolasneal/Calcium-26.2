@@ -1,11 +1,13 @@
-package net.nicolas.calcium.block;
+package net.nicolas.calcium.event;
 
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
-public class WheatHalves {
+public final class WheatHalves {
+
+    private WheatHalves() {}
 
     public static void registerEvents() {
         PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {

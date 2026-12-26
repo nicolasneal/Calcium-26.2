@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:block/stairs/stairs_outer",
   "textures": {
-    "1": "block/stairs/polished_sandstone_4",
-    "2": "block/stairs/polished_sandstone_3",
-    "3": "block/stairs/polished_sandstone_1",
-    "4": "block/stairs/polished_sandstone_5",
-    "5": "block/polished_sandstone",
-    "particle": "block/polished_sandstone"
+    "1": "minecraft:block/stairs/polished_sandstone_4",
+    "2": "minecraft:block/stairs/polished_sandstone_3",
+    "3": "minecraft:block/stairs/polished_sandstone_1",
+    "4": "minecraft:block/stairs/polished_sandstone_5",
+    "5": "minecraft:block/polished_sandstone",
+    "particle": "minecraft:block/polished_sandstone"
   }
 }

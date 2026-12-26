@@ -1,11 +1,11 @@
 {
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "textures": {
-    "base": "block/spore_blossom_base",
-    "face": "block/spore_blossom_face",
-    "ring": "block/spore_blossom_ring",
-    "back": "block/spore_blossom_back",
-    "particle": "block/spore_blossom_face"
+    "base": "minecraft:block/spore_blossom_base",
+    "face": "minecraft:block/spore_blossom_face",
+    "ring": "minecraft:block/spore_blossom_ring",
+    "back": "minecraft:block/spore_blossom_back",
+    "particle": "minecraft:block/spore_blossom_face"
   },
   "elements": [
     {

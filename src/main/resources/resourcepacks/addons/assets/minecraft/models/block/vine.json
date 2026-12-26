@@ -1,7 +1,7 @@
 {
   "textures": {
-    "particle": "block/vine",
-    "vine": "block/vine"
+    "particle": "minecraft:block/vine",
+    "vine": "minecraft:block/vine"
   },
   "elements": [
     {

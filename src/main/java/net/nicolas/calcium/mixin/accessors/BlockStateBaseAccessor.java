@@ -10,6 +10,9 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(BlockBehaviour.BlockStateBase.class)
 public interface BlockStateBaseAccessor {
 
+    @Accessor("lightEmission")
+    @Mutable void calcium$setLightEmission(int lightEmission);
+
     @Accessor("offsetFunction")
     @Mutable void calcium$setOffsetFunction(BlockBehaviour.OffsetFunction offsetFunction);
 

@@ -37,7 +37,7 @@ public abstract class BeaconBlockEntityMixin extends BlockEntity {
     @Shadow @Mutable public static List<List<Holder<MobEffect>>> BEACON_EFFECTS;
     @Shadow @Mutable private static Set<Holder<MobEffect>> VALID_EFFECTS;
 
-    public BeaconBlockEntityMixin(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+    protected BeaconBlockEntityMixin(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
     }
 

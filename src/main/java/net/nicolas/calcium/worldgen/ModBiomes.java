@@ -7,7 +7,7 @@ import net.minecraft.world.level.biome.Biome;
 
     // This class stores the mod's biome registrations.
 
-public class ModBiomes {
+public final class ModBiomes {
 
     public static final String MOD_ID = "calcium";
 
@@ -101,6 +101,8 @@ public class ModBiomes {
     public static final ResourceKey<Biome> ABYSSAL_GARDEN = register("abyssal_garden");
     public static final ResourceKey<Biome> HADAL_BASIN = register("hadal_basin");
     public static final ResourceKey<Biome> DEEPWATER_RUBBLE = register("deepwater_rubble");
+
+    private ModBiomes() {}
 
     private static ResourceKey<Biome> register(String name) {
         return ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(MOD_ID, name));

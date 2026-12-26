@@ -15,6 +15,8 @@ import net.nicolas.calcium.core.client.biomeblend.util.Util;
 
 public final class ColorGather {
 
+    private ColorGather() {}
+
     public static Biome getBiomeForBlock(Level level, BlockPos pos) {
         Biome result = null;
         Holder<Biome> biomeHolder = level.getBiome(pos);

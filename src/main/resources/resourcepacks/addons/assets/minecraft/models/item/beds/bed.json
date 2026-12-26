@@ -1,8 +1,8 @@
 {
   "textures": {
     "particle": "#head_north",
-    "head_north": "block/bed_head_north",
-    "down": "block/bed_down"
+    "head_north": "minecraft:block/bed_head_north",
+    "down": "minecraft:block/bed_down"
   },
   "elements": [
     {

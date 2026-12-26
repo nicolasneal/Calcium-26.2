@@ -1,7 +1,7 @@
 {
-  "parent": "block/walls/wall_cross_tall",
+  "parent": "minecraft:block/walls/wall_cross_tall",
   "textures": {
-    "wall": "block/walls/mossy_stone_bricks",
-    "particle": "block/mossy_stone_bricks"
+    "wall": "minecraft:block/walls/mossy_stone_bricks",
+    "particle": "minecraft:block/mossy_stone_bricks"
   }
 }

@@ -1,9 +1,9 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "block/wheat_stage7_bottom",
-    "bottom": "block/wheat_stage7_bottom",
-    "top": "block/wheat_stage7_top"
+    "particle": "minecraft:block/wheat_stage7_bottom",
+    "bottom": "minecraft:block/wheat_stage7_bottom",
+    "top": "minecraft:block/wheat_stage7_top"
   },
   "elements": [
     {

@@ -15,8 +15,8 @@ import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 @Mixin(SmithingScreen.class)
 public abstract class SmithingScreenMixin extends ItemCombinerScreen<SmithingMenu> {
 
-    public SmithingScreenMixin(SmithingMenu handler, Inventory inventory, Component title, Identifier texture) {
-        super(handler, inventory, title, texture);
+    protected SmithingScreenMixin(SmithingMenu menu, Inventory inventory, Component title, Identifier texture) {
+        super(menu, inventory, title, texture);
     }
 
     @ModifyArg(method = "extractErrorIcon", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V"), index = 2)

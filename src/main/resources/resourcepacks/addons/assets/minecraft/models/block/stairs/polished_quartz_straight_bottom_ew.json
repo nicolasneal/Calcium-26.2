@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:block/stairs/stairs_straight",
   "textures": {
-    "1": "block/stairs/polished_quartz_1",
-    "2": "block/stairs/polished_quartz_2",
-    "3": "block/stairs/polished_quartz_5",
-    "4": "block/stairs/polished_quartz_6",
-    "5": "block/polished_quartz",
-    "particle": "block/polished_quartz"
+    "1": "minecraft:block/stairs/polished_quartz_1",
+    "2": "minecraft:block/stairs/polished_quartz_2",
+    "3": "minecraft:block/stairs/polished_quartz_5",
+    "4": "minecraft:block/stairs/polished_quartz_6",
+    "5": "minecraft:block/polished_quartz",
+    "particle": "minecraft:block/polished_quartz"
   }
 }

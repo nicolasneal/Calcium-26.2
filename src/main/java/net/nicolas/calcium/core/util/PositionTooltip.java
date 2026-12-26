@@ -6,7 +6,9 @@ import net.minecraft.network.chat.Component;
 
 import java.util.function.Consumer;
 
-public class PositionTooltip {
+public final class PositionTooltip {
+
+    private PositionTooltip() {}
 
     public static void append(Consumer<Component> builder, BlockPos pos) {
         builder.accept(Component.translatable("tooltip.calcium.position", pos.getX(), pos.getZ(), pos.getY()).withStyle(ChatFormatting.GRAY));

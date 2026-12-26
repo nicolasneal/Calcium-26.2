@@ -19,10 +19,14 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
 @Mixin({CrossCollisionBlock.class, WallBlock.class, FenceGateBlock.class})
 public abstract class FenceCollisionMixin {
 
     @Unique private static final VoxelShape PLAYER_HEIGHT_LIMIT = Block.column(16.0, 0.0, 16.0);
+    @Unique private static final Map<VoxelShape, VoxelShape> LOWERED_SHAPES = new ConcurrentHashMap<>();
 
     @ModifyReturnValue(method = "getCollisionShape", at = @At("RETURN"))
     private VoxelShape calcium$lowerCollisionForPlayers(VoxelShape original, BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
@@ -30,7 +34,7 @@ public abstract class FenceCollisionMixin {
             return original;
         }
         if (context instanceof EntityCollisionContext entityContext && entityContext.getEntity() instanceof Player) {
-            return Shapes.join(original, PLAYER_HEIGHT_LIMIT, BooleanOp.AND);
+            return LOWERED_SHAPES.computeIfAbsent(original, shape -> Shapes.join(shape, PLAYER_HEIGHT_LIMIT, BooleanOp.AND));
         }
         return original;
     }

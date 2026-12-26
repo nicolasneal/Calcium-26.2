@@ -12,8 +12,7 @@ public final class UnderwaterDepth {
     private static BlockPos cachedPos = null;
     private static int cachedSurfaceY = 0;
 
-    private UnderwaterDepth() {
-    }
+    private UnderwaterDepth() {}
 
     public static float computeFactor(Camera camera, ClientLevel level) {
         BlockPos pos = camera.blockPosition();

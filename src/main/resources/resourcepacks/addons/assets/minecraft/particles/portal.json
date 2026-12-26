@@ -1,10 +1,10 @@
 {
   "textures": [
-    "portal_1",
-    "portal_2",
-    "portal_3",
-    "portal_4",
-    "portal_5",
-    "portal_6"
+    "minecraft:portal_1",
+    "minecraft:portal_2",
+    "minecraft:portal_3",
+    "minecraft:portal_4",
+    "minecraft:portal_5",
+    "minecraft:portal_6"
   ]
 }

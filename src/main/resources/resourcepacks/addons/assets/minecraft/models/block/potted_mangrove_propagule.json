@@ -1,10 +1,10 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "plant": "block/mangrove_propagule",
-    "flowerpot": "block/flower_pot",
-    "dirt": "block/dirts/dirt",
-    "particle": "block/particles/flower_pot"
+    "plant": "minecraft:block/mangrove_propagule",
+    "flowerpot": "minecraft:block/flower_pot",
+    "dirt": "minecraft:block/dirts/dirt",
+    "particle": "minecraft:block/particles/flower_pot"
   },
   "elements": [
     {

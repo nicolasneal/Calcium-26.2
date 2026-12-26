@@ -1,5 +1,5 @@
 {
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "textures": {
     "top": "minecraft:block/dirts/farmland_1_top",
     "front": "minecraft:block/dirts/farmland_1_front",

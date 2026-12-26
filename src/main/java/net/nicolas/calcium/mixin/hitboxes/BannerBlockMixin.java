@@ -15,7 +15,7 @@ public abstract class BannerBlockMixin extends Block {
 
     @Unique private static final VoxelShape NEW_SHAPE = Block.column(10.0, 0.0, 30.0);
 
-    public BannerBlockMixin(Properties properties) {
+    protected BannerBlockMixin(Properties properties) {
         super(properties);
     }
 

@@ -16,7 +16,7 @@ public abstract class FireflyBushMixin extends VegetationBlock {
 
     @Unique private static final VoxelShape FIREFLY_BUSH_SHAPE = Block.column(16.0, 0.0, 17.0);
 
-    public FireflyBushMixin(Properties properties) {
+    protected FireflyBushMixin(Properties properties) {
         super(properties);
     }
 

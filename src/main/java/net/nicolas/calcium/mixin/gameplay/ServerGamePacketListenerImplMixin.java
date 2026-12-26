@@ -25,7 +25,7 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 
     @Shadow public ServerPlayer player;
 
-    public ServerGamePacketListenerImplMixin(MinecraftServer server, Connection connection, CommonListenerCookie cookie) {
+    protected ServerGamePacketListenerImplMixin(MinecraftServer server, Connection connection, CommonListenerCookie cookie) {
         super(server, connection, cookie);
     }
 
@@ -38,7 +38,7 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
         Holder<MobEffect> primary = packet.primary().orElse(null);
         Holder<MobEffect> secondary = packet.secondary().orElse(null);
 
-        if (!BeaconBlockEntity.validateEffects(primary, secondary, menu.getProperties())) {
+        if (!BeaconBlockEntity.validateEffects(primary, secondary, menu.getLevels())) {
             this.disconnect(Component.translatable("multiplayer.disconnect.generic"));
             return;
         }

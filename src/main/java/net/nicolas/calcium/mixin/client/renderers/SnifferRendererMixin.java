@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(SnifferRenderer.class)
 public abstract class SnifferRendererMixin extends AgeableMobRenderer<Sniffer, SnifferRenderState, SnifferModel> {
 
-    public SnifferRendererMixin(EntityRendererProvider.Context context, SnifferModel adultModel, SnifferModel babyModel, float shadow) {
+    protected SnifferRendererMixin(EntityRendererProvider.Context context, SnifferModel adultModel, SnifferModel babyModel, float shadow) {
         super(context, adultModel, babyModel, shadow);
     }
 

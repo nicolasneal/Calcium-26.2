@@ -8,7 +8,7 @@ import net.minecraft.client.animation.AnimationDefinition.Builder;
 import net.minecraft.client.animation.Keyframe;
 import net.minecraft.client.animation.KeyframeAnimations;
 
-public class GiantClamAnimations {
+public final class GiantClamAnimations {
 
     public static final AnimationDefinition ANCHOR = Builder.withLength(1.0F)
         .addAnimation("clam", new AnimationChannel(Targets.ROTATION, new Keyframe[]{
@@ -67,5 +67,7 @@ public class GiantClamAnimations {
             new Keyframe(0.7083F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), Interpolations.CATMULLROM)
         }))
         .build();
+
+    private GiantClamAnimations() {}
 
 }

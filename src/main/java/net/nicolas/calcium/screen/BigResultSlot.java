@@ -1,5 +1,3 @@
 package net.nicolas.calcium.screen;
 
-public interface BigResultSlot {
-
-}
+public interface BigResultSlot {}

@@ -1,7 +1,7 @@
 {
   "textures": {
     "particle": "#spyglass",
-    "spyglass": "item/spyglass_model"
+    "spyglass": "minecraft:item/spyglass_model"
   },
   "elements": [
     {

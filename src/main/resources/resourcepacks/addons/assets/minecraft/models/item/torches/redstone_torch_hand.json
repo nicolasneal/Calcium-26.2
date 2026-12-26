@@ -35,7 +35,7 @@
       "shade_direction_override": "up",
       "light_emission": 7,
       "faces": {
-        "down": {"uv": [1, 5, 2, 6], "texture": "#torch", "cullface": "up"}
+        "down": {"uv": [1, 5, 2, 6], "texture": "#torch"}
       }
     },
     {

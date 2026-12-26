@@ -49,9 +49,7 @@ public record ShoreDistanceFunction(DensityFunction input, Width coastWidth, Wid
         Roughness.CODEC.fieldOf("edge_roughness").forGetter(ShoreDistanceFunction::edgeRoughness)
     ).apply(instance, ShoreDistanceFunction::new));
 
-    private record Key(ShoreDistanceFunction function, long salt) {
-
-    }
+    private record Key(ShoreDistanceFunction function, long salt) {}
 
     public record Roughness(float scale, float strength) {
 
@@ -201,9 +199,7 @@ public record ShoreDistanceFunction(DensityFunction input, Width coastWidth, Wid
 
     }
 
-    private record Field(float[] segments, boolean[] dry) {
-
-    }
+    private record Field(float[] segments, boolean[] dry) {}
 
     private static final class Tile {
 

@@ -2,7 +2,6 @@ package net.nicolas.calcium.block.custom;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.stats.Stats;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -21,7 +20,6 @@ import net.minecraft.world.level.block.CandleBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -30,6 +28,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.nicolas.calcium.block.ModBlocks;
 import net.nicolas.calcium.item.ModItems;
+import net.nicolas.calcium.mixin.accessors.CakeBlockInvoker;
 
 import java.util.HashMap;
 import java.util.List;
@@ -72,15 +71,11 @@ public class CandleChocolateCakeBlock extends AbstractCandleBlock {
     }
 
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (!player.canEat(false)) {
-            return InteractionResult.PASS;
+        InteractionResult result = CakeBlockInvoker.calcium$eat(level, pos, ModBlocks.CHOCOLATE_CAKE.defaultBlockState(), player);
+        if (result.consumesAction()) {
+            dropResources(state, level, pos);
         }
-        player.awardStat(Stats.EAT_CAKE_SLICE);
-        player.getFoodData().eat(2, 0.1F);
-        level.setBlock(pos, ModBlocks.CHOCOLATE_CAKE.defaultBlockState().setValue(CakeBlock.BITES, 1), 3);
-        level.gameEvent(player, GameEvent.EAT, pos);
-        dropResources(state, level, pos);
-        return InteractionResult.SUCCESS;
+        return result;
     }
 
     private static boolean candleHit(BlockHitResult hitResult) {

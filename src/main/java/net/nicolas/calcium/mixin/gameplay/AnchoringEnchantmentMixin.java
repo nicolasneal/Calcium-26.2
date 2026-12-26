@@ -31,7 +31,7 @@ public abstract class AnchoringEnchantmentMixin extends Entity {
     @Unique private int calcium$anchoringCheckTick = -1;
     @Unique private boolean calcium$anchoringCached;
 
-    private AnchoringEnchantmentMixin(EntityType<?> entityType, Level level) {
+    protected AnchoringEnchantmentMixin(EntityType<?> entityType, Level level) {
         super(entityType, level);
     }
 
@@ -40,8 +40,7 @@ public abstract class AnchoringEnchantmentMixin extends Entity {
     @Unique private boolean calcium$hasAnchoring() {
         if (this.calcium$anchoringCheckTick != this.tickCount) {
             LivingEntity entity = (LivingEntity) (Object) this;
-            int level = ModEnchantments.getAnchoringLevel(entity);
-            this.calcium$anchoringCached = level > 0 && (entity.isInWater() || entity.isInLava());
+            this.calcium$anchoringCached = (entity.isInWater() || entity.isInLava()) && ModEnchantments.getAnchoringLevel(entity) > 0;
             this.calcium$anchoringCheckTick = this.tickCount;
         }
         return this.calcium$anchoringCached;

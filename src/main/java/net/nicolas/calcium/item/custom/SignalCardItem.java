@@ -35,8 +35,7 @@ public class SignalCardItem extends Item {
         return super.useOn(context);
     }
 
-    @SuppressWarnings("deprecation")
-    @Override public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag tooltipFlag) {
+    @Override @SuppressWarnings("deprecation") public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag tooltipFlag) {
         super.appendHoverText(stack, context, display, builder, tooltipFlag);
         GlobalPos linked = stack.get(ModItems.LINKED_FEED);
         if (linked != null) {

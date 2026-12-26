@@ -21,7 +21,10 @@ import net.minecraft.world.item.component.DebugStickState;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AbstractBedBlock;
+import net.minecraft.world.level.block.AttachedStemBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.NetherPortalBlock;
+import net.minecraft.world.level.block.RedstoneWireBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.piston.MovingPistonBlock;
 import net.minecraft.world.level.block.piston.PistonHeadBlock;
@@ -159,7 +162,7 @@ public class WrenchItem extends Item {
 
     private static boolean isLinkedToNeighbor(BlockState state) {
         Block block = state.getBlock();
-        return block instanceof AbstractBedBlock || block instanceof PistonHeadBlock || block instanceof MovingPistonBlock
+        return block instanceof RedstoneWireBlock || block instanceof AbstractBedBlock || block instanceof PistonHeadBlock || block instanceof MovingPistonBlock || block instanceof NetherPortalBlock || block instanceof AttachedStemBlock
             || state.getOptionalValue(BlockStateProperties.EXTENDED).orElse(false)
             || state.getOptionalValue(BlockStateProperties.CHEST_TYPE).orElse(ChestType.SINGLE) != ChestType.SINGLE;
     }

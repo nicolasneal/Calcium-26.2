@@ -1,8 +1,8 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "propagule": "block/mangrove_propagule",
-    "particle": "block/mangrove_propagule"
+    "propagule": "minecraft:block/mangrove_propagule",
+    "particle": "minecraft:block/mangrove_propagule"
   },
   "elements": [
     {

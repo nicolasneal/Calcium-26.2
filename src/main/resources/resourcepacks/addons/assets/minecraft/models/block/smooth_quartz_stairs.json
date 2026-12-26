@@ -1,10 +1,10 @@
 {
   "parent": "minecraft:block/stairs/stairs_inventory",
   "textures": {
-    "1": "block/stairs/polished_quartz_1",
-    "2": "block/stairs/polished_quartz_2",
-    "3": "block/stairs/polished_quartz_5",
-    "4": "block/stairs/polished_quartz_5",
-    "5": "block/polished_quartz"
+    "1": "minecraft:block/stairs/polished_quartz_1",
+    "2": "minecraft:block/stairs/polished_quartz_2",
+    "3": "minecraft:block/stairs/polished_quartz_5",
+    "4": "minecraft:block/stairs/polished_quartz_5",
+    "5": "minecraft:block/polished_quartz"
   }
 }

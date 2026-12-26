@@ -1,5 +1,5 @@
 {
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "textures": {
     "all": "minecraft:block/suspicious_sand_3",
     "particle": "minecraft:block/suspicious_sand_3"

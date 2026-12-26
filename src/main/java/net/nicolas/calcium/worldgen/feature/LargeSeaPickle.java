@@ -3,9 +3,9 @@ package net.nicolas.calcium.worldgen.feature;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -35,6 +35,9 @@ public record LargeSeaPickle() implements Feature {
             if (pos == null) {
                 continue;
             }
+            if (level.getBlockState(pos).is(Blocks.TALL_SEAGRASS)) {
+                level.setBlock(pos.above(), Blocks.WATER.defaultBlockState(), 2);
+            }
             boolean single = random.nextFloat() > DOUBLE_CHANCE;
             BlockState state = ModBlocks.LARGE_SEA_PICKLE.defaultBlockState()
                 .setValue(LargeSeaPickleBlock.TYPE, single ? LargeSeaPickleType.SINGLE : LargeSeaPickleType.DOUBLE)
@@ -51,11 +54,15 @@ public record LargeSeaPickle() implements Feature {
         int lowest = Math.max(level.getMinY(), start.getY() - FLOOR_SEARCH_DEPTH);
         for (; floor.getY() > lowest; floor.move(Direction.DOWN)) {
             BlockState above = level.getBlockState(floor.above());
-            if (level.getBlockState(floor).isFaceSturdy(level, floor, Direction.UP) && above.getFluidState().isSource() && above.getFluidState().is(FluidTags.WATER)) {
+            if (level.getBlockState(floor).isFaceSturdy(level, floor, Direction.UP) && isReplaceable(above)) {
                 return floor.above().immutable();
             }
         }
         return null;
+    }
+
+    private static boolean isReplaceable(BlockState state) {
+        return state.is(Blocks.WATER) && state.getFluidState().isSource() || state.is(Blocks.SEAGRASS) || state.is(Blocks.TALL_SEAGRASS);
     }
 
 }

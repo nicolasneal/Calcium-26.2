@@ -19,7 +19,7 @@ public abstract class IcicleBlockMixin extends Block {
     @Unique private static final VoxelShape SHAPE_TIP_UP = Block.column(8.0, 0.0, 13.0);
     @Unique private static final VoxelShape SHAPE_TIP_DOWN = Block.column(8.0, 3.0, 16.0);
 
-    public IcicleBlockMixin(Properties properties) {
+    protected IcicleBlockMixin(Properties properties) {
         super(properties);
     }
 

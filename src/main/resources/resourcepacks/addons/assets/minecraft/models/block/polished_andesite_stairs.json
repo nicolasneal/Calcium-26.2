@@ -1,10 +1,10 @@
 {
   "parent": "minecraft:block/stairs/stairs_inventory",
   "textures": {
-    "1": "block/stairs/polished_andesite_1",
-    "2": "block/stairs/polished_andesite_2",
-    "3": "block/stairs/polished_andesite_5",
-    "4": "block/stairs/polished_andesite_5",
-    "5": "block/polished_andesite"
+    "1": "minecraft:block/stairs/polished_andesite_1",
+    "2": "minecraft:block/stairs/polished_andesite_2",
+    "3": "minecraft:block/stairs/polished_andesite_5",
+    "4": "minecraft:block/stairs/polished_andesite_5",
+    "5": "minecraft:block/polished_andesite"
   }
 }

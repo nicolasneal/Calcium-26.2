@@ -9,10 +9,12 @@ import net.nicolas.calcium.block.entity.MonitorBlockEntity;
 import java.util.HashMap;
 import java.util.Map;
 
-public class MonitorStaticSoundHandler {
+public final class MonitorStaticSoundHandler {
 
     private static final int CHECK_INTERVAL = 20;
     private static final Map<BlockPos, MonitorStaticSound> ACTIVE = new HashMap<>();
+
+    private MonitorStaticSoundHandler() {}
 
     public static void tick(MonitorBlockEntity monitor) {
         SoundManager soundManager = Minecraft.getInstance().getSoundManager();

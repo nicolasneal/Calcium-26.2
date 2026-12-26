@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:block/stairs/stairs_straight",
   "textures": {
-    "1": "block/stairs/polished_deepslate_4",
-    "2": "block/stairs/polished_deepslate_3",
-    "3": "block/stairs/polished_deepslate_5",
-    "4": "block/stairs/polished_deepslate_6",
-    "5": "block/polished_deepslate",
-    "particle": "block/polished_deepslate"
+    "1": "minecraft:block/stairs/polished_deepslate_4",
+    "2": "minecraft:block/stairs/polished_deepslate_3",
+    "3": "minecraft:block/stairs/polished_deepslate_5",
+    "4": "minecraft:block/stairs/polished_deepslate_6",
+    "5": "minecraft:block/polished_deepslate",
+    "particle": "minecraft:block/polished_deepslate"
   }
 }

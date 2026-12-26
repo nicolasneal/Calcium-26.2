@@ -16,7 +16,7 @@ public abstract class DoublePlantBlockMixin extends VegetationBlock {
 
     @Unique private static final VoxelShape SHAPE = Block.column(14.0, 0.0, 16.0);
 
-    public DoublePlantBlockMixin(Properties properties) {
+    protected DoublePlantBlockMixin(Properties properties) {
         super(properties);
     }
 

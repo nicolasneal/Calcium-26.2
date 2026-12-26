@@ -20,8 +20,8 @@ public class CustomEnchantingScreen extends AbstractRecipeBookScreen<CustomEncha
         Identifier.fromNamespaceAndPath("calcium", "textures/gui/sprites/container/enchanting_table/level_3.png")
     };
 
-    public CustomEnchantingScreen(CustomEnchantingScreenHandler handler, Inventory inventory, Component title) {
-        super(handler, new EnchantingRecipeBookComponent(handler), inventory, title);
+    public CustomEnchantingScreen(CustomEnchantingScreenHandler menu, Inventory inventory, Component title) {
+        super(menu, new EnchantingRecipeBookComponent(menu), inventory, title);
     }
 
     @Override protected ScreenPosition getRecipeBookButtonPosition() {
@@ -35,10 +35,10 @@ public class CustomEnchantingScreen extends AbstractRecipeBookScreen<CustomEncha
         int y = this.topPos;
         graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 
-        boolean mainInputOccupied = this.menu.slots.get(37).hasItem();
+        boolean mainInputOccupied = this.menu.slots.get(CustomEnchantingScreenHandler.SLOT_TABLET).hasItem();
 
         int ingredientCount = 0;
-        for (int i = 38; i <= 46; i++) {
+        for (int i = CustomEnchantingScreenHandler.SLOT_INGREDIENT_START; i < CustomEnchantingScreenHandler.SLOT_RESULT; i++) {
             if (this.menu.slots.get(i).hasItem()) {
                 ingredientCount++;
             }
@@ -54,7 +54,7 @@ public class CustomEnchantingScreen extends AbstractRecipeBookScreen<CustomEncha
         if (cost > 0) {
             assert this.minecraft.player != null;
             boolean enoughLevels = this.minecraft.player.getAbilities().instabuild || this.minecraft.player.experienceLevel >= cost;
-            ItemStack lapisStack = this.menu.getSlot(36).getItem();
+            ItemStack lapisStack = this.menu.getSlot(CustomEnchantingScreenHandler.SLOT_LAPIS).getItem();
             boolean enoughLapis = !lapisStack.isEmpty() && lapisStack.is(Items.LAPIS_LAZULI) && lapisStack.getCount() >= ingredientCount;
 
             if (!enoughLevels || !enoughLapis) {

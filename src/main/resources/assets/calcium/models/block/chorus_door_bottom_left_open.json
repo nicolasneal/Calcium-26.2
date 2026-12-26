@@ -1,5 +1,5 @@
 {
-  "parent": "block/door_bottom_left_open",
+  "parent": "minecraft:block/door_bottom_left_open",
   "textures": {
     "bottom": "calcium:block/chorus_door_bottom",
     "top": "calcium:block/chorus_door_top"

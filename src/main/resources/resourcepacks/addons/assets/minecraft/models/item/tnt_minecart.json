@@ -1,9 +1,9 @@
 {
   "textures": {
     "particle": "#tnt_side",
-    "minecart": "block/minecart/minecart",
-    "tnt_side": "block/tnt_side",
-    "tnt_top": "block/tnt_top"
+    "minecart": "minecraft:block/minecart/minecart",
+    "tnt_side": "minecraft:block/tnt_side",
+    "tnt_top": "minecraft:block/tnt_top"
   },
   "elements": [
     {

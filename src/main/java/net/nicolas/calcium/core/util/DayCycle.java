@@ -26,8 +26,7 @@ public final class DayCycle {
     public static final boolean HUNGER_EFFECT = true;
     public static final boolean BLOCK_ENTITY_EFFECT = true;
 
-    private DayCycle() {
-    }
+    private DayCycle() {}
 
     public static float sleepRate(int asleepTicks, long timeOfDay) {
         float easeIn = SLEEP_RAMP_TICKS <= 0 ? 1.0F : smooth((float) asleepTicks / SLEEP_RAMP_TICKS);

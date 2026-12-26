@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/ladder_template",
   "textures": {
-    "texture": "block/ladder",
-    "particle": "block/ladder"
+    "texture": "minecraft:block/ladder",
+    "particle": "minecraft:block/ladder"
   }
 }

@@ -1,8 +1,8 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "block/wheat_stage6_top",
-    "top": "block/wheat_stage6_top"
+    "particle": "minecraft:block/wheat_stage6_top",
+    "top": "minecraft:block/wheat_stage6_top"
   },
   "elements": [
     {

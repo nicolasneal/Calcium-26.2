@@ -24,7 +24,7 @@ import java.util.function.Supplier;
 
     // This class stores the mod's entity registrations.
 
-public class ModEntities {
+public final class ModEntities {
 
     public static final String MOD_ID = "calcium";
 
@@ -37,6 +37,8 @@ public class ModEntities {
     public static final EntityType<ChestBoat> WILLOW_CHEST_BOAT = register("willow_chest_boat", EntityType.Builder.of(chestBoatFactory(() -> ModItems.WILLOW_CHEST_BOAT), MobCategory.MISC).noLootTable().sized(1.375F, 0.5625F).eyeHeight(0.5625F).clientTrackingRange(10));
     public static final EntityType<Boat> CHORUS_BOAT = register("chorus_boat", EntityType.Builder.of(boatFactory(() -> ModItems.CHORUS_BOAT), MobCategory.MISC).noLootTable().sized(1.375F, 0.5625F).eyeHeight(0.5625F).clientTrackingRange(10));
     public static final EntityType<ChestBoat> CHORUS_CHEST_BOAT = register("chorus_chest_boat", EntityType.Builder.of(chestBoatFactory(() -> ModItems.CHORUS_CHEST_BOAT), MobCategory.MISC).noLootTable().sized(1.375F, 0.5625F).eyeHeight(0.5625F).clientTrackingRange(10));
+
+    private ModEntities() {}
 
     public static void initialize() {
         FabricDefaultAttributeRegistry.register(GIANT_CLAM, GiantClam.createAttributes());

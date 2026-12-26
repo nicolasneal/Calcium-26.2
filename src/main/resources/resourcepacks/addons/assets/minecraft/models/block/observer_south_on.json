@@ -1,6 +1,6 @@
 {
-  "parent": "block/observer_south",
+  "parent": "minecraft:block/observer_south",
   "textures": {
-    "back": "block/observer_back_on"
+    "back": "minecraft:block/observer_back_on"
   }
 }

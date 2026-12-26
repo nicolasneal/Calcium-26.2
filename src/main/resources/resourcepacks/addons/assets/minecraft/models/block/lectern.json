@@ -1,12 +1,12 @@
 {
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "textures": {
-    "front": "block/lectern_front",
-    "sides": "block/lectern_sides",
-    "top": "block/lectern_top",
-    "bottom": "block/lectern_top_base",
-    "base": "block/lectern_base_bottom",
-    "particle": "block/lectern_top"
+    "front": "minecraft:block/lectern_front",
+    "sides": "minecraft:block/lectern_sides",
+    "top": "minecraft:block/lectern_top",
+    "bottom": "minecraft:block/lectern_top_base",
+    "base": "minecraft:block/lectern_base_bottom",
+    "particle": "minecraft:block/lectern_top"
   },
   "elements": [
     {

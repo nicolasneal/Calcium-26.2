@@ -1,10 +1,10 @@
 {
   "textures": {
     "particle": "#furnace_front",
-    "minecart": "block/minecart/minecart",
-    "furnace_front": "block/furnace_front",
-    "furnace_side": "block/furnace_side",
-    "furnace_top": "block/furnace_top"
+    "minecart": "minecraft:block/minecart/minecart",
+    "furnace_front": "minecraft:block/furnace_front",
+    "furnace_side": "minecraft:block/furnace_side",
+    "furnace_top": "minecraft:block/furnace_top"
   },
   "elements": [
     {

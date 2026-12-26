@@ -1,13 +1,13 @@
 {
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
   "display": {
     "head": {
       "translation": [0, 10.5, 0]
     }
   },
   "textures": {
-    "log": "block/campfire_log",
-    "particle": "block/particles/campfire"
+    "log": "minecraft:block/campfire_log",
+    "particle": "minecraft:block/particles/campfire"
   },
   "elements": [
     {

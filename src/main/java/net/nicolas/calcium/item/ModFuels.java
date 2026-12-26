@@ -20,7 +20,7 @@ import java.util.stream.IntStream;
     // This class applies the mod's fuel efficiency values. Each burn time is defined by a context int provider in
     // data/calcium/context_int_provider/cooking, and the items that use it are listed in data/calcium/tags/item/fuel.
 
-public class ModFuels {
+public final class ModFuels {
 
     private record Fuel(TagKey<Item> tag, CookingFuel component) {}
 
@@ -28,6 +28,8 @@ public class ModFuels {
         TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(ModBlocks.MOD_ID, "fuel/" + burnTime)),
         new CookingFuel(ResourceKey.create(Registries.CONTEXT_INT_PROVIDER, Identifier.fromNamespaceAndPath(ModBlocks.MOD_ID, "cooking/time_" + burnTime)), ContextFloatProviders.COOKING_DEFAULT_SPEED_MULTIPLIER)
     )).toList();
+
+    private ModFuels() {}
 
     public static void initialize() {
         DefaultItemComponentEvents.MODIFY.register(context -> context.modify(item -> true, (builder, item) -> {

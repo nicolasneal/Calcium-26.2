@@ -12,7 +12,9 @@ import net.nicolas.calcium.mixin.accessors.AttributeSupplierInvoker;
 
     // This class stores overrides for Vanilla mob health values.
 
-public class ModAttributes {
+public final class ModAttributes {
+
+    private ModAttributes() {}
 
     public static void initialize() {
         // HITPOINTS
